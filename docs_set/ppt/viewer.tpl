@@ -18,6 +18,7 @@ button:disabled{opacity:.5;cursor:default}
  section.outgoing{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
  section.active{z-index:2}
 }
+#details[aria-pressed=true]{color:#1752a0;background:#dce9fe}
 #motion{font-size:14px;color:#44536b}
 #motion label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #motion select,#motion button{font-size:14px;padding:9px 12px}
@@ -56,14 +57,91 @@ tr:first-child{background:#dce9fe;font-weight:800}tr:last-child{background:#e5f6
 <option value="cover">덮기</option>
 <option value="zoom">확대</option>
 <option value="none">효과 없음</option>
-</select></label><button id="replay">다시 보기</button></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
+</select></label><button id="replay">전환 다시 보기</button>
+<button id="details" aria-pressed="true">요소 효과 켜짐</button><button id="highlight" title="현재 슬라이드 강조 재생 (R)">강조 재생</button></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
 </main><script>
 const $=s=>document.querySelector(s),all=[...document.querySelectorAll('section')],stage=$('#stage')
 const pick=$('#page'),effect=$('#effect')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const labels=Object.fromEntries([...effect.options].map(o=>[o.value,o.text]))
-let playing=[]
+let playing=[],accents=[],cleanup=[],enabled=true
+function clearAccents(){
+ for(const a of accents)a.cancel()
+ for(const reset of cleanup)reset()
+ accents=[];cleanup=[]
+}
+function playAccents(){
+ clearAccents()
+ if(!enabled||reduced.matches||matchMedia('print').matches)return
+ const slide=all[current]
+ function play(node,frames,delay,duration=880){
+  const animation=node.animate(frames,{duration,delay,easing:'cubic-bezier(.3,.1,.24,1)',fill:'backwards'})
+  accents.push(animation)
+  return animation
+ }
+ const pop=(dy,scale)=>[
+  {transform:'none',filter:'none'},
+  {transform:'translateY(-'+dy+'px) scale('+scale+')',filter:'drop-shadow(0 15px 12px #1b335435)',offset:.43},
+  {transform:'none',filter:'none'}
+ ]
+ let bar=0
+ for(const node of slide.querySelectorAll('[data-cue]')){
+  const delay=Number(node.dataset.delay),kind=node.dataset.cue
+  if(kind==='graph'){
+   if(node.classList.contains('bar')){
+    node.style.transformOrigin='bottom'
+    play(node,[{transform:'scaleY(.03)'},{transform:'scaleY(1.04)',offset:.8},{transform:'scaleY(1)'}],bar++*135,550)
+   }else if(node.classList.contains('value')&&node.style.top!=='540px'){
+    play(node,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],(bar-1)*135+330,350)
+   }
+   continue
+  }
+  if(kind==='lift'){
+   play(node,node.classList.contains('tile')?pop(15,1):[{transform:'none'},{transform:'translateY(-15px)',offset:.43},{transform:'none'}],delay)
+  }else if(kind==='number'||kind==='focus'){
+   node.style.transformOrigin='left center'
+   play(node,pop(5,kind==='number'?1.12:1.045),delay,950)
+   const mark=document.createElement('span')
+   mark.textContent=node.textContent
+   mark.style.background='linear-gradient(transparent 73%,#ffcb4988 73%,#ffcb4988 95%,transparent 95%) no-repeat'
+   node.replaceChildren(mark)
+   play(mark,[{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',offset:.46},{backgroundSize:'100% 100%',offset:.82},{backgroundSize:'0% 100%'}],delay,1320)
+   cleanup.push(()=>node.replaceChildren(mark.textContent))
+  }else if(kind==='ring'){
+   const slice=node.cloneNode(false)
+   slice.removeAttribute('data-cue')
+   const cut=node.style.background.match(/([0-9.]+)%/)[1]
+   const base=node.style.background
+   node.style.background='conic-gradient(transparent '+cut+'%,#22b573 0)'
+   slice.style.background='conic-gradient(#3b86f7 '+cut+'%,transparent 0)'
+   for(const s of [slice,node]){
+    s.style.maskImage='radial-gradient(circle,transparent 37.7%,black 38.4%)'
+    s.style.boxShadow='none'
+   }
+   node.after(slice)
+   const restore=()=>{node.style.background=base;node.style.maskImage='';node.style.boxShadow='';slice.remove()}
+   cleanup.push(restore)
+   const angle=Math.PI*Number(cut)/100
+   const offset='translate('+Math.sin(angle)*23+'px,'+(-Math.cos(angle)*23)+'px)'
+   const anim=play(slice,[{transform:'none'},{transform:offset,offset:.35},{transform:offset,offset:.68},{transform:'none'}],delay,1250)
+   anim.onfinish=restore
+  }else{
+   play(node,pop(16,kind==='budget'?1.02:1.04),delay)
+   if(kind==='budget')play(node.querySelector('tr:last-child'),[{backgroundColor:'#e5f6ef'},{backgroundColor:'#ffe18a'},{backgroundColor:'#e5f6ef'}],delay+510,940)
+  }
+ }
+}
+function updateControls(){
+ $('#details').textContent=enabled&&!reduced.matches?'요소 효과 켜짐':'요소 효과 꺼짐'
+ $('#details').setAttribute('aria-pressed',String(enabled&&!reduced.matches))
+ $('#details').disabled=reduced.matches
+ $('#highlight').disabled=!enabled||reduced.matches
+}
+$('#details').onclick=()=>{enabled=!enabled;updateControls();playAccents()}
+$('#highlight').onclick=()=>{stopMotion();playAccents()}
+updateControls()
 function stopMotion(){
+ clearAccents()
  playing.forEach(a=>a.cancel())
  playing=[]
  for(const slide of all)slide.classList.remove('outgoing')
@@ -74,7 +152,8 @@ function transition(from,to){
  const fx=effect.value==='auto'?enter.dataset.fx:effect.value
  $('#replay').disabled=fx==='none'||reduced.matches
  $('#replay').title=reduced.matches?'기기의 동작 줄이기 설정이 켜져 있습니다':labels[fx]
- if(from===to||fx==='none'||reduced.matches||matchMedia('print').matches)return
+ if(from===to||reduced.matches||matchMedia('print').matches)return
+ if(fx==='none')return playAccents()
  const direction=from<to?1:-1
  const moves={
   fade:{opacity:[0,1]},
@@ -90,12 +169,12 @@ function transition(from,to){
  if(fx==='push')playing.push(leave.animate({transform:['translateX(0%)','translateX('+(-direction*100)+'%)']},timing))
  const incoming=enter.animate(moves[fx],timing)
  playing.push(incoming)
- incoming.onfinish=()=>{if(playing.includes(incoming))stopMotion()}
+ incoming.onfinish=()=>{if(playing.includes(incoming)){stopMotion();playAccents()}}
 }
 function replay(){transition(current===0?all.length-1:current-1,current)}
 effect.onchange=replay
 $('#replay').onclick=replay
-reduced.onchange=()=>transition(current,current)
+reduced.onchange=()=>{updateControls();transition(current,current)}
 addEventListener('beforeprint',stopMotion)
 let current=0
 all.forEach((s,i)=>pick.add(new Option(s.querySelector('.txt').textContent,i)))
@@ -121,6 +200,7 @@ $('#full').onclick=()=>stage.requestFullscreen()
 stage.onclick=e=>show(current+(e.clientX<innerWidth/2?-1:1))
 document.addEventListener('keydown',e=>{
  if(e.target instanceof HTMLSelectElement)return
+ if(e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)$('#highlight').click()
  if(e.key==='ArrowRight')show(current+1)
  if(e.key==='ArrowLeft')show(current-1)
  if(e.key==='Home')show(0)
@@ -128,5 +208,5 @@ document.addEventListener('keydown',e=>{
 })
 new ResizeObserver(fit).observe(stage)
 document.addEventListener('fullscreenchange',fit)
-show(0);fit()
+show(0);fit();playAccents()
 </script></body></html>

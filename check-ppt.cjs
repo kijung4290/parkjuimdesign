@@ -1,4 +1,4 @@
-﻿const {chromium}=require('playwright')
+const {chromium}=require('playwright')
 const {pathToFileURL}=require('node:url')
 const path=require('node:path'),assert=require('node:assert/strict')
 ;(async()=>{
@@ -23,6 +23,7 @@ await p.evaluate(()=>document.exitFullscreen())
 await p.setViewportSize({width:375,height:820})
 assert.equal(await p.evaluate(()=>document.body.scrollWidth),375)
 await p.selectOption('#page','3')
+await p.click('#details')
 for(const fx of ['fade','push','split','wipe','diamond','cover','zoom','none']){
  const count=await p.evaluate(name=>{
   const selector=document.querySelector('#effect')
@@ -32,6 +33,7 @@ for(const fx of ['fade','push','split','wipe','diamond','cover','zoom','none']){
  },fx)
  assert.equal(count,fx==='none'?0:fx==='push'?2:1)
 }
+await p.click('#details')
 await p.selectOption('#effect','auto')
 await p.emulateMedia({reducedMotion:'reduce'})
 await p.click('#next')
@@ -40,6 +42,18 @@ await p.emulateMedia({reducedMotion:'no-preference'})
 await p.click('#prev')
 await p.waitForFunction(()=>!document.querySelector('.outgoing'))
 assert.equal(await p.locator('output').textContent(),'4 / 8')
+for(let i=0;i<8;i++){
+ await p.selectOption('#page',String(i))
+ await p.click('#highlight')
+ const count=await p.evaluate(()=>document.getAnimations().length)
+ assert(count>0,'missing effects on slide '+(i+1))
+ if(i===4){
+  assert.equal(await p.locator('section.active .ring').count(),2)
+  await p.waitForFunction(()=>document.querySelectorAll('section.active .ring').length===1)
+ }
+}
+await p.selectOption('#page','4')
+await p.click('#highlight')
 const download=p.waitForEvent('download')
 await p.locator('a[download]').click()
 assert.equal((await download).suggestedFilename(),'parkjuim.pptx')
