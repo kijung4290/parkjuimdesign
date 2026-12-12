@@ -183,7 +183,23 @@ for slide,i in counters:
  c='FFFFFF' if backgrounds[i] else sub
  write(slide.shapes.add_textbox(*map(px,(1080,645,124,32))).text_frame,count,18,c,True,'right')
  pages[i].append(f'<div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#{c}">{count}</div>')
+# Standard PowerPoint transitions, in slide order. Use 'none' for a static cut.
+effects = ['fade','push','split','wipe','diamond','cover','zoom','fade']
+attributes = {
+ 'fade':{}, 'push':{'dir':'l'}, 'split':{'orient':'vert','dir':'out'},
+ 'wipe':{'dir':'r'}, 'diamond':{}, 'cover':{'dir':'u'}, 'zoom':{'dir':'in'}
+}
+for i,s in enumerate(deck.slides):
+ effect=effects[i%len(effects)]
+ if effect=='none':continue
+ transition=OxmlElement('p:transition')
+ transition.set('spd','fast')
+ transition.set('advClick','1')
+ node=OxmlElement('p:'+effect)
+ node.attrib.update(attributes[effect])
+ transition.append(node)
+ s._element.insert_element_before(transition,'p:timing','p:extLst')
 deck.save('parkjuim.pptx')
-slides=''.join(f'<section aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
+slides=''.join(f'<section data-fx="{effects[i%len(effects)]}" aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
 Path('index.html').write_text(Path('viewer.tpl').read_text('utf-8-sig').replace('<!--slides-->',slides),encoding='utf8')
 

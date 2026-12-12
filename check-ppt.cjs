@@ -22,7 +22,23 @@ await p.waitForFunction(()=>document.fullscreenElement)
 await p.evaluate(()=>document.exitFullscreen())
 await p.setViewportSize({width:375,height:820})
 assert.equal(await p.evaluate(()=>document.body.scrollWidth),375)
-await p.selectOption('select','3')
+await p.selectOption('#page','3')
+for(const fx of ['fade','push','split','wipe','diamond','cover','zoom','none']){
+ const count=await p.evaluate(name=>{
+  const selector=document.querySelector('#effect')
+  selector.value=name
+  selector.dispatchEvent(new Event('change'))
+  return document.getAnimations().length
+ },fx)
+ assert.equal(count,fx==='none'?0:fx==='push'?2:1)
+}
+await p.selectOption('#effect','auto')
+await p.emulateMedia({reducedMotion:'reduce'})
+await p.click('#next')
+assert.equal(await p.evaluate(()=>document.getAnimations().length),0)
+await p.emulateMedia({reducedMotion:'no-preference'})
+await p.click('#prev')
+await p.waitForFunction(()=>!document.querySelector('.outgoing'))
 assert.equal(await p.locator('output').textContent(),'4 / 8')
 const download=p.waitForEvent('download')
 await p.locator('a[download]').click()

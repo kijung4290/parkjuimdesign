@@ -3,3 +3,5 @@
 - 설치 폴더의 build.py를 편집하고 python build.py로 parkjuim.pptx와 index.html을 함께 생성한다. python-pptx 1.0 이상이 필요하다. 재생성은 두 파일을 덮어쓰므로 사용자가 수정한 기존 자료는 보존한다. 슬라이드 수가 바뀌면 쪽번호, 배경과 레이아웃도 확인한다.
 - 좌표계는 1280×720이다. text, box, person, chart, table로 원본 폰트와 점토 스타일을 유지한다. 차트는 예시 축 범위와 데이터 개수에 맞춰져 있으므로 데이터가 달라지면 웹 표시와 PPTX 축 및 범례를 함께 조정한다.
 - 브라우저 글꼴은 로컬 Pretendard다. PPTX는 설치된 Pretendard를 사용한다. 실제 장수, 슬라이드 밖으로 넘치는 요소, 차트의 근거와 단위, PPTX 내 편집 가능 여부를 확인한다.
+
+- build.py의 effects 목록으로 장별 전환을 지정한다. fade, push, split, wipe, diamond, cover, zoom, none 중 고른다. 목록은 순환하며 PPTX와 웹 기본값에 함께 반영된다. 웹에서 고른 효과는 다운로드 파일에 저장되지 않는다.

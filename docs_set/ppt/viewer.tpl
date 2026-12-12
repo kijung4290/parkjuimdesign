@@ -12,7 +12,16 @@ button,a,select{border:0;border-radius:14px;background:#f8f9fb;color:#263750;fon
 button:disabled{opacity:.5;cursor:default}
 .primary{background:#2568cf;color:white}
 #stage{width:100%;aspect-ratio:16/9;overflow:hidden;box-shadow:6px 10px 26px #13285028;border-radius:20px}
-#slides{width:1280px;transform-origin:top left}
+#slides{width:1280px;position:relative;}
+@media screen{
+ #slides{height:720px;overflow:hidden}
+ section.outgoing{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+ section.active{z-index:2}
+}
+#motion{font-size:14px;color:#44536b}
+#motion label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#motion select,#motion button{font-size:14px;padding:9px 12px}
+#slides{transform-origin:top left}
 section{display:none;position:relative;width:1280px;height:720px;background:#eceef2}
 section.dark{background:#202a40}
 section.active{display:block}
@@ -31,20 +40,70 @@ tr:first-child{background:#dce9fe;font-weight:800}tr:last-child{background:#e5f6
 #stage:fullscreen #slides{position:absolute;left:50%;top:50%;translate:-50% -50%;transform-origin:center}
 @media(max-width:850px),(max-height:500px){main{width:95vw}header,footer{margin:12px 0}button,a,select{padding:9px;font-size:14px}#stage{border-radius:10px}}
 @page{size:1280px 720px;margin:0}
-@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}main,#stage{width:1280px;aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0}#slides{transform:none!important}section{display:block;break-after:page}section:last-child{break-after:auto}}
+@media print{section{opacity:1!important;transform:none!important;clip-path:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}main,#stage{width:1280px;aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0}#slides{transform:none!important}section{display:block;break-after:page}section:last-child{break-after:auto}}
 </style></head>
 <body><main>
 <header><nav><a id="back" href="../index.html">← 문서 서식</a><strong>박주임 PPT · 16:9</strong></nav><nav><button onclick="print()">인쇄 · PDF</button><a class="primary" href="parkjuim.pptx" download>PPTX 다운로드</a></nav></header>
 <div id="stage"><div id="slides"><!--slides--></div></div>
-<footer><select aria-label="슬라이드 선택"></select><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
+<footer><select id="page" aria-label="슬라이드 선택"></select>
+<nav id="motion"><label>웹 전환<select id="effect">
+<option value="auto">슬라이드별 기본</option>
+<option value="fade">페이드</option>
+<option value="push">밀어내기</option>
+<option value="split">가운데 열기</option>
+<option value="wipe">닦아내기</option>
+<option value="diamond">다이아몬드</option>
+<option value="cover">덮기</option>
+<option value="zoom">확대</option>
+<option value="none">효과 없음</option>
+</select></label><button id="replay">다시 보기</button></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
 </main><script>
 const $=s=>document.querySelector(s),all=[...document.querySelectorAll('section')],stage=$('#stage')
-const pick=$('select')
+const pick=$('#page'),effect=$('#effect')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const labels=Object.fromEntries([...effect.options].map(o=>[o.value,o.text]))
+let playing=[]
+function stopMotion(){
+ playing.forEach(a=>a.cancel())
+ playing=[]
+ for(const slide of all)slide.classList.remove('outgoing')
+}
+function transition(from,to){
+ stopMotion()
+ const enter=all[to],leave=all[from]
+ const fx=effect.value==='auto'?enter.dataset.fx:effect.value
+ $('#replay').disabled=fx==='none'||reduced.matches
+ $('#replay').title=reduced.matches?'기기의 동작 줄이기 설정이 켜져 있습니다':labels[fx]
+ if(from===to||fx==='none'||reduced.matches||matchMedia('print').matches)return
+ const direction=from<to?1:-1
+ const moves={
+  fade:{opacity:[0,1]},
+  push:{transform:['translateX('+direction*100+'%)','translateX(0%)']},
+  cover:{transform:['translateY('+direction*100+'%)','translateY(0%)']},
+  wipe:{clipPath:[direction===1?'inset(0 100% 0 0)':'inset(0 0 0 100%)','inset(0 0 0 0)']},
+  split:{clipPath:['inset(0 50% 0 50%)','inset(0 0% 0 0%)']},
+  diamond:{clipPath:['polygon(50% 50%,50% 50%,50% 50%,50% 50%)','polygon(50% -50%,150% 50%,50% 150%,-50% 50%)']},
+  zoom:{transform:['scale(.74)','scale(1)'],opacity:[0,1]}
+ }
+ const timing={duration:520,easing:'cubic-bezier(.25,.7,.25,1)',fill:'both'}
+ leave.classList.add('outgoing')
+ if(fx==='push')playing.push(leave.animate({transform:['translateX(0%)','translateX('+(-direction*100)+'%)']},timing))
+ const incoming=enter.animate(moves[fx],timing)
+ playing.push(incoming)
+ incoming.onfinish=()=>{if(playing.includes(incoming))stopMotion()}
+}
+function replay(){transition(current===0?all.length-1:current-1,current)}
+effect.onchange=replay
+$('#replay').onclick=replay
+reduced.onchange=()=>transition(current,current)
+addEventListener('beforeprint',stopMotion)
 let current=0
 all.forEach((s,i)=>pick.add(new Option(s.querySelector('.txt').textContent,i)))
 function show(i){
+ const last=current
  current=Math.min(all.length-1,Math.max(0,i))
  all.forEach((s,j)=>s.classList.toggle('active',j===current))
+ transition(last,current)
  pick.value=current
  $('output').value=(current+1)+' / '+all.length
  $('#prev').disabled=!current
@@ -61,7 +120,7 @@ $('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=()=>stage.requestFullscreen()
 stage.onclick=e=>show(current+(e.clientX<innerWidth/2?-1:1))
 document.addEventListener('keydown',e=>{
- if(e.target===pick)return
+ if(e.target instanceof HTMLSelectElement)return
  if(e.key==='ArrowRight')show(current+1)
  if(e.key==='ArrowLeft')show(current-1)
  if(e.key==='Home')show(0)
