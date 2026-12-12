@@ -1,0 +1,189 @@
+"""Run python build.py with python-pptx 1.0+. All measurements use a 1280 × 720 canvas."""
+from pathlib import Path
+from html import escape
+from pptx import Presentation
+from pptx.util import Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
+from pptx.chart.data import CategoryChartData
+from pptx.oxml.xmlchemy import OxmlElement
+from pptx.oxml.ns import qn
+import os
+os.chdir(Path(__file__).resolve().parent)
+deck=Presentation()
+def px(n):return Pt(n*.75)
+deck.slide_width,deck.slide_height=px(1280),px(720)
+def rgb(c):return RGBColor.from_string(c)
+blue,green,gold,red='3B86F7','22B573','F5B82E','EE5864'
+ink,sub,accent,paper,bg='191F28','4E5968','2266CC','F8F9FB','ECEEF2'
+pages=[]
+backgrounds=[]
+counters=[]
+def put(x,y,w,h,body,style='',cls=''):
+ pages[-1].append(f'<div class="{cls}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style}">{body}</div>')
+def fill(shape,c):
+ shape.fill.solid()
+ shape.fill.fore_color.rgb=rgb(c)
+def write(frame,s,size,color,bold,align):
+ frame.clear()
+ frame.margin_left=frame.margin_right=frame.margin_top=frame.margin_bottom=0
+ frame.vertical_anchor=MSO_ANCHOR.MIDDLE
+ frame.word_wrap=False
+ frame.auto_size=MSO_AUTO_SIZE.NONE
+ p=frame.paragraphs[0]
+ p.alignment={'left':PP_ALIGN.LEFT,'center':PP_ALIGN.CENTER,'right':PP_ALIGN.RIGHT}[align]
+ run=p.add_run()
+ run.text=s
+ run.font.name='Pretendard'
+ run.font.size=px(size)
+ run.font.bold=bold
+ run.font.color.rgb=rgb(color)
+ props=run._r.get_or_add_rPr()
+ props.set('lang','ko-KR')
+ ea=OxmlElement('a:ea')
+ ea.set('typeface','Pretendard')
+ props.append(ea)
+def text(x,y,w,h,s,size=24,c=ink,b=True,a='left'):
+ shape=slide.shapes.add_textbox(*map(px,(x,y,w,h)))
+ write(shape.text_frame,s,size,c,b,a)
+ put(x,y,w,h,escape(s),f'font-size:{size}px;color:#{c};font-weight:{800 if b else 500};text-align:{a};line-height:{h}px','txt')
+def box(x,y,w,h,c=paper,r=28):
+ shape=slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,*map(px,(x,y,w,h)))
+ shape.adjustments[0]=min(.5,r/min(w,h))
+ shape.line.fill.background()
+ fill(shape,c)
+ pr=shape._element.spPr
+ fx=OxmlElement('a:effectLst')
+ shadow=OxmlElement('a:outerShdw')
+ for key,value in dict(blurRad='105000',dist='49000',dir='3500000',rotWithShape='0').items():shadow.set(key,value)
+ col=OxmlElement('a:srgbClr');col.set('val','182E54')
+ alpha=OxmlElement('a:alpha');alpha.set('val','17000')
+ col.append(alpha);shadow.append(col);fx.append(shadow);pr.append(fx)
+ put(x,y,w,h,'',f'background:#{c};border-radius:{r}px','tile')
+def person(i,x,y,w):
+ file=f'park-{i}.png'
+ slide.shapes.add_picture(file,px(x),px(y),px(w))
+ put(x,y,w,w*1.05,f'<img src="{file}" alt="박주임" width="{w}">')
+def start(label,heading='',dark=False):
+ global slide
+ slide=deck.slides.add_slide(deck.slide_layouts[6])
+ fill(slide.background,'202A40' if dark else bg)
+ backgrounds.append(dark)
+ pages.append([])
+ text(74,48,800,36,label,21,'A8CDFF' if dark else accent)
+ text(910,48,294,36,'박주임 디자인   /   발표 서식',19,'DAE3F4' if dark else sub,False,'right')
+ if heading:text(74,108,1150,76,heading,45)
+ text(74,645,900,32,'서식 예시  ·  가상 데이터     /     공동 식사 모임 운영 결과',17,'DAE3F4' if dark else sub,False)
+ counters.append((slide,len(pages)-1))
+def chart(labels,values,ring=False):
+ data=CategoryChartData()
+ data.categories=labels
+ data.add_series('집행액(만원)' if ring else '연인원(명)',values)
+ kind=XL_CHART_TYPE.DOUGHNUT if ring else XL_CHART_TYPE.COLUMN_CLUSTERED
+ coords=(123,245,355,335) if ring else (110,244,661,325)
+ ch=slide.shapes.add_chart(kind,*map(px,coords),data).chart
+ ch.has_legend=False
+ ch.has_title=False
+ ch.font.name='Pretendard'
+ ch.font.size=Pt(15)
+ ch.font.color.rgb=rgb(sub)
+ for i,p in enumerate(ch.series[0].points):
+  fill(p.format,([blue,green] if ring else ['A7CAFF','80B3FD','5D9CFA',blue])[i])
+ if ring:
+  pct=values[0]/sum(values)*100
+  put(145,267,295,295,'',f'background:conic-gradient(#{blue} {pct}%,#{green} 0)','ring')
+ else:
+  ch.value_axis.minimum_scale=0
+  ch.value_axis.maximum_scale=50
+  ch.value_axis.major_unit=10
+  ch.plots[0].has_data_labels=True
+  ch.plots[0].data_labels.position=XL_LABEL_POSITION.OUTSIDE_END
+  ch.plots[0].data_labels.font.size=Pt(15)
+  ch.plots[0].data_labels.font.bold=True
+  put(130,270,620,260,'','', 'axis')
+  for i,v in enumerate(values):
+   x=163+i*152
+   put(x,530-v*5,88,v*5,'',f'background:#{blue};opacity:{.58+i*.14}','bar')
+   put(x,489-v*5,88,38,str(v),'','value')
+   put(x,540,88,35,labels[i],'','value')
+def table(rows):
+ x,y,w,h=76,226,1128,284
+ tbl=slide.shapes.add_table(len(rows),len(rows[0]),px(x),px(y),px(w),px(h)).table
+ tbl.first_row=False
+ tbl.horz_banding=False
+ for i,row in enumerate(rows):
+  for j,s in enumerate(row):
+   cell=tbl.cell(i,j)
+   fill(cell,['DCE9FE','FFFFFF','F8F9FB','E5F6EF'][i])
+   write(cell.text_frame,s,24,ink,i in (0,3),'center')
+ put(x,y,w,h,'<table>'+''.join('<tr>'+''.join('<td>'+escape(v)+'</td>' for v in row)+'</tr>' for row in rows)+'</table>','','tile budget')
+
+start('01    사업 결과 보고')
+box(780,135,407,407,'DCE9FE',203)
+person(2,787,114,395)
+box(737,184,55,55,gold)
+box(1134,466,76,76,green,38)
+text(74,157,680,93,'이웃과 함께하는',72)
+text(74,248,680,96,'한 끼',76,accent)
+text(76,384,664,57,'공동 식사 모임 운영 결과',34)
+text(76,458,680,45,'2026년 3월부터 6월까지  ·  총 8회',25,sub,False)
+start('02    목차','오늘 살펴볼 내용')
+for i,(title,desc) in enumerate([('참여 현황','참여자와 월별 출석 추이'),('예산 집행','항목별 지출과 남은 예산'),('다음 모임','운영 절차와 확인할 질문')]):
+ x=76+i*384
+ box(x,230,356,321)
+ box(x+30,266,72,72,[blue,green,gold][i])
+ text(x+30,266,72,72,'0'+str(i+1),27,ink if i==2 else 'FFFFFF',True,'center')
+ text(x+30,370,300,62,title,37)
+ text(x+30,446,315,44,desc,23,sub,False)
+start('03    핵심 지표','주민 24명이 여덟 번의 모임에 참여했습니다')
+for i,(label,val,note) in enumerate([('실참여자','24명','중복 없이 집계'),('운영 횟수','8회','매달 두 번씩 진행'),('연인원','156명','회차별 참석 인원 합계')]):
+ x=76+384*i
+ box(x,227,356,280)
+ text(x+30,255,300,44,label,25,sub)
+ text(x+30,304,300,106,val,68,[accent,'147953',ink][i])
+ text(x+30,424,310,44,note,22,sub,False)
+text(78,545,1080,53,'목표로 정한 실참여자 24명을 모두 모집했습니다.',27)
+start('04    월별 추이','6월 연인원은 3월보다 12명 늘었습니다')
+box(76,211,725,392)
+chart(['3월','4월','5월','6월'],[32,38,42,44])
+text(837,260,366,52,'6월 회당 평균',28,sub)
+text(835,316,360,108,'22명',74,accent)
+text(837,445,370,41,'두 번의 모임에 참석한',24,sub,False)
+text(837,488,370,41,'인원을 합하면 44명입니다.',24,sub,False)
+start('05    지출 구성','식재료비가 전체 지출의 약 81%를 차지했습니다')
+box(76,211,1128,393)
+chart(['식재료비','운영비'],[76,18],True)
+text(551,261,588,65,'총집행액  94만 원',39)
+for i,(key,val) in enumerate([('식재료비','76만 원  ·  80.9%'),('운영비','18만 원  ·  19.1%')]):
+ y=362+80*i
+ box(552,y+12,28,28,[blue,green][i])
+ text(600,y,190,54,key,27)
+ text(798,y,325,54,val,27,sub,True,'right')
+start('06    예산표','총예산 100만 원 중 94만 원을 사용했습니다')
+table([['항목','예산','집행액','잔액','집행률'],['식재료비','80만 원','76만 원','4만 원','95%'],['운영비','20만 원','18만 원','2만 원','90%'],['합계','100만 원','94만 원','6만 원','94%']])
+text(77,543,1100,48,'집행률은 각 항목의 집행액을 해당 예산으로 나눈 비율입니다.',23,sub,False)
+start('07    운영 절차','다음 모임에서는 참여자의 의견을 두 번 듣습니다')
+for i,(title,desc) in enumerate([('모집','참여 시간 확인'),('첫 모임','함께 식사하기'),('중간 점검','불편한 점 듣기'),('마무리','관계 변화 확인')]):
+ x=76+290*i
+ box(x,249,256,250)
+ box(x+28,279,62,55,[blue,green,gold,red][i])
+ text(x+28,279,62,55,'0'+str(i+1),23,ink if i==2 else 'FFFFFF',True,'center')
+ text(x+28,355,215,53,title,31)
+ text(x+28,414,220,44,desc,22,sub,False)
+text(78,545,1100,49,'중간에는 운영 방식을 조정하고, 마지막에는 참여 후의 변화를 묻습니다.',25)
+start('08    마무리 질문',dark=True)
+text(74,183,825,84,'모임이 끝난 뒤에도',60,'FFFFFF')
+text(74,269,840,84,'서로 연락하고 지내나요?',60,'A8CDFF')
+text(77,412,754,55,'다음 기수에는 출석과 함께 이웃 관계의 변화도 살펴봅니다.',25,'E3EBFA',False)
+person(4,865,186,320)
+for slide,i in counters:
+ count=f'{i+1:02}   /   {len(pages):02}'
+ c='FFFFFF' if backgrounds[i] else sub
+ write(slide.shapes.add_textbox(*map(px,(1080,645,124,32))).text_frame,count,18,c,True,'right')
+ pages[i].append(f'<div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#{c}">{count}</div>')
+deck.save('parkjuim.pptx')
+slides=''.join(f'<section aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
+Path('index.html').write_text(Path('viewer.tpl').read_text('utf-8-sig').replace('<!--slides-->',slides),encoding='utf8')
+

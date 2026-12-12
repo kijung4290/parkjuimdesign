@@ -16,6 +16,13 @@
 | meeting.html | 회의 자료 | 진행 순서, 안건과 대안, 담당자와 기한 |
 | charts.html | 차트 6종 | figure 전체를 복사하고 속성과 설명을 변경 |
 | guide.html | 제작 기준 | 색과 글자 예시, 출력 점검표 |
+| [ppt/index.html](ppt/index.html) | 16:9 발표 서식 8장 | 표지, 목차, 지표, 세로 막대, 도넛, 예산표, 절차, 질문 |
+
+## 발표 자료
+
+[PPTX](ppt/parkjuim.pptx)를 내려받아 제목과 수치, 차트 데이터, 표를 편집한다. PowerPoint에서는 Pretendard가 설치되어 있어야 같은 글꼴로 보인다. 브라우저에서는 로컬 글꼴을 사용한다. 방향키와 슬라이드 선택 메뉴로 이동하고 전체 화면에서 Esc로 나온다. 인쇄 시 16:9 가로 슬라이드 한 장을 한 쪽에 출력한다. A4 인쇄 예시 PDF와 별개다.
+
+두 형식을 함께 수정하려면 ppt 폴더를 복제한 뒤 build.py에서 예시 내용과 차트 값을 바꾼다. python-pptx 1.0 이상으로 python build.py를 실행하면 같은 폴더의 index.html과 parkjuim.pptx를 다시 만든다. PowerPoint에서 직접 편집한 결과는 재생성 전에 별도 보관한다.
 
 ## 문서 만드는 순서
 

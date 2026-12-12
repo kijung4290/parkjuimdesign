@@ -4,7 +4,7 @@
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-[문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 6종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+[PPT 발표 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/index.html) · [PPTX 다운로드](docs_set/ppt/parkjuim.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 6종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
 
 ## Codex에서 사용하기
 
@@ -19,9 +19,10 @@ ZIP 안의 parkjuim-design 폴더를 사용자 홈의 .codex/skills 아래에 �
 node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2
 node skills/parkjuim-design/scripts/install-assets.js assets my-components 01 35
 node skills/parkjuim-design/scripts/install-assets.js doc my-report results
+node skills/parkjuim-design/scripts/install-assets.js ppt my-slides
 ```
 
-- web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
+- ppt는 16:9 발표 자료, web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
 - [컴포넌트 번호](skills/parkjuim-design/references/components.md)와 [사용법](skills/parkjuim-design/references/web.md)을 참조한다.
 - [문서 작성 가이드](docs_set/README.md)에 따라 서식의 대괄호와 가상 수치를 실제 자료로 바꾼다. 문서용 CSS와 웹앱용 CSS는 분리돼 있다.
 - 공개 갤러리의 웹앱 예제는 Pretendard CDN을 사용한다. 문서와 스킬로 생성한 웹 페이지는 로컬 폰트를 사용한다.

@@ -18,7 +18,7 @@ if len(sys.argv)>1:
 with ZipFile('parkjuim-design.zip','w',ZIP_DEFLATED) as dest:
     for folder in [skill,Path('dist'),Path('avatars'),Path('docs_set')]:
         for p in sorted(folder.rglob('*')):
-            if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt'}:
+            if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx'}:
                 target=p.relative_to(skill) if folder==skill else Path('assets')/p
                 dest.write(p,(Path(skill.name)/target).as_posix())
 print('parkjuim-design.zip ready')

@@ -6,11 +6,19 @@ const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'
 const src=file=>path.join(root,file)
 const read=file=>fs.readFileSync(src(file),'utf8')
 const fail=message=>{throw Error(message)}
-if(!target||!['assets','web','doc'].includes(mode))fail('Use web DIR 01 03, assets DIR, or doc DIR results')
+if(!target||!['assets','web','doc','ppt'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, or ppt DIR')
 const files=new Map()
 function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
-if(mode==='doc'){
+if(mode==='ppt'){
+ for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
+ for(const f of ['index.html','viewer.tpl','build.py','park-2.png','park-4.png','parkjuim.pptx']){
+  const source='docs_set/ppt/'+f
+  if(f==='index.html'||f==='viewer.tpl'){
+   files.set(f,read(source).replace('../assets/','assets/').replace(/<a id="back".*?<\/a>/,''))
+  }else copy(source,f)
+ }
+}else if(mode==='doc'){
  const key=ids[0]
  if(ids.length!==1||!['index','project','meeting','results','guide','charts'].includes(key))fail('Choose a document template')
  for(const f of fs.readdirSync(src(docAssets)))copy(docAssets+f,'assets/'+f)

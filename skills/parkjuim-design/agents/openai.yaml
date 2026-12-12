@@ -1,4 +1,4 @@
 interface:
   display_name: "박주임 디자인"
-  short_description: "박주임 점토 웹 UI와 원본 서식을 유지한 A4 문서 제작"
-  default_prompt: "Use $parkjuim-design to build a Korean web app or A4 document."
+  short_description: "박주임 웹 UI, A4 문서와 편집 가능한 PPT 발표 자료 제작"
+  default_prompt: "Use $parkjuim-design to build a Korean web app, A4 document or presentation."

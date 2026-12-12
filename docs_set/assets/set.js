@@ -1,9 +1,9 @@
 ﻿const links = [
- ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['guide.html','디자인 가이드']
+ ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['guide.html','디자인 가이드'],['ppt/index.html','PPT 발표 서식']
 ];
 const nav=document.createElement('nav');
 nav.innerHTML='<strong>박주임 문서 서식</strong>'+links.map(([url,name],i)=>
- '<a href="'+url+'" '+((location.pathname.endsWith(url)||(!i&&location.pathname.endsWith('/')))?'aria-current="page"':'')+'>'+('0'+(i+1))+'　'+name+'</a>').join('')+
+ '<a href="'+url+'" '+((location.pathname.endsWith('/'+url)||(!i&&location.pathname.endsWith('/')))?'aria-current="page"':'')+'>'+('0'+(i+1))+'　'+name+'</a>').join('')+
  '<button type="button">인쇄 · PDF 저장</button><small>현재 문서만 인쇄합니다.<br>A4 세로 · 배율 100% · 머리글/바닥글 끄기</small>';
 if (!document.body.hasAttribute('data-standalone')) {
  const back=document.createElement('a')
