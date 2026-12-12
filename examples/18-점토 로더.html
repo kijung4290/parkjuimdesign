@@ -7,27 +7,27 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
 :root {
-  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 토스 웜 그레이 점토 */
+  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
   --bg-canvas: #ECEEF2;
   --surface-card: #F8F9FB;
   --surface-sub: #E5E8EE;
   --surface-paper: #FFFDF6;
 
-  /* 무광 점토화 된 토스 시그니처 컬러 */
-  --toss-blue: #3B86F7;
-  --toss-blue-dark: #2568CF;
-  --toss-blue-soft: #DCE9FE;
-  --toss-blue-text: #2266CC;
+  /* 무광 점토 기본 컬러 */
+  --clay-blue: #3B86F7;
+  --clay-blue-dark: #2568CF;
+  --clay-blue-soft: #DCE9FE;
+  --clay-blue-text: #2266CC;
 
-  --toss-red: #EE5864;
-  --toss-red-dark: #C63B47;
-  --toss-red-soft: #FDE2E4;
+  --clay-red: #EE5864;
+  --clay-red-dark: #C63B47;
+  --clay-red-soft: #FDE2E4;
 
-  --toss-green: #22B573;
-  --toss-green-soft: #D7F5E7;
+  --clay-green: #22B573;
+  --clay-green-soft: #D7F5E7;
 
-  --toss-yellow: #F5B82E;
-  --toss-yellow-soft: #FEF1D1;
+  --clay-yellow: #F5B82E;
+  --clay-yellow-soft: #FEF1D1;
 
   --ink-primary: #191F28;
   --ink-secondary: #4E5968;
@@ -48,20 +48,20 @@ body.night-mode {
   --surface-sub: #1F242E;
   --surface-paper: #32312D;
 
-  --toss-blue: #4A90F8;
-  --toss-blue-dark: #2862BA;
-  --toss-blue-soft: #243754;
-  --toss-blue-text: #84B6FF;
+  --clay-blue: #4A90F8;
+  --clay-blue-dark: #2862BA;
+  --clay-blue-soft: #243754;
+  --clay-blue-text: #84B6FF;
 
-  --toss-red: #E85D68;
-  --toss-red-dark: #A83540;
-  --toss-red-soft: #44262B;
+  --clay-red: #E85D68;
+  --clay-red-dark: #A83540;
+  --clay-red-soft: #44262B;
 
-  --toss-green: #2CC27E;
-  --toss-green-soft: #1E3A2F;
+  --clay-green: #2CC27E;
+  --clay-green-soft: #1E3A2F;
 
-  --toss-yellow: #EAB338;
-  --toss-yellow-soft: #413720;
+  --clay-yellow: #EAB338;
+  --clay-yellow-soft: #413720;
 
   --ink-primary: #F2F4F8;
   --ink-secondary: #B4BDCB;
@@ -123,7 +123,7 @@ body::before {
 /* 공통 양각 무광 점토 표면 */
 .clay-surface {
   background: var(--surface-card);
-  /* 토스의 깔끔한 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+  /* 부드러운 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
   border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
   box-shadow:
     8px 12px 24px var(--shadow-drop),
@@ -170,13 +170,13 @@ body::before {
   width: 11px;
   height: 11px;
   border-radius: 48% 52% 46% 54%;
-  background: var(--toss-blue);
-  box-shadow: inset 1.5px 1.5px 2px rgba(255,255,255,0.45), inset -1.5px -2px 3px var(--toss-blue-dark);
+  background: var(--clay-blue);
+  box-shadow: inset 1.5px 1.5px 2px rgba(255,255,255,0.45), inset -1.5px -2px 3px var(--clay-blue-dark);
   animation: clayBounce 0.75s steps(3, end) infinite;
 }
 
-.clay-dot:nth-child(2) { animation-delay: 0.15s; background: var(--toss-green); }
-.clay-dot:nth-child(3) { animation-delay: 0.3s; background: var(--toss-yellow); }
+.clay-dot:nth-child(2) { animation-delay: 0.15s; background: var(--clay-green); }
+.clay-dot:nth-child(3) { animation-delay: 0.3s; background: var(--clay-yellow); }
 
 @keyframes clayBounce {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -185,9 +185,9 @@ body::before {
 
 
 button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
-:focus-visible,.clay-switch:focus-within{outline:3px solid var(--toss-blue-text);outline-offset:4px}
+:focus-visible,.clay-switch:focus-within{outline:3px solid var(--clay-blue-text);outline-offset:4px}
 .toast{width:max-content;max-width:92vw;text-align:center}
-@media(max-width:480px){.quick-pills{flex-wrap:wrap}.account-row,.toss-preview{padding:10px}.acc-icon{display:none}.acc-bal{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
+@media(max-width:480px){.quick-pills{flex-wrap:wrap}.task-row,.clay-preview{padding:10px}.task-icon{display:none}.task-title{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}
 </style>
@@ -200,7 +200,7 @@ body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{fon
         <div class="clay-dot"></div>
       </div>
       <span style="font-size:0.84rem; font-weight:600; color:var(--ink-secondary);">
-        흩어진 계좌를 손으로 모으는 중...
+        최근 문서를 불러오는 중…
       </span>
     </div>
 

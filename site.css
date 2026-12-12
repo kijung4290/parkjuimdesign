@@ -1,13 +1,13 @@
-﻿body{padding:26px 5% 90px;word-break:keep-all}
+body{padding:26px 5% 90px;word-break:keep-all}
 main{max-width:1120px;margin:auto;position:relative}
 header,.tools,article header,footer,#tabs,#filters,header strong,.tools label,.hero{display:flex;align-items:center;gap:14px}
 header strong{margin-right:auto;font-size:25px;letter-spacing:-1px;gap:10px;font-weight:900}
 .mark{width:36px;height:34px;border-radius:55% 55% 44% 44%;background:radial-gradient(ellipse 2px 3px at 37% 50%,#142849 90%,transparent),radial-gradient(ellipse 2px 3px at 64% 50%,#142849 90%,transparent),#549bff;box-shadow:inset 3px 3px 5px #fff8,inset -4px -5px 6px #225ac4,2px 4px 6px var(--shadow-drop);transform:rotate(-10deg)}
 #theme{padding:12px;border-radius:50%}
 .hero{justify-content:space-between;padding:28px 6% 45px 1%}
-.hero small{font-size:13px;font-weight:850;letter-spacing:2px;color:var(--toss-blue-text)}
+.hero small{font-size:13px;font-weight:850;letter-spacing:2px;color:var(--clay-blue-text)}
 h1{font-size:clamp(39px,5vw,66px);line-height:1.24;letter-spacing:-.055em;font-weight:850;margin:10px 0}
-h1 span,#count{color:var(--toss-blue)}
+h1 span,#count{color:var(--clay-blue)}
 .hero p{font-size:18px;color:var(--ink-secondary);letter-spacing:-.03em}
 .tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px}
 h2{letter-spacing:-.04em}
@@ -21,7 +21,7 @@ article{padding:24px 26px 28px;min-width:0;display:flex;flex-direction:column}
 article header{gap:10px;margin-bottom:18px}
 h3{font-size:20px;letter-spacing:-.04em}
 article small{color:var(--ink-secondary);font-weight:500;font-size:14px}
-.source{margin-left:auto;border:none;background:none;color:var(--toss-blue-text);font-size:14px;padding:6px;font-weight:700}
+.source{margin-left:auto;border:none;background:none;color:var(--clay-blue-text);font-size:14px;padding:6px;font-weight:700}
 .source:hover{text-decoration:underline}
 .demo{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);min-height:124px;flex:1;border-radius:17px;background:radial-gradient(#8596af30 .9px,transparent 1px) 0 0/14px 14px,var(--bg-canvas);padding:22px;box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light)}
 .demo .row-wrap{justify-content:center}

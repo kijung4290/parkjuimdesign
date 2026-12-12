@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clay TDS — 점토 스톱모션 × 토스 올인원 UI 키트</title>
-  <!-- 토스 특유의 깔끔한 한글/숫자 타이포그래피 (Pretendard) -->
+  <title>박주임 Clay Kit · 웹앱 UI 예제</title>
+  <!-- 웹앱용 깔끔한 한글/숫자 타이포그래피 (Pretendard) -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 토스 웜 그레이 점토 */
+      /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
       --bg-canvas: #ECEEF2;
       --surface-card: #F8F9FB;
       --surface-sub: #E5E8EE;
       --surface-paper: #FFFDF6;
 
-      /* 무광 점토화 된 토스 시그니처 컬러 */
-      --toss-blue: #3B86F7;
-      --toss-blue-dark: #2568CF;
-      --toss-blue-soft: #DCE9FE;
-      --toss-blue-text: #2266CC;
+      /* 무광 점토 기본 컬러 */
+      --clay-blue: #3B86F7;
+      --clay-blue-dark: #2568CF;
+      --clay-blue-soft: #DCE9FE;
+      --clay-blue-text: #2266CC;
 
-      --toss-red: #EE5864;
-      --toss-red-dark: #C63B47;
-      --toss-red-soft: #FDE2E4;
+      --clay-red: #EE5864;
+      --clay-red-dark: #C63B47;
+      --clay-red-soft: #FDE2E4;
 
-      --toss-green: #22B573;
-      --toss-green-soft: #D7F5E7;
+      --clay-green: #22B573;
+      --clay-green-soft: #D7F5E7;
 
-      --toss-yellow: #F5B82E;
-      --toss-yellow-soft: #FEF1D1;
+      --clay-yellow: #F5B82E;
+      --clay-yellow-soft: #FEF1D1;
 
       --ink-primary: #191F28;
       --ink-secondary: #4E5968;
@@ -49,20 +49,20 @@
       --surface-sub: #1F242E;
       --surface-paper: #32312D;
 
-      --toss-blue: #4A90F8;
-      --toss-blue-dark: #2862BA;
-      --toss-blue-soft: #243754;
-      --toss-blue-text: #84B6FF;
+      --clay-blue: #4A90F8;
+      --clay-blue-dark: #2862BA;
+      --clay-blue-soft: #243754;
+      --clay-blue-text: #84B6FF;
 
-      --toss-red: #E85D68;
-      --toss-red-dark: #A83540;
-      --toss-red-soft: #44262B;
+      --clay-red: #E85D68;
+      --clay-red-dark: #A83540;
+      --clay-red-soft: #44262B;
 
-      --toss-green: #2CC27E;
-      --toss-green-soft: #1E3A2F;
+      --clay-green: #2CC27E;
+      --clay-green-soft: #1E3A2F;
 
-      --toss-yellow: #EAB338;
-      --toss-yellow-soft: #413720;
+      --clay-yellow: #EAB338;
+      --clay-yellow-soft: #413720;
 
       --ink-primary: #F2F4F8;
       --ink-secondary: #B4BDCB;
@@ -124,7 +124,7 @@
     /* 공통 양각 무광 점토 표면 */
     .clay-surface {
       background: var(--surface-card);
-      /* 토스의 깔끔한 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+      /* 부드러운 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
       border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
       box-shadow:
         8px 12px 24px var(--shadow-drop),
@@ -163,8 +163,8 @@
       gap: 6px;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--toss-blue-text);
-      background: var(--toss-blue-soft);
+      color: var(--clay-blue-text);
+      background: var(--clay-blue-soft);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -302,17 +302,17 @@
     }
 
     .btn-primary {
-      background: var(--toss-blue);
+      background: var(--clay-blue);
       color: #FFFFFF;
       box-shadow:
         4px 6px 12px rgba(49, 130, 246, 0.28),
         inset 2px 3px 5px rgba(255, 255, 255, 0.35),
-        inset -3px -4px 7px var(--toss-blue-dark);
+        inset -3px -4px 7px var(--clay-blue-dark);
     }
 
     .btn-weak {
-      background: var(--toss-blue-soft);
-      color: var(--toss-blue-text);
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
       box-shadow:
         3px 5px 10px var(--shadow-drop),
         inset 2px 2px 4px var(--inner-light),
@@ -329,12 +329,12 @@
     }
 
     .btn-danger {
-      background: var(--toss-red);
+      background: var(--clay-red);
       color: #FFFFFF;
       box-shadow:
         4px 6px 12px rgba(238, 88, 100, 0.28),
         inset 2px 3px 5px rgba(255, 255, 255, 0.3),
-        inset -3px -4px 7px var(--toss-red-dark);
+        inset -3px -4px 7px var(--clay-red-dark);
     }
 
     .btn:disabled {
@@ -359,11 +359,11 @@
       box-shadow: inset 1px 1.5px 3px var(--inner-light), inset -1.5px -2px 3px var(--inner-shade);
     }
 
-    .badge-blue { background: var(--toss-blue-soft); color: var(--toss-blue-text); }
-    .badge-green { background: var(--toss-green-soft); color: var(--toss-green); }
-    .badge-red { background: var(--toss-red-soft); color: var(--toss-red); }
-    .badge-yellow { background: var(--toss-yellow-soft); color: #A67300; }
-    body.night-mode .badge-yellow { color: var(--toss-yellow); }
+    .badge-blue { background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    .badge-green { background: var(--clay-green-soft); color: var(--clay-green); }
+    .badge-red { background: var(--clay-red-soft); color: var(--clay-red); }
+    .badge-yellow { background: var(--clay-yellow-soft); color: #A67300; }
+    body.night-mode .badge-yellow { color: var(--clay-yellow); }
 
     .chip {
       border: none;
@@ -424,22 +424,22 @@
     .clay-input:focus {
       box-shadow:
         inset 3px 4px 7px var(--inner-shade),
-        0 0 0 2.5px var(--toss-blue);
+        0 0 0 2.5px var(--clay-blue);
     }
 
-    .amount-input-wrap {
+    .minutes-input-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .amount-input-wrap input {
+    .minutes-input-wrap input {
       font-size: 1.35rem;
       font-weight: 800;
       padding-right: 42px;
     }
 
-    .amount-unit {
+    .minutes-unit {
       position: absolute;
       right: 16px;
       font-weight: 700;
@@ -495,8 +495,8 @@
     }
 
     .clay-switch input:checked + .switch-track {
-      background: var(--toss-blue);
-      box-shadow: inset 2px 3px 5px var(--toss-blue-dark);
+      background: var(--clay-blue);
+      box-shadow: inset 2px 3px 5px var(--clay-blue-dark);
     }
 
     .clay-switch input:checked + .switch-track .switch-thumb {
@@ -529,11 +529,11 @@
     .clay-radio { border-radius: 50%; }
 
     .clay-check:checked, .clay-radio:checked {
-      background: var(--toss-blue);
+      background: var(--clay-blue);
       box-shadow:
         2px 3px 6px rgba(49, 130, 246, 0.3),
         inset 2px 2px 3px rgba(255,255,255,0.35),
-        inset -2px -2px 4px var(--toss-blue-dark);
+        inset -2px -2px 4px var(--clay-blue-dark);
     }
 
     .clay-check:checked::after {
@@ -584,12 +584,12 @@
       width: 24px;
       height: 24px;
       border-radius: 47% 53% 49% 51%;
-      background: var(--toss-blue);
+      background: var(--clay-blue);
       cursor: pointer;
       box-shadow:
         3px 4px 8px var(--shadow-deep),
         inset 2px 3px 4px rgba(255,255,255,0.45),
-        inset -3px -3px 5px var(--toss-blue-dark);
+        inset -3px -3px 5px var(--clay-blue-dark);
     }
 
     /* ================= 5. 내비게이션, 프로그레스, 알림, 로더 ================= */
@@ -634,18 +634,18 @@
     .progress-fill {
       height: 100%;
       width: 68%;
-      background: var(--toss-blue);
+      background: var(--clay-blue);
       border-radius: 999px;
-      box-shadow: inset 1px 2px 3px rgba(255,255,255,0.4), inset -2px -2px 4px var(--toss-blue-dark);
+      box-shadow: inset 1px 2px 3px rgba(255,255,255,0.4), inset -2px -2px 4px var(--clay-blue-dark);
       transition: width 0.25s steps(4, end);
     }
 
-    /* 이질적 재료 대비: 종이 영수증 스타일 알림 배너 */
-    .paper-receipt {
+    /* 이질적 재료 대비: 종이 메모 스타일 알림 배너 */
+    .paper-note {
       background: var(--surface-paper);
       padding: 14px 16px;
       border-radius: 6px 10px 6px 8px;
-      border-left: 4px solid var(--toss-blue);
+      border-left: 4px solid var(--clay-blue);
       box-shadow: 4px 6px 12px var(--shadow-drop);
       display: flex;
       justify-content: space-between;
@@ -656,8 +656,8 @@
       margin-bottom: 18px;
     }
 
-    .paper-receipt strong { font-size: 0.9rem; display: block; }
-    .paper-receipt span { font-size: 0.8rem; color: var(--ink-secondary); }
+    .paper-note strong { font-size: 0.9rem; display: block; }
+    .paper-note span { font-size: 0.8rem; color: var(--ink-secondary); }
 
     /* 8fps 스톱모션 점토 로더 */
     .loader-box {
@@ -678,21 +678,21 @@
       width: 11px;
       height: 11px;
       border-radius: 48% 52% 46% 54%;
-      background: var(--toss-blue);
-      box-shadow: inset 1.5px 1.5px 2px rgba(255,255,255,0.45), inset -1.5px -2px 3px var(--toss-blue-dark);
+      background: var(--clay-blue);
+      box-shadow: inset 1.5px 1.5px 2px rgba(255,255,255,0.45), inset -1.5px -2px 3px var(--clay-blue-dark);
       animation: clayBounce 0.75s steps(3, end) infinite;
     }
 
-    .clay-dot:nth-child(2) { animation-delay: 0.15s; background: var(--toss-green); }
-    .clay-dot:nth-child(3) { animation-delay: 0.3s; background: var(--toss-yellow); }
+    .clay-dot:nth-child(2) { animation-delay: 0.15s; background: var(--clay-green); }
+    .clay-dot:nth-child(3) { animation-delay: 0.3s; background: var(--clay-yellow); }
 
     @keyframes clayBounce {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-6px) scale(1.12, 0.9); }
     }
 
-    /* ================= 6. 실전 조합 프리뷰 (토스 홈 모바일 카드) ================= */
-    .toss-preview {
+    /* ================= 6. 실전 조합 프리뷰 (작업 홈 모바일 카드) ================= */
+    .clay-preview {
       padding: 22px;
       max-width: 440px;
       margin: 0 auto;
@@ -705,7 +705,7 @@
       margin-bottom: 18px;
     }
 
-    .toss-logo {
+    .clay-logo {
       font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: -0.04em;
@@ -717,22 +717,22 @@
     .logo-blob {
       width: 24px;
       height: 24px;
-      background: var(--toss-blue);
+      background: var(--clay-blue);
       border-radius: 42% 58% 47% 53% / 53% 44% 56% 47%;
       box-shadow:
         2px 3px 6px rgba(49,130,246,0.35),
         inset 2px 2px 4px rgba(255,255,255,0.45),
-        inset -2px -3px 5px var(--toss-blue-dark);
+        inset -2px -3px 5px var(--clay-blue-dark);
     }
 
-    .account-list {
+    .task-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
       margin-bottom: 20px;
     }
 
-    .account-row {
+    .task-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -745,13 +745,13 @@
         inset -3px -4px 6px var(--inner-shade);
     }
 
-    .acc-left {
+    .task-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .acc-icon {
+    .task-icon {
       width: 42px;
       height: 42px;
       border-radius: 46% 54% 49% 51% / 52% 48% 52% 48%;
@@ -764,8 +764,8 @@
         inset -2px -3px 5px rgba(0,0,0,0.14);
     }
 
-    .acc-name { font-size: 0.8rem; color: var(--ink-secondary); }
-    .acc-bal { font-size: 1.08rem; font-weight: 800; }
+    .task-name { font-size: 0.8rem; color: var(--ink-secondary); }
+    .task-title { font-size: 1.08rem; font-weight: 800; }
 
     /* 하단 탭바 (Bottom Navigation) */
     .bottom-nav {
@@ -798,7 +798,7 @@
     .nav-item span { font-size: 1.15rem; }
     .nav-item.active { color: var(--ink-primary); }
 
-    /* ================= 7. 바텀시트 모달 & 토스트 ================= */
+    /* ================= 7. 바텀시트 모달 & 알림 팝업 ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -879,14 +879,14 @@
     <!-- 상단 타이틀 & 조명 컨트롤 -->
     <header class="top-bar">
       <div>
-        <span class="brand-eyebrow">Clay Stop-Motion × Toss Design System</span>
-        <h1>점토 토스 올인원 UI 키트</h1>
-        <p>토스의 간결한 금융 위계에 무광 점토의 입체감, 음각/양각 촉감, 스톱모션 리듬을 결합한 컴포넌트 쇼케이스입니다.</p>
+        <span class="brand-eyebrow">Park Juim · Clay UI</span>
+        <h1>박주임 웹앱 UI 키트</h1>
+        <p>무광 점토 질감과 스톱모션 효과를 활용한 웹앱 컴포넌트입니다.</p>
       </div>
       <div class="top-actions">
         <button class="btn btn-secondary" id="lightBtn" onclick="toggleNightMode()">🌙 저녁 스탠드 조명</button>
-        <button class="btn btn-weak" onclick="showToast('손으로 빚은 토스 알림이 도착했어요!')">🔔 토스트 테스트</button>
-        <button class="btn btn-primary" onclick="openSheet('토스뱅크 통장', '1,240,500원')">송금 바텀시트 열기</button>
+        <button class="btn btn-weak" onclick="showToast('새 댓글 알림이 도착했어요!')">🔔 알림 팝업 테스트</button>
+        <button class="btn btn-primary" onclick="openSheet('회의록 정리')">작업 완료 시트 열기</button>
       </div>
     </header>
 
@@ -900,7 +900,7 @@
         </div>
         <div class="swatch-grid">
           <div class="swatch">
-            <div class="swatch-ball" style="background: var(--toss-blue);"></div>
+            <div class="swatch-ball" style="background: var(--clay-blue);"></div>
             <strong>Clay Blue</strong>
             <span>#3B86F7</span>
           </div>
@@ -910,17 +910,17 @@
             <span>#F8F9FB</span>
           </div>
           <div class="swatch">
-            <div class="swatch-ball" style="background: var(--toss-green);"></div>
+            <div class="swatch-ball" style="background: var(--clay-green);"></div>
             <strong>Sage Mint</strong>
             <span>#22B573</span>
           </div>
           <div class="swatch">
-            <div class="swatch-ball" style="background: var(--toss-red);"></div>
+            <div class="swatch-ball" style="background: var(--clay-red);"></div>
             <strong>Terracotta Red</strong>
             <span>#EE5864</span>
           </div>
           <div class="swatch">
-            <div class="swatch-ball" style="background: var(--toss-yellow);"></div>
+            <div class="swatch-ball" style="background: var(--clay-yellow);"></div>
             <strong>Ochre Yellow</strong>
             <span>#F5B82E</span>
           </div>
@@ -941,36 +941,36 @@
 
         <span class="sub-label">버튼 계층 (Button Hierarchy)</span>
         <div class="row-wrap">
-          <button class="btn btn-primary" onclick="showToast('송금이 완료되었어요')">송금하기</button>
-          <button class="btn btn-weak" onclick="showToast('이자 받기 완료!')">지금 이자 받기</button>
-          <button class="btn btn-secondary" onclick="showToast('상세 내역을 불러옵니다')">내역 보기</button>
-          <button class="btn btn-danger" onclick="showToast('자동이체가 해지됩니다')">해지하기</button>
+          <button class="btn btn-primary" onclick="showToast('변경 사항을 저장했어요')">저장</button>
+          <button class="btn btn-weak" onclick="showToast('미리보기를 준비하고 있어요')">미리보기</button>
+          <button class="btn btn-secondary" onclick="showToast('편집을 취소했어요')">취소</button>
+          <button class="btn btn-danger" onclick="showToast('휴지통으로 이동했어요')">삭제</button>
           <button class="btn" disabled>비활성화</button>
         </div>
 
         <span class="sub-label">크기 변형 (Small / Full-Width CTA)</span>
         <div class="row-wrap" style="margin-bottom: 10px;">
-          <button class="btn btn-weak btn-sm" onclick="showToast('채우기 화면으로 이동')">채우기</button>
-          <button class="btn btn-secondary btn-sm" onclick="showToast('복사되었습니다')">계좌복사</button>
+          <button class="btn btn-weak btn-sm" onclick="showToast('새 항목을 추가했어요')">추가</button>
+          <button class="btn btn-secondary btn-sm" onclick="showToast('사본을 만들었어요')">복제</button>
           <button class="btn btn-primary btn-sm" onclick="showToast('확인되었습니다')">확인</button>
         </div>
-        <button class="btn btn-primary btn-lg" onclick="openSheet('내 토스뱅크 통장', '50,000원')">50,000원 바로 보내기</button>
+        <button class="btn btn-primary btn-lg" onclick="openSheet('초안 작성', this)">초안 작성 완료하기</button>
 
         <span class="sub-label">상태 배지 (Status Badges)</span>
         <div class="row-wrap">
           <span class="badge badge-blue">추천</span>
-          <span class="badge badge-green">연 3.5%</span>
-          <span class="badge badge-red">-12,400원</span>
+          <span class="badge badge-green">완료</span>
+          <span class="badge badge-red">오류</span>
           <span class="badge badge-yellow">오늘 마감</span>
         </div>
 
         <span class="sub-label">선택형 필터 칩 (Interactive Chips)</span>
         <div class="row-wrap" id="chipGroup">
           <button class="chip active" onclick="selectChip(this)">전체</button>
-          <button class="chip" onclick="selectChip(this)">입출금</button>
-          <button class="chip" onclick="selectChip(this)">적금·예금</button>
-          <button class="chip" onclick="selectChip(this)">주식</button>
-          <button class="chip" onclick="selectChip(this)">카드</button>
+          <button class="chip" onclick="selectChip(this)">문서</button>
+          <button class="chip" onclick="selectChip(this)">이미지</button>
+          <button class="chip" onclick="selectChip(this)">동영상</button>
+          <button class="chip" onclick="selectChip(this)">기타</button>
         </div>
       </section>
 
@@ -982,28 +982,28 @@
         </div>
 
         <div class="input-group">
-          <label for="amountInput">보낼 금액</label>
-          <div class="amount-input-wrap">
-            <input id="amountInput" class="clay-input num" type="text" value="50,000" />
-            <span class="amount-unit">원</span>
+          <label for="minutesInput">집중 시간</label>
+          <div class="minutes-input-wrap">
+            <input id="minutesInput" class="clay-input num" type="text" value="25" />
+            <span class="minutes-unit">분</span>
           </div>
           <div class="quick-pills">
-            <button class="btn btn-secondary btn-sm" onclick="addAmount(10000)">+1만</button>
-            <button class="btn btn-secondary btn-sm" onclick="addAmount(50000)">+5만</button>
-            <button class="btn btn-secondary btn-sm" onclick="addAmount(100000)">+10만</button>
-            <button class="btn btn-weak btn-sm" onclick="resetAmount()">초기화</button>
+            <button class="btn btn-secondary btn-sm" onclick="addMinutes(5)">+5분</button>
+            <button class="btn btn-secondary btn-sm" onclick="addMinutes(15)">+15분</button>
+            <button class="btn btn-secondary btn-sm" onclick="addMinutes(30)">+30분</button>
+            <button class="btn btn-weak btn-sm" onclick="resetMinutes()">초기화</button>
           </div>
         </div>
 
         <div class="input-group">
-          <label for="memoInput">받는 분에게 표시할 메모</label>
-          <input id="memoInput" class="clay-input" type="text" placeholder="예: 점심 커피값, 모임 회비" />
+          <label for="memoInput">작업 메모</label>
+          <input id="memoInput" class="clay-input" type="text" placeholder="예: 회의 전 자료 검토하기" />
         </div>
 
         <div class="control-row">
           <div>
-            <strong style="font-size:0.92rem; display:block;">입출금 실시간 알림</strong>
-            <span style="font-size:0.78rem; color:var(--ink-muted);">1원이라도 움직이면 바로 알려드려요</span>
+            <strong style="font-size:0.92rem; display:block;">새 댓글 알림</strong>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">댓글이 달리면 바로 알려드려요</span>
           </div>
           <label class="clay-switch">
             <input type="checkbox" checked onchange="showToast(this.checked ? '알림을 켰어요' : '알림을 껐어요')" />
@@ -1012,15 +1012,15 @@
         </div>
 
         <div style="margin: 10px 0 16px;">
-          <label class="check-label"><input type="checkbox" class="clay-check" checked /> 필수 약관 동의</label>
-          <label class="check-label"><input type="radio" name="pay" class="clay-radio" checked /> 즉시 이체</label>
-          <label class="check-label"><input type="radio" name="pay" class="clay-radio" /> 예약 이체</label>
+          <label class="check-label"><input type="checkbox" class="clay-check" checked /> 댓글 허용</label>
+          <label class="check-label"><input type="radio" name="schedule" class="clay-radio" checked /> 바로 게시</label>
+          <label class="check-label"><input type="radio" name="schedule" class="clay-radio" /> 예약 게시</label>
         </div>
 
         <div class="slider-wrap">
           <div class="slider-head">
-            <span>이번 달 목표 저축률</span>
-            <strong class="num" style="color:var(--toss-blue-text);" id="sliderVal">68%</strong>
+            <span>작업 진행률</span>
+            <strong class="num" style="color:var(--clay-blue-text);" id="sliderVal">68%</strong>
           </div>
           <input type="range" class="clay-range" min="10" max="100" value="68" oninput="updateSlider(this.value)" />
         </div>
@@ -1035,27 +1035,27 @@
 
         <span class="sub-label">세그먼트 탭 (Segmented Control)</span>
         <div class="clay-sunken segmented" id="segTabs">
-          <button class="seg-btn active" onclick="selectSeg(this, '전체 소비 내역')">전체</button>
-          <button class="seg-btn" onclick="selectSeg(this, '고정 지출만')">고정지출</button>
-          <button class="seg-btn" onclick="selectSeg(this, '카드 할부')">할부</button>
+          <button class="seg-btn active" onclick="selectSeg(this, '전체 작업')">전체</button>
+          <button class="seg-btn" onclick="selectSeg(this, '진행 중')">진행 중</button>
+          <button class="seg-btn" onclick="selectSeg(this, '완료')">완료</button>
         </div>
 
         <span class="sub-label">목표 달성 프로그레스 바</span>
         <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
-          <span>비상금 모으기</span>
+          <span>웹앱 만들기</span>
           <span class="num" id="progText">68%</span>
         </div>
         <div class="clay-sunken progress-track">
           <div class="progress-fill" id="progFill"></div>
         </div>
 
-        <span class="sub-label">종이 영수증 배너 (이질적 재료 대비)</span>
-        <div class="paper-receipt">
+        <span class="sub-label">종이 메모 배너 (이질적 재료 대비)</span>
+        <div class="paper-note">
           <div>
-            <strong>어제 커피값으로 4,800원 썼어요</strong>
-            <span>지난주 평균보다 1,200원 아꼈네요</span>
+            <strong>팀 회의가 오후 3시로 변경됐어요</strong>
+            <span>캘린더에서 새 일정을 확인하세요</span>
           </div>
-          <span class="badge badge-green">절약</span>
+          <span class="badge badge-green">공지</span>
         </div>
 
         <span class="sub-label">스톱모션 8fps 점토 로더</span>
@@ -1066,68 +1066,68 @@
             <div class="clay-dot"></div>
           </div>
           <span style="font-size:0.84rem; font-weight:600; color:var(--ink-secondary);">
-            흩어진 계좌를 손으로 모으는 중...
+            최근 문서를 불러오는 중…
           </span>
         </div>
       </section>
 
-      <!-- 5. 실전 조합 프리뷰 (토스 홈 미니 화면 + 하단 탭바) -->
+      <!-- 5. 실전 조합 프리뷰 (작업 홈 미니 화면 + 하단 탭바) -->
       <section class="clay-surface section-card col-span-7">
         <div class="section-head">
-          <h2 class="section-title">5. 실전 앱 조합 프리뷰 (토스 홈)</h2>
+          <h2 class="section-title">5. 실전 앱 조합 프리뷰 (작업 홈)</h2>
           <span class="section-sub">위 컴포넌트를 실제 화면으로 조립한 모습</span>
         </div>
 
-        <div class="clay-sunken toss-preview">
+        <div class="clay-sunken clay-preview">
           <div class="preview-header">
-            <div class="toss-logo">
+            <div class="clay-logo">
               <div class="logo-blob"></div>
-              <span>clay toss</span>
+              <span>오늘의 작업</span>
             </div>
-            <span class="badge badge-blue">신용점수 942점</span>
+            <span class="badge badge-blue" id="taskCount">남은 작업 3개</span>
           </div>
 
-          <div class="account-list">
-            <div class="account-row">
-              <div class="acc-left">
-                <div class="acc-icon" style="background: var(--toss-blue-soft);">💙</div>
+          <div class="task-list">
+            <div class="task-row">
+              <div class="task-left">
+                <div class="task-icon" style="background: var(--clay-blue-soft);">🎨</div>
                 <div>
-                  <div class="acc-name">토스뱅크 통장</div>
-                  <div class="acc-bal num">1,240,500원</div>
+                  <div class="task-area">디자인</div>
+                  <div class="task-title">홈 화면 검토</div>
                 </div>
               </div>
-              <button class="btn btn-weak btn-sm" onclick="openSheet('토스뱅크 통장', '1,240,500원')">송금</button>
+              <button class="btn btn-weak btn-sm" onclick="openSheet('홈 화면 검토', this)">완료</button>
             </div>
 
-            <div class="account-row">
-              <div class="acc-left">
-                <div class="acc-icon" style="background: var(--toss-yellow-soft);">🐷</div>
+            <div class="task-row">
+              <div class="task-left">
+                <div class="task-icon" style="background: var(--clay-yellow-soft);">📝</div>
                 <div>
-                  <div class="acc-name">모임통장 · 연 2.0%</div>
-                  <div class="acc-bal num">482,000원</div>
+                  <div class="task-area">기획</div>
+                  <div class="task-title">회의록 정리</div>
                 </div>
               </div>
-              <button class="btn btn-weak btn-sm" onclick="openSheet('모임통장', '482,000원')">송금</button>
+              <button class="btn btn-weak btn-sm" onclick="openSheet('회의록 정리', this)">완료</button>
             </div>
 
-            <div class="account-row">
-              <div class="acc-left">
-                <div class="acc-icon" style="background: var(--toss-green-soft);">🌱</div>
+            <div class="task-row">
+              <div class="task-left">
+                <div class="task-icon" style="background: var(--clay-green-soft);">📱</div>
                 <div>
-                  <div class="acc-name">이번 달 쓴 금액</div>
-                  <div class="acc-bal num">618,200원</div>
+                  <div class="task-area">개발</div>
+                  <div class="task-title">모바일 테스트</div>
                 </div>
               </div>
-              <button class="btn btn-secondary btn-sm" onclick="showToast('소비 리포트를 열었어요')">내역</button>
+              <button class="btn btn-weak btn-sm" onclick="openSheet('모바일 테스트', this)">완료</button>
             </div>
           </div>
 
           <!-- 하단 내비게이션 바 -->
           <nav class="bottom-nav" id="bottomNav">
             <button class="nav-item active" onclick="selectNav(this, '홈')"><span>🏠</span>홈</button>
-            <button class="nav-item" onclick="selectNav(this, '혜택')"><span>🎁</span>혜택</button>
-            <button class="nav-item" onclick="selectNav(this, '토스페이')"><span>💳</span>페이</button>
-            <button class="nav-item" onclick="selectNav(this, '주식')"><span>📈</span>주식</button>
+            <button class="nav-item" onclick="selectNav(this, '일정')"><span>📅</span>일정</button>
+            <button class="nav-item" onclick="selectNav(this, '파일')"><span>📁</span>파일</button>
+            <button class="nav-item" onclick="selectNav(this, '알림')"><span>🔔</span>알림</button>
             <button class="nav-item" onclick="selectNav(this, '전체')"><span>☰</span>전체</button>
           </nav>
         </div>
@@ -1140,19 +1140,19 @@
   <div class="modal-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
     <div class="clay-surface bottom-sheet">
       <div class="sheet-handle"></div>
-      <span class="badge badge-blue" style="margin-bottom:8px;">수수료 평생 무료</span>
-      <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:6px;" id="sheetTitle">토스뱅크 통장에서 송금</h3>
+      <span class="badge badge-blue" style="margin-bottom:8px;">작업 관리</span>
+      <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:6px" id="sheetTitle">작업을 완료할까요?</h3>
       <p style="font-size:0.9rem; color:var(--ink-secondary); margin-bottom:20px;" id="sheetDesc">
-        현재 잔액 1,240,500원 중 보낼 금액을 확인해 주세요.
+        완료된 작업은 목록에 표시돼요.
       </p>
       <div style="display:flex; gap:10px;">
         <button class="btn btn-secondary" style="flex:1;" onclick="closeSheet()">닫기</button>
-        <button class="btn btn-primary" style="flex:2;" onclick="confirmTransfer()">바로 송금하기</button>
+        <button class="btn btn-primary" style="flex:2" onclick="confirmTask()">완료 처리</button>
       </div>
     </div>
   </div>
 
-  <!-- 스톱모션 토스트 -->
+  <!-- 스톱모션 알림 팝업 -->
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1191,18 +1191,18 @@
       showToast(`${name} 화면으로 이동했어요`);
     }
 
-    function parseAmount() {
-      const raw = document.getElementById('amountInput').value.replace(/[^0-9]/g, '');
+    function parseMinutes() {
+      const raw = document.getElementById('minutesInput').value.replace(/[^0-9]/g, '');
       return parseInt(raw || '0', 10);
     }
 
-    function addAmount(delta) {
-      const next = parseAmount() + delta;
-      document.getElementById('amountInput').value = next.toLocaleString('ko-KR');
+    function addMinutes(delta) {
+      const next = parseMinutes() + delta;
+      document.getElementById('minutesInput').value = next.toLocaleString('ko-KR');
     }
 
-    function resetAmount() {
-      document.getElementById('amountInput').value = '0';
+    function resetMinutes() {
+      document.getElementById('minutesInput').value = '0';
     }
 
     function updateSlider(val) {
@@ -1211,9 +1211,9 @@
       document.getElementById('progFill').style.width = val + '%';
     }
 
-    function openSheet(accountName, balance) {
-      document.getElementById('sheetTitle').textContent = `${accountName}에서 송금할까요?`;
-      document.getElementById('sheetDesc').textContent = `선택한 계좌 잔액은 ${balance}입니다. 스톱모션 점토 시트로 안전하게 확인합니다.`;
+    function openSheet(taskName, trigger = null) {
+      document.getElementById('sheetTitle').textContent = taskName + ' 작업을 완료할까요?';
+      document.getElementById('sheetBackdrop').taskButton = trigger;
       document.getElementById('sheetBackdrop').classList.add('open');
     }
 
@@ -1221,9 +1221,19 @@
       document.getElementById('sheetBackdrop').classList.remove('open');
     }
 
-    function confirmTransfer() {
+    function confirmTask() {
       closeSheet();
-      showToast('송금이 쫀득하고 안전하게 완료되었어요!');
+      const button = document.getElementById('sheetBackdrop').taskButton;
+      if (button) {
+        button.disabled = true;
+        button.textContent = '완료됨';
+        const list = button.closest('.task-list');
+        if (list) {
+          const remaining = list.querySelectorAll('button:enabled').length;
+          document.getElementById('taskCount').textContent = '남은 작업 ' + remaining + '개';
+        }
+      }
+      showToast('작업을 완료했어요');
     }
   </script>
 </body>
