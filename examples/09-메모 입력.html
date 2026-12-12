@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메모 입력</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root {
+  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 토스 웜 그레이 점토 */
+  --bg-canvas: #ECEEF2;
+  --surface-card: #F8F9FB;
+  --surface-sub: #E5E8EE;
+  --surface-paper: #FFFDF6;
+
+  /* 무광 점토화 된 토스 시그니처 컬러 */
+  --toss-blue: #3B86F7;
+  --toss-blue-dark: #2568CF;
+  --toss-blue-soft: #DCE9FE;
+  --toss-blue-text: #2266CC;
+
+  --toss-red: #EE5864;
+  --toss-red-dark: #C63B47;
+  --toss-red-soft: #FDE2E4;
+
+  --toss-green: #22B573;
+  --toss-green-soft: #D7F5E7;
+
+  --toss-yellow: #F5B82E;
+  --toss-yellow-soft: #FEF1D1;
+
+  --ink-primary: #191F28;
+  --ink-secondary: #4E5968;
+  --ink-muted: #8B95A1;
+
+  /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+  --shadow-drop: rgba(25, 35, 52, 0.13);
+  --shadow-deep: rgba(25, 35, 52, 0.22);
+  --inner-light: rgba(255, 255, 255, 0.82);
+  --inner-shade: rgba(140, 152, 172, 0.26);
+  --ambient-glow: rgba(255, 245, 230, 0.45);
+}
+
+/* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+body.night-mode {
+  --bg-canvas: #1B1F27;
+  --surface-card: #262B36;
+  --surface-sub: #1F242E;
+  --surface-paper: #32312D;
+
+  --toss-blue: #4A90F8;
+  --toss-blue-dark: #2862BA;
+  --toss-blue-soft: #243754;
+  --toss-blue-text: #84B6FF;
+
+  --toss-red: #E85D68;
+  --toss-red-dark: #A83540;
+  --toss-red-soft: #44262B;
+
+  --toss-green: #2CC27E;
+  --toss-green-soft: #1E3A2F;
+
+  --toss-yellow: #EAB338;
+  --toss-yellow-soft: #413720;
+
+  --ink-primary: #F2F4F8;
+  --ink-secondary: #B4BDCB;
+  --ink-muted: #7C8594;
+
+  --shadow-drop: rgba(5, 8, 14, 0.48);
+  --shadow-deep: rgba(5, 8, 14, 0.65);
+  --inner-light: rgba(255, 224, 185, 0.14);
+  --inner-shade: rgba(8, 10, 16, 0.52);
+  --ambient-glow: rgba(255, 184, 108, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px 80px;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 좌상단 방향성 스튜디오 조명 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 무광 점토 미세 입자 노이즈 (화면 전체에 아주 은은하게 적용) */
+.global-grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: url(#matteClayNoise);
+  mix-blend-mode: multiply;
+  z-index: 999;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* 공통 양각 무광 점토 표면 */
+.clay-surface {
+  background: var(--surface-card);
+  /* 토스의 깔끔한 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+  border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+  box-shadow:
+    8px 12px 24px var(--shadow-drop),
+    inset 3px 4px 7px var(--inner-light),
+    inset -4px -6px 10px var(--inner-shade);
+  transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+}
+
+/* 공통 음각(손가락으로 꾹 눌러 판) 점토 표면 */
+.clay-sunken {
+  background: var(--surface-sub);
+  border-radius: 16px 18px 15px 17px;
+  box-shadow:
+    inset 3px 4px 8px var(--inner-shade),
+    inset -3px -3px 6px var(--inner-light);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+/* ================= 4. 입력 폼 & 컨트롤 ================= */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 7px;
+}
+
+.clay-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  padding: 13px 16px;
+  background: var(--surface-sub);
+  border-radius: 15px 17px 14px 16px;
+  box-shadow:
+    inset 3px 4px 7px var(--inner-shade),
+    inset -2px -2px 5px var(--inner-light);
+  transition: box-shadow 0.15s ease;
+}
+
+.clay-input:focus {
+  box-shadow:
+    inset 3px 4px 7px var(--inner-shade),
+    0 0 0 2.5px var(--toss-blue);
+}
+
+.amount-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amount-input-wrap input {
+  font-size: 1.35rem;
+  font-weight: 800;
+  padding-right: 42px;
+}
+
+.amount-unit {
+  position: absolute;
+  right: 16px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.quick-pills {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
+:focus-visible,.clay-switch:focus-within{outline:3px solid var(--toss-blue-text);outline-offset:4px}
+.toast{width:max-content;max-width:92vw;text-align:center}
+@media(max-width:480px){.quick-pills{flex-wrap:wrap}.account-row,.toss-preview{padding:10px}.acc-icon{display:none}.acc-bal{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}
+</style>
+</head>
+<body class="">
+<div class="input-group">
+      <label for="memoInput">받는 분에게 표시할 메모</label>
+      <input id="memoInput" class="clay-input" type="text" placeholder="예: 점심 커피값, 모임 회비" />
+    </div>
+
+<svg width="0" height="0" style="position:absolute;">
+<filter id="matteClayNoise">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+  <feColorMatrix type="saturate" values="0" />
+</filter>
+  </svg>
+  <div class="global-grain"></div>
+<script>
+
+</script>
+</body>
+</html>

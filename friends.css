@@ -1,0 +1,12 @@
+﻿.park{display:inline-block;vertical-align:middle;width:9em;max-width:100%;height:auto;filter:drop-shadow(.15em .36em .26em #14233f29)}
+.friends,.faces{display:flex;align-items:flex-end;justify-content:center;position:relative;isolation:isolate}
+.friends{font-size:clamp(12px,1.45vw,19px)}
+.friends .park{width:9em;max-width:34%}
+.friends .park:nth-child(2){width:12em;max-width:44%;margin:0 -1.6em -.52em;z-index:1}
+.faces .park{width:29%;max-width:8em}
+.friends:before,.friends:after{content:"✦";position:absolute;color:#ffbf32;font-size:2em;top:2%;left:12%;text-shadow:1px 2px #e0921c,3px 5px 6px #835b1440}
+.friends:after{left:auto;right:9%;top:2%;font-size:1.55em;color:#75aaff;text-shadow:1px 2px #377cec}
+.park:hover{animation:hop .46s steps(5)}
+@keyframes hop{50%{translate:0 -6%;rotate:5deg}}
+.portrait{text-align:center}.portrait .park{width:180px}
+

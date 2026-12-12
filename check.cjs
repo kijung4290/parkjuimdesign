@@ -1,0 +1,42 @@
+const {chromium}=require('playwright')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome'})
+try{
+const p=await b.newPage({viewport:{width:1360,height:920},deviceScaleFactor:.65})
+p.on('pageerror',e=>console.log(e.message))
+await p.route('https://**',r=>r.abort())
+await p.goto(require('url').pathToFileURL(__dirname+'/index.html').href)
+console.log(await p.locator('article').count())
+await p.screenshot({path:__dirname+'/test.png'})
+await p.setViewportSize({width:360,height:800})
+console.log(await p.evaluate(()=>[document.body.scrollWidth,...[...document.querySelectorAll('article')].filter(a=>a.scrollWidth>a.clientWidth).map(a=>a.innerText)]))
+require('fs').mkdirSync(__dirname+'/examples',{recursive:true});const t=await b.newPage({viewport:{width:360,height:800}})
+await t.route('https://**',r=>r.abort())
+t.on('pageerror',e=>console.log(e.message))
+for(let i=0;i<34;i++){
+ const code=await p.evaluate(i=>{showCode(kit.list[i]);document.querySelector('#tabs').lastChild.click();dialog.close();return document.querySelector('pre').textContent},i)
+ const name=await p.evaluate(i=>kit.list[i].title,i);require('fs').writeFileSync(__dirname+'/examples/'+String(i+1).padStart(2,'0')+'-'+name+'.html',code);await t.goto('about:blank')
+ await t.setContent(code)
+ const issues=await t.evaluate(()=>[document.body.scrollWidth,document.body.querySelectorAll('style').length,document.querySelectorAll('script').length])
+ if(issues.join()!= '360,0,1') console.log(i,issues)
+ await t.evaluate(()=>document.querySelectorAll('button').forEach(el=>el.click()))
+}
+await p.locator('#amountInput').fill('0')
+await p.getByText('+1만',{exact:true}).click()
+if(await p.locator('#amountInput').inputValue()!=='10,000')throw Error('amount')
+await p.getByText('송금 시트 열기').click()
+await p.keyboard.press('Escape')
+if(await p.locator('#sheetBackdrop').evaluate(e=>!e.inert))throw Error('sheet')
+await p.locator('.source').first().click()
+await p.locator('#copy').click()
+await p.getByText('복사 완료').waitFor({timeout:2000})
+await p.keyboard.press('Escape')
+await p.evaluate(()=>{document.querySelector('#theme').click();document.querySelector('#search').value='버튼';filter();console.log(document.querySelectorAll('article').length)})
+const download=p.waitForEvent('download')
+await p.locator('#save').click()
+await (await download).saveAs(__dirname+'/download.html');await t.goto(require('url').pathToFileURL(__dirname+'/download.html').href)
+console.log('download',await t.locator('article').count())
+}finally{await b.close()}
+})()
+
+

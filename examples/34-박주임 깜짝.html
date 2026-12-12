@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박주임 깜짝</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root {
+  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 토스 웜 그레이 점토 */
+  --bg-canvas: #ECEEF2;
+  --surface-card: #F8F9FB;
+  --surface-sub: #E5E8EE;
+  --surface-paper: #FFFDF6;
+
+  /* 무광 점토화 된 토스 시그니처 컬러 */
+  --toss-blue: #3B86F7;
+  --toss-blue-dark: #2568CF;
+  --toss-blue-soft: #DCE9FE;
+  --toss-blue-text: #2266CC;
+
+  --toss-red: #EE5864;
+  --toss-red-dark: #C63B47;
+  --toss-red-soft: #FDE2E4;
+
+  --toss-green: #22B573;
+  --toss-green-soft: #D7F5E7;
+
+  --toss-yellow: #F5B82E;
+  --toss-yellow-soft: #FEF1D1;
+
+  --ink-primary: #191F28;
+  --ink-secondary: #4E5968;
+  --ink-muted: #8B95A1;
+
+  /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+  --shadow-drop: rgba(25, 35, 52, 0.13);
+  --shadow-deep: rgba(25, 35, 52, 0.22);
+  --inner-light: rgba(255, 255, 255, 0.82);
+  --inner-shade: rgba(140, 152, 172, 0.26);
+  --ambient-glow: rgba(255, 245, 230, 0.45);
+}
+
+/* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+body.night-mode {
+  --bg-canvas: #1B1F27;
+  --surface-card: #262B36;
+  --surface-sub: #1F242E;
+  --surface-paper: #32312D;
+
+  --toss-blue: #4A90F8;
+  --toss-blue-dark: #2862BA;
+  --toss-blue-soft: #243754;
+  --toss-blue-text: #84B6FF;
+
+  --toss-red: #E85D68;
+  --toss-red-dark: #A83540;
+  --toss-red-soft: #44262B;
+
+  --toss-green: #2CC27E;
+  --toss-green-soft: #1E3A2F;
+
+  --toss-yellow: #EAB338;
+  --toss-yellow-soft: #413720;
+
+  --ink-primary: #F2F4F8;
+  --ink-secondary: #B4BDCB;
+  --ink-muted: #7C8594;
+
+  --shadow-drop: rgba(5, 8, 14, 0.48);
+  --shadow-deep: rgba(5, 8, 14, 0.65);
+  --inner-light: rgba(255, 224, 185, 0.14);
+  --inner-shade: rgba(8, 10, 16, 0.52);
+  --ambient-glow: rgba(255, 184, 108, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px 80px;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 좌상단 방향성 스튜디오 조명 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 무광 점토 미세 입자 노이즈 (화면 전체에 아주 은은하게 적용) */
+.global-grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: url(#matteClayNoise);
+  mix-blend-mode: multiply;
+  z-index: 999;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* 공통 양각 무광 점토 표면 */
+.clay-surface {
+  background: var(--surface-card);
+  /* 토스의 깔끔한 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+  border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+  box-shadow:
+    8px 12px 24px var(--shadow-drop),
+    inset 3px 4px 7px var(--inner-light),
+    inset -4px -6px 10px var(--inner-shade);
+  transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+}
+
+/* 공통 음각(손가락으로 꾹 눌러 판) 점토 표면 */
+.clay-sunken {
+  background: var(--surface-sub);
+  border-radius: 16px 18px 15px 17px;
+  box-shadow:
+    inset 3px 4px 8px var(--inner-shade),
+    inset -3px -3px 6px var(--inner-light);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.park{display:inline-block;vertical-align:middle;width:9em;max-width:100%;height:auto;filter:drop-shadow(.15em .36em .26em #14233f29)}
+.friends,.faces{display:flex;align-items:flex-end;justify-content:center;position:relative;isolation:isolate}
+.friends{font-size:clamp(12px,1.45vw,19px)}
+.friends .park{width:9em;max-width:34%}
+.friends .park:nth-child(2){width:12em;max-width:44%;margin:0 -1.6em -.52em;z-index:1}
+.faces .park{width:29%;max-width:8em}
+.friends:before,.friends:after{content:"✦";position:absolute;color:#ffbf32;font-size:2em;top:2%;left:12%;text-shadow:1px 2px #e0921c,3px 5px 6px #835b1440}
+.friends:after{left:auto;right:9%;top:2%;font-size:1.55em;color:#75aaff;text-shadow:1px 2px #377cec}
+.park:hover{animation:hop .46s steps(5)}
+@keyframes hop{50%{translate:0 -6%;rotate:5deg}}
+.portrait{text-align:center}.portrait .park{width:180px}
+
+
+
+
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
+:focus-visible,.clay-switch:focus-within{outline:3px solid var(--toss-blue-text);outline-offset:4px}
+.toast{width:max-content;max-width:92vw;text-align:center}
+@media(max-width:480px){.quick-pills{flex-wrap:wrap}.account-row,.toss-preview{padding:10px}.acc-icon{display:none}.acc-bal{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}
+</style>
+</head>
+<body class="">
+<div class="portrait"><svg class="park" role="img" aria-label="박주임 깜짝" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="pj15-skin" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/>
+</radialGradient>
+<radialGradient id="pj15-hair" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/>
+</radialGradient>
+<radialGradient id="pj15-top" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#ffb9a9"/><stop offset=".68" stop-color="#ef7567"/><stop offset="1" stop-color="#ab403b"/>
+</radialGradient>
+<radialGradient id="pj15-pink" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/>
+</radialGradient>
+</defs>
+<ellipse cx="105" cy="197" rx="70" ry="7" opacity=".17" fill="#1a1d31"/>
+<path d="M31 182Q38 153 78 149L122 149Q163 154 169 182Q174 202 100 201Q26 202 31 182" fill="url(#pj15-top)"/>
+<rect x="68" y="137" width="64" height="31" rx="13" fill="url(#pj15-top)"/>
+<ellipse cx="100" cy="145" rx="28" ry="10" fill="#332317" opacity=".36"/>
+<g transform="rotate(9 100 138)">
+<ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pj15-hair)"/>
+<g fill="url(#pj15-skin)">
+<ellipse cx="39" cy="103" rx="15" ry="19"/><ellipse cx="161" cy="103" rx="15" ry="19"/>
+<rect x="40" y="33" width="120" height="118" rx="55"/>
+</g>
+<g fill="url(#pj15-pink)" opacity=".78">
+<ellipse cx="61" cy="112" rx="11" ry="6"/><ellipse cx="139" cy="112" rx="11" ry="6"/>
+</g>
+<path d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
+<ellipse cx="77" cy="96" rx="4.6" ry="8" fill="#302423"/><circle cx="75.6" cy="93" r="1.4" fill="#fff" opacity=".8"/><ellipse cx="123" cy="96" rx="4.6" ry="8" fill="#302423"/><circle cx="121.6" cy="93" r="1.4" fill="#fff" opacity=".8"/>
+<ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pj15-skin)"/>
+<ellipse cx="100" cy="126" rx="6" ry="8" fill="#542e29"/>
+
+<g fill="url(#pj15-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
+<path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
+<ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
+<path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
+<path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
+<path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
+<ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
+</g></g></svg></div>
+
+<svg width="0" height="0" style="position:absolute;">
+<filter id="matteClayNoise">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+  <feColorMatrix type="saturate" values="0" />
+</filter>
+  </svg>
+  <div class="global-grain"></div>
+<script>
+
+</script>
+</body>
+</html>
