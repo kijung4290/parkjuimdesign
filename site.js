@@ -24,7 +24,7 @@ function option(container,text,click){
 function showCode(item){
  $('#title').textContent=item.title
  const html=[item.html,item.extra,kit.noise].join('\n')
- const css=[kit.base,item.css,kit.common,'body{max-width:1120px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
+ const css=[kit.base,item.css,kit.common,'body{max-width:'+(item.group==='대시보드'?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
  const full=`<!doctype html>
 <html lang="ko">
 <head>
