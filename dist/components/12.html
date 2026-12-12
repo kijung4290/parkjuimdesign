@@ -1,0 +1,13 @@
+<div class="slider-wrap">
+      <div class="slider-head">
+        <span>작업 진행률</span>
+        <strong class="num" style="color:var(--clay-blue-text);" id="sliderVal">68%</strong>
+      </div>
+      <input aria-label="작업 진행률" type="range" class="clay-range" min="10" max="100" value="68" oninput="updateSlider(this.value)" />
+    </div><div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
+      <span>웹앱 만들기</span>
+      <span class="num" id="progText">68%</span>
+    </div>
+    <div class="clay-sunken progress-track">
+      <div class="progress-fill" id="progFill"></div>
+    </div>

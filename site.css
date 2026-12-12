@@ -39,3 +39,7 @@ footer{justify-content:flex-end;margin-top:18px}
 footer{flex-wrap:wrap;gap:8px}
 
 .wide-dashboard{grid-column:1/-1}
+.kit-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:17px}
+.kit-links a{color:var(--clay-blue-text);font-size:15px;font-weight:700;text-decoration:none}
+.kit-links a:hover{text-decoration:underline}
+@media(max-width:760px){.kit-links{justify-content:center;gap:11px}.kit-links a{font-size:13px}}

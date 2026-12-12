@@ -1,0 +1,20 @@
+﻿/* Keep document geometry and all typography in style.css. */
+:root{--pj-blue:#3b86f7;--pj-green:#22b573;--pj-yellow:#f5b82e;--pj-red:#ee5864;
+ --pj-up:3px 5px 10px #19233415,inset 2px 3px 5px #ffffffea,inset -3px -4px 7px #8c98ac36;
+ --pj-down:inset 2px 3px 5px #8c98ac40,inset -2px -2px 4px white}
+.tile,.flow div,.compare p,.chip,.tag{box-shadow:var(--pj-up);border-radius:15px 17px 14px 16px}
+.tile{background:#f6f8fc}
+.tile .metric,.flow b:before{color:#2266cc}
+.tile.risk .metric{color:var(--orange)}
+.flow div,.compare p+p{background:#e3eefe}
+.compare p:nth-of-type(odd){box-shadow:var(--pj-down)}
+.dark .chip{box-shadow:inset 2px 3px 5px #ffffff26,inset -3px -4px 6px #11182770}
+.chip,.tag{border-radius:20px}
+table{box-shadow:var(--pj-up);border-radius:13px;overflow:hidden}
+th{background:#edf2f9;box-shadow:inset 0 3px 4px #ffffffcc,inset 0 -3px 5px #8c98ac30}
+td.active,tfoot{background:#dce9fe;box-shadow:var(--pj-down)}
+[data-chart] svg{overflow:visible}
+nav a[aria-current],nav button{box-shadow:var(--pj-up);border-radius:14px 16px 13px 15px}
+nav button{background:#2568cf;box-shadow:3px 5px 10px #2762bd42,inset 2px 2px 4px #fff5,inset -2px -3px 5px #17499c}
+nav .kit-back{color:var(--strong)}
+@media print{.tile,.flow div,.compare p,table{--pj-up:2px 3px 5px #19233412,inset -2px -3px 5px #8c98ac30}}

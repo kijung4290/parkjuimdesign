@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차트와 도표</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/clay-doc.css">
+<script defer src="assets/clay-charts.js"></script>
+<script defer src="assets/set.js"></script>
+</head>
+<body data-org="원주종합사회복지관">
+<main>
+<section class="page compact">
+<header><span>차트와 도표</span><span>서식 예시 · 가상 데이터</span></header>
+<h2>데이터에 맞는 차트 고르기</h2>
+<p class="lead">항목의 차이, 시간에 따른 변화, 전체에서 차지하는 비중을 구분해 보여 줍니다.</p>
+<div class="grid columns">
+ <figure><h3>01　항목 비교 · 가로 막대</h3><div data-chart="bar" data-labels="상담|교육|모임|연계" data-values="42|35|26|18" data-unit="건" data-max="50"></div><figcaption>사업별 지원 건수 · 긴 항목명에 적합</figcaption></figure>
+ <figure><h3>02　목표 대비 실적</h3><div data-chart="goal" data-labels="1분기|2분기|3분기|4분기" data-values="64|72|85|92" data-unit="%" data-max="100" data-goal="80"></div><figcaption>분기별 참여율 · 검은 세로선은 목표 80%</figcaption></figure>
+ <figure><h3>03　기간별 규모 · 세로 막대</h3><div data-chart="column" data-labels="3월|4월|5월|6월" data-values="26|32|23|38" data-unit="명" data-max="40"></div><figcaption>월별 신규 참여자 · 0부터 시작하는 축</figcaption></figure>
+ <figure><h3>04　추세 · 꺾은선</h3><div data-chart="line" data-labels="3월|4월|5월|6월" data-values="52|68|65|84" data-unit="%" data-max="100"></div><figcaption>월별 재참여율 · 동일한 간격의 시점</figcaption></figure>
+</div>
+<figure><h3>05　구성비 · 누적 막대</h3><div data-chart="stack" data-labels="전화|방문|온라인" data-values="48|36|16" data-unit="건"></div></figure>
+<figure><h3>06　전체와 부분 · 도넛</h3><div data-chart="donut" data-labels="프로그램 운영비|강사비|홍보비" data-values="360|180|60" data-unit="만원"></div></figure>
+<p class="source">자료: 시각화 방식 설명을 위한 가상 데이터입니다. 각 차트는 독립된 예시입니다.</p>
+</section>
+</main>
+</body>
+</html>
+

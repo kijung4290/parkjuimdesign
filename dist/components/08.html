@@ -1,0 +1,13 @@
+<div class="input-group">
+      <label for="minutesInput">집중 시간</label>
+      <div class="minutes-input-wrap">
+        <input inputmode="numeric" id="minutesInput" class="clay-input num" type="text" value="25" />
+        <span class="minutes-unit">분</span>
+      </div>
+      <div class="quick-pills">
+        <button class="btn btn-secondary btn-sm" onclick="addMinutes(5)">+5분</button>
+        <button class="btn btn-secondary btn-sm" onclick="addMinutes(15)">+15분</button>
+        <button class="btn btn-secondary btn-sm" onclick="addMinutes(30)">+30분</button>
+        <button class="btn btn-weak btn-sm" onclick="resetMinutes()">초기화</button>
+      </div>
+    </div>

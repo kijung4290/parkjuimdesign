@@ -87,7 +87,8 @@ for(const [kind,title,en] of [
 }
 const font=L(8,8)
 const data={base,common,noise,font,list}
-fs.writeFileSync('index.html',L(1,5)+'<title>박주임 Clay Kit · 웹앱 UI 라이브러리</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',trio())+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'</script></body></html>')
+fs.writeFileSync('index.html',L(1,5)+'<title>박주임 디자인 · 웹앱과 문서</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',trio())+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'</script></body></html>')
 
 fs.mkdirSync('avatars',{recursive:true})
 versions.forEach((name,i)=>fs.writeFileSync('avatars/park-'+(i+1)+'.svg',portrait(i)))
+require('./library.cjs')({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS})

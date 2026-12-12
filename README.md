@@ -4,12 +4,32 @@
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-index.html을 열어 예제를 직접 조작한다. 정적 호스팅에는 이 파일 하나만 올리면 된다. Pretendard를 CDN에서 불러오며 연결이 없으면 시스템 글꼴로 표시한다.
+[문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 6종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+
+## Codex에서 사용하기
+
+ZIP 안의 parkjuim-design 폴더를 사용자 홈의 .codex/skills 아래에 푼다. SKILL.md와 assets, scripts가 같은 폴더 안에 있어야 한다. 새 세션에서 아래와 같이 요청한다. 자산 복사에는 Node.js 18 이상을 사용한다.
+
+- `$parkjuim-design으로 주간 업무 대시보드를 만들고 안경 쓴 박주임을 넣어줘.`
+- `$parkjuim-design으로 첨부 자료를 A4 결과 보고서로 작성하고 차트와 PDF를 만들어줘.`
+
+스킬은 짧은 사용 지침과 컴포넌트 목록만 먼저 읽고 설치 스크립트로 파일을 복사한다. 저장소를 복제했다면 아래 명령으로 직접 사용할 수 있다.
+
+```sh
+node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2
+node skills/parkjuim-design/scripts/install-assets.js assets my-components 01 35
+node skills/parkjuim-design/scripts/install-assets.js doc my-report results
+```
+
+- web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
+- [컴포넌트 번호](skills/parkjuim-design/references/components.md)와 [사용법](skills/parkjuim-design/references/web.md)을 참조한다.
+- [문서 작성 가이드](docs_set/README.md)에 따라 서식의 대괄호와 가상 수치를 실제 자료로 바꾼다. 문서용 CSS와 웹앱용 CSS는 분리돼 있다.
+- 공개 갤러리의 웹앱 예제는 Pretendard CDN을 사용한다. 문서와 스킬로 생성한 웹 페이지는 로컬 폰트를 사용한다.
 
 ## 예제 사용법
 
 - 코드 보기에서 HTML, CSS, JavaScript 중 필요한 부분을 복사한다. 정적인 예제에는 JavaScript 탭이 없다.
-- 전체 코드 또는 HTML 저장을 선택하면 현재 테마를 적용한 단독 페이지를 얻는다. 상단 전체 다운로드는 초기 상태의 라이브러리를 저장한다.
+- 전체 코드 또는 HTML 저장을 선택하면 현재 테마를 적용한 단독 페이지를 얻는다. 상단 UI 다운로드는 초기 상태의 라이브러리를 저장한다.
 - examples 폴더에는 기본 테마로 만든 39개 독립 HTML 파일이 있다. 작업 완료, 저장, 화면 전환 등의 동작은 로컬 시연용이다.
 - 기존 프로젝트에 합칠 때는 공통 CSS 변수와 노이즈 SVG, 알림 팝업, 바텀 시트를 한 번씩만 둔다. 전역 body 여백과 최대 너비는 해당 프로젝트 레이아웃에 맞춘다. 중복된 id와 전역 함수 이름은 분리한다.
 
@@ -30,3 +50,5 @@ index.html을 열어 예제를 직접 조작한다. 정적 호스팅에는 이 �
 
 작업 폴더의 build.cjs는 같은 폴더 design.html의 현재 줄 범위를 참조한다. 원본 구조가 바뀌면 범위를 갱신한다. node build.cjs로 index.html을 다시 생성한다. check.cjs는 로컬 Chrome과 Playwright로 테스트하고 examples를 생성한다.
 
+
+node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 스킬 ZIP만 만든다.

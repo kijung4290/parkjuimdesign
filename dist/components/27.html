@@ -1,0 +1,53 @@
+<div class="clay-sunken clay-preview">
+      <div class="preview-header">
+        <div class="clay-logo">
+          <div class="logo-blob"></div>
+          <span>오늘의 작업</span>
+        </div>
+        <span class="badge badge-blue" id="taskCount">남은 작업 3개</span>
+      </div>
+
+      <div class="task-list">
+        <div class="task-row">
+          <div class="task-left">
+            <div class="task-icon" style="background: var(--clay-blue-soft);">🎨</div>
+            <div>
+              <div class="task-area">디자인</div>
+              <div class="task-title">홈 화면 검토</div>
+            </div>
+          </div>
+          <button class="btn btn-weak btn-sm" onclick="openSheet('홈 화면 검토', this)">완료</button>
+        </div>
+
+        <div class="task-row">
+          <div class="task-left">
+            <div class="task-icon" style="background: var(--clay-yellow-soft);">📝</div>
+            <div>
+              <div class="task-area">기획</div>
+              <div class="task-title">회의록 정리</div>
+            </div>
+          </div>
+          <button class="btn btn-weak btn-sm" onclick="openSheet('회의록 정리', this)">완료</button>
+        </div>
+
+        <div class="task-row">
+          <div class="task-left">
+            <div class="task-icon" style="background: var(--clay-green-soft);">📱</div>
+            <div>
+              <div class="task-area">개발</div>
+              <div class="task-title">모바일 테스트</div>
+            </div>
+          </div>
+          <button class="btn btn-weak btn-sm" onclick="openSheet('모바일 테스트', this)">완료</button>
+        </div>
+      </div>
+
+      <!-- 하단 내비게이션 바 -->
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-item active" onclick="selectNav(this, '홈')"><span>🏠</span>홈</button>
+        <button class="nav-item" onclick="selectNav(this, '일정')"><span>📅</span>일정</button>
+        <button class="nav-item" onclick="selectNav(this, '파일')"><span>📁</span>파일</button>
+        <button class="nav-item" onclick="selectNav(this, '알림')"><span>🔔</span>알림</button>
+        <button class="nav-item" onclick="selectNav(this, '전체')"><span>☰</span>전체</button>
+      </nav>
+    </div>

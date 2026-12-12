@@ -1,0 +1,68 @@
+﻿// Run with Node.js 18+. No network or third-party modules.
+const fs=require('node:fs'),path=require('node:path')
+const [mode,target,...ids]=process.argv.slice(2)
+const local=path.resolve(__dirname,'../assets')
+const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'../../..')
+const src=file=>path.join(root,file)
+const read=file=>fs.readFileSync(src(file),'utf8')
+const fail=message=>{throw Error(message)}
+if(!target||!['assets','web','doc'].includes(mode))fail('Use web DIR 01 03, assets DIR, or doc DIR results')
+const files=new Map()
+function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
+const docAssets='docs_set/assets/'
+if(mode==='doc'){
+ const key=ids[0]
+ if(ids.length!==1||!['index','project','meeting','results','guide','charts'].includes(key))fail('Choose a document template')
+ for(const f of fs.readdirSync(src(docAssets)))copy(docAssets+f,'assets/'+f)
+ files.set('index.html',read('docs_set/'+key+'.html').replace('<body ','<body data-standalone '))
+}else{
+ const selected=[...new Set(ids)]
+ const html=[]
+ const scripts=['clay.js']
+ for(const file of ['clay.js','clay.css'])copy('dist/'+file,file)
+ for(const file of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+file,file)
+ for(const id of selected){
+  if(/^park-[1-6]$/.test(id)){
+   copy('avatars/'+id+'.svg',id+'.svg')
+   html.push('<img src="'+id+'.svg" alt="박주임" width="144">')
+  }else if(id==='charts'){
+   copy(docAssets+'clay-charts.js','clay-charts.js')
+   scripts.push('clay-charts.js')
+   html.push('<figure><div data-chart="bar" data-labels="문서|파일" data-values="24|16" data-unit="개"></div><figcaption>예시 데이터</figcaption></figure>')
+  }else if(/^\d{2}$/.test(id)){
+   const fragment=read('dist/components/'+id+'.html')
+   if(mode==='assets')files.set(id+'.html',fragment)
+   html.push(fragment)
+   if(fragment.includes('data-dashboard')&&!scripts.includes('dashboard.js')){
+    copy('dist/dashboard.js','dashboard.js')
+    scripts.push('dashboard.js')
+   }
+  }else fail('Unknown component '+id)
+ }
+ if(mode==='web')files.set('index.html',`<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박주임 웹앱</title>
+<link rel="stylesheet" href="clay.css">
+<style>
+@font-face{font-family:Pretendard;src:url(PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+body{margin:0;background:#eceef2}
+main{max-width:1080px;margin:auto;padding:24px;display:grid;gap:24px}
+main>section{padding:22px;min-width:0}
+</style>
+${scripts.map(f=>'<script defer src="'+f+'"></script>').join('\n')}
+</head><body class="pj"><main>
+${html.map(fragment=>'<section class="clay-surface">'+fragment+'</section>').join('\n')}
+</main></body></html>`)
+}
+const dir=path.resolve(target)
+for(const [file,data] of files){
+ const out=path.join(dir,file)
+ if(fs.existsSync(out)&&!fs.readFileSync(out).equals(Buffer.from(data)))fail('Existing file differs: '+out)
+}
+for(const [file,data] of files){
+ const out=path.join(dir,file)
+ fs.mkdirSync(path.dirname(out),{recursive:true})
+ if(!fs.existsSync(out))fs.writeFileSync(out,data,{flag:'wx'})
+}
+console.log(mode,files.size,dir)
