@@ -13,7 +13,15 @@ console.log(await p.evaluate(()=>[document.body.scrollWidth,...[...document.quer
 require('fs').mkdirSync(__dirname+'/examples',{recursive:true});const t=await b.newPage({viewport:{width:360,height:800}})
 await t.route('https://**',r=>r.abort())
 t.on('pageerror',e=>console.log(e.message))
-for(let i=0;i<34;i++){
+const count=await p.locator('article').count()
+await p.getByRole('button',{name:'대시보드',exact:true}).click()
+const overview=p.locator('[data-dashboard=overview]')
+await overview.getByText('지난주',{exact:true}).click()
+if(await overview.locator('.db-number strong').first().textContent()!=='10,400') throw Error('dashboard')
+await overview.locator('.db-plot button').first().focus()
+if(await overview.locator('output').textContent()!=='월요일 920회') throw Error('point')
+await p.locator('#filters button').first().click()
+for(let i=0;i<count;i++){
  const code=await p.evaluate(i=>{showCode(kit.list[i]);document.querySelector('#tabs').lastChild.click();dialog.close();return document.querySelector('pre').textContent},i)
  const name=await p.evaluate(i=>kit.list[i].title,i);require('fs').writeFileSync(__dirname+'/examples/'+String(i+1).padStart(2,'0')+'-'+name+'.html',code);await t.goto('about:blank')
  await t.setContent(code)

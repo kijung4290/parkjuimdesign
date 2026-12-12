@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지별 막대 차트</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root {
+  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
+  --bg-canvas: #ECEEF2;
+  --surface-card: #F8F9FB;
+  --surface-sub: #E5E8EE;
+  --surface-paper: #FFFDF6;
+
+  /* 무광 점토 기본 컬러 */
+  --clay-blue: #3B86F7;
+  --clay-blue-dark: #2568CF;
+  --clay-blue-soft: #DCE9FE;
+  --clay-blue-text: #2266CC;
+
+  --clay-red: #EE5864;
+  --clay-red-dark: #C63B47;
+  --clay-red-soft: #FDE2E4;
+
+  --clay-green: #22B573;
+  --clay-green-soft: #D7F5E7;
+
+  --clay-yellow: #F5B82E;
+  --clay-yellow-soft: #FEF1D1;
+
+  --ink-primary: #191F28;
+  --ink-secondary: #4E5968;
+  --ink-muted: #8B95A1;
+
+  /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+  --shadow-drop: rgba(25, 35, 52, 0.13);
+  --shadow-deep: rgba(25, 35, 52, 0.22);
+  --inner-light: rgba(255, 255, 255, 0.82);
+  --inner-shade: rgba(140, 152, 172, 0.26);
+  --ambient-glow: rgba(255, 245, 230, 0.45);
+}
+
+/* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+body.night-mode {
+  --bg-canvas: #1B1F27;
+  --surface-card: #262B36;
+  --surface-sub: #1F242E;
+  --surface-paper: #32312D;
+
+  --clay-blue: #4A90F8;
+  --clay-blue-dark: #2862BA;
+  --clay-blue-soft: #243754;
+  --clay-blue-text: #84B6FF;
+
+  --clay-red: #E85D68;
+  --clay-red-dark: #A83540;
+  --clay-red-soft: #44262B;
+
+  --clay-green: #2CC27E;
+  --clay-green-soft: #1E3A2F;
+
+  --clay-yellow: #EAB338;
+  --clay-yellow-soft: #413720;
+
+  --ink-primary: #F2F4F8;
+  --ink-secondary: #B4BDCB;
+  --ink-muted: #7C8594;
+
+  --shadow-drop: rgba(5, 8, 14, 0.48);
+  --shadow-deep: rgba(5, 8, 14, 0.65);
+  --inner-light: rgba(255, 224, 185, 0.14);
+  --inner-shade: rgba(8, 10, 16, 0.52);
+  --ambient-glow: rgba(255, 184, 108, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px 80px;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 좌상단 방향성 스튜디오 조명 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 무광 점토 미세 입자 노이즈 (화면 전체에 아주 은은하게 적용) */
+.global-grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: url(#matteClayNoise);
+  mix-blend-mode: multiply;
+  z-index: 999;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* 공통 양각 무광 점토 표면 */
+.clay-surface {
+  background: var(--surface-card);
+  /* 부드러운 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+  border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+  box-shadow:
+    8px 12px 24px var(--shadow-drop),
+    inset 3px 4px 7px var(--inner-light),
+    inset -4px -6px 10px var(--inner-shade);
+  transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+}
+
+/* 공통 음각(손가락으로 꾹 눌러 판) 점토 표면 */
+.clay-sunken {
+  background: var(--surface-sub);
+  border-radius: 16px 18px 15px 17px;
+  box-shadow:
+    inset 3px 4px 8px var(--inner-shade),
+    inset -3px -3px 6px var(--inner-light);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+[data-dashboard]{container-type:inline-size;font-variant-numeric:tabular-nums;color:var(--ink-primary);font-size:14px}
+.db-head,.db-switch,.db-key,.db-bar,.db-split{display:flex;align-items:center;gap:10px}
+.db-head{justify-content:space-between;margin:0 0 18px;flex-wrap:wrap;color:var(--ink-secondary);font-weight:600}
+.db-switch{padding:4px;gap:2px}
+.db-switch button{border:none;background:none;padding:7px 13px;border-radius:12px;color:inherit;font-size:13px;font-weight:700}
+.db-switch [aria-pressed=true]{background:var(--clay-blue);color:white;box-shadow:inset 2px 2px 4px #fff5,inset -2px -3px 5px var(--clay-blue-dark),2px 3px 5px var(--shadow-drop)}
+.db-grid,.db-stats{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.db-panel{position:relative;padding:22px;min-width:0}
+.db-panel h4{font-size:16px;letter-spacing:-.02em;margin-bottom:16px}
+.db-number h4{font-size:14px;color:var(--ink-secondary);margin-bottom:6px}
+.db-number strong{font-size:clamp(26px,6cqw,34px);line-height:1.3;letter-spacing:-.045em;font-weight:850}
+.db-number div{margin-top:6px;font-size:13px;color:var(--ink-secondary)}
+.db-number b{color:var(--clay-blue-text);background:var(--clay-blue-soft);padding:4px 8px;border-radius:10px;margin-left:5px}
+.db-number .down{color:#b12839;background:var(--clay-red-soft)}
+.night-mode .db-number .down{color:#ff98a2}
+.db-trend output{color:var(--clay-blue-text);font-weight:750;position:absolute;right:22px;top:23px}
+.db-plot{height:150px;margin:26px 12px 30px;position:relative;background:linear-gradient(to top,var(--inner-shade) 1px,transparent 1px) 0 0/100% 25%}
+.db-plot svg{width:100%;height:100%;overflow:visible}
+.db-plot span,.db-plot button{position:absolute;transform:translate(-50%,-50%);border:none;background:none}
+.db-plot span{top:calc(100% + 20px);color:var(--ink-secondary);font-size:13px}
+.db-plot button{width:30px;height:34px;border-radius:50%}
+.db-plot button:before{content:"";display:block;width:10px;height:10px;background:var(--clay-blue);border:3px solid white;border-radius:50%;margin:auto;box-shadow:1px 3px 5px var(--shadow-drop)}
+.db-plot [aria-pressed=true]:before{scale:1.3;box-shadow:0 0 0 5px #398cff33}
+.db-split{justify-content:space-evenly;gap:18px;flex-wrap:wrap;min-height:180px}
+.db-ring{width:148px;height:148px;border-radius:50%;background:conic-gradient(var(--clay-blue) var(--a),var(--clay-green) var(--a) var(--b),var(--clay-yellow) var(--b));box-shadow:inset 4px 5px 8px #fff6,inset -5px -6px 9px #0b244938,4px 6px 10px var(--shadow-drop);display:grid;place-items:center}
+.db-ring strong{display:grid;place-items:center;background:var(--surface-card);width:65%;height:65%;border-radius:50%;box-shadow:inset 3px 4px 8px var(--inner-shade),0 0 5px #17274e33;font-size:24px}
+.db-key{margin:12px 0;min-width:128px}
+.db-key i{width:12px;height:12px;border-radius:50%;box-shadow:inset -2px -2px 3px #0002}
+.db-key b{margin-left:auto}
+.db-bar{margin-top:14px}
+.db-bar span{width:48px}
+.db-bar b{width:48px;text-align:right}
+.db-bar div{height:17px;flex:1}
+.db-bar i{display:block;height:100%;border-radius:12px;box-shadow:inset 2px 3px 4px #fff6,inset -2px -3px 4px #0002,1px 2px 4px var(--shadow-drop)}
+.db-stats,.db-bars{grid-column:1/-1}
+@container(min-width:640px){
+ .db-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .db-grid:has(.db-stats + .db-trend){grid-template-columns:1.4fr 1fr}
+}
+@container(max-width:639px){
+ .db-number{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:16px 20px}
+ .db-number h4{margin:0}
+ .db-number strong{text-align:right}
+ .db-number div{grid-column:1/-1;text-align:right}
+ .db-grid,.db-stats{gap:12px}
+}
+@container(max-width:340px){
+ .db-panel{padding:17px 14px}
+ .db-trend output{position:static;display:block;margin-top:-10px}
+ .db-split{flex-direction:column;gap:2px}
+ .db-head{font-size:12px}
+ .db-switch button{padding:7px 9px}
+}
+
+
+
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
+:focus-visible,.clay-switch:focus-within{outline:3px solid var(--clay-blue-text);outline-offset:4px}
+.toast{width:max-content;max-width:92vw;text-align:center}
+@media(max-width:480px){.quick-pills{flex-wrap:wrap}.task-row,.clay-preview{padding:10px}.task-icon{display:none}.task-title{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{max-width:1120px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}
+</style>
+</head>
+<body class="">
+<div data-dashboard="bars">
+  <div class="db-head">
+    <span>예시 데이터</span>
+    <div class="db-switch clay-sunken" role="group" aria-label="조회 기간">
+      <button type="button">이번 주</button>
+      <button type="button">지난주</button>
+    </div>
+  </div>
+  <div class="db-grid"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute;">
+<filter id="matteClayNoise">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+  <feColorMatrix type="saturate" values="0" />
+</filter>
+  </svg>
+  <div class="global-grain"></div>
+<script>
+// 예시 데이터. 월요일부터 일요일까지의 조회 수와 주간 집계입니다.
+function initDashboard(root) {
+  const weeks = [
+    { views:[1020,1540,1320,2110,1870,2460,2120], signup:386, downloads:1420, devices:[58,32,10], pages:[4900,3600,2480,1460] },
+    { views:[920,1210,1080,1820,1350,2210,1810], signup:324, downloads:1540, devices:[46,41,13], pages:[4150,3060,1950,1240] },
+    { views:[850,1140,920,1550,1210,1860,1470], signup:300, downloads:1320 }
+  ]
+  const sum = a => a.reduce((x,y)=>x+y,0)
+  const num = n => n.toLocaleString('ko-KR')
+  const board = root.querySelector('.db-grid')
+  const days = [...'월화수목금토일']
+  const colors = ['blue','green','yellow','red']
+  const panel = (title,body,cls='') =>
+    `<section class="clay-surface db-panel ${cls}"><h4>${title}</h4>${body}</section>`
+  function render(index) {
+    const w=weeks[index], prev=weeks[index+1]
+    const values = x => [sum(x.views),x.signup,x.downloads]
+    const metrics = values(w).map((value,i)=>{
+      const change = (value/values(prev)[i]-1)*100
+      const delta = change===0?'변동 없음':(change>0?'↑ ':'↓ ')+Math.abs(change).toFixed(1)+'%'
+      return panel(['조회 수','신규 가입','다운로드'][i],
+        `<strong>${num(value)}</strong><div>전주 대비 <b class="${change<0?'down':''}">${delta}</b></div>`,'db-number')
+    }).join('')
+
+    // SVG 좌표와 포인트 버튼의 위치를 같은 비율로 계산합니다.
+    const max=Math.ceil(Math.max(...w.views)/500)*500
+    const points=w.views.map((v,i)=>[i*100,140-v/max*132])
+    const line=points.map(p=>p.join(',')).join(' ')
+    const trend=panel('요일별 조회 수',`
+      <output></output>
+      <div class="db-plot">
+        <svg viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,140 ${line} 600,140" fill="var(--clay-blue)" opacity=".12"/>
+          <polyline points="${line}" fill="none" stroke="var(--clay-blue)" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        ${points.map(([x,y],i)=>`<button type="button" style="left:${x/6}%;top:${y/1.4}%" aria-label="${days[i]}요일 ${num(w.views[i])}회"></button><span style="left:${x/6}%">${days[i]}</span>`).join('')}
+      </div>`,'db-trend')
+    const [a,b]=w.devices
+    const donut=panel('기기별 조회 비율',`
+      <div class="db-split">
+        <div class="db-ring" aria-hidden="true" style="--a:${a}%;--b:${a+b}%"><strong>${a}%</strong></div>
+        <div>${w.devices.map((v,i)=>`<div class="db-key"><i style="background:var(--clay-${colors[i]})"></i>${['모바일','PC','태블릿'][i]}<b>${v}%</b></div>`).join('')}</div>
+      </div>`)
+    const bars=panel('페이지별 조회 수',w.pages.map((v,i)=>`
+      <div class="db-bar"><span>${['홈','문서','갤러리','설정'][i]}</span>
+      <div class="clay-sunken"><i style="width:${100*v/Math.max(...w.pages)}%;background:var(--clay-${colors[i]})"></i></div>
+      <b>${num(v)}</b></div>`).join(''),'db-bars')
+    const parts={metrics:'<div class="db-stats">'+metrics+'</div>',trend,donut,bars}
+    board.innerHTML=parts[root.dataset.dashboard] || Object.values(parts).join('')
+    const dots=board.querySelectorAll('.db-plot button')
+    function inspect(i){
+      board.querySelector('output').textContent=days[i]+'요일 '+num(w.views[i])+'회'
+      dots.forEach((dot,j)=>dot.setAttribute('aria-pressed',i===j))
+    }
+    dots.forEach((dot,i)=>{dot.onclick=dot.onfocus=dot.onpointerenter=()=>inspect(i)})
+    if(dots.length) inspect(w.views.indexOf(Math.max(...w.views)))
+    root.querySelectorAll('.db-switch button').forEach((button,i)=>{
+      button.setAttribute('aria-pressed',index===i)
+      button.onclick=()=>render(i)
+    })
+  }
+  render(0)
+}
+document.querySelectorAll('[data-dashboard]').forEach(initDashboard)
+</script>
+</body>
+</html>

@@ -66,9 +66,28 @@ add(E,'하단 메뉴','Bottom navigation',L(1126,1132).replaceAll('bottomNav','s
 add(G,'작업 대시보드','Task dashboard',L(1081,1133),btn+badge+L(694,800),L(1188,1192))
 add(G,'학습 목표 카드','Goal card',`<div class="clay-sunken" style="padding:24px"><div style="font-size:12px;padding:16px 0;text-align:center">${portrait(3)}</div><strong>웹 개발 기초</strong><p class="num">25강 중 17강 완료</p><div class="clay-sunken progress-track"><div class="progress-fill"></div></div></div>`,friend+L(626,642))
 versions.forEach((name,i)=>add(B,'박주임 '+name,['Classic','Glasses','Wink','Smile','Focus','Surprise'][i],'<div class="portrait">'+portrait(i)+'</div>',friend))
+const dashCSS=read('dashboard.css'),dashJS=read('dashboard.js')
+for(const [kind,title,en] of [
+ ['overview','웹앱 통계 대시보드','Analytics dashboard'],
+ ['metrics','숫자 지표와 증감률','KPI cards'],
+ ['trend','요일별 선 차트','Line chart'],
+ ['donut','기기별 도넛 차트','Donut chart'],
+ ['bars','페이지별 막대 차트','Bar chart']
+]){
+ add('대시보드',title,en,`<div data-dashboard="${kind}">
+  <div class="db-head">
+    <span>예시 데이터</span>
+    <div class="db-switch clay-sunken" role="group" aria-label="조회 기간">
+      <button type="button">이번 주</button>
+      <button type="button">지난주</button>
+    </div>
+  </div>
+  <div class="db-grid"></div>
+</div>`,dashCSS,dashJS)
+}
 const font=L(8,8)
 const data={base,common,noise,font,list}
-fs.writeFileSync('index.html',L(1,5)+'<title>박주임 Clay Kit · 웹앱 UI 라이브러리</title>'+font+'<style>'+base+L(284,864)+friend+common+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',trio())+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n'+read('site.js')+'</script></body></html>')
+fs.writeFileSync('index.html',L(1,5)+'<title>박주임 Clay Kit · 웹앱 UI 라이브러리</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',trio())+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'</script></body></html>')
 
 fs.mkdirSync('avatars',{recursive:true})
 versions.forEach((name,i)=>fs.writeFileSync('avatars/park-'+(i+1)+'.svg',portrait(i)))

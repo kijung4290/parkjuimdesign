@@ -37,3 +37,5 @@ footer{justify-content:flex-end;margin-top:18px}
 @media(max-width:980px){.hero{padding-right:0}.friends{font-size:1.65vw}article{padding:18px}.demo{padding:16px}article small{display:none}}
 @media(max-width:760px){#gallery{grid-template-columns:minmax(0,1fr);gap:18px}.hero{flex-direction:column-reverse;text-align:center;padding:22px 0}.friends,.demo .friends{font-size:min(3.5vw,16px)}.hero p{font-size:15px}.hero small{display:none}header strong{font-size:20px}header{gap:8px}#save,#tabs button,#filters button,footer button.btn{padding:10px 12px;font-size:13px}.tools label{width:49%;padding:10px}.tools{padding-top:18px}h2{font-size:19px}#filters{gap:8px;margin:14px 0 20px}.demo{padding:16px 11px}.mark{width:30px;height:29px}dialog{padding:16px}.demo .btn:not(.btn-lg){padding-inline:10px}}
 footer{flex-wrap:wrap;gap:8px}
+
+.wide-dashboard{grid-column:1/-1}

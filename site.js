@@ -24,7 +24,7 @@ function option(container,text,click){
 function showCode(item){
  $('#title').textContent=item.title
  const html=[item.html,item.extra,kit.noise].join('\n')
- const css=[kit.base,item.css,kit.common,'body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
+ const css=[kit.base,item.css,kit.common,'body{max-width:1120px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
  const full=`<!doctype html>
 <html lang="ko">
 <head>
@@ -70,12 +70,12 @@ ${item.script}
 $('#close').onclick=()=>dialog.close()
 const cards=kit.list.map(item=>{
  const card=document.createElement('article')
- card.className='clay-surface'
+ card.className='clay-surface' + (item.en==='Analytics dashboard'?' wide-dashboard':'')
  card.innerHTML=`<header><h3>${item.title}</h3><small>${item.en}</small><button class="source" aria-label="${item.title} 코드 보기">&lt;/&gt; 코드 보기</button></header><div class="demo"><div>${item.html}</div></div>`
  card.querySelector('.source').onclick=()=>showCode(item)
  return card
 })
-let group='전체'
+let group='전체',eventFromUser=false
 function filter(){
  const q=$('#search').value.trim().toLowerCase()
  const visible=cards.filter((card,i)=>{
@@ -86,9 +86,19 @@ function filter(){
  $('#count').textContent=visible.length
  $('#empty').hidden=!!visible.length
 }
-for(const label of new Set(['전체',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{group=label;filter()})
+for(const label of new Set(['전체','대시보드',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
+ group=label
+ $('#search').value=''
+ filter()
+ if(eventFromUser && (label==='대시보드'||location.hash==='#dashboard')){
+  try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':''))}catch{}
+ }
+})
 $('#search').oninput=filter
 $('#empty button').onclick=()=>{$('#search').value='';$('#filters button').click()}
 $('#filters button').click()
 
+
+
+eventFromUser=true; if(location.hash==='#dashboard') $('#filters button:nth-child(2)').click()
 
