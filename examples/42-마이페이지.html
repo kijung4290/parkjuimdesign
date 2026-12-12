@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마이페이지</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+:root {
+  /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
+  --bg-canvas: #ECEEF2;
+  --surface-card: #F8F9FB;
+  --surface-sub: #E5E8EE;
+  --surface-paper: #FFFDF6;
+
+  /* 무광 점토 기본 컬러 */
+  --clay-blue: #3B86F7;
+  --clay-blue-dark: #2568CF;
+  --clay-blue-soft: #DCE9FE;
+  --clay-blue-text: #2266CC;
+
+  --clay-red: #EE5864;
+  --clay-red-dark: #C63B47;
+  --clay-red-soft: #FDE2E4;
+
+  --clay-green: #22B573;
+  --clay-green-soft: #D7F5E7;
+
+  --clay-yellow: #F5B82E;
+  --clay-yellow-soft: #FEF1D1;
+
+  --ink-primary: #191F28;
+  --ink-secondary: #4E5968;
+  --ink-muted: #8B95A1;
+
+  /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+  --shadow-drop: rgba(25, 35, 52, 0.13);
+  --shadow-deep: rgba(25, 35, 52, 0.22);
+  --inner-light: rgba(255, 255, 255, 0.82);
+  --inner-shade: rgba(140, 152, 172, 0.26);
+  --ambient-glow: rgba(255, 245, 230, 0.45);
+}
+
+/* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+body.night-mode {
+  --bg-canvas: #1B1F27;
+  --surface-card: #262B36;
+  --surface-sub: #1F242E;
+  --surface-paper: #32312D;
+
+  --clay-blue: #4A90F8;
+  --clay-blue-dark: #2862BA;
+  --clay-blue-soft: #243754;
+  --clay-blue-text: #84B6FF;
+
+  --clay-red: #E85D68;
+  --clay-red-dark: #A83540;
+  --clay-red-soft: #44262B;
+
+  --clay-green: #2CC27E;
+  --clay-green-soft: #1E3A2F;
+
+  --clay-yellow: #EAB338;
+  --clay-yellow-soft: #413720;
+
+  --ink-primary: #F2F4F8;
+  --ink-secondary: #B4BDCB;
+  --ink-muted: #7C8594;
+
+  --shadow-drop: rgba(5, 8, 14, 0.48);
+  --shadow-deep: rgba(5, 8, 14, 0.65);
+  --inner-light: rgba(255, 224, 185, 0.14);
+  --inner-shade: rgba(8, 10, 16, 0.52);
+  --ambient-glow: rgba(255, 184, 108, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 36px 20px 80px;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 좌상단 방향성 스튜디오 조명 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 무광 점토 미세 입자 노이즈 (화면 전체에 아주 은은하게 적용) */
+.global-grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  filter: url(#matteClayNoise);
+  mix-blend-mode: multiply;
+  z-index: 999;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* 공통 양각 무광 점토 표면 */
+.clay-surface {
+  background: var(--surface-card);
+  /* 부드러운 라운드에 손으로 빚은 1~2px 비대칭성만 절제해 반영 */
+  border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+  box-shadow:
+    8px 12px 24px var(--shadow-drop),
+    inset 3px 4px 7px var(--inner-light),
+    inset -4px -6px 10px var(--inner-shade);
+  transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+}
+
+/* 공통 음각(손가락으로 꾹 눌러 판) 점토 표면 */
+.clay-sunken {
+  background: var(--surface-sub);
+  border-radius: 16px 18px 15px 17px;
+  box-shadow:
+    inset 3px 4px 8px var(--inner-shade),
+    inset -3px -3px 6px var(--inner-light);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+[data-workshop]{container-type:inline-size;font-size:14px;color:var(--ink-primary);word-break:keep-all;--lift:3px 5px 12px var(--shadow-drop),inset 2px 3px 5px var(--inner-light),inset -3px -4px 7px var(--inner-shade)}
+.ws-content{display:grid;gap:17px;grid-template-columns:minmax(0,1fr)}
+.ws-row,.ws-actions,.ws-note,.ws-entry,.ws-banner{display:flex;align-items:center;gap:10px}
+.ws-actions,.ws-row{flex-wrap:wrap}
+.ws-row,.ws-note,.ws-banner{justify-content:space-between}
+.ws-top strong{font-size:23px;letter-spacing:-1px}
+.ws-top strong:before{content:"";display:inline-block;width:21px;height:21px;border-radius:8px 12px;background:var(--clay-blue);margin-right:9px;rotate:-12deg;box-shadow:inset 3px 3px 4px #fffa,inset -3px -3px 4px #234db6,2px 3px 4px var(--shadow-drop)}
+.ws-content button,.ws-tag,.ws-content input{font:inherit;border:none;padding:9px 14px;border-radius:13px;font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink-secondary);background:var(--surface-card);box-shadow:var(--lift)}
+.ws-content button:hover{filter:brightness(.95)}
+.ws-content button:active{transform:translateY(2px)}
+.ws-content button.ws-blue{color:white;background:var(--clay-blue);box-shadow:inset 2px 3px 4px #fff6,inset -2px -3px 6px var(--clay-blue-dark),2px 4px 7px #3b86f733}
+.ws-note,.ws-content p,.ws-card span{color:var(--ink-secondary)}
+.ws-note{font-size:13px}
+.ws-note button{padding:3px 5px;box-shadow:none;background:transparent;color:var(--clay-blue-text)}
+.ws-banner,.ws-card,.ws-panel{background:var(--surface-card);border-radius:24px;padding:22px;box-shadow:var(--lift)}
+.ws-banner{background:var(--clay-blue-soft);padding:10px 6%;min-height:180px}
+.ws-banner b,.ws-tools>b{color:var(--clay-blue-text)}
+.ws-banner .park{width:23%;max-width:164px;filter:drop-shadow(4px 7px 5px var(--shadow-drop))}
+.ws-content h4{font-size:clamp(21px,4cqw,34px);letter-spacing:-.045em;margin:6px 0}
+.ws-content h5{font-size:19px;letter-spacing:-.035em}
+.ws-grid,.ws-admin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.ws-grid h5{margin:15px 0 4px}
+.ws-grid .ws-row{margin-top:18px}
+.ws-art{display:grid;place-items:center;height:115px;background:var(--clay-green-soft);border-radius:17px;box-shadow:inset 2px 3px 6px var(--inner-shade)}
+.ws-art i,.ws-art i:before,.ws-art i:after{display:block;position:relative;box-shadow:inset 4px 5px 6px #fff8,inset -4px -5px 7px #36264044,3px 5px 7px #3c263738}
+.ws-art i:before,.ws-art i:after{content:"";position:absolute}
+.leaf i{width:53px;height:42px;background:#ff9971;top:20px;border-radius:7px 7px 20px 20px}
+.leaf i:before,.leaf i:after{width:34px;height:36px;bottom:39px;background:#27ba72;border-radius:4px 36px;left:-5px}
+.leaf i:after{left:26px;transform:scaleX(-1);bottom:43px;background:#8ccb50}
+.ws-art.paint{background:var(--clay-yellow-soft)}
+.paint i{width:86px;height:70px;border-radius:58% 50% 44% 48%;background:#ffcb61;rotate:-22deg}
+.paint i:before{width:19px;height:19px;left:10px;top:20px;background:#ff705e;box-shadow:inset 2px 3px 5px #fff7,23px -11px #4c99ff,46px -3px #26bf77}
+.paint i:after{width:23px;height:19px;right:14px;bottom:10px;background:var(--clay-yellow-soft);box-shadow:inset 2px 3px 4px #43211977}
+.paint i:before,.paint i:after{border-radius:50%}
+.ws-art.book{background:var(--clay-blue-soft)}
+.book i{width:66px;height:79px;border-radius:8px 13px 12px 10px;rotate:14deg;background:#518fff}
+.book i:before{width:56px;height:11px;bottom:4px;right:0;background:#fffdf5;border-radius:10px 2px 3px 10px}
+.book i:after{width:16px;height:33px;right:9px;top:0;border-radius:0 0 5px 5px;background:#ffbe3e}
+.ws-entry{padding:16px 0;flex-wrap:wrap}
+.ws-entry+.ws-entry{border-top:1px solid var(--surface-sub)}
+.ws-entry button{margin-left:auto}
+.ws-content>.ws-blue{justify-self:start}
+.ws-card span.ws-tag,.ws-tag{display:inline-block;background:var(--clay-blue-soft);color:var(--clay-blue-text);box-shadow:none;padding:5px 10px}
+.ws-content .ws-tag[data-state="대기"]{background:#ffedb7;color:#785003}
+.ws-stats strong{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.ws-stats .ws-card:first-child strong{color:var(--clay-blue-text)}
+.ws-admin{grid-template-columns:minmax(190px,1fr) minmax(0,3fr);align-items:start}
+.ws-meter{margin-top:25px;color:var(--ink-secondary)}
+.ws-meter b{display:inline-block;width:40%}
+.ws-meter meter{display:block;width:100%;height:28px}
+.ws-meter meter::-webkit-meter-bar{background:var(--surface-sub);border:none;box-shadow:inset 2px 3px 4px var(--inner-shade)}
+.ws-meter meter::-webkit-meter-optimum-value{background:var(--clay-blue);border-radius:10px;box-shadow:var(--lift)}
+.ws-content input{background:var(--surface-sub);box-shadow:inset 2px 3px 5px var(--inner-shade);width:210px;max-width:100%;white-space:normal}
+.ws-content table{border-collapse:collapse;width:100%;text-align:left;margin-top:16px}
+.ws-content th,.ws-content td{padding:12px 4px;border-bottom:1px solid var(--surface-sub)}
+.ws-content th{color:var(--ink-secondary)}
+.ws-content td:last-child,.ws-content th:last-child{text-align:right}
+@container(max-width:790px){
+.ws-admin,.ws-grid:not(.ws-stats){grid-template-columns:minmax(0,1fr)}
+.ws-admin>.ws-card:first-child{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ws-admin h5{grid-column:1/-1}
+.ws-meter{margin:0}.ws-meter b{display:block}
+}
+@container(max-width:535px){
+.ws-content{gap:12px;font-size:13px}
+.ws-content button,.ws-tag{font-size:13px;padding:8px 10px}
+.ws-actions{gap:5px}
+.ws-content h5{font-size:17px}
+.ws-banner{padding:19px 14px;min-height:140px}
+.ws-card,.ws-panel{padding:15px}
+.ws-grid{gap:9px}
+.ws-stats .ws-card{padding:12px 6px;text-align:center;border-radius:15px}
+.ws-stats strong{font-size:22px}
+.ws-content input{width:100%}
+.ws-content thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.ws-content table,.ws-content tbody{display:block}
+.ws-content tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 0;border-bottom:1px solid var(--surface-sub)}
+.ws-content td{border:none;padding:3px 0}
+.ws-content td:first-child{font-weight:800}
+.ws-content td:nth-child(2){grid-column:1;grid-row:2;color:var(--ink-secondary)}
+.ws-content td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+.ws-content td:nth-child(4){grid-column:2;grid-row:2}
+}
+
+
+
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}
+:focus-visible,.clay-switch:focus-within{outline:3px solid var(--clay-blue-text);outline-offset:4px}
+.toast{width:max-content;max-width:92vw;text-align:center}
+@media(max-width:480px){.quick-pills{flex-wrap:wrap}.task-row,.clay-preview{padding:10px}.task-icon{display:none}.task-title{font-size:15px}.check-label{margin-bottom:8px}.bottom-nav{gap:0}.nav-item{min-width:0;padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{max-width:1120px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}
+</style>
+</head>
+<body class="">
+<div data-workshop="mine">
+  <template><svg class="park" role="img" aria-label="박주임 둥근 안경" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="pj27-skin" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/>
+</radialGradient>
+<radialGradient id="pj27-hair" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/>
+</radialGradient>
+<radialGradient id="pj27-top" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#c6c48c"/><stop offset=".68" stop-color="#95945a"/><stop offset="1" stop-color="#595734"/>
+</radialGradient>
+<radialGradient id="pj27-pink" cx="34%" cy="26%" r="76%">
+ <stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/>
+</radialGradient>
+</defs>
+<ellipse cx="105" cy="197" rx="70" ry="7" opacity=".17" fill="#1a1d31"/>
+<path d="M31 182Q38 153 78 149L122 149Q163 154 169 182Q174 202 100 201Q26 202 31 182" fill="url(#pj27-top)"/>
+<rect x="68" y="137" width="64" height="31" rx="13" fill="url(#pj27-top)"/>
+<ellipse cx="100" cy="145" rx="28" ry="10" fill="#332317" opacity=".36"/>
+<g transform="rotate(-3 100 138)">
+<ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pj27-hair)"/>
+<g fill="url(#pj27-skin)">
+<ellipse cx="39" cy="103" rx="15" ry="19"/><ellipse cx="161" cy="103" rx="15" ry="19"/>
+<rect x="40" y="33" width="120" height="118" rx="55"/>
+</g>
+<g fill="url(#pj27-pink)" opacity=".78">
+<ellipse cx="61" cy="112" rx="11" ry="6"/><ellipse cx="139" cy="112" rx="11" ry="6"/>
+</g>
+<path d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
+<ellipse cx="77" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="75.6" cy="93" r="1.4" fill="#fff" opacity=".8"/><ellipse cx="123" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="121.6" cy="93" r="1.4" fill="#fff" opacity=".8"/>
+<ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pj27-skin)"/>
+<path d="M87 123q13 10 26 0" stroke="#592e24" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<g stroke="#392f2b" stroke-width="3.8" fill="#fff" fill-opacity=".09">
+<rect x="57" y="78" width="37" height="35" rx="17.5"/>
+<rect x="106" y="78" width="37" height="35" rx="17.5"/>
+<path d="M94 94q6-4 12 0M57 93l-16-5m102 5 16-5" fill="none"/>
+</g><path d="M63 92l7-8m43 8 7-8" stroke="#fff" opacity=".7" stroke-width="3" stroke-linecap="round"/>
+<g fill="url(#pj27-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
+<path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
+<ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
+<path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
+<path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
+<path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
+<ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
+</g></g></svg></template>
+  <div class="ws-content"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute;">
+<filter id="matteClayNoise">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+  <feColorMatrix type="saturate" values="0" />
+</filter>
+  </svg>
+  <div class="global-grain"></div>
+<script>
+// One independent sample workspace per preview. All changes are in memory.
+function mountWorkshop(root){
+ const workshops=[
+  {title:'창가에 작은 정원 만들기',topic:'원예',time:'화요일 14:00',room:'햇살방',limit:12,kind:'leaf'},
+  {title:'하루 한 장, 수채화',topic:'미술',time:'목요일 10:00',room:'그림방',limit:8,kind:'paint'},
+  {title:'저녁 독서 모임',topic:'독서',time:'금요일 19:00',room:'책마루',limit:10,kind:'book'}
+ ]
+ const people=['이서윤','박도현','김지우','정하린','한유진','최다온']
+ let page, requests, status, query, category, note
+ const area=root.querySelector('.ws-content')
+ const avatar=root.querySelector('template').innerHTML
+ const approved=i=>requests.filter(r=>r.id===i&&r.state==='승인').length
+ const title=r=>workshops[r.id].title
+ function reset(){
+  page=root.dataset.workshop
+  requests=people.map((name,i)=>({name,id:i%3,state:i%3===1?'대기':'승인'}))
+  requests.unshift({name:'박주임',id:2,state:'승인',mine:true})
+  status=category='전체';query=note=''
+  render()
+ }
+ const button=(action,label,active=false,extra='')=>`<button type="button" data-act="${action}" class="${active?'ws-blue':''}" ${extra}>${label}</button>`
+ const chip=s=>`<span class="ws-tag" data-state="${s}">${s}</span>`
+ const icon=w=>`<span class="ws-art ${w.kind}" aria-hidden="true"><i></i></span>`
+ const nav=[['home','홈'],['mine','내 신청'],['admin','관리자 모드']]
+ function home(){
+  return `<div class="ws-banner"><div><b>우리 동네 문화 교실</b><h4>이번 주, 무엇을 배워볼까요?</h4>
+    <p>관심 있는 모임을 골라 이웃과 함께 시작해 보세요.</p></div>${avatar}</div>
+    <div class="ws-row ws-tools"><h5>모집 중인 모임</h5><div class="ws-actions">${['전체',...workshops.map(w=>w.topic)].map(t=>button('topic:'+t,t,t===category)).join('')}</div></div>
+    <div class="ws-grid">${workshops.map((w,i)=>{
+     if(category!=='전체'&&category!==w.topic)return ''
+     const mine=requests.find(r=>r.id===i&&r.mine)
+     return `<div class="ws-card">${icon(w)}<h5>${w.title}</h5><p>${w.time} · ${w.room}</p>
+     <div class="ws-row"><span>정원 ${w.limit}명</span>${mine?button('mine',mine.state==='대기'?'승인 대기':'신청 내역'):button('join:'+i,'신청하기',true)}</div></div>`
+    }).join('')}</div>`
+ }
+ function mine(){
+  const items=requests.filter(r=>r.mine)
+  return `<div class="ws-banner"><div><b>마이페이지</b><h4>박주임님의 모임 ${items.length}개</h4><p>신청 상태와 장소를 확인하세요.</p></div>${avatar}</div>
+   <div class="ws-panel">${items.map(r=>`<div class="ws-entry">${chip(r.state)}<div><h5>${title(r)}</h5><p>${workshops[r.id].time} · ${workshops[r.id].room}</p></div>${button('cancel:'+r.id,'신청 취소')}</div>`).join('')||'<p>신청한 모임이 없어요.</p>'}</div>
+   ${button('home','모임 둘러보기',true)}`
+ }
+ function filtered(){
+  return requests.map((r,i)=>({r,i})).filter(({r})=>(status==='전체'||status===r.state)&&(r.name+' '+title(r)).includes(query.trim()))
+ }
+ function rows(){
+  area.querySelector('tbody').innerHTML=filtered().map(({r,i})=>
+   `<tr><td>${r.name}</td><td>${title(r)}</td><td>${chip(r.state)}</td><td>${button('change:'+i,r.state==='대기'?'승인하기':'승인 취소',r.state==='대기','aria-label="'+r.name+' '+title(r)+' '+(r.state==='대기'?'승인하기':'승인 취소')+'"')}</td></tr>`
+  ).join('')||'<tr><td colspan="4">조건에 맞는 신청이 없어요.</td></tr>'
+ }
+ function admin(){
+  const counts=['전체','대기','승인'].map(s=>requests.filter(r=>s==='전체'||r.state===s).length)
+  return `<div class="ws-row ws-tools"><h4>신청 관리</h4><b>운영자 미리보기</b></div>
+   <div class="ws-grid ws-stats">${['전체 신청','승인 대기','승인 완료'].map((s,i)=>`<div class="ws-card"><p>${s}</p><strong>${counts[i]}건</strong></div>`).join('')}</div>
+   <div class="ws-admin"><div class="ws-card"><h5>모임별 승인 현황</h5>${workshops.map((w,i)=>`<div class="ws-meter"><b>${w.topic}</b> ${approved(i)} / ${w.limit}명<meter min="0" max="${w.limit}" value="${approved(i)}" aria-label="${w.topic} 승인 인원"></meter></div>`).join('')}</div>
+   <div class="ws-card"><div class="ws-row ws-tools"><input type="search" aria-label="이름 또는 모임 검색" placeholder="이름 또는 모임 검색"><div class="ws-actions">${['전체','대기','승인'].map(s=>button('filter:'+s,s,s===status)).join('')}</div></div>
+   <table><thead><tr><th>신청자</th><th>모임명</th><th>상태</th><th>관리</th></tr></thead><tbody></tbody></table></div></div>`
+ }
+ function render(){
+  const focus=root.contains(document.activeElement)?document.activeElement.dataset.act:null
+  area.innerHTML=`<div class="ws-row ws-top"><strong>모임마루</strong><div class="ws-actions">${nav.map(([key,label])=>button(key,label,key===page)).join('')}</div></div>
+    <div class="ws-note"><span role="status">${note||'가상 데이터 · 이 화면에서만 변경됩니다.'}</span>${button('reset','초기화')}</div>
+    ${({home,mine,admin})[page]()}`
+  if(page==='admin'){
+   const search=area.querySelector('input')
+   search.value=query
+   search.oninput=()=>{query=search.value; rows()}
+   rows()
+  }
+  if(focus)([...area.querySelectorAll('button')].find(b=>b.dataset.act===focus)||area.querySelector('.ws-top .ws-blue')).focus({preventScroll:true})
+ }
+ root.addEventListener('click',event=>{
+  const el=event.target.closest('[data-act]')
+  if(!el)return
+  const [key,arg]=el.dataset.act.split(':')
+  note=''
+  if(key==='reset')return reset()
+  if(nav.some(([id])=>id===key)){page=key;status=category='전체';query=''}
+  if(key==='topic')category=arg
+  if(key==='filter')status=arg
+  if(key==='join'){
+   requests.unshift({name:'박주임',mine:true,id:Number(arg),state:'대기'})
+   note='신청했어요. 관리자 모드에서 승인할 수 있어요.'
+  }
+  if(key==='cancel'){
+   requests=requests.filter(r=>!r.mine||r.id!==Number(arg))
+   note='신청을 취소했어요.'
+  }
+  if(key==='change'){
+   const r=requests[Number(arg)]
+   r.state=r.state==='대기'?'승인':'대기'
+   note=r.name+'님의 신청을 '+r.state+' 상태로 변경했어요.'
+  }
+  render()
+ })
+ reset()
+}
+document.querySelectorAll('[data-workshop]').forEach(mountWorkshop)
+</script>
+</body>
+</html>

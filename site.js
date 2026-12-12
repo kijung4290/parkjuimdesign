@@ -24,7 +24,7 @@ function option(container,text,click){
 function showCode(item){
  $('#title').textContent=item.title
  const html=[item.html,item.extra,kit.noise].join('\n')
- const css=[kit.base,item.css,kit.common,'body{max-width:'+(item.group==='대시보드'?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
+ const css=[kit.base,item.css,kit.common,'body{max-width:'+(['대시보드','웹앱 예시'].includes(item.group)?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
  const full=`<!doctype html>
 <html lang="ko">
 <head>
@@ -70,7 +70,7 @@ ${item.script}
 $('#close').onclick=()=>dialog.close()
 const cards=kit.list.map(item=>{
  const card=document.createElement('article')
- card.className='clay-surface' + (item.en==='Analytics dashboard'?' wide-dashboard':'')
+ card.className='clay-surface' + (item.en==='Analytics dashboard'||item.group==='웹앱 예시'?' wide-dashboard':'')
  card.innerHTML=`<header><h3>${item.title}</h3><small>${item.en}</small><button class="source" aria-label="${item.title} 코드 보기">&lt;/&gt; 코드 보기</button></header><div class="demo"><div>${item.html}</div></div>`
  card.querySelector('.source').onclick=()=>showCode(item)
  return card
@@ -86,12 +86,12 @@ function filter(){
  $('#count').textContent=visible.length
  $('#empty').hidden=!!visible.length
 }
-for(const label of new Set(['전체','대시보드',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
+for(const label of new Set(['전체','웹앱 예시','대시보드',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
  group=label
  $('#search').value=''
  filter()
- if(eventFromUser && (label==='대시보드'||location.hash==='#dashboard')){
-  try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':''))}catch{}
+ if(eventFromUser){
+  try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':label==='웹앱 예시'?'#apps':''))}catch{}
  }
 })
 $('#search').oninput=filter
@@ -100,5 +100,9 @@ $('#filters button').click()
 
 
 
-eventFromUser=true; if(location.hash==='#dashboard') $('#filters button:nth-child(2)').click()
+function applyInitialGroup(){
+ eventFromUser=true
+ const groupName={'#dashboard':'대시보드','#apps':'웹앱 예시'}[location.hash]
+ if(groupName)[...$('#filters').children].find(b=>b.textContent===groupName).click()
+}
 

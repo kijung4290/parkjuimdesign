@@ -151,7 +151,7 @@ body::before {
   gap: 10px;
   align-items: center;
 }
-.tones{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;font-size:13px}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}
+.tones{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:14px 4px;font-size:13px}@media(max-width:930px){.tones{grid-template-columns:repeat(2,1fr)}}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}
 
 
 button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}

@@ -41,6 +41,11 @@ if(mode==='ppt'){
    const fragment=read('dist/components/'+id+'.html')
    if(mode==='assets')files.set(id+'.html',fragment)
    html.push(fragment)
+   if(fragment.includes('data-workshop')&&!scripts.includes('webapp.js')){
+    copy('dist/webapp.js','webapp.js')
+    copy('dist/webapp.css','webapp.css')
+    scripts.push('webapp.js')
+   }
    if(fragment.includes('data-dashboard')&&!scripts.includes('dashboard.js')){
     copy('dist/dashboard.js','dashboard.js')
     scripts.push('dashboard.js')
@@ -52,6 +57,7 @@ if(mode==='ppt'){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>박주임 웹앱</title>
 <link rel="stylesheet" href="clay.css">
+${scripts.includes('webapp.js')?'<link rel="stylesheet" href="webapp.css">':''}
 <style>
 @font-face{font-family:Pretendard;src:url(PretendardVariable.woff2);font-weight:100 900;font-display:swap}
 body{margin:0;background:#eceef2}

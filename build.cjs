@@ -57,9 +57,9 @@ add(D,'공지 배너','Banner',L(1053,1059),badge+L(643,661))
 add(D,'점토 로더','Loader',L(1062,1071),L(662,693))
 add(D,'알림 팝업','Toast',`<button class="btn btn-weak" onclick="showToast('변경 사항을 저장했어요')">저장 알림 보기</button>`,btn)
 add(D,'바텀 시트','Bottom sheet',`<button class="btn btn-primary" onclick="openSheet('회의록 정리', this)">작업 완료 시트 열기</button>`,btn+badge)
-add(D,'스켈레톤','Skeleton','<div role="status" aria-label="불러오는 중" class="bones"><i></i><i></i><i></i></div>',`.bones i{display:block;height:16px;margin:10px 0;background:var(--surface-sub);border-radius:10px;animation:pulse 1s steps(8) infinite alternate}.bones i:first-child{width:42%}.bones i:last-child{width:75%}@keyframes pulse{to{opacity:.35}}`)
+add(D,'스켈레톤','Skeleton','<div role="status" aria-label="불러오는 중" class="bones"><i></i><i></i><i></i></div>',`.bones i{display:block;height:16px;margin:10px 0;background:var(--ink-muted);opacity:.46;box-shadow:inset 2px 3px 5px var(--inner-shade);border-radius:10px;animation:pulse 1s steps(8) infinite alternate}.bones i:first-child{width:42%}.bones i:last-child{width:75%}@keyframes pulse{to{opacity:.18}}`)
 add(D,'빈 화면','Empty state',`<div style="text-align:center"><div style="font-size:11px;padding:20px">${portrait(5)}</div><strong>아직 모은 항목이 없어요</strong><p>마음에 드는 항목에 별을 눌러 보세요.</p></div>`,friend)
-add(F,'색상 팔레트','Color tokens','<div class="tones">'+['blue','red','yellow','green'].map(c=>`<div><i style="background:var(--clay-${c})"></i>--clay-${c}</div>`).join('')+'</div>',`.tones{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;font-size:13px}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}`)
+add(F,'색상 팔레트','Color tokens','<div class="tones">'+['blue','red','yellow','green'].map(c=>`<div><i style="background:var(--clay-${c})"></i>--clay-${c}</div>`).join('')+'</div>',`.tones{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:14px 4px;font-size:13px}@media(max-width:930px){.tones{grid-template-columns:repeat(2,1fr)}}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}`)
 add(F,'타이포그래피','Typography','<strong style="font-size:28px;letter-spacing:-.04em">주간 방문자</strong><p class="num" style="font-size:22px;font-weight:700">1,248명</p><small style="color:var(--ink-secondary)">오늘 오전 10시 기준</small>')
 add(F,'양각과 음각','Surfaces','<div class="row-wrap" style="gap:20px"><strong class="clay-surface" style="padding:24px">양각 카드</strong><strong class="clay-sunken" style="padding:24px">음각 패널</strong></div>')
 add(E,'하단 메뉴','Bottom navigation',L(1126,1132).replaceAll('bottomNav','soloNav').replaceAll('selectNav','soloSelect'),L(770,800),L(1188,1192).replaceAll('bottomNav','soloNav').replaceAll('selectNav','soloSelect'))
@@ -85,10 +85,19 @@ for(const [kind,title,en] of [
   <div class="db-grid"></div>
 </div>`,dashCSS,dashJS)
 }
-const font=L(8,8)
-const data={base,common,noise,font,list}
-fs.writeFileSync('index.html',L(1,5)+'<title>박주임 디자인 · 웹앱과 문서</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',trio())+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'</script></body></html>')
-
+const heroTrio=trio()
 fs.mkdirSync('avatars',{recursive:true})
 versions.forEach((name,i)=>fs.writeFileSync('avatars/park-'+(i+1)+'.svg',portrait(i)))
-require('./library.cjs')({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS})
+const webJS=read('webapp.js'),webCSS=read('webapp.css')
+for(const [view,title,en] of [['home','메인 페이지','Home page'],['admin','관리자 모드','Admin console'],['mine','마이페이지','My applications']]){
+ add('웹앱 예시',title,en,`<div data-workshop="${view}">
+  <template>${portrait(1)}</template>
+  <div class="ws-content"></div>
+</div>`,webCSS,webJS)
+}
+const previewCSS=list.filter(item=>['Skeleton','Color tokens','Validation'].includes(item.en)).map(item=>item.en==='Validation'?'.clay-input:user-invalid{outline:2px solid var(--clay-red)}':item.css).join('\n')
+const font=L(8,8)
+const data={base,common,noise,font,list}
+fs.writeFileSync('index.html',L(1,5)+'<title>박주임 디자인 · 웹앱과 문서</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+webCSS+previewCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',heroTrio)+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'\n'+webJS+'\napplyInitialGroup()</script></body></html>')
+
+require('./library.cjs')({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS,webJS,webCSS})
