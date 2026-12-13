@@ -1,0 +1,13 @@
+{
+  "name": "monochrome-editorial-video-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes --package=node@22 --package=hyperframes@0.9.35 hyperframes preview",
+    "check": "npx --yes --package=node@22 --package=hyperframes@0.9.35 hyperframes check",
+    "render": "npm run thumbnail && npx --yes --package=node@22 --package=hyperframes@0.9.35 hyperframes render --quality delivery --workers 1 -o renders/video.mp4",
+    "publish": "npx --yes --package=node@22 --package=hyperframes@0.9.35 hyperframes publish",
+    "build": "node build-editorial.mjs",
+    "thumbnail": "npx --yes --package=node@22 --package=hyperframes@0.9.35 hyperframes snapshot --at 0 --no-end --output thumbnail-export && node export-thumbnail.mjs"
+  }
+}

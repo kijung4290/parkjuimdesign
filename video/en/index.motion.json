@@ -1,0 +1,40 @@
+{
+  "duration": 32,
+  "assertions": [
+    {
+      "kind": "appearsBy",
+      "selector": "#thumbnail-title",
+      "bySec": 0.05
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#people-title",
+      "bySec": 2.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#listen-title",
+      "bySec": 7.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#gather-title",
+      "bySec": 12.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#connect-title",
+      "bySec": 17.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#act-title",
+      "bySec": 22.15
+    },
+    {
+      "kind": "appearsBy",
+      "selector": "#together-title",
+      "bySec": 27.15
+    }
+  ]
+}

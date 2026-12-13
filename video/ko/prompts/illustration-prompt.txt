@@ -1,0 +1,13 @@
+Create an original polished black-and-white editorial ink illustration for an educational Korean motion-graphics video.
+
+SUBJECT / ACTION: [replace with the new video's actual subject and action]
+
+Art direction: confident clean black contours with slightly varied line weight; smooth deliberate curves; minimal but meaningful internal detail; recognizable objects; mature friendly adult characters with expressive faces, natural hands and clothing. Use opaque white interiors and selective solid black hair, shoes or small clothing areas. Keep the same character and illustration design across the whole video.
+
+Background: transparent outside the subject. Use black ink and white interiors. Keep every head, hand, foot and object edge safely within the canvas with generous transparent padding.
+
+Composition: one isolated subject or a small meaningful group. No text, logos, panel borders, gradients, gray shading, drop shadows, photographic texture or colored accents. Do not use stick figures. The illustration must remain clear when scaled down on a white video canvas.
+
+Use the approved original illustration sheet in assets/illustrations.png as the visual reference. Match its drawing quality, character proportions, black/white balance and contour treatment. New objects must fit the topic rather than merely copying the community-work example.
+
+For a set, generate matching individual transparent assets when possible. If an atlas is used, keep large gutters and record exact crop coordinates. Korean titles and handwritten notes are composed separately in HyperFrames so the text stays accurate and editable.

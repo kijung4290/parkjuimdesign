@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "id": "monochrome-editorial-motion",
+  "displayName": "박주임 흑백 모션그래픽",
+  "trigger": "$parkjuim-design",
+  "palette": {
+    "background": "#ffffff",
+    "ink": "#000000"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "starterBodySeconds": 30,
+    "tutorialTargetSeconds": 300,
+    "tutorialRangeSeconds": [
+      240,
+      360
+    ],
+    "starterAudio": "silent-reference",
+    "explicitDurationIncludesOpening": true
+  },
+  "thumbnail": {
+    "openingSeconds": 2,
+    "appearances": 1,
+    "exportPng": true,
+    "sameVisualAsOpening": true,
+    "titleMaxLines": 2
+  },
+  "typography": {
+    "mainRegular": "assets/fonts/Pretendard-Regular.woff2",
+    "mainBold": "assets/fonts/Pretendard-Bold.woff2",
+    "handwritten": "assets/fonts/nanumpen.ttf",
+    "bodyTitlePx": 60,
+    "bodyExplanationPx": 40,
+    "notePx": 56,
+    "thumbnailTitlePx": [
+      146,
+      152
+    ]
+  },
+  "illustration": {
+    "source": "assets/illustrations.png",
+    "atlasMap": "assets/atlas-map.json",
+    "subjects": "expressive people plus objects and diagrams",
+    "motion": "whole-image translation, scale, tilt, purposeful reactions",
+    "strokeDrawing": false
+  },
+  "references": {
+    "thumbnail": "references/thumbnail.png",
+    "scene": "references/scene.png",
+    "storyboard": "references/storyboard.png",
+    "video": "references/example-video.mp4",
+    "productScreen": "references/product-screen-example.png",
+    "parkjuimThumbnail": "references/thumbnail.png",
+    "parkjuimProductScreen": "references/product-screen-example.png"
+  },
+  "guides": [
+    "AGENTS.md",
+    "STYLE.md",
+    "MOTION.md",
+    "HOW_TO_BUILD.md",
+    "PRODUCT_SCREENS.md",
+    "ELEVENLABS_NARRATION.md"
+  ],
+  "narration": {
+    "when": "by-default-unless-overridden",
+    "provider": "ElevenLabs",
+    "guide": "ELEVENLABS_NARRATION.md",
+    "defaultEnglishMaleVoice": "Darian",
+    "startAfterOpeningThumbnail": true
+  },
+  "starter": ".",
+  "productScreens": {
+    "requiredFor": "software and AI tool walkthroughs",
+    "mode": "actual capture or source-grounded faithful UI reconstruction",
+    "preserve": [
+      "navigation",
+      "menu order",
+      "button placement",
+      "dialogs",
+      "labels",
+      "native colors",
+      "authentic product marks"
+    ],
+    "monochromeAppliesTo": "editorial surroundings, characters and simple conceptual illustrations",
+    "guide": "PRODUCT_SCREENS.md",
+    "sourceLedger": "UI_SOURCES.md",
+    "reconstructionLabel": "Interface recreation · Demo data"
+  },
+  "mainCharacter": {
+    "name": "Park Juim",
+    "asset": "assets/parkjuim-outline.png",
+    "source": "assets/parkjuim-outline.png",
+    "treatment": "black contours, white interiors, transparent exterior",
+    "features": [
+      "curly fringe",
+      "rounded face",
+      "dot eyes",
+      "gentle smile",
+      "turtleneck"
+    ],
+    "width": 1043,
+    "height": 1508
+  },
+  "locale": "ko"
+}

@@ -1,0 +1,1 @@
+한국어 결과물용 박주임 영상 프로젝트다. README.md, STYLE.md, MOTION.md와 assets/atlas-map.json을 먼저 읽는다. references/thumbnail.png와 references/scene.png를 확인하고 흰 바탕에 검은 박주임 선화와 정지된 글자를 유지한다. 실제 도구 사용 화면은 PRODUCT_SCREENS.md에 따른다. 새 영상에는 요청이 없으면 한국어 내레이션을 준비한다. 개인정보는 외부로 보내지 않는다. 완성본은 별도로 보관한다.

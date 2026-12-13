@@ -6,6 +6,12 @@
 
 [PPT 발표 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/index.html) · [PPTX 다운로드](docs_set/ppt/parkjuim.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
 
+## 영상
+
+[흑백 모션그래픽 한국어](video/index.html#ko) · [English](video/index.html#en) · [편집용 프로젝트 사용법](video/README.md)
+
+박주임 선화가 등장하는 32초 무음 예제를 확인하고 언어별 MP4, 썸네일과 편집용 ZIP을 내려받을 수 있다. 두 언어 모두 1920×1080, 초당 30프레임이다. 처음 2초는 표지이고 이어지는 여섯 장면은 5초씩이다.
+
 ## 새로 추가한 서식
 
 - [실무 도구 43~57번](index.html#tools)은 검색, 일정, 입력, 파일 선택, 서명, 칸반보드, 채팅을 브라우저 안에서 시연한다. 개인 자료를 넣지 않고 가상 데이터로 확인한다.
@@ -30,6 +36,8 @@ node skills/parkjuim-design/scripts/install-assets.js doc my-report results
 node skills/parkjuim-design/scripts/install-assets.js ppt my-slides
 node skills/parkjuim-design/scripts/install-assets.js web my-tools 43 45 48 park-7 icon-calendar
 node skills/parkjuim-design/scripts/install-assets.js doc my-example patterns
+node skills/parkjuim-design/scripts/install-assets.js video my-film-ko ko
+node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 ```
 
 - ppt는 16:9 발표 자료, web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
@@ -68,6 +76,6 @@ node skills/parkjuim-design/scripts/install-assets.js doc my-example patterns
 작업 폴더의 build.cjs는 같은 폴더 design.html의 현재 줄 범위를 참조한다. 원본 구조가 바뀌면 범위를 갱신한다. node build.cjs로 index.html을 다시 생성한다. check.cjs는 로컬 Chrome과 Playwright로 테스트하고 examples를 생성한다.
 
 
-node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 스킬 ZIP만 만든다.
+node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 영상 편집용 ZIP 두 개와 스킬 ZIP을 갱신한다.
 
 추가 검사는 `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장만 다시 만든다.

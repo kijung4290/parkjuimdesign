@@ -8,7 +8,7 @@ function download(name,code){
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-$('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|art\.html|parkjuim-design\.zip)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
+$('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|art\.html|video\/|parkjuim-design\.zip)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
 $('#theme').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('night-mode'))
 function option(container,text,click){
  const button=document.createElement('button')

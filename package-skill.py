@@ -1,7 +1,7 @@
 """Build the offline skill archive from the same assets used by Pages."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-import os, sys
+import os, sys, json
 os.chdir(Path(__file__).resolve().parent)
 skill=Path('skills/parkjuim-design')
 if len(sys.argv)>1:
@@ -25,7 +25,20 @@ if len(sys.argv)>1:
                                               **{'from':link['from']}))
             merged.insert_pdf(doc)
     merged.save('docs_set/preview.pdf',garbage=4,deflate=True)
+# 렌더 임시 파일과 인증 정보는 빼고 편집용 프로젝트만 묶는다.
+video=Path('video')
+manifest=video/'manifest.json'
+entries=json.loads(manifest.read_text('utf-8-sig'))
+for lang in ('ko','en'):
+    with ZipFile(video/(lang+'.zip'),'w',ZIP_DEFLATED) as archive:
+        for name in entries:
+            assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
+            archive.write(video/lang/name,name)
 with ZipFile('parkjuim-design.zip','w',ZIP_DEFLATED) as dest:
+    dest.write(manifest,skill.name+'/assets/video/manifest.json')
+    for lang in ('ko','en'):
+        for name in entries:
+            dest.write(video/lang/name,skill.name+'/assets/video/'+lang+'/'+name)
     for folder in [skill,Path('dist'),Path('avatars'),Path('icons'),Path('docs_set')]:
         for p in sorted(folder.rglob('*')):
             if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx'}:

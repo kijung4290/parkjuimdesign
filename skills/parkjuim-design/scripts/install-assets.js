@@ -6,11 +6,19 @@ const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'
 const src=file=>path.join(root,file)
 const read=file=>fs.readFileSync(src(file),'utf8')
 const fail=message=>{throw Error(message)}
-if(!target||!['assets','web','doc','ppt'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, or ppt DIR')
+if(!target||!['assets','web','doc','ppt','video'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, or video DIR ko|en')
 const files=new Map()
 function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
-if(mode==='ppt'){
+if(mode==='video'){
+ const [lang]=ids
+ if(ids.length!==1||!['ko','en'].includes(lang))fail('영상 언어는 ko 또는 en으로 지정하세요.')
+ const manifest=JSON.parse(read('video/manifest.json'))
+ for(const file of manifest){
+  if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.split('/').some(s=>!s||s.startsWith('.')))fail('잘못된 영상 파일 경로')
+  copy('video/'+lang+'/'+file,file)
+ }
+}else if(mode==='ppt'){
  for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
  for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js)$/.test(name))){
   const source='docs_set/ppt/'+f

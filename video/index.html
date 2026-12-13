@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박주임 영상 · 흑백 모션그래픽</title>
+  <style>
+    /* 로컬 Pretendard Variable 글꼴 등록 */
+    @font-face {
+      font-family: 'Pretendard Variable';
+      src: url('../docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('../docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
+      --bg-canvas: #ECEEF2;
+      --surface-card: #F8F9FB;
+      --surface-sub: #E5E8EE;
+      --surface-paper: #FFFDF6;
+
+      /* 무광 점토 기본 컬러 */
+      --clay-blue: #3B86F7;
+      --clay-blue-dark: #2568CF;
+      --clay-blue-soft: #DCE9FE;
+      --clay-blue-text: #2266CC;
+
+      --clay-red: #EE5864;
+      --clay-red-dark: #C63B47;
+      --clay-red-soft: #FDE2E4;
+
+      --clay-green: #22B573;
+      --clay-green-soft: #D7F5E7;
+
+      --clay-yellow: #F5B82E;
+      --clay-yellow-soft: #FEF1D1;
+
+      --ink-primary: #191F28;
+      --ink-secondary: #4E5968;
+      --ink-muted: #8B95A1;
+
+      /* 흑백 모션그래픽 무대 전용 토큰 */
+      --paper-white: #FFFFFF;
+      --paper-ink: #14161A;
+      --paper-ink-soft: #4A515C;
+      --paper-border: rgba(20, 22, 26, 0.14);
+      --code-bg: #192334;
+      --code-ink: #E1EDFF;
+
+      /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+      --shadow-drop: rgba(25, 35, 52, 0.13);
+      --shadow-deep: rgba(25, 35, 52, 0.22);
+      --inner-light: rgba(255, 255, 255, 0.82);
+      --inner-shade: rgba(140, 152, 172, 0.26);
+      --ambient-glow: rgba(255, 245, 230, 0.45);
+    }
+
+    /* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+    body.night-mode {
+      --bg-canvas: #1B1F27;
+      --surface-card: #262B36;
+      --surface-sub: #1F242E;
+      --surface-paper: #32312D;
+
+      --clay-blue: #4A90F8;
+      --clay-blue-dark: #2862BA;
+      --clay-blue-soft: #243754;
+      --clay-blue-text: #84B6FF;
+
+      --clay-red: #E85D68;
+      --clay-red-dark: #A83540;
+      --clay-red-soft: #44262B;
+
+      --clay-green: #2CC27E;
+      --clay-green-soft: #1E3A2F;
+
+      --clay-yellow: #EAB338;
+      --clay-yellow-soft: #413720;
+
+      --ink-primary: #F2F4F8;
+      --ink-secondary: #B4BDCB;
+      --ink-muted: #7C8594;
+
+      --paper-border: rgba(255, 255, 255, 0.14);
+      --code-bg: #131823;
+      --code-ink: #DCE9FF;
+
+      --shadow-drop: rgba(5, 8, 14, 0.48);
+      --shadow-deep: rgba(5, 8, 14, 0.65);
+      --inner-light: rgba(255, 224, 185, 0.14);
+      --inner-shade: rgba(8, 10, 16, 0.52);
+      --ambient-glow: rgba(255, 184, 108, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 26px 5% 90px;
+      word-break: keep-all;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html[lang="en"] body {
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* 좌상단 방향성 스튜디오 조명 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 무광 점토 미세 입자 노이즈 */
+    .global-grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+      filter: url(#matteClayNoise);
+      mix-blend-mode: multiply;
+      z-index: 999;
+    }
+
+    /* 키보드 본문 바로가기 */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 1100;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 4px 6px 12px var(--shadow-drop);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--clay-blue-text);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 공통 양각 무광 점토 표면 */
+    .clay-surface {
+      background: var(--surface-card);
+      border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+      box-shadow:
+        8px 12px 24px var(--shadow-drop),
+        inset 3px 4px 7px var(--inner-light),
+        inset -4px -6px 10px var(--inner-shade);
+      transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+    }
+
+    /* 공통 음각 점토 표면 */
+    .clay-sunken {
+      background: var(--surface-sub);
+      border-radius: 16px 18px 15px 17px;
+      box-shadow:
+        inset 3px 4px 8px var(--inner-shade),
+        inset -3px -3px 6px var(--inner-light);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* 공통 점토 버튼 */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      border-radius: 15px 17px 14px 16px;
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      line-height: 1.2;
+      transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1.5px, 2px) scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow:
+        4px 6px 12px rgba(49, 130, 246, 0.28),
+        inset 2px 3px 5px rgba(255, 255, 255, 0.35),
+        inset -3px -4px 7px var(--clay-blue-dark);
+    }
+
+    .btn-weak {
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      box-shadow:
+        3px 5px 10px var(--shadow-drop),
+        inset 2px 2px 4px var(--inner-light),
+        inset -2px -3px 5px var(--inner-shade);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      box-shadow:
+        4px 6px 12px var(--shadow-drop),
+        inset 2px 3px 5px var(--inner-light),
+        inset -3px -4px 6px var(--inner-shade);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: 12px 13px 11px 13px;
+    }
+
+    /* 상태·규격 배지 */
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 10px 11px 9px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: inset 1px 1.5px 3px var(--inner-light), inset -1.5px -2px 3px var(--inner-shade);
+    }
+
+    .badge-blue { background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    .badge-green { background: var(--clay-green-soft); color: var(--clay-green); }
+    .badge-yellow { background: var(--clay-yellow-soft); color: #A67300; }
+    .badge-ink { background: var(--surface-sub); color: var(--ink-primary); }
+    body.night-mode .badge-yellow { color: var(--clay-yellow); }
+
+    /* 상단 헤더 */
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      margin-right: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 25px;
+      letter-spacing: -1px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 36px;
+      height: 34px;
+      border-radius: 55% 55% 44% 44%;
+      background:
+        radial-gradient(ellipse 2px 3px at 37% 50%, #142849 90%, transparent),
+        radial-gradient(ellipse 2px 3px at 64% 50%, #142849 90%, transparent),
+        #549bff;
+      box-shadow:
+        inset 3px 3px 5px #fff8,
+        inset -4px -5px 6px #225ac4,
+        2px 4px 6px var(--shadow-drop);
+      transform: rotate(-10deg);
+      flex: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 한/영 전환 세그먼트 */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      line-height: 1.2;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow:
+        2px 3px 8px rgba(49, 130, 246, 0.25),
+        inset 1.5px 2px 4px rgba(255, 255, 255, 0.32),
+        inset -2px -3px 5px var(--clay-blue-dark);
+    }
+
+    #theme {
+      padding: 11px;
+      border-radius: 50%;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 34px;
+      padding: 34px 0 42px;
+    }
+
+    .hero small {
+      display: block;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 2px;
+      color: var(--clay-blue-text);
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.6vw, 60px);
+      line-height: 1.2;
+      letter-spacing: -0.05em;
+      font-weight: 850;
+      margin: 10px 0 12px;
+    }
+
+    h1 .accent-dot {
+      color: var(--clay-blue);
+    }
+
+    .hero-desc {
+      font-size: 17.5px;
+      color: var(--ink-secondary);
+      letter-spacing: -0.02em;
+      max-width: 540px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .kit-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .kit-links a {
+      color: var(--clay-blue-text);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .kit-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* 히어로 우측 흑백 선화 미리보기 프레임 */
+    .hero-stage {
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .paper-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper-white);
+      border-radius: 16px;
+      border: 1.5px solid var(--paper-border);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(20, 22, 26, 0.04);
+    }
+
+    .paper-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0 4px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    /* 섹션 공통 레이아웃 */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      border-top: 1px solid rgba(137, 150, 172, 0.25);
+      padding-top: 30px;
+    }
+
+    .panel {
+      padding: 28px 30px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .panel-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+
+    .panel-lead {
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      margin-top: 6px;
+      max-width: 720px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 16:9 영상 플레이어 */
+    .video-stage {
+      padding: 14px;
+      border-radius: 20px;
+      margin-top: 16px;
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper-white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--paper-border);
+    }
+
+    .video-player {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--paper-white);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .helper-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .helper-note code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* examples===false 전용 흑백 스토리보드 소개 스트립 */
+    .storyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .storyboard-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .storyboard-card .paper-frame {
+      border-radius: 12px;
+    }
+
+    .storyboard-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .storyboard-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* 4종 스타일 특징 그리드 */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .style-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .style-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+    }
+
+    .style-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .style-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* 템플릿 사용법 및 명령어 영역 */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .usage-box {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .usage-box h3 {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .usage-box p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .cmd-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .cmd-block pre {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      font: 600 13.5px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+    }
+
+    .cmd-copy {
+      flex: none;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .cmd-copy:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .npm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .npm-card {
+      padding: 13px 14px;
+      background: var(--surface-card);
+      border-radius: 14px;
+      box-shadow:
+        3px 5px 10px var(--shadow-drop),
+        inset 1.5px 2px 4px var(--inner-light),
+        inset -2px -3px 5px var(--inner-shade);
+      min-width: 0;
+    }
+
+    .npm-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--clay-blue-text);
+      margin-bottom: 4px;
+    }
+
+    .npm-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* 하단 탐색 푸터 */
+    .page-footer {
+      margin-top: 28px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 반응형 브레이크포인트 */
+    @media (max-width: 1020px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 26px 0 34px;
+      }
+
+      .style-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .usage-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 20px 16px 72px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .mark {
+        width: 30px;
+        height: 29px;
+      }
+
+      .site-header {
+        gap: 10px;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .home-link {
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+
+      .hero small {
+        font-size: 12px;
+      }
+
+      .hero-desc {
+        font-size: 15.5px;
+      }
+
+      .kit-links {
+        gap: 11px;
+      }
+
+      .kit-links a {
+        font-size: 13.5px;
+      }
+
+      .panel {
+        padding: 20px 18px;
+      }
+
+      .panel-head h2 {
+        font-size: 20px;
+      }
+
+      .storyboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .style-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .npm-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .action-bar .btn {
+        width: 100%;
+      }
+
+      .page-footer {
+        padding: 18px;
+      }
+
+      .footer-actions {
+        width: 100%;
+      }
+
+      .footer-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 16px 12px 64px;
+      }
+
+      .lang-btn {
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      .panel {
+        padding: 16px 14px;
+      }
+
+      .usage-box {
+        padding: 14px;
+      }
+
+      .cmd-block {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .cmd-block pre {
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    /* 동작 줄이기 환경 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 무광 점토 질감 SVG 노이즈 필터 -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <filter id="matteClayNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
+  <div class="global-grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">본문으로 바로가기</a>
+  <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main-content">
+    <!-- 상단 바: 브랜드, 언어 전환(#ko/#en), 디자인 메인 링크, 야간 모드 -->
+    <header class="site-header">
+      <a class="brand" href="../index.html" data-i18n-aria="brandAria" aria-label="박주임 디자인 메인으로 이동">
+        <i class="mark" aria-hidden="true"></i>Clay Kit
+      </a>
+      <div class="header-actions">
+        <div id="langSwitch" class="lang-switch clay-sunken" role="group" data-i18n-aria="langGroupAria" aria-label="언어 선택">
+          <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <a class="btn btn-secondary home-link" href="../index.html" data-i18n="backHomeShort">디자인 메인</a>
+        <button id="theme" class="btn btn-secondary" type="button" data-i18n-aria="themeAria" aria-label="야간 모드" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 히어로: 흑백 모션그래픽 소개 및 선화 무대 미리보기 -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div>
+        <small data-i18n="eyebrow">PARK JUIM &nbsp; / &nbsp; MOTION GRAPHICS</small>
+        <h1 id="heroHeading"><span data-i18n="heroTitle">박주임 영상</span><span class="accent-dot" aria-hidden="true">.</span></h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          흰색 화면 위에 검은 선화와 손글씨 주석으로 이야기를 전하는 1080p 30fps 흑백 모션그래픽 템플릿입니다. 한국어와 영어 버전을 전환하며 복지관 지역조직화 예제와 제작 흐름을 살펴보세요.
+        </p>
+        <div class="hero-badges">
+          <span class="badge badge-ink num">1080p · 30fps</span>
+          <span class="badge badge-blue" data-i18n="badgeStyle">흰 배경 · 검은 선화 · 손글씨</span>
+          <span class="badge badge-green" data-i18n="badgeTopic">복지관 지역조직화</span>
+          <span class="badge badge-yellow" data-i18n="badgeLang">한국어 · English</span>
+        </div>
+        <nav class="kit-links" data-i18n-aria="navAria" aria-label="박주임 디자인 메뉴">
+          <a href="../index.html" data-i18n="navHome">← 디자인 메인으로 돌아가기</a>
+          <a href="../docs_set/index.html" data-i18n="navDocs">문서 서식 ↗</a>
+          <a href="../docs_set/charts.html" data-i18n="navCharts">도표 ↗</a>
+          <a href="../docs_set/ppt/index.html" data-i18n="navPpt">PPT ↗</a>
+          <a href="../art.html" data-i18n="navArt">캐릭터·아이콘 ↗</a>
+          <a href="../parkjuim-design.zip" download data-i18n="navSkill">스킬 받기 ↓</a>
+        </nav>
+      </div>
+
+      <div class="clay-surface hero-stage">
+        <div class="paper-frame">
+          <img id="scene" width="1920" height="1080" alt="">
+        </div>
+        <div class="stage-caption">
+          <span data-i18n="stageCaptionLeft">흑백 선화 · 손글씨 주석 프리뷰</span>
+          <span class="num">16:9 · 1080p · 30fps</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-stack">
+      <!-- 섹션 1: 예제 영상 재생·다운로드 (examples===true) 또는 스타일 소개 (examples===false) -->
+      <section id="exampleSection" class="clay-surface panel" aria-labelledby="exampleHeading"></section>
+
+
+      <!-- 섹션 3: 흑백 모션그래픽 핵심 설계 원칙 -->
+      <section aria-labelledby="rulesHeading">
+        <div class="panel-head" style="margin-bottom: 16px;">
+          <div>
+            <h2 id="rulesHeading" data-i18n="rulesHeading">흑백 모션그래픽 구성 원칙</h2>
+            <p class="panel-lead" data-i18n="rulesLead">색을 덜어내고 선의 움직임과 주석에 집중해, 보고서·안내·교육 자료 어디에 놓아도 또렷하게 읽히도록 설계했습니다.</p>
+          </div>
+        </div>
+        <div class="style-grid">
+          <article class="clay-surface style-card">
+            <span class="style-index num">01</span>
+            <h3 data-i18n="rule1Title">흰색 화면과 검은 선화</h3>
+            <p data-i18n="rule1Desc">순백색 배경 위에 선명한 검은 선으로 인물·공간·흐름을 그려 프로젝터나 모바일에서도 대비가 또렷합니다.</p>
+          </article>
+          <article class="clay-surface style-card">
+            <span class="style-index num">02</span>
+            <h3 data-i18n="rule2Title">손글씨 주석 강조</h3>
+            <p data-i18n="rule2Desc">화살표, 밑줄, 짧은 손글씨 메모가 장면 흐름에 맞춰 나타나 핵심 메시지를 직관적으로 짚어 줍니다.</p>
+          </article>
+          <article class="clay-surface style-card">
+            <span class="style-index num">03</span>
+            <h3 data-i18n="rule3Title">1080p · 30fps 표준</h3>
+            <p data-i18n="rule3Desc">16:9 풀HD(1920×1080) 30fps 규격으로 렌더링해 발표 자료, 웹 페이지, 현장 안내 화면에 바로 넣을 수 있습니다.</p>
+          </article>
+          <article class="clay-surface style-card">
+            <span class="style-index num">04</span>
+            <h3 data-i18n="rule4Title">한/영 이중 언어 구성</h3>
+            <p data-i18n="rule4Desc">복지관 지역조직화(Community Organizing) 예제를 한국어와 영어 구성으로 모두 다룰 수 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 섹션 4: 스킬 설치 및 템플릿 사용법 -->
+      <section id="usageSection" class="clay-surface panel" aria-labelledby="usageHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="usageHeading" data-i18n="usageHeading">템플릿 사용법 및 스킬 설치</h2>
+            <p class="panel-lead" data-i18n="usageLead">박주임 디자인 스킬로 새 영상 프로젝트를 만들거나, 프로젝트 폴더에서 개발·점검·렌더링 명령을 실행하세요.</p>
+          </div>
+          <a class="btn btn-weak btn-sm" href="../parkjuim-design.zip" download data-i18n="skillZipBtn">박주임 스킬 ZIP 받기 ↓</a>
+        </div>
+
+        <div class="usage-grid">
+          <!-- 좌측: 스킬 설치 명령 -->
+          <div class="clay-sunken usage-box">
+            <h3 data-i18n="installTitle">1. 스킬 스크립트로 영상 템플릿 설치</h3>
+            <p data-i18n="installDesc">스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 영상 템플릿이 새 폴더에 생성됩니다.</p>
+
+            <div class="cmd-block">
+              <pre tabindex="0"><code id="primaryInstallCmd">node scripts/install-assets.js video my-film ko</code></pre>
+              <button type="button" class="cmd-copy" data-copy-target="primaryInstallCmd" data-i18n="copyBtn">복사</button>
+            </div>
+
+            <p style="font-size:13.5px;" data-i18n="altInstallLabel">다른 언어 버전으로 생성할 때:</p>
+            <div class="cmd-block">
+              <pre tabindex="0"><code id="secondaryInstallCmd">node scripts/install-assets.js video my-film en</code></pre>
+              <button type="button" class="cmd-copy" data-copy-target="secondaryInstallCmd" data-i18n="copyBtn">복사</button>
+            </div>
+          </div>
+
+          <!-- 우측: package.json 루트 구조 및 npm 스크립트 4종 -->
+          <div class="clay-sunken usage-box">
+            <h3 data-i18n="scriptsTitle">2. 프로젝트 실행 및 렌더링</h3>
+            <p id="scriptsDesc" data-i18n="scriptsDescPublic">생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 의존성을 설치한 뒤 아래 4가지 npm 명령으로 작업합니다.</p>
+            <div class="npm-grid">
+              <div class="npm-card">
+                <code>npm run dev</code>
+                <span data-i18n="cmdDev">로컬 미리보기 서버를 열어 장면을 실시간 확인합니다.</span>
+              </div>
+              <div class="npm-card">
+                <code>npm run build</code>
+                <span data-i18n="cmdBuild">배포·렌더링에 필요한 정적 결과물을 빌드합니다.</span>
+              </div>
+              <div class="npm-card">
+                <code>npm run check</code>
+                <span data-i18n="cmdCheck">타임라인 구성과 영상 렌더링 조건을 점검합니다.</span>
+              </div>
+              <div class="npm-card">
+                <code>npm run render</code>
+                <span data-i18n="cmdRender">1080p 30fps MP4 영상 파일을 최종 렌더링합니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 하단 푸터: 메인 돌아가기 및 스킬 ZIP 링크 -->
+    <footer class="clay-surface page-footer">
+      <p class="footer-copy" data-i18n="footerCopy">박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식, 흑백 모션그래픽을 한곳에서 연결합니다.</p>
+      <div class="footer-actions">
+        <a class="btn btn-secondary" href="../index.html" data-i18n="footerHome">← 디자인 메인으로 돌아가기</a>
+        <a class="btn btn-primary" href="../parkjuim-design.zip" download data-i18n="footerSkill">박주임 스킬 ZIP 받기 ↓</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+
+    // 한국어 / 영어 전체 번역 사전
+    const i18n = {
+      ko: {
+        pageTitle: '박주임 영상 · 흑백 모션그래픽',
+        skipLink: '본문으로 바로가기',
+        brandAria: '박주임 디자인 메인으로 이동',
+        langGroupAria: '언어 선택',
+        backHomeShort: '디자인 메인',
+        themeAria: '야간 모드 전환',
+        eyebrow: 'PARK JUIM  /  MOTION GRAPHICS',
+        heroTitle: '박주임 영상',
+        heroDesc: '흰색 화면 위에 검은 선화와 손글씨 주석으로 이야기를 전하는 1080p 30fps 흑백 모션그래픽 템플릿입니다. 한국어와 영어 버전을 전환하며 복지관 지역조직화 예제와 제작 흐름을 살펴보세요.',
+        badgeStyle: '흰 배경 · 검은 선화 · 손글씨',
+        badgeTopic: '복지관 지역조직화',
+        badgeLang: '한국어 · English',
+        navAria: '박주임 디자인 메뉴',
+        navHome: '← 디자인 메인으로 돌아가기',
+        navDocs: '문서 서식 ↗',
+        navCharts: '도표 ↗',
+        navPpt: 'PPT ↗',
+        navArt: '캐릭터·아이콘 ↗',
+        navSkill: '스킬 받기 ↓',
+        heroSvgAria: '흰색 화면 위에 검은 선화와 손글씨 주석으로 표현한 복지관 지역조직화 모션그래픽 스타일 미리보기',
+        stageCaptionLeft: '흑백 선화 · 손글씨 주석 프리뷰',
+
+        // 예제 섹션 (examples === true)
+        exampleHeading: '복지관 지역조직화 예제 영상',
+        exampleLead: '지역 주민들이 만나고, 의견을 모으고, 함께 실천하는 과정을 32초에 담았습니다. 언어를 바꾸면 영상과 다운로드 파일도 함께 바뀝니다.',
+        badgeDuration: '32초 · 무음',
+        badgeCurrentLang: '한국어 버전',
+        videoAria: '복지관 지역조직화 흑백 모션그래픽 예제 영상 (한국어, 32초, 무음)',
+        downloadMp4: '한국어 MP4 다운로드 ↓',
+        downloadThumb: '한국어 썸네일 PNG ↓',
+        downloadZip: '편집용 템플릿 (ko.zip) ↓',
+        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 프로젝트 루트에 <code>package.json</code>이 들어 있습니다. 터미널에서 <code>npm run dev</code>, <code>npm run build</code>, <code>npm run check</code>, <code>npm run render</code>를 바로 실행할 수 있습니다.',
+
+
+        // 구성 원칙
+        rulesHeading: '흑백 모션그래픽 구성 원칙',
+        rulesLead: '색을 덜어내고 선의 움직임과 주석에 집중해, 보고서·안내·교육 자료 어디에 놓아도 또렷하게 읽히도록 설계했습니다.',
+        rule1Title: '흰색 화면과 검은 선화',
+        rule1Desc: '순백색 배경 위에 선명한 검은 선으로 인물·공간·흐름을 그려 프로젝터나 모바일에서도 대비가 또렷합니다.',
+        rule2Title: '손글씨 주석 강조',
+        rule2Desc: '화살표, 밑줄, 짧은 손글씨 메모가 장면 흐름에 맞춰 나타나 핵심 메시지를 직관적으로 짚어 줍니다.',
+        rule3Title: '1080p · 30fps 표준',
+        rule3Desc: '16:9 풀HD(1920×1080) 30fps 규격으로 렌더링해 발표 자료, 웹 페이지, 현장 안내 화면에 바로 넣을 수 있습니다.',
+        rule4Title: '한/영 이중 언어 구성',
+        rule4Desc: '복지관 지역조직화(Community Organizing) 예제를 한국어와 영어 구성으로 모두 다룰 수 있습니다.',
+
+        // 사용법
+        usageHeading: '템플릿 사용법 및 스킬 설치',
+        usageLead: '박주임 디자인 스킬로 새 영상 프로젝트를 만들거나, 프로젝트 폴더에서 개발·점검·렌더링 명령을 실행하세요.',
+        skillZipBtn: '박주임 스킬 ZIP 받기 ↓',
+        installTitle: '1. 스킬 스크립트로 영상 템플릿 설치',
+        installDesc: '스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 영상 템플릿이 새 폴더에 생성됩니다.',
+        altInstallLabel: '영어 버전(en)으로 생성할 때:',
+        scriptsTitle: '2. 프로젝트 실행 및 렌더링',
+        scriptsDescPublic: '생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 의존성을 설치한 뒤 아래 4가지 npm 명령으로 작업합니다.',
+        scriptsDescWithZip: '편집용 ko.zip 또는 en.zip 압축을 풀거나 스킬로 설치하면 루트에 package.json이 배치됩니다. 해당 폴더에서 아래 4가지 npm 명령으로 작업합니다.',
+        cmdDev: '로컬 미리보기 서버를 열어 장면을 실시간 확인합니다.',
+        cmdBuild: '배포·렌더링에 필요한 정적 결과물을 빌드합니다.',
+        cmdCheck: '타임라인 구성과 영상 렌더링 조건을 점검합니다.',
+        cmdRender: '1080p 30fps MP4 영상 파일을 최종 렌더링합니다.',
+        copyBtn: '복사',
+        copiedBtn: '복사 완료',
+        copyFailed: '직접 복사',
+
+        // 푸터 및 알림
+        footerCopy: '박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식, 흑백 모션그래픽을 한곳에서 연결합니다.',
+        footerHome: '← 디자인 메인으로 돌아가기',
+        footerSkill: '박주임 스킬 ZIP 받기 ↓',
+        langChangedStatus: '한국어로 전환했습니다.',
+        copiedStatus: '명령어를 클립보드에 복사했습니다.'
+      },
+      en: {
+        pageTitle: 'Parkjuim Video · Monochrome Motion Graphics',
+        skipLink: 'Skip to main content',
+        brandAria: 'Go to Parkjuim Design Home',
+        langGroupAria: 'Language switcher',
+        backHomeShort: 'Design Home',
+        themeAria: 'Toggle night mode',
+        eyebrow: 'PARK JUIM  /  MOTION GRAPHICS',
+        heroTitle: 'Parkjuim Video',
+        heroDesc: 'A 1080p 30fps monochrome motion-graphics template pairing a white canvas with crisp black line art and handwritten annotations. Switch between Korean and English to explore the Community Organizing example and template workflow.',
+        badgeStyle: 'White Canvas · Black Line Art · Handwritten Notes',
+        badgeTopic: 'Community Organizing',
+        badgeLang: '한국어 · English',
+        navAria: 'Parkjuim Design navigation',
+        navHome: '← Back to Design Home',
+        navDocs: 'Documents ↗',
+        navCharts: 'Charts ↗',
+        navPpt: 'Slides ↗',
+        navArt: 'Characters & Icons ↗',
+        navSkill: 'Download Skill ↓',
+        heroSvgAria: 'Preview of the Community Organizing monochrome motion-graphics style with black line art and handwritten annotations on a white canvas',
+        stageCaptionLeft: 'Black line art · Handwritten annotation preview',
+
+        // Example section (examples === true)
+        exampleHeading: 'Community Organizing Example Video',
+        exampleLead: 'See how neighbors meet, plan and work together in 32 seconds. Switch languages to change the video and its downloads.',
+        badgeDuration: '32s · Silent',
+        badgeCurrentLang: 'English Edition',
+        videoAria: 'Community Organizing monochrome motion-graphics example video (English, 32 seconds, silent)',
+        downloadMp4: 'Download English MP4 ↓',
+        downloadThumb: 'English Thumbnail PNG ↓',
+        downloadZip: 'Editable Template (en.zip) ↓',
+        zipNote: 'Unzipping <code>en.zip</code> places <code>package.json</code> directly at the project root. From that folder, run <code>npm run dev</code>, <code>npm run build</code>, <code>npm run check</code>, or <code>npm run render</code>.',
+
+
+        // Style principles
+        rulesHeading: 'Monochrome Motion-Graphics Principles',
+        rulesLead: 'By removing color clutter and focusing on line motion and annotations, every frame stays legible in presentations, reports, and mobile screens.',
+        rule1Title: 'White Canvas & Black Line Art',
+        rule1Desc: 'High-contrast black line illustrations on pure white stay sharp on projectors, documentation, and phones.',
+        rule2Title: 'Handwritten Annotations',
+        rule2Desc: 'Arrows, underlines, and brief handwritten notes appear in sync with each beat to highlight key ideas.',
+        rule3Title: '1080p · 30fps Standard',
+        rule3Desc: 'Rendered in 16:9 Full HD (1920×1080) at 30fps for seamless reuse across web pages, slides, and screens.',
+        rule4Title: 'Bilingual KO / EN Setup',
+        rule4Desc: 'Designed from the ground up for Korean and English editions around Community Organizing.',
+
+        // Usage & skill install
+        usageHeading: 'Template Workflow & Skill Installation',
+        usageLead: 'Scaffold a new video project with the Parkjuim Design skill, then preview, verify, and render from the project root.',
+        skillZipBtn: 'Download Parkjuim Skill ZIP ↓',
+        installTitle: '1. Scaffold Video Template via Skill Script',
+        installDesc: 'Run the command below from the skill folder to create a new video template directory in your chosen language (ko or en).',
+        altInstallLabel: 'For the Korean edition (ko):',
+        scriptsTitle: '2. Run, Check, and Render',
+        scriptsDescPublic: 'The generated template folder has package.json at its root. Install dependencies there and use the four npm scripts below.',
+        scriptsDescWithZip: 'Unzipping ko.zip or en.zip (or scaffolding via the skill) puts package.json at the root. Run the four npm scripts below inside that folder.',
+        cmdDev: 'Launch the local preview server to inspect scenes live.',
+        cmdBuild: 'Build the static composition assets for verification or output.',
+        cmdCheck: 'Validate timeline structure and rendering readiness.',
+        cmdRender: 'Render the final 1080p 30fps MP4 video file.',
+        copyBtn: 'Copy',
+        copiedBtn: 'Copied',
+        copyFailed: 'Copy manually',
+
+        // Footer & live announcements
+        footerCopy: 'Parkjuim Design Clay Kit · Connecting web UI, A4 documents, presentation slides, and monochrome motion graphics.',
+        footerHome: '← Back to Design Home',
+        footerSkill: 'Download Parkjuim Skill ZIP ↓',
+        langChangedStatus: 'Switched language to English.',
+        copiedStatus: 'Command copied to clipboard.'
+      }
+    };
+
+    const themeButton = document.getElementById('theme');
+    const langSwitch = document.getElementById('langSwitch');
+    const langButtons = [...langSwitch.querySelectorAll('.lang-btn')];
+    const exampleSection = document.getElementById('exampleSection');
+    const liveStatus = document.getElementById('liveStatus');
+
+    let currentLang = 'ko';
+
+    // 야간 모드 전환
+    themeButton.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('night-mode');
+      themeButton.setAttribute('aria-pressed', String(isNight));
+    });
+
+    // 접근성 라이브 영역 안내
+    function announce(message) {
+      liveStatus.textContent = '';
+      window.setTimeout(() => {
+        liveStatus.textContent = message;
+      }, 30);
+    }
+
+    // URL 해시에서 초기 언어 판별 (#en -> en, 그 외 기본 ko)
+    function getLangFromHash() {
+      const hash = location.hash.replace('#', '').trim().toLowerCase();
+      return hash === 'en' ? 'en' : 'ko';
+    }
+
+    // examples===true일 때만 예제 영상 플레이어와 다운로드 링크 렌더링
+    function renderExampleSection(lang) {
+      const t = i18n[lang];
+
+        const videoSrc = lang + '/references/example-video.mp4';
+        const posterSrc = lang + '/references/thumbnail.png';
+        const zipHref = lang + '.zip';
+
+        exampleSection.innerHTML = `
+          <div class="panel-head">
+            <div>
+              <h2 id="exampleHeading">${t.exampleHeading}</h2>
+              <p class="panel-lead">${t.exampleLead}</p>
+            </div>
+            <div class="meta-badges">
+              <span class="badge badge-ink num">1080p · 30fps</span>
+              <span class="badge badge-blue num">${t.badgeDuration}</span>
+              <span class="badge badge-green">${t.badgeCurrentLang}</span>
+            </div>
+          </div>
+          <div class="clay-sunken video-stage">
+            <div class="video-shell">
+              <video id="exampleVideo" class="video-player" controls playsinline preload="metadata" poster="${posterSrc}" src="${videoSrc}" aria-label="${t.videoAria}"></video>
+            </div>
+          </div>
+          <div class="action-bar">
+            <a class="btn btn-primary" href="${videoSrc}" download="community-organizing-${lang}.mp4">${t.downloadMp4}</a>
+            <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail.png">${t.downloadThumb}</a>
+            <a class="btn btn-secondary" href="${zipHref}" download="${lang}.zip">${t.downloadZip}</a>
+          </div>
+          <p class="clay-sunken helper-note">${t.zipNote}</p>
+        `;
+    }
+
+    function applyLanguage(lang, options = {}) {
+      const nextLang = lang === 'en' ? 'en' : 'ko';
+      const t = i18n[nextLang];
+      currentLang = nextLang;
+
+      document.documentElement.lang = nextLang;
+      document.title = t.pageTitle;
+
+      // 언어 전환 버튼 상태 갱신
+      langButtons.forEach((btn) => {
+        const active = btn.dataset.lang === nextLang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      // 일반 텍스트 번역 적용
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // aria-label 번역 적용
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
+
+      const still = document.getElementById('scene'); still.src = nextLang + '/references/scene.png'; still.alt = t.heroSvgAria;
+
+      // 스킬 설치 명령어 순서: 현재 언어 우선 표시
+      const primaryCmd = document.getElementById('primaryInstallCmd');
+      const secondaryCmd = document.getElementById('secondaryInstallCmd');
+      primaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + nextLang;
+      secondaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + (nextLang === 'ko' ? 'en' : 'ko');
+
+      const scriptsDesc = document.getElementById('scriptsDesc');
+      scriptsDesc.textContent = t.scriptsDescWithZip;
+
+      // 선택한 언어의 영상과 다운로드 표시
+      renderExampleSection(nextLang);
+
+      // URL 해시(#ko / #en) 동기화
+      if (options.updateHash) {
+        const nextHash = '#' + nextLang;
+        try {
+          history.replaceState(null, '', location.pathname + location.search + nextHash);
+        } catch {
+          location.hash = nextHash;
+        }
+      }
+
+      if (options.announceChange) {
+        announce(t.langChangedStatus);
+      }
+    }
+
+    // 언어 버튼 클릭 및 화살표 키 접근성 지원
+    langButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang, { updateHash: true, announceChange: true });
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const nextIdx = (idx + 1) % langButtons.length;
+          const target = langButtons[nextIdx];
+          target.focus();
+          applyLanguage(target.dataset.lang, { updateHash: true, announceChange: true });
+        }
+      });
+    });
+
+    // 브라우저 해시 변경(#ko <-> #en) 감지
+    window.addEventListener('hashchange', () => {
+      const hashLang = getLangFromHash();
+      if (hashLang !== currentLang) {
+        applyLanguage(hashLang, { updateHash: false, announceChange: false });
+      }
+    });
+
+    // 설치 명령 복사 버튼 처리 (클립보드 API 및 폴백 지원)
+    document.querySelectorAll('.cmd-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        const text = target.textContent.trim();
+        const t = i18n[currentLang];
+        let copied = false;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copied = document.execCommand('copy');
+          sel.removeAllRanges();
+        }
+
+        btn.textContent = copied ? t.copiedBtn : t.copyFailed;
+        if (copied) announce(t.copiedStatus);
+        window.setTimeout(() => {
+          btn.textContent = i18n[currentLang].copyBtn;
+        }, 1800);
+      });
+    });
+
+    // 초기 진입 시 해시 기반 언어 적용
+    applyLanguage(getLangFromHash(), { updateHash: false, announceChange: false });
+  </script>
+</body>
+</html>
