@@ -105,3 +105,18 @@ nav strong,nav small{display:none}nav a,button{font-size:13px;padding:9px;margin
 .compact figure:has([data-chart=donut]){display:grid;grid-template-columns:200px 1fr;align-items:center}
 .compact figure:has([data-chart=donut]) h3{margin:0}
 .dark p b{white-space:nowrap;flex:none}
+
+/* 문단과 같은 쪽에 인쇄하는 각주 */
+.page:has(.footnotes){display:flex;flex-direction:column;padding-bottom:96px}
+.page:has(.footnotes)>*{flex-shrink:0}
+.page:has(.footnotes)>p:not(.lead,.source,.eyebrow){font-size:14.5px;line-height:1.75}
+.page>p+p:not(.lead),.page>p+table,.page>table+p{margin-top:12px}
+.page sup{font-size:11.5px;line-height:0}
+.page sup a,.footnotes b{color:var(--strong);font-weight:700}
+.page sup a{text-decoration:none;padding-inline:2px}
+.footnotes:before{content:"";display:block;border-top:1px solid var(--rule);margin-bottom:10px}
+.footnotes{padding-top:20px;margin-top:auto;font-size:11.5px;line-height:1.6;color:var(--sub);break-inside:avoid}
+.footnotes p{padding-left:24px;position:relative}
+.footnotes b{position:absolute;left:0}
+.footnotes p+p{margin-top:4px}
+@media screen{.footnotes :target{background:var(--tint)}}

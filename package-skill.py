@@ -13,6 +13,15 @@ if len(sys.argv)>1:
             for page in doc:
                 assert abs(page.rect.width-595)<2 and abs(page.rect.height-842)<2
                 assert page.get_fonts() and len(page.get_text().strip())>60
+            # 문서마다 같은 이름의 각주가 있어 병합 전에 실제 쪽과 좌표로 바꾼다.
+            for page in doc:
+                for link in page.get_links():
+                    if link.get('nameddest','').startswith('fn') and link.get('page',-1)>=0:
+                        dest=doc[link['page']]
+                        target=pdf.Point(link['to'])*dest.transformation_matrix
+                        page.update_link(dict(kind=pdf.LINK_GOTO,xref=link['xref'],
+                                              page=dest.number,to=target,zoom=0,
+                                              **{'from':link['from']}))
             merged.insert_pdf(doc)
     merged.save('docs_set/preview.pdf',garbage=4,deflate=True)
 with ZipFile('parkjuim-design.zip','w',ZIP_DEFLATED) as dest:
