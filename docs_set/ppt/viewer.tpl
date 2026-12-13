@@ -33,10 +33,11 @@ section>div{position:absolute}
 .bar{border-radius:18px 18px 3px 3px}
 .value{font-size:23px;text-align:center;line-height:35px}
 .ring,.ring:after{border-radius:50%}
-.ring:after{content:"";position:absolute;inset:23%;background:#f8f9fb;box-shadow:inset 5px 8px 12px #19233424}
+.ring:after{content:"";position:absolute;inset:23%;background:#eceef2;box-shadow:inset 5px 8px 12px #19233424}
 .budget{overflow:hidden;border-radius:22px}
 table{width:100%;height:100%;font-size:24px;text-align:center;border-collapse:collapse;background:#fff;table-layout:fixed}
-tr:first-child{background:#dce9fe;font-weight:800}tr:last-child{background:#e5f6ef;font-weight:800}tr:nth-child(3){background:#f8f9fb}
+td:not(:first-child){text-align:right;padding-right:44px}
+tr:first-child{background:#202a40;color:white;font-weight:800}tr:last-child{background:#e5f6ef;font-weight:800}tr:nth-child(3){background:#f8f9fb}
 #stage:fullscreen{background:#101927;display:grid;place-items:center;border-radius:0}
 #stage:fullscreen #slides{position:absolute;left:50%;top:50%;translate:-50% -50%;transform-origin:center}
 @media(max-width:850px),(max-height:500px){main{width:95vw}header,footer{margin:12px 0}button,a,select{padding:9px;font-size:14px}#stage{border-radius:10px}}
