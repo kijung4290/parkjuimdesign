@@ -1,0 +1,399 @@
+/* 문서 패턴 예시(patterns.html) 전용 스타일.
+ * 판형(A4 794x1123), 타이포그래피, 각주 기본 규칙은 style.css와 clay-doc.css를 재사용한다. */
+
+/* 자동 쪽번호 연결 목차 */
+.toc{
+ margin-top:16px;
+ padding:14px 18px;
+ border-radius:var(--radius);
+ background:var(--gray);
+ border:1px solid var(--line);
+ break-inside:avoid
+}
+.toc-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:8px;
+ padding-bottom:6px;
+ border-bottom:1px solid var(--line)
+}
+.toc-head strong{font-size:13px;color:var(--ink)}
+.toc-head span{font-size:11.5px;color:var(--muted)}
+.toc-list{
+ list-style:none;
+ margin:0;
+ padding:0;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px 22px
+}
+.toc-list li{padding:0;margin:0}
+.toc-list li:before{display:none}
+.toc-list a{
+ display:flex;
+ align-items:baseline;
+ gap:6px;
+ padding:2px 4px;
+ border-radius:6px;
+ text-decoration:none;
+ color:var(--body);
+ font-size:12.5px;
+ line-height:1.5
+}
+.toc-list a:hover{background:white;color:var(--strong)}
+.toc-list a:focus-visible{
+ background:white;
+ color:var(--strong);
+ outline:2px solid var(--edge);
+ outline-offset:1px
+}
+.toc-title{
+ font-weight:600;
+ color:var(--ink);
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis
+}
+.toc-dots{
+ flex:1 1 12px;
+ min-width:10px;
+ border-bottom:1px dotted var(--rule);
+ transform:translateY(-3px)
+}
+.toc-page{
+ flex:none;
+ font-size:12px;
+ font-weight:800;
+ color:var(--strong);
+ font-variant-numeric:tabular-nums
+}
+
+/* 장 제목 및 문단 소제목 */
+.chapter{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:0 0 10px;
+ font-size:24px;
+ line-height:1.3
+}
+.chapter-no{
+ flex:none;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:2px 9px;
+ border-radius:7px;
+ background:var(--tint);
+ color:var(--strong);
+ font-size:13px;
+ font-weight:800
+}
+.subhead{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin:18px 0 8px;
+ font-size:16.5px;
+ line-height:1.4;
+ color:var(--ink)
+}
+.sec-no{
+ flex:none;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:1px 7px;
+ border-radius:6px;
+ background:var(--tint);
+ color:var(--strong);
+ font-size:11.5px;
+ font-weight:800
+}
+
+/* 본문 숫자 강조 */
+.stat{
+ font-weight:800;
+ color:var(--strong);
+ background:var(--tint);
+ padding:0 3px;
+ border-radius:4px;
+ white-space:nowrap;
+ font-variant-numeric:tabular-nums
+}
+
+/* 각주 번호가 앞 단어와 떨어져 줄바꿈되지 않도록 묶음 */
+.note-term{white-space:nowrap}
+
+/* 패턴 블록 뒤 이어지는 문단 간격 보정 */
+.callout+p,.quote+p,.photo-slot+p,.research-table+p{margin-top:12px}
+
+/* 핵심 문장 강조(블록 및 인라인) */
+.callout{
+ margin-top:14px;
+ padding:13px 16px;
+ border-radius:12px;
+ background:var(--tint);
+ border:1px solid var(--edge);
+ border-left:4px solid var(--blue);
+ font-size:13.5px;
+ line-height:1.65;
+ color:var(--ink);
+ break-inside:avoid
+}
+.callout p{margin:0}
+.callout-label{
+ display:inline-block;
+ margin-right:6px;
+ padding:1px 8px;
+ border-radius:999px;
+ background:var(--strong);
+ color:white;
+ font-size:11.5px;
+ font-weight:700;
+ vertical-align:1px
+}
+mark.hl{
+ background:linear-gradient(transparent 56%,#cfe3fc 56%);
+ color:var(--ink);
+ font-weight:700;
+ padding:0 2px;
+ border-radius:2px
+}
+
+/* 직접 인용문 */
+.quote{
+ margin:12px 0 0;
+ padding:13px 18px 12px 18px;
+ border-radius:0 12px 12px 0;
+ background:var(--gray);
+ border-left:3.5px solid var(--ink);
+ break-inside:avoid
+}
+.quote p{
+ margin:0;
+ font-size:14px;
+ line-height:1.7;
+ color:var(--ink);
+ font-weight:600
+}
+.quote cite{
+ display:block;
+ margin-top:6px;
+ font-style:normal;
+ font-size:11.5px;
+ line-height:1.5;
+ color:var(--muted)
+}
+
+/* 사진 교체 자리와 캡션 */
+.photo-slot{
+ margin:12px 0 0;
+ break-inside:avoid
+}
+.photo-slot img{
+ display:block;
+ width:100%;
+ aspect-ratio:3/2;
+ object-fit:cover;
+ border-radius:var(--radius);
+ border:1px solid var(--line)
+}
+.photo-frame{
+ display:grid;
+ grid-template-columns:186px 1fr;
+ gap:16px;
+ align-items:center;
+ padding:15px 18px;
+ border-radius:var(--radius);
+ background:#f7f9fc;
+ border:1.5px dashed var(--edge);
+ box-shadow:var(--pj-down)
+}
+.photo-stage{
+ aspect-ratio:3/2;
+ border-radius:10px;
+ background:linear-gradient(145deg,#eef5fc 0%,#e2eefb 100%);
+ border:1px solid var(--edge);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ padding:10px;
+ text-align:center
+}
+.photo-stage svg{
+ width:30px;
+ height:30px;
+ fill:none;
+ stroke:var(--strong);
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round
+}
+.photo-stage span{
+ font-size:11.5px;
+ font-weight:800;
+ color:var(--strong);
+ line-height:1.35
+}
+.photo-guide h4{
+ font-size:13.5px;
+ line-height:1.4;
+ margin:0 0 6px;
+ color:var(--ink)
+}
+.photo-guide ul{
+ margin:0;
+ font-size:12px;
+ line-height:1.55;
+ color:var(--sub)
+}
+.photo-guide li{padding-left:12px}
+.photo-guide li+li{margin-top:4px}
+.photo-guide code{
+ font-family:Consolas,"Courier New",monospace;
+ font-size:11px;
+ background:white;
+ border:1px solid var(--line);
+ padding:1px 4px;
+ border-radius:4px;
+ color:var(--strong)
+}
+.photo-caption{
+ margin-top:7px;
+ font-size:11.5px;
+ line-height:1.55;
+ color:var(--muted)
+}
+.photo-caption strong{color:var(--ink);font-weight:700}
+
+/* 전후 비교표 */
+.before-after{
+ margin-top:10px;
+ font-size:12.5px;
+ break-inside:avoid
+}
+.before-after th,.before-after td{
+ padding:8px 10px;
+ vertical-align:top;
+ line-height:1.5
+}
+.before-after th:nth-child(1),.before-after td:nth-child(1){
+ width:15%;
+ font-weight:700;
+ color:var(--ink);
+ white-space:nowrap
+}
+.before-after th:nth-child(2){width:27%;color:var(--sub)}
+.before-after td:nth-child(2){background:#f8f9fb;color:var(--sub)}
+.before-after th:nth-child(3){width:32%;background:#e3eefe;color:var(--strong)}
+.before-after td:nth-child(3){background:#f3f8fe;color:var(--ink);font-weight:600}
+.before-after th:nth-child(4),.before-after td:nth-child(4){width:26%;color:var(--body)}
+
+/* 연구 결과 요약 및 지표표 */
+.research-meta{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px 14px;
+ margin:10px 0 0;
+ padding:11px 14px;
+ border-radius:12px;
+ background:var(--gray);
+ border:1px solid var(--line);
+ break-inside:avoid
+}
+.research-meta div{min-width:0}
+.research-meta dt{
+ font-size:11px;
+ font-weight:700;
+ color:var(--muted);
+ margin-bottom:2px
+}
+.research-meta dd{
+ margin:0;
+ font-size:12px;
+ line-height:1.45;
+ font-weight:600;
+ color:var(--ink)
+}
+.research-table{
+ margin-top:10px;
+ font-size:12.5px;
+ break-inside:avoid
+}
+.research-table th,.research-table td{padding:8px 10px}
+.research-table .delta{color:var(--strong);font-weight:800}
+.research-table .unknown{color:var(--orange);font-weight:700}
+
+/* 참고자료 목록 */
+.ref-list{
+ margin:6px 0 0;
+ padding:0;
+ list-style:none;
+ counter-reset:ref;
+ font-size:12px;
+ line-height:1.6;
+ color:var(--sub)
+}
+.ref-list li{
+ position:relative;
+ padding-left:20px;
+ margin:0
+}
+.ref-list li+li{margin-top:4px}
+.ref-list li:before{
+ counter-increment:ref;
+ content:counter(ref) ".";
+ position:absolute;
+ left:0;
+ top:0;
+ width:auto;
+ height:auto;
+ border-radius:0;
+ background:none;
+ color:var(--strong);
+ font-size:12px;
+ font-weight:700
+}
+
+/* 부록 영역 */
+.appendix{
+ margin-top:8px;
+ padding:12px 16px;
+ border-radius:var(--radius);
+ background:#f7f9fc;
+ border:1px solid var(--line);
+ break-inside:avoid
+}
+.appendix-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px 18px;
+ font-size:12px;
+ line-height:1.55;
+ color:var(--sub)
+}
+.appendix-grid h4{
+ font-size:12.5px;
+ line-height:1.4;
+ margin:0 0 4px;
+ color:var(--ink)
+}
+.appendix-grid p{margin:0}
+.appendix-grid ul{margin:0}
+.appendix-grid li{padding-left:11px}
+.appendix-grid li+li{margin-top:3px}
+
+/* 화면에서 목차 점프 시 위치 보정 */
+@media screen{
+ [data-toc]:target{scroll-margin-top:24px}
+}
+
+/* 인쇄 시 옅은 그림자·배경 유지 */
+@media print{
+ .photo-frame{box-shadow:none}
+ .toc-list a:hover{background:none;color:var(--body)}
+}

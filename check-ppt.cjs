@@ -54,7 +54,7 @@ for(let i=0;i<8;i++){
 }
 await p.selectOption('#page','4')
 await p.click('#highlight')
-const download=p.waitForEvent('download')
+const download=p.waitForEvent('download',{timeout:15000})
 await p.locator('a[download]').click()
 assert.equal((await download).suggestedFilename(),'parkjuim.pptx')
 await p.pdf({path:path.join(require('os').tmpdir(),'pj-slides.pdf'),printBackground:true,preferCSSPageSize:true})

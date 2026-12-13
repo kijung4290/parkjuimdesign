@@ -1,10 +1,18 @@
 # 박주임 Clay Kit
 
-[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [박주임 SVG 6종](avatars/)
+[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html)
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-[PPT 발표 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/index.html) · [PPTX 다운로드](docs_set/ppt/parkjuim.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 6종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+[PPT 발표 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/index.html) · [PPTX 다운로드](docs_set/ppt/parkjuim.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+
+## 새로 추가한 서식
+
+- [실무 도구 43~57번](index.html#tools)은 검색, 일정, 입력, 파일 선택, 서명, 칸반보드, 채팅을 브라우저 안에서 시연한다. 개인 자료를 넣지 않고 가상 데이터로 확인한다.
+- [문단과 각주](docs_set/patterns.html)는 자동 목차, 사진과 캡션, 인용, 비교표와 부록을 담은 A4 3쪽 예시다.
+- [선택형 PPT 15종](docs_set/ppt/layouts.html)과 [발표용 도표 11종](docs_set/ppt/plots.pptx)을 기존 8장 예제와 함께 이용한다. 필요한 슬라이드를 원본 서식 유지로 복사한다.
+- [자료에 맞는 표현 선택](skills/parkjuim-design/references/selection.md)은 문단, 도표, 슬라이드를 고르는 스킬의 기준이다.
+- [캐릭터와 아이콘](art.html)은 SVG와 투명 PNG를 함께 제공한다. 저장소에서 `node art.cjs`로 동작과 아이콘 SVG를 생성하고 `node render-art.cjs`로 PNG를 내보낸다. 먼저 `node build.cjs`로 얼굴 6종을 생성한다.
 
 ## Codex에서 사용하기
 
@@ -20,6 +28,8 @@ node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2
 node skills/parkjuim-design/scripts/install-assets.js assets my-components 01 35
 node skills/parkjuim-design/scripts/install-assets.js doc my-report results
 node skills/parkjuim-design/scripts/install-assets.js ppt my-slides
+node skills/parkjuim-design/scripts/install-assets.js web my-tools 43 45 48 park-7 icon-calendar
+node skills/parkjuim-design/scripts/install-assets.js doc my-example patterns
 ```
 
 - ppt는 16:9 발표 자료, web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
@@ -37,7 +47,7 @@ node skills/parkjuim-design/scripts/install-assets.js ppt my-slides
 
 - 코드 보기에서 HTML, CSS, JavaScript 중 필요한 부분을 복사한다. 정적인 예제에는 JavaScript 탭이 없다.
 - 전체 코드 또는 HTML 저장을 선택하면 현재 테마를 적용한 단독 페이지를 얻는다. 상단 UI 다운로드는 초기 상태의 라이브러리를 저장한다.
-- examples 폴더에는 기본 테마로 만든 42개 독립 HTML 파일이 있다. 작업 완료, 저장, 화면 전환 등의 동작은 로컬 시연용이다.
+- examples 폴더에는 기본 테마로 만든 57개 독립 HTML 파일이 있다. 작업 완료, 저장, 화면 전환 등의 동작은 로컬 시연용이다.
 - 기존 프로젝트에 합칠 때는 공통 CSS 변수와 노이즈 SVG, 알림 팝업, 바텀 시트를 한 번씩만 둔다. 전역 body 여백과 최대 너비는 해당 프로젝트 레이아웃에 맞춘다. 중복된 id와 전역 함수 이름은 분리한다.
 
 ## 다음 화면을 위한 디자인 규칙
@@ -59,3 +69,5 @@ node skills/parkjuim-design/scripts/install-assets.js ppt my-slides
 
 
 node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 스킬 ZIP만 만든다.
+
+추가 검사는 `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장만 다시 만든다.

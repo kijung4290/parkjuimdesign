@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박주임 자산실 · 캐릭터와 아이콘</title>
+  <style>
+    /* 로컬 Pretendard Variable 글꼴 등록 */
+    @font-face {
+      font-family: 'Pretendard Variable';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      /* 낮 모드: 창문에서 들어오는 부드러운 자연광 + 웜 그레이 점토 */
+      --bg-canvas: #ECEEF2;
+      --surface-card: #F8F9FB;
+      --surface-sub: #E5E8EE;
+      --surface-paper: #FFFDF6;
+
+      /* 무광 점토 기본 컬러 */
+      --clay-blue: #3B86F7;
+      --clay-blue-dark: #2568CF;
+      --clay-blue-soft: #DCE9FE;
+      --clay-blue-text: #2266CC;
+
+      --clay-red: #EE5864;
+      --clay-red-dark: #C63B47;
+      --clay-red-soft: #FDE2E4;
+
+      --clay-green: #22B573;
+      --clay-green-soft: #D7F5E7;
+
+      --clay-yellow: #F5B82E;
+      --clay-yellow-soft: #FEF1D1;
+
+      --ink-primary: #191F28;
+      --ink-secondary: #4E5968;
+      --ink-muted: #8B95A1;
+
+      /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
+      --shadow-drop: rgba(25, 35, 52, 0.13);
+      --shadow-deep: rgba(25, 35, 52, 0.22);
+      --inner-light: rgba(255, 255, 255, 0.82);
+      --inner-shade: rgba(140, 152, 172, 0.26);
+      --ambient-glow: rgba(255, 245, 230, 0.45);
+    }
+
+    /* 밤 모드: 책상 스탠드에서 내려오는 따뜻한 전구빛 조명 */
+    body.night-mode {
+      --bg-canvas: #1B1F27;
+      --surface-card: #262B36;
+      --surface-sub: #1F242E;
+      --surface-paper: #32312D;
+
+      --clay-blue: #4A90F8;
+      --clay-blue-dark: #2862BA;
+      --clay-blue-soft: #243754;
+      --clay-blue-text: #84B6FF;
+
+      --clay-red: #E85D68;
+      --clay-red-dark: #A83540;
+      --clay-red-soft: #44262B;
+
+      --clay-green: #2CC27E;
+      --clay-green-soft: #1E3A2F;
+
+      --clay-yellow: #EAB338;
+      --clay-yellow-soft: #413720;
+
+      --ink-primary: #F2F4F8;
+      --ink-secondary: #B4BDCB;
+      --ink-muted: #7C8594;
+
+      --shadow-drop: rgba(5, 8, 14, 0.48);
+      --shadow-deep: rgba(5, 8, 14, 0.65);
+      --inner-light: rgba(255, 224, 185, 0.14);
+      --inner-shade: rgba(8, 10, 16, 0.52);
+      --ambient-glow: rgba(255, 184, 108, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 26px 5% 90px;
+      word-break: keep-all;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* 좌상단 방향성 스튜디오 조명 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 무광 점토 미세 입자 노이즈 */
+    .global-grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+      filter: url(#matteClayNoise);
+      mix-blend-mode: multiply;
+      z-index: 999;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--clay-blue-text);
+      outline-offset: 4px;
+    }
+
+    /* 공통 양각 무광 점토 표면 */
+    .clay-surface {
+      background: var(--surface-card);
+      border-radius: 24px 26px 23px 25px / 25px 23px 26px 24px;
+      box-shadow:
+        8px 12px 24px var(--shadow-drop),
+        inset 3px 4px 7px var(--inner-light),
+        inset -4px -6px 10px var(--inner-shade);
+      transition: background 0.3s ease, box-shadow 0.12s steps(2, end), transform 0.12s steps(2, end);
+    }
+
+    /* 공통 음각 점토 표면 */
+    .clay-sunken {
+      background: var(--surface-sub);
+      border-radius: 16px 18px 15px 17px;
+      box-shadow:
+        inset 3px 4px 8px var(--inner-shade),
+        inset -3px -3px 6px var(--inner-light);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* 공통 점토 버튼 */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 15px 17px 14px 16px;
+      padding: 12px 20px;
+      font-size: 0.94rem;
+      line-height: 1.2;
+      transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(1.5px, 2px) scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow:
+        4px 6px 12px rgba(49, 130, 246, 0.28),
+        inset 2px 3px 5px rgba(255, 255, 255, 0.35),
+        inset -3px -4px 7px var(--clay-blue-dark);
+    }
+
+    .btn-weak {
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      box-shadow:
+        3px 5px 10px var(--shadow-drop),
+        inset 2px 2px 4px var(--inner-light),
+        inset -2px -3px 5px var(--inner-shade);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      box-shadow:
+        4px 6px 12px var(--shadow-drop),
+        inset 2px 3px 5px var(--inner-light),
+        inset -3px -4px 6px var(--inner-shade);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 12px 13px 11px 13px;
+    }
+
+    /* 상태 배지 */
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px 11px 9px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: inset 1px 1.5px 3px var(--inner-light), inset -1.5px -2px 3px var(--inner-shade);
+    }
+
+    .badge-blue { background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    .badge-green { background: var(--clay-green-soft); color: var(--clay-green); }
+    .badge-yellow { background: var(--clay-yellow-soft); color: #A67300; }
+    body.night-mode .badge-yellow { color: var(--clay-yellow); }
+
+    /* 상단 헤더 (site.css 구조와 일치) */
+    .site-header,
+    .tools,
+    .tools label,
+    .hero,
+    #filters {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      margin-right: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 25px;
+      letter-spacing: -1px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 36px;
+      height: 34px;
+      border-radius: 55% 55% 44% 44%;
+      background:
+        radial-gradient(ellipse 2px 3px at 37% 50%, #142849 90%, transparent),
+        radial-gradient(ellipse 2px 3px at 64% 50%, #142849 90%, transparent),
+        #549bff;
+      box-shadow:
+        inset 3px 3px 5px #fff8,
+        inset -4px -5px 6px #225ac4,
+        2px 4px 6px var(--shadow-drop);
+      transform: rotate(-10deg);
+      flex: none;
+    }
+
+    #theme {
+      padding: 12px;
+      border-radius: 50%;
+    }
+
+    /* 히어로 영역 */
+    .hero {
+      justify-content: space-between;
+      padding: 28px 6% 45px 1%;
+    }
+
+    .hero small {
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 2px;
+      color: var(--clay-blue-text);
+    }
+
+    h1 {
+      font-size: clamp(39px, 5vw, 66px);
+      line-height: 1.24;
+      letter-spacing: -0.055em;
+      font-weight: 850;
+      margin: 10px 0;
+    }
+
+    h1 span,
+    #count {
+      color: var(--clay-blue);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--ink-secondary);
+      letter-spacing: -0.03em;
+    }
+
+    .kit-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 17px;
+    }
+
+    .kit-links a {
+      color: var(--clay-blue-text);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .kit-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* 히어로 우측 박주임 캐릭터 트리오 */
+    .friends {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      isolation: isolate;
+      font-size: clamp(12px, 1.45vw, 19px);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .friends .park {
+      display: inline-block;
+      vertical-align: middle;
+      width: 8.6em;
+      max-width: 34%;
+      height: auto;
+      filter: drop-shadow(0.15em 0.36em 0.26em rgba(20, 35, 63, 0.16));
+    }
+
+    .friends .park:nth-child(2) {
+      width: 11.4em;
+      max-width: 44%;
+      margin: 0 -1.4em -0.45em;
+      z-index: 1;
+    }
+
+    .friends::before,
+    .friends::after {
+      content: "✦";
+      position: absolute;
+      color: #ffbf32;
+      font-size: 2em;
+      top: 0;
+      left: 10%;
+      text-shadow: 1px 2px #e0921c, 3px 5px 6px rgba(131, 91, 20, 0.25);
+      pointer-events: none;
+    }
+
+    .friends::after {
+      left: auto;
+      right: 8%;
+      top: 2%;
+      font-size: 1.55em;
+      color: #75aaff;
+      text-shadow: 1px 2px #377cec;
+    }
+
+    .park:hover,
+    .preview img:hover {
+      animation: hop 0.46s steps(5);
+    }
+
+    @keyframes hop {
+      50% {
+        translate: 0 -6%;
+        rotate: 5deg;
+      }
+    }
+
+    /* 도구 모음 및 필터 */
+    .tools {
+      justify-content: space-between;
+      border-top: 1px solid rgba(137, 150, 172, 0.25);
+      padding-top: 26px;
+    }
+
+    h2 {
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    #count {
+      font-size: 19px;
+      margin-left: 4px;
+    }
+
+    .tools label {
+      padding: 11px 16px;
+      gap: 9px;
+      color: var(--ink-secondary);
+      width: 270px;
+    }
+
+    #search {
+      border: 0;
+      background: none;
+      min-width: 0;
+      width: 100%;
+      color: var(--ink-primary);
+      font-size: 15px;
+      outline: none;
+    }
+
+    #search::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .tools label:focus-within {
+      box-shadow:
+        inset 3px 4px 8px var(--inner-shade),
+        0 0 0 2.5px var(--clay-blue);
+    }
+
+    #filters {
+      margin: 20px 0 26px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #filters button {
+      border-radius: 50px;
+      padding: 10px 19px;
+      font-size: 15px;
+    }
+
+    /* 반응형 자산 갤러리 그리드 */
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .group-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-bottom: 4px;
+    }
+
+    .group-heading:first-child {
+      margin-top: 0;
+    }
+
+    .group-heading h3 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .group-heading h3 span {
+      color: var(--clay-blue);
+      margin-left: 4px;
+    }
+
+    .group-heading p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* 개별 자산 카드 */
+    .asset-card {
+      padding: 18px 18px 20px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .asset-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .asset-meta {
+      min-width: 0;
+    }
+
+    .asset-card h4 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    .asset-file {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* 음각 미리보기 무대 (index.html .demo와 동일한 질감) */
+    .preview {
+      display: grid;
+      place-items: center;
+      height: 154px;
+      border-radius: 17px;
+      background:
+        radial-gradient(#8596af30 0.9px, transparent 1px) 0 0 / 14px 14px,
+        var(--bg-canvas);
+      padding: 16px;
+      box-shadow:
+        inset 2px 3px 6px var(--inner-shade),
+        inset -2px -2px 4px var(--inner-light);
+    }
+
+    .asset-card.is-icon .preview {
+      height: 128px;
+    }
+
+    .preview img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .asset-card.is-character .preview img {
+      width: 118px;
+      height: 118px;
+    }
+
+    .asset-card.is-icon .preview img {
+      width: 76px;
+      height: 76px;
+    }
+
+    /* SVG / PNG 다운로드 링크 바 */
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .downloads .btn {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 13.5px;
+    }
+
+    #empty {
+      text-align: center;
+      padding: 44px 0;
+      color: var(--ink-secondary);
+    }
+
+    #empty button {
+      margin-left: 8px;
+    }
+
+    /* 반응형 브레이크포인트 */
+    @media (max-width: 1020px) {
+      #gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .hero {
+        padding-right: 0;
+      }
+
+      .friends {
+        font-size: 1.65vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      #gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 22px 0;
+      }
+
+      .friends {
+        font-size: min(3.5vw, 16px);
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .hero small {
+        display: none;
+      }
+
+      .kit-links {
+        justify-content: center;
+        gap: 11px;
+      }
+
+      .kit-links a {
+        font-size: 13px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .site-header {
+        gap: 8px;
+      }
+
+      .mark {
+        width: 30px;
+        height: 29px;
+      }
+
+      .home-link,
+      #filters button {
+        padding: 10px 13px;
+        font-size: 13px;
+      }
+
+      .tools {
+        padding-top: 18px;
+      }
+
+      .tools label {
+        width: 52%;
+        padding: 10px 12px;
+      }
+
+      h2 {
+        font-size: 19px;
+      }
+
+      #filters {
+        gap: 8px;
+        margin: 14px 0 20px;
+      }
+
+      .asset-card {
+        padding: 14px 14px 16px;
+        gap: 11px;
+      }
+
+      .asset-card h4 {
+        font-size: 15px;
+      }
+
+      .preview {
+        height: 132px;
+        padding: 12px;
+      }
+
+      .asset-card.is-icon .preview {
+        height: 110px;
+      }
+
+      .asset-card.is-character .preview img {
+        width: 98px;
+        height: 98px;
+      }
+
+      .asset-card.is-icon .preview img {
+        width: 64px;
+        height: 64px;
+      }
+
+      .downloads .btn {
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 20px 14px 72px;
+      }
+
+      #gallery {
+        gap: 10px;
+      }
+
+      .asset-card {
+        padding: 12px;
+      }
+
+      .asset-card h4 {
+        font-size: 14px;
+      }
+
+      .asset-file {
+        font-size: 11.5px;
+      }
+
+      .badge {
+        padding: 3px 7px;
+        font-size: 11px;
+      }
+
+      .downloads {
+        gap: 6px;
+      }
+    }
+
+    /* 동작 줄이기 환경 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 무광 점토 질감 SVG 노이즈 필터 -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <filter id="matteClayNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </svg>
+  <div class="global-grain" aria-hidden="true"></div>
+
+  <main>
+    <!-- 상단 바: 브랜드, 홈으로 돌아가기, 야간 모드 -->
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="박주임 디자인 홈으로 이동">
+        <i class="mark" aria-hidden="true"></i>Clay Kit
+      </a>
+      <a class="btn btn-secondary home-link" href="index.html">홈으로 돌아가기</a>
+      <button id="theme" class="btn btn-secondary" type="button" aria-label="야간 모드" aria-pressed="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- 히어로: 자산실 소개 및 대표 캐릭터 미리보기 -->
+    <section class="hero">
+      <div>
+        <small>PARK JUIM &nbsp; / &nbsp; CLAY ASSETS</small>
+        <h1>박주임 자산실<span>.</span></h1>
+        <p>박주임 캐릭터 14종과 업무 아이콘 24종을 SVG·PNG로 바로 내려받아 사용해 보세요.</p>
+        <p class="kit-links">
+          <a href="index.html">← 컴포넌트 홈</a>
+          <a href="docs_set/index.html">문서 서식 ↗</a>
+          <a href="docs_set/charts.html">도표 ↗</a>
+          <a href="docs_set/ppt/index.html">PPT ↗</a>
+        </p>
+      </div>
+      <div class="friends" aria-hidden="true">
+        <img class="park" src="avatars/park-7.svg" alt="" />
+        <img class="park" src="avatars/park-2.svg" alt="" />
+        <img class="park" src="avatars/park-12.svg" alt="" />
+      </div>
+    </section>
+
+    <!-- 자산 수량 및 검색 바 -->
+    <div class="tools">
+      <h2>자산 <span id="count" class="num">38</span></h2>
+      <label class="clay-sunken">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+        <input type="search" id="search" aria-label="자산 검색" placeholder="이름·파일명 검색" />
+      </label>
+    </div>
+
+    <!-- 전체 / 캐릭터 / 아이콘 필터 -->
+    <nav id="filters" aria-label="자산 분류">
+      <button type="button" class="btn btn-primary" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="btn btn-secondary" data-filter="character" aria-pressed="false">캐릭터</button>
+      <button type="button" class="btn btn-secondary" data-filter="icon" aria-pressed="false">아이콘</button>
+    </nav>
+
+    <!-- 자산 갤러리 -->
+    <section id="gallery" aria-label="박주임 자산 목록"></section>
+    <p id="empty" hidden>
+      검색 결과가 없어요.
+      <button type="button" class="btn btn-weak" id="resetFilter">전체 보기</button>
+    </p>
+  </main>
+
+  <script>
+    // park.cjs 표정 6종 (park-1 ~ park-6)
+    const expressionNames = [
+      '기본',
+      '둥근 안경',
+      '윙크',
+      '활짝 웃음',
+      '집중',
+      '깜짝'
+    ];
+
+    // art.cjs 동작 8종 (park-7 ~ park-14)
+    const actionNames = [
+      '노트북 업무',
+      '발표',
+      '고민',
+      '서류 확인',
+      '돋보기 검색',
+      '엄지 척',
+      '안내',
+      '커피 휴식'
+    ];
+
+    // art.cjs 업무 아이콘 24종
+    const iconEntries = [
+      ['document', '문서'],
+      ['folder', '폴더'],
+      ['calendar', '일정'],
+      ['clock', '시간'],
+      ['search', '검색'],
+      ['approve', '승인'],
+      ['chart', '통계'],
+      ['person', '사람'],
+      ['home', '집'],
+      ['heart', '돌봄'],
+      ['chat', '대화'],
+      ['mail', '메일'],
+      ['bell', '알림'],
+      ['idea', '아이디어'],
+      ['list', '체크리스트'],
+      ['calculator', '계산기'],
+      ['location', '위치'],
+      ['budget', '예산'],
+      ['camera', '사진'],
+      ['book', '교육'],
+      ['people', '모임'],
+      ['goal', '목표'],
+      ['help', '도움말'],
+      ['gift', '후원']
+    ];
+
+    // 전체 38종 자산 메타데이터 구성
+    const assets = [
+      ...expressionNames.map((name, i) => ({
+        group: 'character',
+        kind: '표정',
+        badgeClass: 'badge-blue',
+        id: 'park-' + (i + 1),
+        title: '박주임 ' + name,
+        dir: 'avatars'
+      })),
+      ...actionNames.map((name, i) => ({
+        group: 'character',
+        kind: '동작',
+        badgeClass: 'badge-yellow',
+        id: 'park-' + (7 + i),
+        title: '박주임 ' + name,
+        dir: 'avatars'
+      })),
+      ...iconEntries.map(([id, name]) => ({
+        group: 'icon',
+        kind: '아이콘',
+        badgeClass: 'badge-green',
+        id,
+        title: name,
+        dir: 'icons'
+      }))
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const countEl = document.getElementById('count');
+    const emptyEl = document.getElementById('empty');
+    const searchInput = document.getElementById('search');
+    const filterButtons = [...document.querySelectorAll('#filters button')];
+    const themeButton = document.getElementById('theme');
+
+    let currentFilter = 'all';
+
+    // 야간 모드 전환
+    themeButton.addEventListener('click', () => {
+      const isNight = document.body.classList.toggle('night-mode');
+      themeButton.setAttribute('aria-pressed', String(isNight));
+    });
+
+    // 단일 자산 카드 생성
+    function createCard(item) {
+      const svgPath = item.dir + '/' + item.id + '.svg';
+      const pngPath = item.dir + '/' + item.id + '.png';
+
+      const card = document.createElement('article');
+      card.className = 'clay-surface asset-card is-' + item.group;
+      card.dataset.group = item.group;
+      card.dataset.id = item.id;
+
+      card.innerHTML = `
+        <div class="asset-head">
+          <div class="asset-meta">
+            <h4>${item.title}</h4>
+            <span class="asset-file num">${item.id}</span>
+          </div>
+          <span class="badge ${item.badgeClass}">${item.kind}</span>
+        </div>
+        <div class="preview">
+          <img src="${svgPath}" alt="${item.title}" loading="lazy" decoding="async" />
+        </div>
+        <div class="downloads">
+          <a class="btn btn-weak btn-sm" href="${svgPath}" download="${item.id}.svg" aria-label="${item.title} SVG 다운로드">SVG</a>
+          <a class="btn btn-secondary btn-sm" href="${pngPath}" download="${item.id}.png" aria-label="${item.title} PNG 다운로드">PNG</a>
+        </div>
+      `;
+      return card;
+    }
+
+    // 전체 보기 시 섹션 구분 머리글 생성
+    function createHeading(title, count, desc) {
+      const heading = document.createElement('div');
+      heading.className = 'group-heading';
+      heading.innerHTML = `<h3>${title} <span class="num">${count}</span></h3><p>${desc}</p>`;
+      return heading;
+    }
+
+    // 카드 요소 미리 생성
+    const cards = assets.map((item) => ({ item, el: createCard(item) }));
+
+    // 필터와 검색어에 맞춰 갤러리 갱신
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      const matched = cards.filter(({ item }) => {
+        if (currentFilter !== 'all' && item.group !== currentFilter) return false;
+        if (!query) return true;
+        const haystack = [item.title, item.id, item.kind, item.group === 'character' ? '캐릭터' : '아이콘'].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const fragment = document.createDocumentFragment();
+      const characters = matched.filter(({ item }) => item.group === 'character');
+      const icons = matched.filter(({ item }) => item.group === 'icon');
+
+      if (characters.length) {
+        fragment.append(createHeading('박주임 캐릭터', characters.length, '표정 6종 · 동작 8종'));
+        characters.forEach(({ el }) => fragment.append(el));
+      }
+      if (icons.length) {
+        fragment.append(createHeading('업무 아이콘', icons.length, '문서·웹앱 공용 클레이 아이콘'));
+        icons.forEach(({ el }) => fragment.append(el));
+      }
+
+      gallery.replaceChildren(fragment);
+      countEl.textContent = String(matched.length);
+      emptyEl.hidden = matched.length > 0;
+    }
+
+    // 필터 선택 처리
+    function selectFilter(nextFilter, updateHash = false) {
+      currentFilter = nextFilter;
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.filter === nextFilter;
+        btn.className = 'btn btn-' + (active ? 'primary' : 'secondary');
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      render();
+      if (updateHash) {
+        const hash = nextFilter === 'all' ? '' : '#' + nextFilter;
+        try {
+          history.replaceState(null, '', location.pathname + location.search + hash);
+        } catch {}
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        searchInput.value = '';
+        selectFilter(btn.dataset.filter, true);
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+
+    document.getElementById('resetFilter').addEventListener('click', () => {
+      searchInput.value = '';
+      selectFilter('all', true);
+    });
+
+    // URL 해시(#character, #icon) 초기 상태 반영
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash === 'character' || initialHash === 'icon') {
+      selectFilter(initialHash, false);
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>

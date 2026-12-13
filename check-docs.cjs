@@ -8,7 +8,7 @@ const {pathToFileURL}=require('url'),path=require('path')
   await session.send('DOM.enable')
   await session.send('CSS.enable')
   p.on('pageerror',e=>{console.error(e);process.exitCode=1})
-  for(const key of ['index','project','results','meeting','charts','guide']){
+  for(const key of ['index','project','results','meeting','charts','patterns','guide']){
    await p.goto(pathToFileURL(path.resolve('docs_set',key+'.html')).href)
    await p.evaluate(()=>document.fonts.ready)
    const {root}=await session.send('DOM.getDocument')
@@ -23,7 +23,7 @@ const {pathToFileURL}=require('url'),path=require('path')
    }))
    console.log(key,check)
    if(!check.font||check.warnings.length||Math.min(...check.gap)<20)process.exitCode=1
-   if(key==='charts')await p.locator('section.page').screenshot({path:'test.png'})
+   if(key==='charts')await p.locator('section.page').first().screenshot({path:path.join(process.argv[2],'test.png')})
    await p.pdf({path:path.join(process.argv[2],key+'.pdf'),preferCSSPageSize:true,printBackground:true})
   }
  }finally{await b.close()}

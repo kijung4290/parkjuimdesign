@@ -95,9 +95,13 @@ for(const [view,title,en] of [['home','메인 페이지','Home page'],['admin','
   <div class="ws-content"></div>
 </div>`,webCSS,webJS)
 }
+const toolJS=read('tools.js'),toolCSS=read('tools.css')
+require('./tools.cjs')(add)
 const previewCSS=list.filter(item=>['Skeleton','Color tokens','Validation'].includes(item.en)).map(item=>item.en==='Validation'?'.clay-input:user-invalid{outline:2px solid var(--clay-red)}':item.css).join('\n')
 const font=L(8,8)
-const data={base,common,noise,font,list}
-fs.writeFileSync('index.html',L(1,5)+'<title>박주임 디자인 · 웹앱과 문서</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+webCSS+previewCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',heroTrio)+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'\n'+webJS+'\napplyInitialGroup()</script></body></html>')
+// 도구 15개가 공유하는 코드는 한 번만 담고 코드 보기 전에 연결한다.
+const data={base,common,noise,font,toolCSS,toolJS,list:list.map(item=>
+ item.group==='도구'?{...item,css:'',script:''}:item)}
+fs.writeFileSync('index.html',L(1,5)+'<title>박주임 디자인 · 웹앱과 문서</title>'+font+'<style>'+base+L(284,864)+friend+common+dashCSS+webCSS+toolCSS+previewCSS+read('site.css')+'</style></head><body>'+noise+read('layout.html').replace('@friends',heroTrio)+sheet+toast+'<script>const kit='+JSON.stringify(data).replaceAll('<','\\u003c')+';\nfor(const item of kit.list)if(item.group==="도구"){item.css=kit.toolCSS;item.script=kit.toolJS}\n'+js+modal+'\n'+L(1176,1212)+'\n'+list.find(x=>x.en==='Bottom navigation').script.replace(js,'')+'\n' +read('site.js')+'\n'+dashJS+'\n'+webJS+'\n'+toolJS+'\napplyInitialGroup()</script></body></html>')
 
-require('./library.cjs')({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS,webJS,webCSS})
+require('./library.cjs')({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS,webJS,webCSS,toolJS,toolCSS})

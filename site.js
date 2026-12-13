@@ -1,4 +1,5 @@
-const $=q=>document.querySelector(q), dialog=$('dialog')
+const $=q=>document.querySelector(q), dialog=$('#codeDialog')
+const isWideTool=item=>/data-tool="(table|kanban|sidebar)"/.test(item.html)
 const original='<!doctype html>\n'+document.documentElement.outerHTML
 function download(name,code){
  const a=document.createElement('a')
@@ -7,7 +8,7 @@ function download(name,code){
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-$('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|parkjuim-design\.zip)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
+$('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|art\.html|parkjuim-design\.zip)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
 $('#theme').onclick=e=>e.currentTarget.setAttribute('aria-pressed',document.body.classList.toggle('night-mode'))
 function option(container,text,click){
  const button=document.createElement('button')
@@ -24,7 +25,7 @@ function option(container,text,click){
 function showCode(item){
  $('#title').textContent=item.title
  const html=[item.html,item.extra,kit.noise].join('\n')
- const css=[kit.base,item.css,kit.common,'body{max-width:'+(['대시보드','웹앱 예시'].includes(item.group)?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
+ const css=[kit.base,item.css,kit.common,'body{max-width:'+(['대시보드','웹앱 예시'].includes(item.group)||isWideTool(item)?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
  const full=`<!doctype html>
 <html lang="ko">
 <head>
@@ -43,7 +44,7 @@ ${item.script}
 <\/script>
 </body>
 </html>`
- const tabs=$('#tabs'),pre=$('pre')
+ const tabs=$('#tabs'),pre=$('#codeDialog pre')
  tabs.replaceChildren()
  for(const [name,code] of Object.entries({HTML:html,CSS:css,JavaScript:item.script,'전체 코드':full})){
   if(code)option(tabs,name,()=>{pre.textContent=code;pre.scrollTop=pre.scrollLeft=0;$('#copy').textContent='코드 복사'})
@@ -70,7 +71,7 @@ ${item.script}
 $('#close').onclick=()=>dialog.close()
 const cards=kit.list.map(item=>{
  const card=document.createElement('article')
- card.className='clay-surface' + (item.en==='Analytics dashboard'||item.group==='웹앱 예시'?' wide-dashboard':'')
+ card.className='clay-surface' + (item.en==='Analytics dashboard'||item.group==='웹앱 예시'||isWideTool(item)?' wide-dashboard':'')
  card.innerHTML=`<header><h3>${item.title}</h3><small>${item.en}</small><button class="source" aria-label="${item.title} 코드 보기">&lt;/&gt; 코드 보기</button></header><div class="demo"><div>${item.html}</div></div>`
  card.querySelector('.source').onclick=()=>showCode(item)
  return card
@@ -86,12 +87,12 @@ function filter(){
  $('#count').textContent=visible.length
  $('#empty').hidden=!!visible.length
 }
-for(const label of new Set(['전체','웹앱 예시','대시보드',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
+for(const label of new Set(['전체','웹앱 예시','대시보드','도구',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
  group=label
  $('#search').value=''
  filter()
  if(eventFromUser){
-  try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':label==='웹앱 예시'?'#apps':''))}catch{}
+  try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':label==='웹앱 예시'?'#apps':label==='도구'?'#tools':''))}catch{}
  }
 })
 $('#search').oninput=filter
@@ -102,7 +103,7 @@ $('#filters button').click()
 
 function applyInitialGroup(){
  eventFromUser=true
- const groupName={'#dashboard':'대시보드','#apps':'웹앱 예시'}[location.hash]
+ const groupName={'#dashboard':'대시보드','#apps':'웹앱 예시','#tools':'도구'}[location.hash]
  if(groupName)[...$('#filters').children].find(b=>b.textContent===groupName).click()
 }
 

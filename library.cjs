@@ -1,6 +1,6 @@
 // Generate reusable components from the same markup as the gallery.
 const fs=require('node:fs')
-module.exports=function library({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS,webJS,webCSS}){
+module.exports=function library({list,L,friend,common,js,modal,sheet,toast,dashJS,dashCSS,webJS,webCSS,toolJS,toolCSS}){
  fs.mkdirSync('dist/components',{recursive:true})
  const write=(path,data)=>fs.writeFileSync('dist/'+path,data+'\n')
  const tokens=L(10,76).replace(':root','.pj').replace('body.night-mode','.pj.night-mode')
@@ -23,6 +23,8 @@ if(pjHost){
  write('dashboard.js',dashJS)
  write('webapp.js',webJS)
  write('webapp.css',webCSS)
+ write('tools.js',toolJS)
+ write('tools.css',toolCSS)
  for(const [i,item] of list.entries())write('components/'+String(i+1).padStart(2,'0')+'.html',item.html)
- fs.writeFileSync('skills/parkjuim-design/references/components.md','# 웹 컴포넌트 번호\n\n'+list.map((item,i)=>String(i+1).padStart(2,'0')+' '+item.title).join('  \n')+'\n')
+ fs.writeFileSync('skills/parkjuim-design/references/components.md','# 웹 컴포넌트 번호\n\n'+list.map((item,i)=>'- '+String(i+1).padStart(2,'0')+' '+item.title).join('\n')+'\n')
 }

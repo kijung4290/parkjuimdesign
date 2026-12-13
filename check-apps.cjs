@@ -13,10 +13,10 @@ const url=f=>require('node:url').pathToFileURL(path.resolve(f)).href
   if(gallery)assert.equal(await p.locator('article').count(),3)
   const root=p.locator('[data-workshop=home]')
   const click=name=>root.getByText(name,{exact:true}).first().click()
-  await root.screenshot({path:'test.png'})
+  await root.screenshot({path:path.join(require('os').tmpdir(),'pj-apps.png')})
   await click('신청하기')
   await click('관리자 모드')
-  await root.screenshot({path:'admin-test.png'})
+  await root.screenshot({path:path.join(require('os').tmpdir(),'pj-admin.png')})
   await root.locator('input').fill('박주임')
   assert.equal(await root.locator('tbody tr').count(),2)
   await click('승인하기')
@@ -31,7 +31,7 @@ const url=f=>require('node:url').pathToFileURL(path.resolve(f)).href
   }
   if(gallery){
    await p.locator('#filters button').first().click()
-   assert.equal(await p.locator('article').count(),42)
+   assert.equal(await p.locator('article').count(),57)
    for(const [selector,size,n] of [['.bones i',16,3],['.tones i',52,4]]){
     const boxes=await p.locator(selector).evaluateAll(els=>els.map(e=>[e.offsetWidth,e.offsetHeight,getComputedStyle(e).backgroundColor]))
     console.log(selector,boxes)
@@ -40,7 +40,7 @@ const url=f=>require('node:url').pathToFileURL(path.resolve(f)).href
    }
    await p.locator('#theme').click()
    await p.locator('#search').fill('팔레트')
-   await p.locator('.tones').screenshot({path:'tones-test.png'})
+   await p.locator('.tones').screenshot({path:path.join(require('os').tmpdir(),'pj-tones.png')})
   }
  }finally{await b.close()}
 })()

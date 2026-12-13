@@ -12,27 +12,33 @@ function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
 if(mode==='ppt'){
  for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
- for(const f of ['index.html','viewer.tpl','build.py','park-2.png','park-4.png','parkjuim.pptx']){
+ for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js)$/.test(name))){
   const source='docs_set/ppt/'+f
-  if(f==='index.html'||f==='viewer.tpl'){
+  if(f.endsWith('.html')||f.endsWith('.tpl')){
    files.set(f,read(source).replace('../assets/','assets/').replace(/<a id="back".*?<\/a>/,''))
   }else copy(source,f)
  }
 }else if(mode==='doc'){
  const key=ids[0]
- if(ids.length!==1||!['index','project','meeting','results','guide','charts'].includes(key))fail('Choose a document template')
+ if(ids.length!==1||!['index','project','meeting','results','guide','charts','patterns'].includes(key))fail('Choose a document template')
  for(const f of fs.readdirSync(src(docAssets)))copy(docAssets+f,'assets/'+f)
  files.set('index.html',read('docs_set/'+key+'.html').replace('<body ','<body data-standalone '))
 }else{
  const selected=[...new Set(ids)]
+ const artName=file=>read(file).match(/aria-label="([^"]+)"/)?.[1]||'박주임'
  const html=[]
  const scripts=['clay.js']
  for(const file of ['clay.js','clay.css'])copy('dist/'+file,file)
  for(const file of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+file,file)
  for(const id of selected){
-  if(/^park-[1-6]$/.test(id)){
+  if(/^park-(?:[1-9]|1[0-4])$/.test(id)){
+   copy('avatars/'+id+'.png',id+'.png')
    copy('avatars/'+id+'.svg',id+'.svg')
-   html.push('<img src="'+id+'.svg" alt="박주임" width="144">')
+   html.push('<img src="'+id+'.svg" alt="'+artName('avatars/'+id+'.svg')+'" width="144">')
+  }else if(/^icon-[a-z]+$/.test(id)){
+   const name=id.slice(5)
+   for(const ext of ['svg','png'])copy('icons/'+name+'.'+ext,id+'.'+ext)
+   html.push('<img src="'+id+'.svg" alt="'+artName('icons/'+name+'.svg')+'" width="80">')
   }else if(id==='charts'){
    copy(docAssets+'clay-charts.js','clay-charts.js')
    scripts.push('clay-charts.js')
@@ -41,6 +47,10 @@ if(mode==='ppt'){
    const fragment=read('dist/components/'+id+'.html')
    if(mode==='assets')files.set(id+'.html',fragment)
    html.push(fragment)
+   if(fragment.includes('data-tool')&&!scripts.includes('tools.js')){
+    for(const ext of ['css','js'])copy('dist/tools.'+ext,'tools.'+ext)
+    scripts.push('tools.js')
+   }
    if(fragment.includes('data-workshop')&&!scripts.includes('webapp.js')){
     copy('dist/webapp.js','webapp.js')
     copy('dist/webapp.css','webapp.css')
@@ -57,6 +67,7 @@ if(mode==='ppt'){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>박주임 웹앱</title>
 <link rel="stylesheet" href="clay.css">
+${scripts.includes('tools.js')?'<link rel="stylesheet" href="tools.css">':''}
 ${scripts.includes('webapp.js')?'<link rel="stylesheet" href="webapp.css">':''}
 <style>
 @font-face{font-family:Pretendard;src:url(PretendardVariable.woff2);font-weight:100 900;font-display:swap}

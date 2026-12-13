@@ -14,11 +14,16 @@
 | project.html | 사업 소개서 | 사업 목적과 참여 절차, 월별 일정표 |
 | results.html | 결과 보고서 | 성과 해석, 월별 차트, 예산 집행표 |
 | meeting.html | 회의 자료 | 진행 순서, 안건과 대안, 담당자와 기한 |
-| charts.html | 차트 6종 | figure 전체를 복사하고 속성과 설명을 변경 |
+| patterns.html | 문단과 각주 예시 3쪽 | 자동 목차, 사진, 인용문, 전후 비교, 연구 결과와 부록 |
+| charts.html | 차트 17종 | figure 전체를 복사하고 속성과 설명을 변경 |
 | guide.html | 제작 기준 | 문단 작성, 도표 선택, 인용과 각주, 출력 점검 |
 | [ppt/index.html](ppt/index.html) | 16:9 발표 서식 8장 | 표지, 목차, 지표, 세로 막대, 도넛, 예산표, 절차, 질문 |
 
+[후속 운영 보고서](patterns.html)의 목차는 `data-toc`가 붙은 제목의 id와 쪽 순서를 읽어 번호를 생성한다. 새 제목마다 고유한 id를 쓴다. 실제 사진이 없으면 사진 자리를 유지하고 사진 설명과 출처는 확인한 내용으로 교체한다.
+
 ## 발표 자료
+
+[선택형 레이아웃 15종](ppt/layouts.html)과 [PPTX](ppt/layouts.pptx), [도표 모음 11종](ppt/plots.pptx)을 별도로 제공한다. 도표 모음은 `python plots.py`로 재생성한다. 기본 차트는 데이터 편집을, 도형으로 만든 도표는 개체 편집을 사용한다.
 
 [PPTX](ppt/parkjuim.pptx)를 내려받아 제목과 수치, 차트 데이터, 표를 편집한다. PowerPoint에서는 Pretendard가 설치되어 있어야 같은 글꼴로 보인다. 브라우저에서는 로컬 글꼴을 사용한다. 방향키와 슬라이드 선택 메뉴로 이동하고 전체 화면에서 Esc로 나온다. 인쇄 시 16:9 가로 슬라이드 한 장을 한 쪽에 출력한다. A4 인쇄 예시 PDF와 별개다.
 
@@ -59,6 +64,8 @@ PPTX에는 페이드, 밀어내기, 가운데 열기, 닦아내기, 다이아몬
 - .compare는 머리글 b 두 개 뒤에 p 두 개씩을 한 쌍으로 배치합니다. .history는 연구와 교육, .flow는 순서, .numeric은 수치 표에 사용합니다. .dark는 한 쪽에 한 번만 사용합니다. .tag는 연도, .chip은 간단한 분류, .chip.warm은 민감정보에 씁니다.
 
 ## 차트 데이터
+
+[도표 17종 입력 안내](charts.md)를 참고한다. 기존 6종 외에도 radar, heatmap, area, pyramid, before-after, gauge, waterfall, gantt, sankey, bubble, pictogram을 지원한다. [도표 예시](charts.html)의 figure와 연결된 JSON을 함께 복사한다. 데이터가 바뀌면 해당 요소에 `ClayCharts.render(요소)`를 호출한다. 변경된 여러 도표는 `ClayCharts.renderAll()`로 다시 그린다.
 
 ```html
 <figure>

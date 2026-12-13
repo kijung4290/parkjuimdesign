@@ -5,15 +5,17 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 
 스킬 폴더 기준으로 필요한 모드만 선택한다. Node.js로 scripts/install-assets.js를 실행한다. 대상은 작업 프로젝트 안의 새 폴더로 지정한다. 다른 내용의 기존 파일은 덮어쓰지 않는다. 전체 갤러리와 SVG 원문을 읽지 않는다.
 
+작업을 시작할 때 references/selection.md의 선택 기준을 적용한다. 자료의 목적과 분량에 맞춰 표현을 고르고 사용자 요청을 우선한다. 기존 클레이 색과 질감, 서체를 유지한다.
+
 ## 웹앱
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.
 
 ## PPT 발표 자료
-16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. references/ppt.md를 읽고 요청한 분량과 실제 자료에 맞춰 수정한다.
+16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. 기본 8장은 index.html, 선택형 15장은 layouts.html에 있다. references/ppt.md를 읽고 요청한 분량과 실제 자료에 맞춰 수정한다.
 
 ## A4 문서
 
 본문은 주제별 문단으로 작성한다. 결론과 근거를 문장으로 연결하고 카드나 항목 나열로 대체하지 않는다. 핵심 숫자는 단위와 함께 문장 안에서 강조하고, 추이와 비교가 필요할 때만 그래프나 표를 쓴다. 직접 인용은 확인한 원문에만 따옴표를 붙인다. 인용 출처와 용어 풀이, 집계 기준 등 보충 설명은 본문에 번호를 달고 같은 쪽 하단 각주에 적는다. 인용 원문이 없으면 발언을 만들지 않는다.
-설치본 assets/docs_set 또는 저장소 루트의 docs_set에서 README.md와 요청에 가장 가까운 HTML 한 개를 먼저 읽는다. index(슈퍼비전), project(사업 소개), results(결과 보고), meeting(회의), charts(차트), guide(가이드) 중 선택해 `node scripts/install-assets.js doc DIR results`처럼 실행한다. 새 index.html의 제목, 기관, 러닝헤드, 본문, 자료 출처를 교체한다. 가상 데이터를 실제 수치로 쓰지 말고 미확인 값은 [자료 확인 필요]로 남긴다.
+설치본 assets/docs_set 또는 저장소 루트의 docs_set에서 README.md와 요청에 가장 가까운 HTML 한 개를 먼저 읽는다. index(슈퍼비전), project(사업 소개), results(결과 보고), meeting(회의), charts(차트), patterns(문단과 각주 예시), guide(가이드) 중 선택해 `node scripts/install-assets.js doc DIR results`처럼 실행한다. 새 index.html의 제목, 기관, 러닝헤드, 본문, 자료 출처를 교체한다. 가상 데이터를 실제 수치로 쓰지 말고 미확인 값은 [자료 확인 필요]로 남긴다.
 
 원본 판형과 본문, 글꼴 및 쪽번호 구조를 유지한다. 웹 CSS를 문서에 적용하지 않는다. 차트는 data-chart와 레이블, 값, 단위로 작성하고 합계와 축 범위를 확인한다. 폰트 로드 후 인쇄 화면에서 A4 세로 쪽 수, 하단 여백, 푸터, 레이블 겹침을 점검한다. PDF가 필요하면 브라우저 머리글·바닥글 없이 배경 그래픽을 포함해 저장한다.

@@ -1,5 +1,5 @@
 ﻿const links = [
- ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['guide.html','디자인 가이드'],['ppt/index.html','PPT 발표 서식']
+ ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['patterns.html','문단과 각주'],['guide.html','디자인 가이드'],['ppt/index.html','PPT 발표 서식'],['ppt/layouts.html','PPT 선택형 15종']
 ];
 const nav=document.createElement('nav');
 nav.innerHTML='<strong>박주임 문서 서식</strong>'+links.map(([url,name],i)=>
@@ -15,6 +15,11 @@ if (!document.body.hasAttribute('data-standalone')) {
  pdf.href='preview.pdf'
  pdf.textContent='전체 서식 PDF ↗'
  nav.append(pdf)
+ const plots=document.createElement('a')
+ plots.href='ppt/plots.pptx'
+ plots.download='plots.pptx'
+ plots.textContent='PPT 도표 11종 ↓'
+ nav.append(plots)
 } else nav.querySelectorAll('a').forEach(a=>a.remove())
 document.body.prepend(nav);
 nav.querySelector('button').onclick=()=>window.print();
