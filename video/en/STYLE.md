@@ -4,8 +4,8 @@ Use a white canvas with black ink lines, white interiors, and occasional solid b
 
 ## Illustration
 
-- Use `assets/parkjuim-outline.png` for the guide. Keep the curly fringe, rounded face, dot eyes, small smile, and turtleneck. The drawing uses white interiors and a transparent surround.
-- Use the atlas for supporting subjects. It contains adults in conversation, a checklist, a community building, a handshake, and a plant. The crop coordinates are in [the atlas map](assets/atlas-map.json).
+Edit the vector drawings in `round-art.mjs`, then run `npm run build` for the cover and scenes. The guide and neighbors share `person()`. Use a face width of 120, an eye spacing of 46 and a base stroke of 4.5 units. Keep white interiors, rounded joins and round line caps. The PNGs are separate still exports.
+- Use the atlas for stills and the vector module for the additional storefront. It contains adults in conversation, a checklist, a community building, hands holding a heart, and a plant. The crop coordinates are in [the atlas map](assets/atlas-map.json).
 - Keep line weight, proportions, and the balance of black and white consistent across a video. Leave breathing room around faces, hands, and objects.
 
 ## Typography

@@ -43,8 +43,9 @@
     "source": "assets/illustrations.png",
     "atlasMap": "assets/atlas-map.json",
     "subjects": "expressive people plus objects and diagrams",
-    "motion": "whole-image translation, scale, tilt, purposeful reactions",
-    "strokeDrawing": false
+    "motion": "Short gestures on SVG groups and whole-subject movement",
+    "strokeDrawing": false,
+    "vectorSource": "round-art.mjs"
   },
   "references": {
     "thumbnail": "references/thumbnail.png",
@@ -91,7 +92,7 @@
   "mainCharacter": {
     "name": "Park Juim",
     "asset": "assets/parkjuim-outline.png",
-    "source": "assets/parkjuim-outline.png",
+    "source": "round-art.mjs",
     "treatment": "black contours, white interiors, transparent exterior",
     "features": [
       "curly fringe",
@@ -100,8 +101,8 @@
       "gentle smile",
       "turtleneck"
     ],
-    "width": 1043,
-    "height": 1508
+    "width": 1200,
+    "height": 1260
   },
   "locale": "ko"
 }

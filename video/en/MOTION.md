@@ -7,3 +7,5 @@
 - With voiceover, cue the click around the spoken control name. Keep the music and click effects low enough for the line to stay clear. [ElevenLabs narration](ELEVENLABS_NARRATION.md)
 
 The matching thumbnail is static from 0 to 2 seconds in the starter. Keep the opening duration consistent across the root composition, motion assertions, and scene script when you adjust the timeline.
+
+Set gestures in `detailMotion` in `build-editorial.mjs`. Preserve SVG group classes for the head tilt, blink, speech bubble, checks, water drop and heart pulse.

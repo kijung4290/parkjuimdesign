@@ -17,3 +17,5 @@ npm run dev
 브라우저에서 확인한 후 `npm run render`로 renders/video.mp4와 renders/thumbnail.png를 만듭니다. references는 완성 예시이며 다시 렌더링해도 바뀌지 않습니다. 내레이션이 필요하면 ELEVENLABS_NARRATION.md를 읽고 편집 단계에서 음성을 연결합니다.
 
 [예제 영상](references/example-video.mp4) · [그림과 글꼴](ASSETS.md) · [스타일](STYLE.md) · [움직임](MOTION.md)
+
+그림은 `round-art.mjs`에서 수정하고 `npm run build`로 표지와 본문을 갱신합니다. `person()`은 박주임과 주민의 얼굴을 공유합니다. 얼굴 너비는 120, 눈 간격은 46, 기본 선 굵기는 4.5입니다. 둥근 선 끝과 모서리, 흰색 내부를 유지합니다. 정지 이미지용 PNG는 별도 내보내기 자료입니다.

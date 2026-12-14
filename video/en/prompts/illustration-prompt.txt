@@ -2,7 +2,7 @@ Create an original polished black-and-white editorial ink illustration for an ed
 
 SUBJECT / ACTION: [replace with the new video's actual subject and action]
 
-Art direction: confident clean black contours with slightly varied line weight; smooth deliberate curves; minimal but meaningful internal detail; recognizable objects; mature friendly adult characters with expressive faces, natural hands and clothing. Use opaque white interiors and selective solid black hair, shoes or small clothing areas. Keep the same character and illustration design across the whole video.
+Match the Park Juim Clay Kit shapes in round-art.mjs. Use rounded silhouettes, smooth corners, uniform black strokes with round caps, white interiors, dot eyes with tiny highlights and short cheek marks. Keep the same friendly proportions for all neighbors. Use black fills sparingly.
 
 Background: transparent outside the subject. Use black ink and white interiors. Keep every head, hand, foot and object edge safely within the canvas with generous transparent padding.
 

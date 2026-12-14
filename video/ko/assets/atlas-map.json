@@ -11,7 +11,7 @@
         280,
         520
       ],
-      "meaning": "Friendly adult holding a notebook"
+      "meaning": "Park Juim in a turtleneck"
     },
     "talk": {
       "rect": [
@@ -47,7 +47,7 @@
         500,
         330
       ],
-      "meaning": "Handshake and cooperation"
+      "meaning": "A heart held by two hands"
     },
     "plant": {
       "rect": [
@@ -56,8 +56,8 @@
         495,
         485
       ],
-      "meaning": "Potted plant and watering can"
+      "meaning": "Potted plant and water drop"
     }
   },
-  "notes": "Rect is [x,y,width,height] in source pixels. Crop with an overflow-hidden image viewport, preserving transparent padding and all object edges."
+  "notes": "Static exports. Use round-art.mjs for animated layers and the additional shop."
 }

@@ -17,6 +17,15 @@ for(const lang of langs){
  assert(html.includes('lang="'+lang+'"')&&html.includes('data-duration="32"'))
  assert.equal((html.match(/data-composition-src=/g)||[]).length,7)
  assert(!html.includes('https://cdn.'))
+ const scene=name=>fs.readFileSync(path.join(cwd,'compositions',name+'.html'),'utf8')
+ assert(scene('listen').includes('class="eyes"')&&scene('listen').includes('class="bubble"'))
+ assert.equal((scene('gather').match(/class="tick"/g)||[]).length,3)
+ assert(scene('act').includes('class="drop"')&&scene('together').includes('class="love"'))
+ const scriptText=fs.readFileSync(path.join(cwd,'SCRIPT.md'),'utf8')
+ for(const name of ['people','listen','gather','connect','act','together']){
+  const footer=scene(name).match(/<p\b[^>]*>([^<]*)<\/p>/)[1]
+  assert(scriptText.split(/\r?\n/).includes(footer),name)
+ }
  const files=JSON.parse(fs.readFileSync('video/manifest.json','utf8'))
  for(const f of files)assert(fs.existsSync(path.join(cwd,f)),f)
  assert.throws(()=>install(lang,lang==='ko'?'en':'ko'))

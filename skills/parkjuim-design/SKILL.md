@@ -11,7 +11,7 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 
 흑백 모션그래픽은 요청한 언어를 우선하고 그다음 시청자 언어, 요청문 언어 순서로 고른다. 스킬 폴더에서 `node scripts/install-assets.js video DIR ko` 또는 `node scripts/install-assets.js video DIR en`을 실행한다. 두 언어가 필요하면 별도 폴더에 각각 설치한다. 프로젝트의 README.md와 STYLE.md, MOTION.md를 읽고 HyperFrames 작업 지침을 따른다.
 
-박주임 선화, 흰 바탕과 검은 선, 고정된 제목, 손글씨 메모를 유지한다. 32초 무음 예제는 표지 2초와 장면 6개로 구성된다. 새 영상은 주제와 지정 시간에 맞게 조정하고, 별도 요청이 없으면 대상 언어의 내레이션을 준비한다. 실명과 비공개 기록은 외부로 보내지 않는다.
+설치한 프로젝트의 `round-art.mjs`를 기준으로 박주임의 둥근 얼굴, 곱슬 앞머리, 터틀넥과 소품의 둥근 윤곽을 유지한다. 흰 바탕에 검은 선을 쓰고 제목과 손글씨 메모는 고정한다. 32초 무음 예제는 표지 2초와 장면 6개로 구성된다. 새 영상은 주제와 지정 시간에 맞게 조정하고, 별도 요청이 없으면 대상 언어의 내레이션을 준비한다. 실명과 비공개 기록은 외부로 보내지 않는다.
 
 ## 웹앱
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.

@@ -17,3 +17,5 @@ Edit the main scenes in build-editorial.mjs and the opening and timing in build-
 Run `npm run render` to create renders/video.mp4 and renders/thumbnail.png. The references folder holds finished examples and is left intact. To add voiceover, read ELEVENLABS_NARRATION.md and include the audio in the timeline before exporting.
 
 [Example](references/example-video.mp4) · [Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
+
+Edit the vector drawings in `round-art.mjs`, then run `npm run build` for the cover and scenes. The guide and neighbors share `person()`. Use a face width of 120, an eye spacing of 46 and a base stroke of 4.5 units. Keep white interiors, rounded joins and round line caps. The PNGs are separate still exports.

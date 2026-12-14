@@ -17,6 +17,7 @@
   "assets/gsap.min.js",
   "assets/illustrations.png",
   "assets/parkjuim-outline.png",
+  "round-art.mjs",
   "build-editorial.mjs",
   "build-thumbnail.mjs",
   "compositions/act.html",
