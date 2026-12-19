@@ -29,6 +29,28 @@ const install=(...args)=>execFileSync(process.execPath,[path.resolve(process.arg
   assert.equal(await p.locator('nav a').count(),0)
   assert.equal(await p.locator('footer').count(),1)
   assert.equal(await p.locator('[data-chart] svg').count(),1)
-  console.log('web / report / assets OK',dir)
+  // 발표 서식: 설치본에서 예시 명세로 새 발표를 만들고 웹 미리보기의 글꼴·그림·넘침을 확인한다.
+  install('ppt','slides')
+  const [py,...pyArgs]=process.platform==='win32'?['py','-3']:['python3']
+  execFileSync(py,[...pyArgs,'deck.py','sample.json'],{cwd:path.join(dir,'slides'),stdio:'pipe'})
+  assert(fs.existsSync(path.join(dir,'slides','sample','sample.pptx')))
+  for(const page of ['gallery.html','sample/sample.html']){
+   const failed=[]
+   p.removeAllListeners('requestfailed')
+   p.on('requestfailed',r=>failed.push(r.url()))
+   await p.setViewportSize({width:1440,height:960})
+   await p.goto(pathToFileURL(path.join(dir,'slides',page)).href)
+   await p.evaluate(()=>document.fonts.ready)
+   const state=await p.evaluate(()=>({
+    font:[...document.fonts].some(f=>f.family.includes('Pretendard')&&f.status==='loaded'),
+    broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,
+    slides:document.querySelectorAll('section').length,
+    back:document.querySelectorAll('#back').length
+   }))
+   assert.deepEqual(failed,[],page+' 불러오기')
+   assert(state.font&&state.broken===0&&state.back===0,page+' '+JSON.stringify(state))
+   assert.equal(state.slides,page==='gallery.html'?39:12)
+  }
+  console.log('web / report / assets / ppt OK',dir)
  }finally{await b.close()}
 })()

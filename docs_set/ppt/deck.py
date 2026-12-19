@@ -546,6 +546,11 @@ def kpi_cards(s):
    m=mark()
    para(x+32,500,cw-64,76,cd['note'],22,sub,False,lh=1.4,max_lines=2)
    cue_since(m,'lift',i*220)
+def tall(text_,w,size,lh,b,cap,min_size=None,max_lines=None):
+ # 글을 그렸을 때의 높이(카드 높이를 내용에 맞추려고 미리 잰다)
+ if not text_:return 0
+ rows,fs,_=fit(str(text_),w,cap,size,lh,b,min_size,max_lines)
+ return round(fs*lh,1)*len(rows)
 def icon_badge(name,x,y,i,d=72):
  # 아이콘 이름이 있으면 옅은 원 안에 아이콘, 없으면 번호 원
  if name:
@@ -817,13 +822,18 @@ def cards(s):
  n=len(cards)
  gap=24
  cw=(1128-gap*(n-1))/n
+ tw=cw-56
+ # 카드 높이는 가장 긴 내용에 맞추고 남는 공간에서 가운데에 둔다.
+ need_h=max(132+tall(need(cd,'title'),tw,30,1.28,True,84,22,2)+12+tall(cd.get('desc'),tw,22,1.5,False,200,17)+34 for cd in cards)
+ ch=max(260,min(380,need_h))
+ top=round(214+(386-ch)/2,1)
  for i,cd in enumerate(cards):
   x=round(76+i*(cw+gap),1)
   m=mark()
-  box(x,220,round(cw,1),376,'FFFFFF',36)
-  icon_badge(cd.get('icon'),x+30,250,i,76)
-  h=para(x+32,352,cw-64,84,need(cd,'title'),30,ink,True,lh=1.28,min_size=22,max_lines=2)
-  if cd.get('desc'):para(x+32,352+h+12,cw-64,596-28-(352+h+12),cd['desc'],22,sub,False,lh=1.5,min_size=17)
+  box(x,top,round(cw,1),ch,'FFFFFF',36)
+  icon_badge(cd.get('icon'),x+28,top+28,i,76)
+  h=para(x+28,top+132,tw,84,cd['title'],30,ink,True,lh=1.28,min_size=22,max_lines=2)
+  if cd.get('desc'):para(x+28,top+132+h+12,tw,top+ch-34-(top+132+h+12),cd['desc'],22,sub,False,lh=1.5,min_size=17)
   cue_since(m,'lift',i*220)
 
 @layout('checklist','확인 목록','할 일·준비물·점검 항목 3~8개. done으로 완료 여부를 표시.',
@@ -972,18 +982,23 @@ def steps(s):
  aw=34
  gap=aw+20
  cw=(1128-gap*(n-1))/n
- h=340 if s.get('note') else 370
+ area=346 if s.get('note') else 380
+ tw=cw-44
+ ts,ds=(30,22) if n<5 else (26,20)
+ need_h=max(112+tall(need(st,'title'),tw,ts,1.28,True,84,20,2)+10+tall(st.get('desc'),tw,ds,1.5,False,220,16)+30 for st in steps)
+ h=max(250,min(area,need_h))
+ top=round(216+(area-h)/2,1)
  for i,st in enumerate(steps):
   x=round(76+i*(cw+gap),1)
   m=mark()
-  box(x,222,round(cw,1),h,'FFFFFF',32)
-  icon_badge(st.get('icon'),x+26,248,i,64)
-  hh=para(x+28,334,cw-56,84,need(st,'title'),30 if n<5 else 26,ink,True,lh=1.28,min_size=20,max_lines=2)
-  if st.get('desc'):para(x+28,334+hh+10,cw-56,222+h-24-(334+hh+10),st['desc'],22 if n<5 else 20,sub,False,lh=1.5,min_size=16)
+  box(x,top,round(cw,1),h,'FFFFFF',32)
+  icon_badge(st.get('icon'),x+22,top+24,i,64)
+  hh=para(x+22,top+112,tw,84,st['title'],ts,ink,True,lh=1.28,min_size=20,max_lines=2)
+  if st.get('desc'):para(x+22,top+112+hh+10,tw,top+h-26-(top+112+hh+10),st['desc'],ds,sub,False,lh=1.5,min_size=16)
   cue_since(m,'lift',i*250)
   if i<n-1:
    m=mark()
-   arrow(round(x+cw+10,1),222+h/2-17,aw,34,accent)
+   arrow(round(x+cw+10,1),round(top+h/2-17,1),aw,34,accent)
    cue_since(m,'slide',i*250+150)
  if s.get('note'):line(76,580,1128,40,s['note'],22,sub,False,'center')
 
@@ -1053,6 +1068,11 @@ def roadmap(s):
  gap=24
  cw=(1128-gap*(n-1))/n
  cur=s.get('current')
+ tw=cw-56
+ for ph in phases:
+  if len(ph.get('items',[]))>5:raise SpecError('roadmap의 items는 단계마다 5개까지입니다')
+ need_h=max(24+tall(need(ph,'period') and need(ph,'title'),tw,30,1.28,True,84,22,2)+14+sum(tall('·  '+str(it),tw,22,1.4,False,62,16,2)+6 for it in ph.get('items',[]))+22 for ph in phases)
+ ch=max(200,min(292,need_h))
  flat(76,262,1128,8,'C9D6EA',4)
  for i,ph in enumerate(phases):
   x=round(76+i*(cw+gap),1)
@@ -1060,14 +1080,15 @@ def roadmap(s):
   done=cur is not None and i<cur
   m=mark()
   box(x+20,250,32,32,accent if on else green if done else 'B7C9E4',16)
-  line(x+66,244,cw-70,44,need(ph,'period'),24,accent if on else sub,True)
-  box(x,302,round(cw,1),292,TINT if on else 'FFFFFF',32)
-  h=para(x+28,326,cw-56,84,need(ph,'title'),30,ink,True,lh=1.28,min_size=22,max_lines=2)
+  # 기간 이름 뒤를 바탕색으로 덮어 선이 글자를 지나가지 않게 한다.
+  pw=min(cw-70,measure(str(ph['period']),24)+24)
+  flat(x+60,244,round(pw,1),44,TINT if on else 'ECEEF2',22)
+  line(x+72,244,round(pw-24,1),44,ph['period'],24,accent if on else sub,True)
+  box(x,302,round(cw,1),ch,TINT if on else 'FFFFFF',32)
+  h=para(x+28,326,tw,84,ph['title'],30,ink,True,lh=1.28,min_size=22,max_lines=2)
   y=326+h+14
-  its=ph.get('items',[])
-  if len(its)>5:raise SpecError('roadmap의 items는 단계마다 5개까지입니다')
-  for it in its:
-   hh=para(x+28,y,cw-56,594-20-y,'·  '+str(it),22,sub,False,lh=1.4,min_size=16,max_lines=2)
+  for it in ph.get('items',[]):
+   hh=para(x+28,y,tw,302+ch-18-y,'·  '+str(it),22,sub,False,lh=1.4,min_size=16,max_lines=2)
    y+=hh+6
   cue_since(m,'lift',i*260)
 
