@@ -233,6 +233,118 @@
   position:absolute;left:112px;right:620px;bottom:56px;
   display:flex;justify-content:flex-start;pointer-events:none;
 }
+.caption-wrap-pip-left{
+  position:absolute;left:620px;right:112px;bottom:56px;
+  display:flex;justify-content:flex-end;pointer-events:none;
+}
+/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+.pip-talk-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(circle at 24% 18%,rgba(255,216,158,0.28),transparent 54%),linear-gradient(155deg,#2A3346 0%,#1A202D 100%);
+}
+.pip-talk-stage.is-light{
+  background:radial-gradient(circle at 22% 16%,rgba(255,255,255,0.88),transparent 56%),linear-gradient(155deg,#DCE9FE 0%,#EEF3FB 100%);
+}
+.pip-talk-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.08) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+}
+.pip-talk-stage.is-light .pip-talk-dots{
+  background-image:radial-gradient(circle,rgba(25,35,52,0.07) 1.5px,transparent 1.5px);
+}
+.pj-rig-mount{
+  position:relative;z-index:2;width:214px;height:224px;margin-bottom:-6px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.pip-circle .pj-rig-mount{width:186px;height:194px;margin-bottom:-12px}
+.pj-rig-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.34))}
+.pip-eq{
+  position:absolute;left:14px;top:14px;z-index:4;
+  display:inline-flex;align-items:center;gap:4px;
+  height:28px;padding:6px 11px;border-radius:999px;
+  background:rgba(25,31,40,0.72);
+}
+.pip-circle .pip-eq{left:50%;top:10px;height:22px;padding:4px 9px;transform:translateX(-50%)}
+.pip-circle .pip-eq-bar{height:12px;width:3.5px}
+.pip-eq-bar{
+  width:4px;height:15px;border-radius:999px;background:#5FA4FF;
+  transform-origin:50% 100%;transform:scaleY(0.24);
+}
+/* ── 트렌디 클레이 자막 디자인 6종 ── */
+.cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
+.cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
+.cap-mask-inner{display:inline-block;will-change:transform,opacity}
+/* 1) karaoke-pill: 유튜브·릴스 어절별 노래방 하이라이트 */
+.caption-pill.cap-karaoke-pill{
+  background:#FFFFFF;
+  color:#191F28;
+  padding:15px 34px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-karaoke-pill .cap-w.is-active{
+  background:var(--clay-blue);color:#FFFFFF;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.36),inset 1.5px 2px 3px rgba(255,255,255,0.38);
+}
+.cap-karaoke-pill .cap-w.is-done{color:var(--clay-blue-text)}
+/* 2) clay-glass: 프로스트 소프트 클레이 바 + 화자 이름표 배지 */
+.caption-pill.cap-clay-glass{
+  background:rgba(248,250,253,0.94);
+  color:var(--ink-primary);
+  padding:13px 32px 13px 15px;border-radius:999px;
+  border:2px solid rgba(255,255,255,0.92);
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -3px -4px 9px var(--inner-shade);
+}
+.cap-speaker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:999px;flex:none;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:23px;font-weight:900;letter-spacing:-0.02em;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.34),inset 2px 2px 4px rgba(255,255,255,0.36);
+}
+/* 3) highlight-slab: 예능·키노트 틸트 옐로 형광 슬랩 */
+.caption-pill.cap-highlight-slab{
+  background:#191F28;color:#FFFFFF;
+  padding:16px 36px;border-radius:26px;
+  box-shadow:12px 18px 38px rgba(10,15,28,0.44),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+.cap-highlight-slab .cap-w.is-hi,.cap-slab-chip{
+  background:#F5B82E;color:#191F28;font-weight:900;
+  padding:3px 12px;border-radius:11px;
+  transform:rotate(-1.4deg);display:inline-block;
+  box-shadow:3px 5px 10px rgba(0,0,0,0.28),inset 2px 2px 3px rgba(255,255,255,0.55);
+}
+/* 4) editorial-bar: 브로드캐스트 좌측 액센트 바 + 상단 소제목 */
+.caption-pill.cap-editorial-bar{
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:16px 34px 16px 24px;border-radius:24px;
+  align-items:stretch;gap:18px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-ed-accent{
+  width:9px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,var(--clay-blue),#6BA8FF);
+  box-shadow:2px 3px 8px rgba(59,134,247,0.35);
+}
+.cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
+/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+.caption-pill.cap-speech-bubble{
+  position:relative;
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:17px 34px;border-radius:28px 28px 10px 28px;
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-bubble-tag{
+  position:absolute;left:22px;top:-16px;
+  padding:4px 14px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:17px;font-weight:850;letter-spacing:-0.01em;
+  box-shadow:3px 4px 10px rgba(59,134,247,0.32);
+}
 
       .c-head{position:absolute;left:160px;right:160px;top:154px;text-align:center}
       .c-h1{font-size:70px;font-weight:900;line-height:1.15;letter-spacing:-0.04em}
@@ -252,6 +364,9 @@
       .c-n3{right:124px;top:620px}
       .c-summary{position:absolute;left:50%;top:814px;width:680px;margin-left:-340px;padding:16px 32px;display:flex;align-items:center;justify-content:space-around;font-size:22px;font-weight:800;will-change:transform,opacity}
       .c-summary b{color:var(--clay-blue-text);margin-left:6px}
+      #connect-pip{width:224px;height:224px;left:96px!important;bottom:48px!important}
+      #connect-pip .pj-rig-mount{width:176px;height:184px;margin-bottom:-10px}
+      #connect-pip .pip-tag{font-size:16px;padding:6px 14px;bottom:-15px}
     </style>
 <div id="root" data-composition-id="connect" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -313,10 +428,67 @@
         <span>Partners<b>5</b></span>
         <span>·</span>
         <span style="color:var(--clay-green-text)">Connected</span>
-      </div></div>
+      </div>
+      <div id="connect-pip" class="pip-shell pip-circle pip-speaking pip-talk-reactive" style="left:96px;bottom:58px">
+  <div class="pip-viewport">
+    <div class="pip-talk-stage">
+      <div class="pip-talk-dots" aria-hidden="true"></div>
+      <div class="pj-rig-mount" data-current-pose="park-13" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Park Juim · Guide">
+      <defs><radialGradient id="connect-pip-init-f-skin" cx="34%" cy="26%" r="76%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="connect-pip-init-f-hair" cx="34%" cy="26%" r="76%"><stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/></radialGradient><radialGradient id="connect-pip-init-f-top" cx="34%" cy="26%" r="76%"><stop stop-color="#ffdc89"/><stop offset=".68" stop-color="#ffaf43"/><stop offset="1" stop-color="#b55418"/></radialGradient><radialGradient id="connect-pip-init-f-pink" cx="34%" cy="26%" r="76%"><stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/></radialGradient></defs>
+      <defs><radialGradient id="connect-pip-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="connect-pip-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="connect-pip-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="connect-pip-init-c-r" cx="32%" cy="20%" r="84%"><stop stop-color="#ffbeb6"/><stop offset=".68" stop-color="#f55f6b"/><stop offset="1" stop-color="#b52a45"/></radialGradient><radialGradient id="connect-pip-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="connect-pip-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="connect-pip-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="connect-pip-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><filter id="connect-pip-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
+      <g class="pj-rig-body" filter="url(#connect-pip-init-depth)">
+        <ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#connect-pip-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#connect-pip-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#connect-pip-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#connect-pip-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#connect-pip-init-c-y)"/>
+        <g transform="translate(34 3) scale(.86)">
+      <g class="pj-rig-head" data-base-tilt="5" transform="rotate(5 100 138)">
+        <ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#connect-pip-init-f-hair)"/>
+        <g fill="url(#connect-pip-init-f-skin)">
+          <ellipse cx="39" cy="103" rx="15" ry="19"/>
+          <ellipse cx="161" cy="103" rx="15" ry="19"/>
+          <rect x="40" y="33" width="120" height="118" rx="55"/>
+        </g>
+        <g fill="url(#connect-pip-init-f-pink)" opacity=".78">
+          <ellipse cx="61" cy="112" rx="11" ry="6"/>
+          <ellipse cx="139" cy="112" rx="11" ry="6"/>
+        </g>
+        <path class="pj-rig-brows" d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g class="pj-eyes-open"><path d="M71 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M117 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g class="pj-eyes-shut" style="display:none"><path d="M71 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
+        <ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#connect-pip-init-f-skin)"/>
+        <g class="pj-rig-mouth">
+          <g class="pj-v-rest"><path d="M86 122q14 13 28 0" stroke="#592e24" stroke-width="3.8" stroke-linecap="round" fill="none"/></g>
+          <g class="pj-v-sm" style="display:none">
+            <ellipse cx="100" cy="125" rx="8.5" ry="6.2" fill="#47221c"/>
+            <ellipse cx="100" cy="128.2" rx="5.4" ry="2.6" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-open" style="display:none">
+            <path d="M84 119Q100 123 116 119C115 142 85 142 84 119" fill="#47221c"/>
+            <path d="M90 131Q100 124 110 131Q100 140 90 131" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-oh" style="display:none">
+            <ellipse cx="100" cy="125.5" rx="6.6" ry="9.2" fill="#47221c"/>
+            <ellipse cx="100" cy="130" rx="4.2" ry="3.1" fill="#fc8176"/>
+          </g>
+        </g>
+
+        <g fill="url(#connect-pip-init-f-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
+          <path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
+          <ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
+          <path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
+          <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
+          <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
+          <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
+        </g>
+      </g></g><g class="pj-rig-prop"><path d="M86 151L56 177M154 151L184 177" stroke="url(#connect-pip-init-c-y)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="38" y="145" width="164" height="61" rx="15" fill="url(#connect-pip-init-c-b)"/><path d="M89 175H151M133 159L151 175 133 191" stroke="url(#connect-pip-init-c-w)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="42" cy="179" r="12" fill="url(#connect-pip-init-c-s)"/><circle cx="198" cy="179" r="12" fill="url(#connect-pip-init-c-s)"/></g>
+      </g>
+    </svg></div>
+    </div>
+    <div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div>
+  </div>
+  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Park Juim · Guide</span></div>
+</div></div>
 </div>
 <div id="connect-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
-  
+
       <div id="connect-topbar" class="topbar" data-layout-ignore>
   <div class="chapter-pill"><span class="chapter-num num">04</span><span>Connect</span></div>
   <div class="progress-wrap">
@@ -329,8 +501,8 @@
           <span class="k-mask"><span id="connect-l1" class="k-line">Connect <span class="hl-blue">people and resources</span></span></span>
         </h1>
       </div>
-      <div class="caption-wrap">
-  <div id="connect-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="connect-sub" data-var-text="connect-sub">Linking residents, local shops, and partners into one network</p></div>
+      <div class="caption-wrap-pip-left">
+  <div id="connect-caption" class="caption-pill cap-speech-bubble"><span class="cap-bubble-tag" data-layout-ignore>Park Juim · Voice Sync</span><span class="caption-dot" aria-hidden="true"></span><p id="connect-sub" data-var-text="connect-sub">Linking residents, local shops, and partners into one network</p></div>
 </div>
 </div>
 <div class="bg-vignette" aria-hidden="true"></div>
@@ -344,16 +516,44 @@
     tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'connect', _c3dState.t, 'day') }, 0);
   }
 
-      
+
   tl.fromTo('#connect-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#connect-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#connect-prog',{scaleX:0.5000},{scaleX:0.6667,duration:0.65,ease:'power3.inOut'},0.05);
-  tl.fromTo('#connect-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
-      
+
+  tl.fromTo('#connect-pip',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.26);
+  (function(){
+    const host = document.getElementById('connect-pip');
+    if (!host || !window.ParkJuimRig) return;
+    const sched = null
+      ? window.ParkJuimRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
+      : window.ParkJuimRig.textToSchedule("Linking residents, local shops, and partners into one network", { start: 0.36, duration: 3.85 });
+    const poses = [{"at":0,"pose":"park-13"},{"at":2.5,"pose":"park-4"}];
+    const st = { t: 0 };
+    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: 0.65 });
+    tl.to(st, {
+      t: 5,
+      duration: 5,
+      ease: 'none',
+      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 0.65 }),
+    }, 0);
+  })();
+
+  (function(){
+    const pill = document.getElementById('connect-caption');
+    const sub = document.getElementById('connect-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    sub.innerHTML = '<span class="cap-mask-box"><span class="cap-mask-inner">' + raw + '</span></span>';
+    const inner = sub.querySelector('.cap-mask-inner');
+    tl.fromTo(pill, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 0.22);
+    if (inner) tl.fromTo(inner, { y: '115%' }, { y: '0%', duration: 0.52, ease: 'power4.out' }, 0.28);
+  })();
+
   tl.fromTo('#connect-world',{rotationY:-3.6,rotationX:2.2,z:-24,transformPerspective:1500},{rotationY:3.6,rotationX:-1.6,z:18,duration:4.55,ease:'power1.inOut'},0.02);
       tl.fromTo('#connect-grid',{scale:1,x:0,y:0},{scale:1.05,x:-16,y:-8,duration:4.7,ease:'none'},0);
       tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
-      
+
   tl.fromTo('#connect-hub',{scale:0.55,opacity:0},{scale:0.96,opacity:1,duration:0.28,ease:'power3.out'},0.14);
   tl.to('#connect-hub',{scale:1.05,duration:0.85,ease:'none'},0.42);
   tl.to('#connect-hub',{scale:1,duration:0.26,ease:'back.out(2)'},1.27);
@@ -368,7 +568,7 @@
       tl.to('#connect-hub',{y:-10,z:42,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
       tl.to('#connect-hub',{scale:1.22,z:220,rotationY:22,opacity:0,duration:0.28,ease:'power3.in'},4.70);
       tl.to(['#connect-n1','#connect-n2','#connect-n3','#connect-sum'],{opacity:0,z:-80,scale:0.92,duration:0.24,ease:'power3.in'},4.72);
-    
+
   window.__timelines['connect'] = tl;
 })();</script>
 </template>

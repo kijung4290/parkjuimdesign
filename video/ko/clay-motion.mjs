@@ -1,6 +1,11 @@
 // 박주임 클레이 모션그래픽 공통 디자인 토큰 · 컴포넌트 · 타임라인 도우미
 // Clay Kit(dist/clay.css)의 낮·밤 색상, 무광 점토 입체감, Pretendard Variable 타이포그래피를 1920×1080 영상에 맞게 스케일링한다.
 
+import { createRequire } from 'node:module';
+const _req = createRequire(import.meta.url);
+const _mod = _req('./assets/park-rig.js');
+const ParkRig = _mod && _mod.renderCharacterSvg ? _mod : globalThis.ParkJuimRig;
+
 export const FONT_FACE = `@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:block}`;
 
 export function baseCss(theme = 'day', lang = 'ko') {
@@ -290,6 +295,118 @@ export function baseCss(theme = 'day', lang = 'ko') {
   position:absolute;left:112px;right:620px;bottom:56px;
   display:flex;justify-content:flex-start;pointer-events:none;
 }
+.caption-wrap-pip-left{
+  position:absolute;left:620px;right:112px;bottom:56px;
+  display:flex;justify-content:flex-end;pointer-events:none;
+}
+/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+.pip-talk-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(circle at 24% 18%,rgba(255,216,158,0.28),transparent 54%),linear-gradient(155deg,#2A3346 0%,#1A202D 100%);
+}
+.pip-talk-stage.is-light{
+  background:radial-gradient(circle at 22% 16%,rgba(255,255,255,0.88),transparent 56%),linear-gradient(155deg,#DCE9FE 0%,#EEF3FB 100%);
+}
+.pip-talk-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.08) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+}
+.pip-talk-stage.is-light .pip-talk-dots{
+  background-image:radial-gradient(circle,rgba(25,35,52,0.07) 1.5px,transparent 1.5px);
+}
+.pj-rig-mount{
+  position:relative;z-index:2;width:214px;height:224px;margin-bottom:-6px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.pip-circle .pj-rig-mount{width:186px;height:194px;margin-bottom:-12px}
+.pj-rig-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.34))}
+.pip-eq{
+  position:absolute;left:14px;top:14px;z-index:4;
+  display:inline-flex;align-items:center;gap:4px;
+  height:28px;padding:6px 11px;border-radius:999px;
+  background:rgba(25,31,40,0.72);
+}
+.pip-circle .pip-eq{left:50%;top:10px;height:22px;padding:4px 9px;transform:translateX(-50%)}
+.pip-circle .pip-eq-bar{height:12px;width:3.5px}
+.pip-eq-bar{
+  width:4px;height:15px;border-radius:999px;background:#5FA4FF;
+  transform-origin:50% 100%;transform:scaleY(0.24);
+}
+/* ── 트렌디 클레이 자막 디자인 6종 ── */
+.cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
+.cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
+.cap-mask-inner{display:inline-block;will-change:transform,opacity}
+/* 1) karaoke-pill: 유튜브·릴스 어절별 노래방 하이라이트 */
+.caption-pill.cap-karaoke-pill{
+  background:${isNight ? '#262D3B' : '#FFFFFF'};
+  color:${isNight ? '#EEF2F8' : '#191F28'};
+  padding:15px 34px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-karaoke-pill .cap-w.is-active{
+  background:var(--clay-blue);color:#FFFFFF;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.36),inset 1.5px 2px 3px rgba(255,255,255,0.38);
+}
+.cap-karaoke-pill .cap-w.is-done{color:var(--clay-blue-text)}
+/* 2) clay-glass: 프로스트 소프트 클레이 바 + 화자 이름표 배지 */
+.caption-pill.cap-clay-glass{
+  background:${isNight ? 'rgba(38,44,58,0.92)' : 'rgba(248,250,253,0.94)'};
+  color:var(--ink-primary);
+  padding:13px 32px 13px 15px;border-radius:999px;
+  border:2px solid ${isNight ? 'rgba(132,182,255,0.24)' : 'rgba(255,255,255,0.92)'};
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -3px -4px 9px var(--inner-shade);
+}
+.cap-speaker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:999px;flex:none;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:23px;font-weight:900;letter-spacing:-0.02em;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.34),inset 2px 2px 4px rgba(255,255,255,0.36);
+}
+/* 3) highlight-slab: 예능·키노트 틸트 옐로 형광 슬랩 */
+.caption-pill.cap-highlight-slab{
+  background:#191F28;color:#FFFFFF;
+  padding:16px 36px;border-radius:26px;
+  box-shadow:12px 18px 38px rgba(10,15,28,0.44),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+.cap-highlight-slab .cap-w.is-hi,.cap-slab-chip{
+  background:#F5B82E;color:#191F28;font-weight:900;
+  padding:3px 12px;border-radius:11px;
+  transform:rotate(-1.4deg);display:inline-block;
+  box-shadow:3px 5px 10px rgba(0,0,0,0.28),inset 2px 2px 3px rgba(255,255,255,0.55);
+}
+/* 4) editorial-bar: 브로드캐스트 좌측 액센트 바 + 상단 소제목 */
+.caption-pill.cap-editorial-bar{
+  background:${isNight ? '#242B38' : '#FFFFFF'};
+  color:var(--ink-primary);
+  padding:16px 34px 16px 24px;border-radius:24px;
+  align-items:stretch;gap:18px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-ed-accent{
+  width:9px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,var(--clay-blue),#6BA8FF);
+  box-shadow:2px 3px 8px rgba(59,134,247,0.35);
+}
+.cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
+/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+.caption-pill.cap-speech-bubble{
+  position:relative;
+  background:${isNight ? '#2A3242' : '#FFFFFF'};
+  color:var(--ink-primary);
+  padding:17px 34px;border-radius:28px 28px 10px 28px;
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-bubble-tag{
+  position:absolute;left:22px;top:-16px;
+  padding:4px 14px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:17px;font-weight:850;letter-spacing:-0.01em;
+  box-shadow:3px 4px 10px rgba(59,134,247,0.32);
+}
 `;
 }
 
@@ -389,6 +506,226 @@ export function pipCaptionPill(id, text) {
 
 export function pipEnterMotion(id = 'pip', at = 0.28) {
   return `tl.fromTo('#${id}',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},${at});`;
+}
+
+// ── 음성 반응형 박주임 토킹 캐릭터 PiP (14종 웹앱 표정·동작 + 4단계 입 모양·눈 깜빡임·고개·소품·이퀄라이저) ──
+export function talkingParkPip({
+  id = 'pip-park',
+  character = 'park-8', // 'park-1' ~ 'park-14'
+  label = '박주임 · 음성 연동',
+  camBadge = 'VOICE · SYNC',
+  shape = 'card', // 'card' | 'circle'
+  corner = 'bottom-right', // 'bottom-right' | 'bottom-left' | 'top-right'
+  backdrop = 'dark', // 'dark' | 'light'
+  showEq = true,
+} = {}) {
+  const posMap = {
+    'bottom-right': 'right:96px;bottom:58px',
+    'bottom-left': 'left:96px;bottom:58px',
+    'top-right': 'right:96px;top:150px',
+  };
+  const shapeCls = shape === 'circle' ? 'pip-circle' : 'pip-card';
+  const stageCls = backdrop === 'light' ? 'pip-talk-stage is-light' : 'pip-talk-stage';
+  const svgHtml = ParkRig.renderCharacterSvg(character, { uid: id + '-init', label });
+  const eqHtml = showEq
+    ? `<div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div>`
+    : '';
+  const badgeHtml = shape === 'card' && camBadge ? `<span class="pip-cam-badge num" data-layout-ignore>${camBadge}</span>` : '';
+  const tagHtml = label
+    ? `<div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>${label}</span></div>`
+    : '';
+  return `<div id="${id}" class="pip-shell ${shapeCls} pip-speaking pip-talk-reactive" style="${posMap[corner] || posMap['bottom-right']}">
+  <div class="pip-viewport">
+    <div class="${stageCls}">
+      <div class="pip-talk-dots" aria-hidden="true"></div>
+      <div class="pj-rig-mount" data-current-pose="${character}" data-layout-allow-overflow>${svgHtml}</div>
+    </div>
+    ${eqHtml}${badgeHtml}
+  </div>
+  ${tagHtml}
+</div>`;
+}
+
+// HyperFrames 탐색 안전(Seek-Safe) 박주임 립싱크 & 제스처 타임라인 구동
+export function talkingParkMotion(
+  id = 'pip-park',
+  {
+    script = '',
+    envelope = null,
+    poses = null, // 예: [{ at: 0, pose: 'park-8' }, { at: 2.35, pose: 'park-12' }]
+    enterAt = 0.24,
+    talkStart = 0.36,
+    talkDuration = 3.85,
+    sceneDuration = 5,
+    blinkOffset = 0.65,
+  } = {}
+) {
+  const safeScript = JSON.stringify(script);
+  const safeEnv = envelope ? JSON.stringify(envelope) : 'null';
+  const safePoses = poses ? JSON.stringify(poses) : 'null';
+  return `
+  ${pipEnterMotion(id, enterAt)}
+  (function(){
+    const host = document.getElementById('${id}');
+    if (!host || !window.ParkJuimRig) return;
+    const sched = ${safeEnv}
+      ? window.ParkJuimRig.envelopeToSchedule(${safeEnv}, { start: ${talkStart}, step: 1/30 })
+      : window.ParkJuimRig.textToSchedule(${safeScript}, { start: ${talkStart}, duration: ${talkDuration} });
+    const poses = ${safePoses};
+    const st = { t: 0 };
+    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: ${blinkOffset} });
+    tl.to(st, {
+      t: ${sceneDuration},
+      duration: ${sceneDuration},
+      ease: 'none',
+      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: ${blinkOffset} }),
+    }, 0);
+  })();`;
+}
+
+// ── 트렌디 클레이 자막 디자인 6종 & 모션 이펙트 6종 ──
+export function captionBar(
+  id,
+  text,
+  {
+    style = 'clay-dark', // 'clay-dark' | 'karaoke-pill' | 'clay-glass' | 'highlight-slab' | 'editorial-bar' | 'speech-bubble'
+    speaker = '박주임',
+    kicker = '',
+    pipSafe = false, // false | true | 'right' | 'left'
+  } = {}
+) {
+  const wrapCls =
+    pipSafe === 'left'
+      ? 'caption-wrap-pip-left'
+      : pipSafe
+        ? 'caption-wrap-pip'
+        : 'caption-wrap';
+  const pTag = `<p id="${id}-sub" data-var-text="${id}-sub">${text}</p>`;
+
+  if (style === 'clay-glass') {
+    return `<div class="${wrapCls}">
+  <div id="${id}-caption" class="caption-pill cap-clay-glass"><span class="cap-speaker" data-layout-ignore>${speaker}</span>${pTag}</div>
+</div>`;
+  }
+  if (style === 'editorial-bar') {
+    return `<div class="${wrapCls}">
+  <div id="${id}-caption" class="caption-pill cap-editorial-bar"><span class="cap-ed-accent" aria-hidden="true"></span><div class="cap-ed-body">${kicker ? `<span class="cap-ed-kicker" data-layout-ignore>${kicker}</span>` : ''}${pTag}</div></div>
+</div>`;
+  }
+  if (style === 'speech-bubble') {
+    return `<div class="${wrapCls}">
+  <div id="${id}-caption" class="caption-pill cap-speech-bubble">${speaker ? `<span class="cap-bubble-tag" data-layout-ignore>${speaker}</span>` : ''}<span class="caption-dot" aria-hidden="true"></span>${pTag}</div>
+</div>`;
+  }
+  const styleCls =
+    style === 'karaoke-pill'
+      ? ' cap-karaoke-pill'
+      : style === 'highlight-slab'
+        ? ' cap-highlight-slab'
+        : '';
+  return `<div class="${wrapCls}">
+  <div id="${id}-caption" class="caption-pill${styleCls}"><span class="caption-dot" aria-hidden="true"></span>${pTag}</div>
+</div>`;
+}
+
+// 6종 자막 모션 이펙트 ('word-karaoke' | 'word-pop' | 'blur-reveal' | 'typewriter' | 'mask-slide' | 'bounce-stamp')
+// 정적 분석기(StaticGuard) 중복 트윈 경고를 피하도록 선택된 이펙트 코드만 생성한다.
+export function captionMotion(
+  id,
+  {
+    effect = 'word-karaoke',
+    at = 0.2,
+    talkStart = 0.36,
+    talkDuration = 3.85,
+    highlightIdx = -1,
+  } = {}
+) {
+  if (effect === 'bounce-stamp') {
+    return `
+  (function(){
+    const pill = document.getElementById('${id}-caption');
+    const sub = document.getElementById('${id}-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    if (${highlightIdx} >= 0) {
+      const ws = raw.split(/\\s+/);
+      sub.innerHTML = ws.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    }
+    tl.fromTo(pill, { scaleX: 1.14, scaleY: 0.82, y: -26, opacity: 0 }, { scaleX: 0.95, scaleY: 1.06, y: 3, opacity: 1, duration: 0.26, ease: 'power3.out' }, ${at});
+    tl.to(pill, { scaleX: 1, scaleY: 1, y: 0, duration: 0.24, ease: 'back.out(1.8)' }, ${(at + 0.26).toFixed(2)});
+  })();`;
+  }
+
+  if (effect === 'mask-slide') {
+    return `
+  (function(){
+    const pill = document.getElementById('${id}-caption');
+    const sub = document.getElementById('${id}-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    sub.innerHTML = '<span class="cap-mask-box"><span class="cap-mask-inner">' + raw + '</span></span>';
+    const inner = sub.querySelector('.cap-mask-inner');
+    tl.fromTo(pill, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, ${at});
+    if (inner) tl.fromTo(inner, { y: '115%' }, { y: '0%', duration: 0.52, ease: 'power4.out' }, ${(at + 0.06).toFixed(2)});
+  })();`;
+  }
+
+  if (effect === 'typewriter') {
+    return `
+  (function(){
+    const pill = document.getElementById('${id}-caption');
+    const sub = document.getElementById('${id}-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    tl.fromTo(pill, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }, ${at});
+    const st = { n: 0 };
+    tl.fromTo(st, { n: 0 }, {
+      n: raw.length,
+      duration: ${Math.min(2.6, talkDuration * 0.72).toFixed(2)},
+      ease: 'none',
+      onUpdate: () => {
+        const k = Math.round(st.n);
+        const blink = (Math.floor(tl.time() * 5) % 2 === 0) && k < raw.length;
+        sub.innerHTML = raw.slice(0, k) + (blink ? '<span class="tw-cursor"></span>' : '');
+      }
+    }, ${talkStart});
+  })();`;
+  }
+
+  const subTween =
+    effect === 'word-pop'
+      ? `tl.fromTo(spans, { y: 18, scale: 0.78, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(1.75)' }, ${(at + 0.08).toFixed(2)});`
+      : effect === 'blur-reveal'
+        ? `tl.fromTo(spans, { y: 12, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.46, stagger: 0.07, ease: 'power3.out' }, ${(at + 0.08).toFixed(2)});`
+        : `const ks = { p: -0.01 };
+    tl.fromTo(ks, { p: -0.01 }, {
+      p: 1.02,
+      duration: ${talkDuration},
+      ease: 'none',
+      onUpdate: () => {
+        const idx = ks.p < 0 ? -1 : Math.min(spans.length, Math.floor(ks.p * spans.length));
+        for (let i = 0; i < spans.length; i++) {
+          const active = i === idx;
+          const done = i < idx;
+          spans[i].classList.toggle('is-active', active);
+          spans[i].classList.toggle('is-done', done);
+          spans[i].style.transform = active ? 'translateY(-3px) scale(1.06)' : 'none';
+        }
+      }
+    }, ${talkStart});`;
+
+  return `
+  (function(){
+    const pill = document.getElementById('${id}-caption');
+    const sub = document.getElementById('${id}-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    const words = raw.split(/\\s+/).filter(Boolean);
+    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    const spans = Array.from(sub.querySelectorAll('.cap-w'));
+    tl.fromTo(pill, { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.4)' }, ${at});
+    ${subTween}
+  })();`;
 }
 
 // ── 24가지 모션그래픽 핵심 기법 프리셋 & 탐색 안전 GSAP 헬퍼 ──
@@ -563,14 +900,16 @@ export function audioMixMarkup({ bgmSrc = 'assets/audio/bgm-clay.mp3', duration 
 ${sfxTags}`;
 }
 
-export function ambientScript(id, step, total) {
+export function ambientScript(id, step, total, { customCaption = false } = {}) {
   const prev = ((step - 1) / total).toFixed(4);
   const curr = (step / total).toFixed(4);
+  const capLine = customCaption
+    ? ''
+    : `\n  tl.fromTo('#${id}-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);`;
   return `
   tl.fromTo('#${id}-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#${id}-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#${id}-prog',{scaleX:${prev}},{scaleX:${curr},duration:0.65,ease:'power3.inOut'},0.05);
-  tl.fromTo('#${id}-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);`;
+  tl.fromTo('#${id}-prog',{scaleX:${prev}},{scaleX:${curr},duration:0.65,ease:'power3.inOut'},0.05);${capLine}`;
 }
 
 export function writeSceneHtml({ id, lang, title, duration = 5, theme = 'day', extraCss = '', graphicsHtml, textHtml, motionJs }) {
@@ -606,5 +945,5 @@ ${motionJs}
 })();</script>
 </template>
 </body>
-</html>`;
+</html>`.replace(/^[ \t]+$/gm, '');
 }

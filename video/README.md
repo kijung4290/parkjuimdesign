@@ -17,4 +17,4 @@ node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 
 ## 관리
 
-언어별 프로젝트 파일은 `ko`와 `en`에서 관리한다. `manifest.json`에 두 언어 공통으로 배포할 상대 경로만 등록한다. 저장소 루트에서 `py -3 package-skill.py`를 실행하면 언어별 ZIP(`ko.zip`, `en.zip`)과 전체 스킬 ZIP(`parkjuim-design.zip`)에 같은 소스가 포함된다. 배포 전 `node check-video.cjs`로 확인한다.
+언어별 프로젝트 파일은 `ko`와 `en`에서 관리한다. `manifest.json`에 두 언어 공통으로 배포할 상대 경로만 등록한다. FFmpeg를 설치하고 저장소 루트에서 `py -3 package-skill.py`를 실행하면 언어별 ZIP(`ko.zip`, `en.zip`)과 전체 스킬 ZIP(`parkjuim-design.zip`)에 같은 편집 소스가 포함된다. 웹과 언어별 ZIP은 예제 MP4 원본을 제공한다. 전체 스킬 ZIP은 파일 크기를 줄이기 위해 예제 4편의 영상만 다시 압축하고 해상도, 프레임 속도, 오디오는 유지한다. 배포 전 `node check-video.cjs`로 확인한다.

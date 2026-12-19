@@ -1,7 +1,7 @@
 """Build the offline skill archive from the same assets used by Pages."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-import os, sys, json
+import os, sys, json, subprocess, tempfile
 os.chdir(Path(__file__).resolve().parent)
 skill=Path('skills/parkjuim-design')
 if len(sys.argv)>1:
@@ -34,14 +34,34 @@ for lang in ('ko','en'):
         for name in entries:
             assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
             archive.write(video/lang/name,name)
-with ZipFile('parkjuim-design.zip','w',ZIP_DEFLATED) as dest:
+# 웹과 언어별 ZIP에는 원본을 유지하고, 통합 스킬의 예제 영상만 경량화한다.
+def build_skill(work):
+    output=work/'parkjuim-design.zip'
+    with ZipFile(output,'w',ZIP_DEFLATED) as dest:
+        write_assets(dest,work)
+    if output.stat().st_size >= 100*1024*1024:
+        raise ValueError('스킬 ZIP이 100 MiB 이상입니다. 예제 영상 크기를 확인하세요.')
+    os.replace(output,'parkjuim-design.zip')
+
+def write_assets(dest,work):
     dest.write(manifest,skill.name+'/assets/video/manifest.json')
     for lang in ('ko','en'):
         for name in entries:
-            dest.write(video/lang/name,skill.name+'/assets/video/'+lang+'/'+name)
+            source=video/lang/name
+            if name in ('references/example-video.mp4','references/example-video-dark.mp4'):
+                preview=work/(lang+'-'+source.name)
+                subprocess.run(['ffmpeg','-nostdin','-v','error','-i',str(source),
+                                '-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','medium',
+                                '-crf','18','-threads','6','-pix_fmt','yuv420p','-c:a','copy',
+                                '-movflags','+faststart',str(preview)],check=True)
+                source=preview
+            dest.write(source,skill.name+'/assets/video/'+lang+'/'+name)
     for folder in [skill,Path('dist'),Path('avatars'),Path('icons'),Path('docs_set')]:
         for p in sorted(folder.rglob('*')):
             if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx','.json'}:
                 target=p.relative_to(skill) if folder==skill else Path('assets')/p
                 dest.write(p,(Path(skill.name)/target).as_posix())
+Path('tmp').mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(dir='tmp') as work:
+    build_skill(Path(work))
 print('parkjuim-design.zip ready')

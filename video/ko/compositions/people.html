@@ -233,6 +233,118 @@
   position:absolute;left:112px;right:620px;bottom:56px;
   display:flex;justify-content:flex-start;pointer-events:none;
 }
+.caption-wrap-pip-left{
+  position:absolute;left:620px;right:112px;bottom:56px;
+  display:flex;justify-content:flex-end;pointer-events:none;
+}
+/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+.pip-talk-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(circle at 24% 18%,rgba(255,216,158,0.28),transparent 54%),linear-gradient(155deg,#2A3346 0%,#1A202D 100%);
+}
+.pip-talk-stage.is-light{
+  background:radial-gradient(circle at 22% 16%,rgba(255,255,255,0.88),transparent 56%),linear-gradient(155deg,#DCE9FE 0%,#EEF3FB 100%);
+}
+.pip-talk-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.08) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+}
+.pip-talk-stage.is-light .pip-talk-dots{
+  background-image:radial-gradient(circle,rgba(25,35,52,0.07) 1.5px,transparent 1.5px);
+}
+.pj-rig-mount{
+  position:relative;z-index:2;width:214px;height:224px;margin-bottom:-6px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.pip-circle .pj-rig-mount{width:186px;height:194px;margin-bottom:-12px}
+.pj-rig-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.34))}
+.pip-eq{
+  position:absolute;left:14px;top:14px;z-index:4;
+  display:inline-flex;align-items:center;gap:4px;
+  height:28px;padding:6px 11px;border-radius:999px;
+  background:rgba(25,31,40,0.72);
+}
+.pip-circle .pip-eq{left:50%;top:10px;height:22px;padding:4px 9px;transform:translateX(-50%)}
+.pip-circle .pip-eq-bar{height:12px;width:3.5px}
+.pip-eq-bar{
+  width:4px;height:15px;border-radius:999px;background:#5FA4FF;
+  transform-origin:50% 100%;transform:scaleY(0.24);
+}
+/* ── 트렌디 클레이 자막 디자인 6종 ── */
+.cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
+.cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
+.cap-mask-inner{display:inline-block;will-change:transform,opacity}
+/* 1) karaoke-pill: 유튜브·릴스 어절별 노래방 하이라이트 */
+.caption-pill.cap-karaoke-pill{
+  background:#FFFFFF;
+  color:#191F28;
+  padding:15px 34px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-karaoke-pill .cap-w.is-active{
+  background:var(--clay-blue);color:#FFFFFF;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.36),inset 1.5px 2px 3px rgba(255,255,255,0.38);
+}
+.cap-karaoke-pill .cap-w.is-done{color:var(--clay-blue-text)}
+/* 2) clay-glass: 프로스트 소프트 클레이 바 + 화자 이름표 배지 */
+.caption-pill.cap-clay-glass{
+  background:rgba(248,250,253,0.94);
+  color:var(--ink-primary);
+  padding:13px 32px 13px 15px;border-radius:999px;
+  border:2px solid rgba(255,255,255,0.92);
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -3px -4px 9px var(--inner-shade);
+}
+.cap-speaker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:999px;flex:none;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:23px;font-weight:900;letter-spacing:-0.02em;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.34),inset 2px 2px 4px rgba(255,255,255,0.36);
+}
+/* 3) highlight-slab: 예능·키노트 틸트 옐로 형광 슬랩 */
+.caption-pill.cap-highlight-slab{
+  background:#191F28;color:#FFFFFF;
+  padding:16px 36px;border-radius:26px;
+  box-shadow:12px 18px 38px rgba(10,15,28,0.44),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+.cap-highlight-slab .cap-w.is-hi,.cap-slab-chip{
+  background:#F5B82E;color:#191F28;font-weight:900;
+  padding:3px 12px;border-radius:11px;
+  transform:rotate(-1.4deg);display:inline-block;
+  box-shadow:3px 5px 10px rgba(0,0,0,0.28),inset 2px 2px 3px rgba(255,255,255,0.55);
+}
+/* 4) editorial-bar: 브로드캐스트 좌측 액센트 바 + 상단 소제목 */
+.caption-pill.cap-editorial-bar{
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:16px 34px 16px 24px;border-radius:24px;
+  align-items:stretch;gap:18px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-ed-accent{
+  width:9px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,var(--clay-blue),#6BA8FF);
+  box-shadow:2px 3px 8px rgba(59,134,247,0.35);
+}
+.cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
+/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+.caption-pill.cap-speech-bubble{
+  position:relative;
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:17px 34px;border-radius:28px 28px 10px 28px;
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-bubble-tag{
+  position:absolute;left:22px;top:-16px;
+  padding:4px 14px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:17px;font-weight:850;letter-spacing:-0.01em;
+  box-shadow:3px 4px 10px rgba(59,134,247,0.32);
+}
 
       .p-left{position:absolute;left:112px;top:210px;width:770px}
       .p-h1{font-size:80px;font-weight:900;line-height:1.18;letter-spacing:-0.045em}
@@ -293,7 +405,7 @@
       </div></div>
 </div>
 <div id="people-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
-  
+
       <div id="people-topbar" class="topbar" data-layout-ignore>
   <div class="chapter-pill"><span class="chapter-num num">01</span><span>시작</span></div>
   <div class="progress-wrap">
@@ -319,7 +431,7 @@
         </div>
       </div>
       <div class="caption-wrap">
-  <div id="people-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="people-sub" data-var-text="people-sub">복지관 지역조직화 · 먼저 골목으로 찾아갑니다</p></div>
+  <div id="people-caption" class="caption-pill cap-karaoke-pill"><span class="caption-dot" aria-hidden="true"></span><p id="people-sub" data-var-text="people-sub">복지관 지역조직화 · 먼저 골목으로 찾아갑니다</p></div>
 </div>
 </div>
 <div class="bg-vignette" aria-hidden="true"></div>
@@ -333,27 +445,53 @@
     tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'people', _c3dState.t, 'day') }, 0);
   }
 
-      
+
   tl.fromTo('#people-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#people-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#people-prog',{scaleX:0.0000},{scaleX:0.1667,duration:0.65,ease:'power3.inOut'},0.05);
-  tl.fromTo('#people-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
-      
+
+  (function(){
+    const pill = document.getElementById('people-caption');
+    const sub = document.getElementById('people-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    const words = raw.split(/\s+/).filter(Boolean);
+    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === -1 ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    const spans = Array.from(sub.querySelectorAll('.cap-w'));
+    tl.fromTo(pill, { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.4)' }, 0.2);
+    const ks = { p: -0.01 };
+    tl.fromTo(ks, { p: -0.01 }, {
+      p: 1.02,
+      duration: 3.9,
+      ease: 'none',
+      onUpdate: () => {
+        const idx = ks.p < 0 ? -1 : Math.min(spans.length, Math.floor(ks.p * spans.length));
+        for (let i = 0; i < spans.length; i++) {
+          const active = i === idx;
+          const done = i < idx;
+          spans[i].classList.toggle('is-active', active);
+          spans[i].classList.toggle('is-done', done);
+          spans[i].style.transform = active ? 'translateY(-3px) scale(1.06)' : 'none';
+        }
+      }
+    }, 0.35);
+  })();
+
   tl.fromTo('#people-world',{rotationY:-3.2,rotationX:1.8,z:-24,transformPerspective:1500},{rotationY:3.4,rotationX:-1.4,z:18,duration:4.55,ease:'power1.inOut'},0.02);
       tl.fromTo('#people-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       tl.fromTo('#people-l2',{y:'110%'},{y:'0%',duration:0.68,ease:'power4.out'},0.16);
       tl.fromTo('#people-desc',{y:20,opacity:0},{y:0,opacity:1,duration:0.5,ease:'power3.out'},0.32);
-      
+
   tl.fromTo(['#people-kpi1','#people-kpi2'],{rotationX:-56,z:-90,y:24,scale:0.9,opacity:0,filter:'blur(7px)',transformPerspective:1300},{rotationX:0,z:0,y:0,scale:1,opacity:1,filter:'blur(0px)',duration:0.62,stagger:0.14,ease:'back.out(1.45)'},0.42);
       const k1={v:0}, k2={v:0};
       tl.to(k1,{v:128,duration:1.35,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('people-c1');if(el)el.textContent=Math.round(k1.v)+'+';}},0.5);
       tl.to(k2,{v:12,duration:1.15,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('people-c2');if(el)el.textContent=Math.round(k2.v)+'곳';}},0.62);
-      
+
   (function(){
     const _fe=document.getElementById('people-mblur-fe');const _el=document.querySelector('#people-stage');if(_el)_el.style.filter='url(#'+'people-mblur-fe'.replace(/-fe$/,'')+')';const _mb={v:0};tl.fromTo(_mb,{v:11},{v:0,duration:0.68,ease:'power3.out',onUpdate:()=>{if(_fe)_fe.setAttribute('stdDeviation',_mb.v.toFixed(2)+' 0');}},0.12);
     tl.fromTo('#people-stage',{x:85,y:18,z:-170,rotationX:8,rotationY:-20,scale:0.92,opacity:0,transformPerspective:1450},{x:0,y:0,z:0,rotationX:1.5,rotationY:-4,scale:1,opacity:1,duration:0.68,ease:'back.out(1.3)'},0.12);
   })();
-      
+
   tl.fromTo('#people-worker',{scaleX:1.09,scaleY:0.88,y:28,opacity:0,transformOrigin:'50% 100%'},{scaleX:0.93,scaleY:1.09,y:-14,opacity:1,duration:0.32,ease:'power3.out'},0.34);
   tl.to('#people-worker',{scaleX:1.04,scaleY:0.96,y:2,duration:0.18,ease:'power2.inOut'},0.66);
   tl.to('#people-worker',{scaleX:1,scaleY:1,y:0,duration:0.24,ease:'back.out(1.6)'},0.84);
@@ -361,14 +499,14 @@
       tl.fromTo('#people-arc',{strokeDashoffset:190},{strokeDashoffset:0,duration:0.65,ease:'power3.inOut'},0.92);
       tl.fromTo('#people-dot',{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.32,ease:'back.out(2)'},1.45);
       tl.fromTo('#people-chip',{y:24,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.48,ease:'back.out(1.6)'},1.25);
-      
+
   tl.to('#people-grid',{x:-8.4,duration:3.2,ease:'power1.inOut'},1.35);
   tl.to('#people-stage',{x:-18.0,duration:3.2,ease:'power1.inOut'},1.35);
   tl.to('#people-center',{x:-34.8,duration:3.2,ease:'power1.inOut'},1.35);
-      
+
   tl.to('#people-chip',{y:-8,rotation:-2,duration:0.72,ease:'steps(4)',repeat:3,yoyo:true},1.85);
       tl.to('#people-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
-    
+
   window.__timelines['people'] = tl;
 })();</script>
 </template>

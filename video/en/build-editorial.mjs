@@ -1,6 +1,8 @@
 import { writeFileSync } from 'node:fs';
 import {
-  artImg, topbar, captionPill, cursorSvg, ambientScript, writeSceneHtml,
+  artImg, topbar, captionPill, captionBar, captionMotion,
+  talkingParkPip, talkingParkMotion,
+  cursorSvg, ambientScript, writeSceneHtml,
   disneySquashPop, staggerBlurIn, slowDrift, parallaxDrift, speedRampScale,
   hardCutPunch3d, dollyZoom3d, typewriterCue, stopMotionStep,
   card3dEnter, flip3dPop, camera3dOrbit,
@@ -82,9 +84,10 @@ const scenes = [
           </div>
         </div>
       </div>
-      ${captionPill('people', 'Community organizing · Stepping out to meet neighbors first')}`,
+      ${captionBar('people', 'Community organizing · Stepping out to meet neighbors first', { style: 'karaoke-pill' })}`,
     motionJs: `
-      ${ambientScript('people', 1, TOTAL)}
+      ${ambientScript('people', 1, TOTAL, { customCaption: true })}
+      ${captionMotion('people', { effect: 'word-karaoke', at: 0.2, talkStart: 0.35, talkDuration: 3.9 })}
       ${camera3dOrbit('#people-world', { ryFrom: -3.2, ryTo: 3.4, rxFrom: 1.8, rxTo: -1.4, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       tl.fromTo('#people-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       tl.fromTo('#people-l2',{y:'110%'},{y:'0%',duration:0.68,ease:'power4.out'},0.16);
@@ -181,9 +184,10 @@ const scenes = [
           <span class="k-mask"><span id="listen-l2" class="k-line hl-blue">to residents</span></span>
         </h1>
       </div>
-      ${captionPill('listen', 'What feels hard right now? What could change together?')}`,
+      ${captionBar('listen', 'What feels hard right now? What could change together?', { style: 'clay-glass', speaker: 'Park Juim' })}`,
     motionJs: `
-      ${ambientScript('listen', 2, TOTAL)}
+      ${ambientScript('listen', 2, TOTAL, { customCaption: true })}
+      ${captionMotion('listen', { effect: 'blur-reveal', at: 0.2 })}
       ${camera3dOrbit('#listen-world', { ryFrom: 3.0, ryTo: -3.2, rxFrom: 1.6, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#listen-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#listen-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
@@ -291,9 +295,10 @@ const scenes = [
           <span class="k-mask"><span id="gather-l1" class="k-line">Bring neighbors <span class="hl-blue">together</span></span></span>
         </h1>
       </div>
-      ${captionPill('gather', 'Help residents form groups and plan what comes next')}`,
+      ${captionBar('gather', 'Help residents form groups and plan what comes next', { style: 'highlight-slab' })}`,
     motionJs: `
-      ${ambientScript('gather', 3, TOTAL)}
+      ${ambientScript('gather', 3, TOTAL, { customCaption: true })}
+      ${captionMotion('gather', { effect: 'word-pop', at: 0.2, highlightIdx: 2 })}
       ${camera3dOrbit('#gather-world', { ryFrom: -3.2, ryTo: 3.2, rxFrom: 1.8, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#gather-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       ${card3dEnter('#gather-board', 0.14, { x: -65, y: 30, z: -165, rx: 10, ry: 18, toRx: 1.5, toRy: 3.6, duration: 0.66 })}
@@ -349,6 +354,9 @@ const scenes = [
       .c-n3{right:124px;top:620px}
       .c-summary{position:absolute;left:50%;top:814px;width:680px;margin-left:-340px;padding:16px 32px;display:flex;align-items:center;justify-content:space-around;font-size:22px;font-weight:800;will-change:transform,opacity}
       .c-summary b{color:var(--clay-blue-text);margin-left:6px}
+      #connect-pip{width:224px;height:224px;left:96px!important;bottom:48px!important}
+      #connect-pip .pj-rig-mount{width:176px;height:184px;margin-bottom:-10px}
+      #connect-pip .pip-tag{font-size:16px;padding:6px 14px;bottom:-15px}
     `,
     graphicsHtml: `
       <svg class="flow-svg" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
@@ -396,7 +404,8 @@ const scenes = [
         <span>Partners<b>5</b></span>
         <span>·</span>
         <span style="color:var(--clay-green-text)">Connected</span>
-      </div>`,
+      </div>
+      ${talkingParkPip({ id: 'connect-pip', character: 'park-13', label: 'Park Juim · Guide', shape: 'circle', corner: 'bottom-left' })}`,
     textHtml: `
       ${topbar('connect', 4, TOTAL, 'Connect')}
       <div class="c-head">
@@ -404,9 +413,11 @@ const scenes = [
           <span class="k-mask"><span id="connect-l1" class="k-line">Connect <span class="hl-blue">people and resources</span></span></span>
         </h1>
       </div>
-      ${captionPill('connect', 'Linking residents, local shops, and partners into one network')}`,
+      ${captionBar('connect', 'Linking residents, local shops, and partners into one network', { style: 'speech-bubble', speaker: 'Park Juim · Voice Sync', pipSafe: 'left' })}`,
     motionJs: `
-      ${ambientScript('connect', 4, TOTAL)}
+      ${ambientScript('connect', 4, TOTAL, { customCaption: true })}
+      ${talkingParkMotion('connect-pip', { script: 'Linking residents, local shops, and partners into one network', poses: [{ at: 0, pose: 'park-13' }, { at: 2.5, pose: 'park-4' }], enterAt: 0.26 })}
+      ${captionMotion('connect', { effect: 'mask-slide', at: 0.22 })}
       ${camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       ${slowDrift('#connect-grid', { scale: 1.05, x: -16, y: -8, duration: 4.7 })}
       tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
@@ -437,8 +448,9 @@ const scenes = [
       .a-h1{font-size:74px;font-weight:900;line-height:1.14;letter-spacing:-0.04em}
       .a-steps{display:flex;align-items:center;gap:14px;margin-top:34px}
       .a-step{padding:12px 22px;border-radius:999px;font-size:21px;font-weight:800;will-change:transform,opacity}
-      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:30px;display:flex;align-items:center;gap:26px;transform-style:preserve-3d;will-change:transform,opacity}
-      .a-avatar{width:248px;height:260px;flex:none}
+      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:24px 28px;display:flex;align-items:center;gap:24px;transform-style:preserve-3d;will-change:transform,opacity}
+      .a-pip-host{position:relative!important;right:auto!important;left:auto!important;top:auto!important;bottom:auto!important;width:304px;height:262px;flex:none}
+      .a-pip-host .pj-rig-mount{width:200px;height:210px}
       .a-actor-copy strong{display:block;font-size:30px;font-weight:900;letter-spacing:-0.025em}
       .a-actor-copy p{margin-top:12px;font-size:22px;font-weight:600;color:var(--ink-secondary);line-height:1.45}
       .a-dash-wrap{position:absolute;left:896px;top:186px;width:912px;height:702px;perspective:1500px}
@@ -458,7 +470,7 @@ const scenes = [
     `,
     graphicsHtml: `
       <div id="act-actor" class="clay-card-strong a-actor-card">
-        <div id="act-worker" class="a-avatar">${artImg('park-7', 'Park Juim tracking progress')}</div>
+        <div id="act-worker">${talkingParkPip({ id: 'act-pip', character: 'park-8', label: 'Presenter · Park', camBadge: 'LIVE · PiP', shape: 'card', corner: 'bottom-left' }).replace('class="pip-shell ', 'class="pip-shell a-pip-host ')}</div>
         <div class="a-actor-copy">
           <strong>Start small, grow steady</strong>
           <p data-layout-ignore>Resident-made plans turn into<br>visible neighborhood results every month</p>
@@ -512,9 +524,11 @@ const scenes = [
           <span id="act-s3" class="clay-pill clay-pill-green a-step">3. Grow</span>
         </div>
       </div>
-      ${captionPill('act', 'Residents pick a first step and move it forward together')}`,
+      ${captionBar('act', 'Residents pick a first step and move it forward together', { style: 'editorial-bar', kicker: 'ACTION · RESIDENT REPORT' })}`,
     motionJs: `
-      ${ambientScript('act', 5, TOTAL)}
+      ${ambientScript('act', 5, TOTAL, { customCaption: true })}
+      ${talkingParkMotion('act-pip', { script: 'Residents pick a first step and move it forward together', poses: [{ at: 0, pose: 'park-8' }, { at: 2.15, pose: 'park-12' }], enterAt: 0.36 })}
+      ${captionMotion('act', { effect: 'typewriter', at: 0.2, talkStart: 0.38, talkDuration: 3.4 })}
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
       ${flip3dPop("['#act-s1','#act-s2','#act-s3']", 0.32, { axis: 'X', angle: -52, z: -70, y: 18, stagger: 0.14, duration: 0.48, blur: 5 })}
@@ -572,9 +586,10 @@ const scenes = [
           <span class="k-mask"><span id="together-l2" class="k-line hl-blue">that truly cares</span></span>
         </h1>
       </div>
-      ${captionPill('together', 'Community organizing · Neighbors supporting one another')}`,
+      ${captionBar('together', 'Community organizing · Neighbors supporting one another', { style: 'clay-dark' })}`,
     motionJs: `
-      ${ambientScript('together', 6, TOTAL)}
+      ${ambientScript('together', 6, TOTAL, { customCaption: true })}
+      ${captionMotion('together', { effect: 'bounce-stamp', at: 0.24 })}
       ${camera3dOrbit('#together-world', { ryFrom: -4.2, ryTo: 4.2, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 24, at: 0.02, duration: 4.85 })}
       ${dollyZoom3d('#together-bg', '#together-stage', 0.18, 4.4)}
       tl.fromTo('#together-l1',{y:'110%'},{y:'0%',duration:0.64,ease:'power4.out'},0.06);
@@ -619,7 +634,7 @@ const hosts = scenes
 
 writeFileSync(
   'index.html',
-  `<!doctype html><html lang="en" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
+  `<!doctype html><html lang="en" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><script src="assets/park-rig.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
 );
 
 writeFileSync(

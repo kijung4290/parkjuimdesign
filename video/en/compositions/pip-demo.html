@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Self-Filmed Video · Clay PiP Demo</title>
+<title>Talking Park Juim & Self-Filmed · Clay PiP Demo</title>
 </head>
 <body>
 <template>
@@ -20,8 +20,10 @@
   --clay-green:#22B573;
   --clay-green-dark:#168A55;
   --clay-green-soft:#D7F5E7;
+  --clay-green-text:#168A55;
   --clay-yellow:#F5B82E;
   --clay-yellow-soft:#FEF1D1;
+  --clay-yellow-text:#9A6500;
   --clay-red:#EE5864;
   --clay-red-dark:#C63B47;
   --clay-red-soft:#FDE2E4;
@@ -39,7 +41,14 @@
   -webkit-font-smoothing:antialiased;word-break:normal;overflow-wrap:break-word;
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
@@ -224,25 +233,138 @@
   position:absolute;left:112px;right:620px;bottom:56px;
   display:flex;justify-content:flex-start;pointer-events:none;
 }
+.caption-wrap-pip-left{
+  position:absolute;left:620px;right:112px;bottom:56px;
+  display:flex;justify-content:flex-end;pointer-events:none;
+}
+/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+.pip-talk-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(circle at 24% 18%,rgba(255,216,158,0.28),transparent 54%),linear-gradient(155deg,#2A3346 0%,#1A202D 100%);
+}
+.pip-talk-stage.is-light{
+  background:radial-gradient(circle at 22% 16%,rgba(255,255,255,0.88),transparent 56%),linear-gradient(155deg,#DCE9FE 0%,#EEF3FB 100%);
+}
+.pip-talk-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.08) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+}
+.pip-talk-stage.is-light .pip-talk-dots{
+  background-image:radial-gradient(circle,rgba(25,35,52,0.07) 1.5px,transparent 1.5px);
+}
+.pj-rig-mount{
+  position:relative;z-index:2;width:214px;height:224px;margin-bottom:-6px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.pip-circle .pj-rig-mount{width:186px;height:194px;margin-bottom:-12px}
+.pj-rig-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.34))}
+.pip-eq{
+  position:absolute;left:14px;top:14px;z-index:4;
+  display:inline-flex;align-items:center;gap:4px;
+  height:28px;padding:6px 11px;border-radius:999px;
+  background:rgba(25,31,40,0.72);
+}
+.pip-circle .pip-eq{left:50%;top:10px;height:22px;padding:4px 9px;transform:translateX(-50%)}
+.pip-circle .pip-eq-bar{height:12px;width:3.5px}
+.pip-eq-bar{
+  width:4px;height:15px;border-radius:999px;background:#5FA4FF;
+  transform-origin:50% 100%;transform:scaleY(0.24);
+}
+/* ── 트렌디 클레이 자막 디자인 6종 ── */
+.cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
+.cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
+.cap-mask-inner{display:inline-block;will-change:transform,opacity}
+/* 1) karaoke-pill: 유튜브·릴스 어절별 노래방 하이라이트 */
+.caption-pill.cap-karaoke-pill{
+  background:#FFFFFF;
+  color:#191F28;
+  padding:15px 34px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-karaoke-pill .cap-w.is-active{
+  background:var(--clay-blue);color:#FFFFFF;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.36),inset 1.5px 2px 3px rgba(255,255,255,0.38);
+}
+.cap-karaoke-pill .cap-w.is-done{color:var(--clay-blue-text)}
+/* 2) clay-glass: 프로스트 소프트 클레이 바 + 화자 이름표 배지 */
+.caption-pill.cap-clay-glass{
+  background:rgba(248,250,253,0.94);
+  color:var(--ink-primary);
+  padding:13px 32px 13px 15px;border-radius:999px;
+  border:2px solid rgba(255,255,255,0.92);
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -3px -4px 9px var(--inner-shade);
+}
+.cap-speaker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:999px;flex:none;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:23px;font-weight:900;letter-spacing:-0.02em;
+  box-shadow:3px 5px 12px rgba(59,134,247,0.34),inset 2px 2px 4px rgba(255,255,255,0.36);
+}
+/* 3) highlight-slab: 예능·키노트 틸트 옐로 형광 슬랩 */
+.caption-pill.cap-highlight-slab{
+  background:#191F28;color:#FFFFFF;
+  padding:16px 36px;border-radius:26px;
+  box-shadow:12px 18px 38px rgba(10,15,28,0.44),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+.cap-highlight-slab .cap-w.is-hi,.cap-slab-chip{
+  background:#F5B82E;color:#191F28;font-weight:900;
+  padding:3px 12px;border-radius:11px;
+  transform:rotate(-1.4deg);display:inline-block;
+  box-shadow:3px 5px 10px rgba(0,0,0,0.28),inset 2px 2px 3px rgba(255,255,255,0.55);
+}
+/* 4) editorial-bar: 브로드캐스트 좌측 액센트 바 + 상단 소제목 */
+.caption-pill.cap-editorial-bar{
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:16px 34px 16px 24px;border-radius:24px;
+  align-items:stretch;gap:18px;
+  box-shadow:12px 18px 38px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-ed-accent{
+  width:9px;border-radius:999px;flex:none;
+  background:linear-gradient(180deg,var(--clay-blue),#6BA8FF);
+  box-shadow:2px 3px 8px rgba(59,134,247,0.35);
+}
+.cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
+/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+.caption-pill.cap-speech-bubble{
+  position:relative;
+  background:#FFFFFF;
+  color:var(--ink-primary);
+  padding:17px 34px;border-radius:28px 28px 10px 28px;
+  box-shadow:12px 18px 36px var(--shadow-deep),inset 3px 4px 8px var(--inner-light),inset -4px -5px 10px var(--inner-shade);
+}
+.cap-bubble-tag{
+  position:absolute;left:22px;top:-16px;
+  padding:4px 14px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;
+  font-size:17px;font-weight:850;letter-spacing:-0.01em;
+  box-shadow:3px 4px 10px rgba(59,134,247,0.32);
+}
 
-  .pip-demo-stage{position:absolute;left:112px;top:164px;width:1360px;height:734px;overflow:hidden;will-change:transform,opacity}
-  .pip-demo-body{padding:30px 36px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;height:calc(100% - 52px)}
-  .pip-demo-left{display:flex;flex-direction:column;gap:22px}
-  .pip-demo-banner{padding:26px 30px;border-radius:26px;background:linear-gradient(135deg,#DCE9FE,#EFF6FF);display:flex;align-items:center;justify-content:space-between}
-  .pip-demo-banner h1{font-size:40px;font-weight:900;letter-spacing:-0.035em;line-height:1.2}
+  .pip-demo-stage{position:absolute;left:112px;top:164px;width:1360px;height:716px;overflow:hidden;will-change:transform,opacity}
+  .pip-demo-body{padding:28px 36px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;height:calc(100% - 52px)}
+  .pip-demo-left{display:flex;flex-direction:column;gap:20px}
+  .pip-demo-banner{padding:24px 30px;border-radius:26px;background:linear-gradient(135deg,#DCE9FE,#EFF6FF);display:flex;align-items:center;justify-content:space-between}
+  .pip-demo-banner h1{font-size:39px;font-weight:900;letter-spacing:-0.035em;line-height:1.2}
   .pip-demo-banner p{margin-top:8px;font-size:20px;font-weight:700;color:var(--clay-blue-text)}
   .pip-demo-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
-  .pip-mini{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:24px}
-  .pip-mini-ico{width:76px;height:76px}
-  .pip-mini strong{display:block;font-size:34px;font-weight:900;line-height:1.15;color:var(--ink-primary)}
-  .pip-mini span{display:block;font-size:19px;font-weight:700;color:var(--ink-secondary);margin-top:8px}
-  .pip-demo-right{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-  .pip-step-row{display:flex;align-items:center;gap:18px;padding:22px 24px}
+  .pip-mini{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .pip-mini-ico{width:72px;height:72px}
+  .pip-mini strong{display:block;font-size:32px;font-weight:900;line-height:1.15;color:var(--ink-primary)}
+  .pip-mini span{display:block;font-size:18.5px;font-weight:700;color:var(--ink-secondary);margin-top:6px}
+  .pip-demo-right{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .pip-step-row{display:flex;align-items:center;gap:18px;padding:20px 22px}
   .pip-step-num{width:44px;height:44px;border-radius:14px;background:var(--clay-blue);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;flex:none;box-shadow:3px 5px 10px rgba(59,134,247,0.3),inset 2px 2px 4px rgba(255,255,255,0.35)}
-  .pip-step-row b{display:block;font-size:22px;font-weight:850;color:var(--ink-primary)}
-  .pip-step-row > div span{display:block;font-size:17px;font-weight:600;color:var(--ink-secondary);margin-top:4px}
-  .pip-alt-wrap{position:absolute;right:96px;top:174px;width:320px;display:flex;flex-direction:column;align-items:center;gap:28px;will-change:transform,opacity}
-  .pip-alt-note{padding:10px 22px;border-radius:999px;font-size:18px;font-weight:800;color:var(--ink-secondary)}
+  .pip-step-row b{display:block;font-size:21px;font-weight:850;color:var(--ink-primary)}
+  .pip-step-row > div span{display:block;font-size:17px;font-weight:600;color:var(--ink-secondary);margin-top:3px}
+  .pip-alt-wrap{position:absolute;right:96px;top:170px;width:320px;display:flex;flex-direction:column;align-items:center;gap:24px;will-change:transform,opacity}
+  .pip-alt-wrap .pip-circle{position:relative!important;right:auto!important;top:auto!important;bottom:auto!important;width:248px;height:248px}
+  .pip-alt-note{padding:9px 20px;border-radius:999px;font-size:17.5px;font-weight:800;color:var(--ink-secondary)}
 </style>
 <div id="root" data-composition-id="pip-demo" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -255,73 +377,177 @@
   <div id="pip-demo-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="pip-demo-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="pip-demo-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+  <canvas id="pip-demo-c3d" class="clay-3d-layer" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
-<div id="pip-demo-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
-  <div id="pip-demo-world" class="scene-layer">
+<div id="pip-demo-graphics" class="clip scene-layer scene-3d-stage" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
+  <div id="pip-demo-world" class="scene-layer scene-3d-world">
   <div id="pip-demo-stage" class="clay-card-strong pip-demo-stage">
     <div class="browser-top" data-layout-ignore>
       <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-      <div class="browser-url">webapp.parkjuim.kr · Main Screen Capture / Slides</div>
+      <div class="browser-url">webapp.parkjuim.kr · Talking Park Juim PiP + Self-Filmed Video</div>
     </div>
     <div class="pip-demo-body">
       <div class="pip-demo-left">
         <div class="pip-demo-banner">
           <div>
-            <h1 id="pip-demo-title">Screen Demo + <span class="hl-blue">Filmed PiP</span></h1>
-            <p data-layout-ignore>Drop self-filmed talking-head video into a matte clay bezel</p>
+            <h1 id="pip-demo-title">Talking Park Juim &amp; <span class="hl-blue">Clay PiP</span></h1>
+            <p data-layout-ignore>14 rigged characters with lip-sync · webcam footage · 6 caption FX</p>
           </div>
         </div>
         <div class="pip-demo-cards">
           <div class="clay-card pip-mini" data-layout-ignore>
-            <div class="clay-icon-badge pip-mini-ico"><img class="" src="assets/art/camera.svg" alt="Camera" draggable="false"></div>
-            <div><strong class="num">16:9 / 1:1</strong><span>Card or Circle Bubble</span></div>
+            <div class="clay-icon-badge pip-mini-ico"><img class="" src="assets/art/chat.svg" alt="Voice Lip-Sync" draggable="false"></div>
+            <div><strong class="num">14 Poses</strong><span>Mouth · Blink · Head &amp; Props</span></div>
           </div>
           <div class="clay-card pip-mini" data-layout-ignore>
-            <div class="clay-icon-badge pip-mini-ico"><img class="" src="assets/art/approve.svg" alt="Audio" draggable="false"></div>
-            <div><strong class="num">Live Audio</strong><span>data-has-audio synced</span></div>
+            <div class="clay-icon-badge pip-mini-ico"><img class="" src="assets/art/camera.svg" alt="Caption FX" draggable="false"></div>
+            <div><strong class="num">6 Caption FX</strong><span>Karaoke · Bubble · Highlight Slab</span></div>
           </div>
         </div>
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
-        <div style="font-size:20px;font-weight:900;color:var(--ink-secondary);margin-bottom:4px">How to plug in your footage</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Add MP4 footage</b><span>Place at assets/footage/presenter.mp4</span></div></div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Call pipFrame()</b><span>Pick shape &amp; corner preset</span></div></div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>Safe Captions</b><span>Caption pill auto-clears PiP</span></div></div>
+        <div style="font-size:19px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">Choose PiP &amp; Caption Mode</div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Park Juim</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Filmed Webcam MP4</b><span>Drop assets/footage/presenter.mp4</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>6 Caption Designs</b><span>captionBar + captionMotion auto-safe</span></div></div>
       </div>
     </div>
   </div>
   <div id="pip-alt" class="pip-alt-wrap" data-layout-ignore>
-    <div class="pip-shell pip-circle pip-speaking" style="position:relative;right:auto;bottom:auto;width:248px;height:248px">
-      <div class="pip-viewport">
-  <div class="pip-media" style="position:relative;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 22% 18%, rgba(255,214,158,0.28), transparent 55%), linear-gradient(155deg,#2B3345 0%,#1B212E 100%);overflow:hidden">
-    <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);background-size:24px 24px"></div>
-    <div style="width:205px;height:215px;margin-bottom:-6px;position:relative;z-index:2"><img class="clay-art" src="assets/art/park-8.svg" alt="Circular webcam bubble" draggable="false"></div>
-  </div></div>
-      <div class="pip-tag"><span class="pip-rec-dot"></span><span>Circle Bubble</span></div>
-    </div>
-    <span class="clay-sunken pip-alt-note">shape: 'circle'</span>
-  </div>
-  <div id="pip-speaker" class="pip-shell pip-card pip-speaking" style="right:96px;bottom:58px">
+    <div id="pip-bubble" class="pip-shell pip-circle pip-speaking pip-talk-reactive" style="right:96px;top:150px">
   <div class="pip-viewport">
-  <div class="pip-media" style="position:relative;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 22% 18%, rgba(255,214,158,0.28), transparent 55%), linear-gradient(155deg,#2B3345 0%,#1B212E 100%);overflow:hidden">
-    <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);background-size:24px 24px"></div>
-    <div style="width:205px;height:215px;margin-bottom:-6px;position:relative;z-index:2"><img class="clay-art" src="assets/art/park-12.svg" alt="Card PiP frame" draggable="false"></div>
-  </div><span class="pip-cam-badge num" data-layout-ignore>REC · 1080p</span></div>
-  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Self-Filmed · Park Juim</span></div>
+    <div class="pip-talk-stage is-light">
+      <div class="pip-talk-dots" aria-hidden="true"></div>
+      <div class="pj-rig-mount" data-current-pose="park-13" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Guide · Bubble PiP">
+      <defs><radialGradient id="pip-bubble-init-f-skin" cx="34%" cy="26%" r="76%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-bubble-init-f-hair" cx="34%" cy="26%" r="76%"><stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/></radialGradient><radialGradient id="pip-bubble-init-f-top" cx="34%" cy="26%" r="76%"><stop stop-color="#ffdc89"/><stop offset=".68" stop-color="#ffaf43"/><stop offset="1" stop-color="#b55418"/></radialGradient><radialGradient id="pip-bubble-init-f-pink" cx="34%" cy="26%" r="76%"><stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/></radialGradient></defs>
+      <defs><radialGradient id="pip-bubble-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-bubble-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-bubble-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-bubble-init-c-r" cx="32%" cy="20%" r="84%"><stop stop-color="#ffbeb6"/><stop offset=".68" stop-color="#f55f6b"/><stop offset="1" stop-color="#b52a45"/></radialGradient><radialGradient id="pip-bubble-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-bubble-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-bubble-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-bubble-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><filter id="pip-bubble-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
+      <g class="pj-rig-body" filter="url(#pip-bubble-init-depth)">
+        <ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-bubble-init-c-y)"/>
+        <g transform="translate(34 3) scale(.86)">
+      <g class="pj-rig-head" data-base-tilt="5" transform="rotate(5 100 138)">
+        <ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pip-bubble-init-f-hair)"/>
+        <g fill="url(#pip-bubble-init-f-skin)">
+          <ellipse cx="39" cy="103" rx="15" ry="19"/>
+          <ellipse cx="161" cy="103" rx="15" ry="19"/>
+          <rect x="40" y="33" width="120" height="118" rx="55"/>
+        </g>
+        <g fill="url(#pip-bubble-init-f-pink)" opacity=".78">
+          <ellipse cx="61" cy="112" rx="11" ry="6"/>
+          <ellipse cx="139" cy="112" rx="11" ry="6"/>
+        </g>
+        <path class="pj-rig-brows" d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g class="pj-eyes-open"><path d="M71 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M117 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g class="pj-eyes-shut" style="display:none"><path d="M71 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
+        <ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pip-bubble-init-f-skin)"/>
+        <g class="pj-rig-mouth">
+          <g class="pj-v-rest"><path d="M86 122q14 13 28 0" stroke="#592e24" stroke-width="3.8" stroke-linecap="round" fill="none"/></g>
+          <g class="pj-v-sm" style="display:none">
+            <ellipse cx="100" cy="125" rx="8.5" ry="6.2" fill="#47221c"/>
+            <ellipse cx="100" cy="128.2" rx="5.4" ry="2.6" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-open" style="display:none">
+            <path d="M84 119Q100 123 116 119C115 142 85 142 84 119" fill="#47221c"/>
+            <path d="M90 131Q100 124 110 131Q100 140 90 131" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-oh" style="display:none">
+            <ellipse cx="100" cy="125.5" rx="6.6" ry="9.2" fill="#47221c"/>
+            <ellipse cx="100" cy="130" rx="4.2" ry="3.1" fill="#fc8176"/>
+          </g>
+        </g>
+
+        <g fill="url(#pip-bubble-init-f-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
+          <path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
+          <ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
+          <path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
+          <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
+          <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
+          <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
+        </g>
+      </g></g><g class="pj-rig-prop"><path d="M86 151L56 177M154 151L184 177" stroke="url(#pip-bubble-init-c-y)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="38" y="145" width="164" height="61" rx="15" fill="url(#pip-bubble-init-c-b)"/><path d="M89 175H151M133 159L151 175 133 191" stroke="url(#pip-bubble-init-c-w)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="42" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/><circle cx="198" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/></g>
+      </g>
+    </svg></div>
+    </div>
+    <div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div>
+  </div>
+  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Guide · Bubble PiP</span></div>
+</div>
+    <span class="clay-sunken pip-alt-note">14 expressions &amp; poses</span>
+  </div>
+  <div id="pip-speaker" class="pip-shell pip-card pip-speaking pip-talk-reactive" style="right:96px;bottom:58px">
+  <div class="pip-viewport">
+    <div class="pip-talk-stage">
+      <div class="pip-talk-dots" aria-hidden="true"></div>
+      <div class="pj-rig-mount" data-current-pose="park-8" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Presenter · Park Juim">
+      <defs><radialGradient id="pip-speaker-init-f-skin" cx="34%" cy="26%" r="76%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-speaker-init-f-hair" cx="34%" cy="26%" r="76%"><stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/></radialGradient><radialGradient id="pip-speaker-init-f-top" cx="34%" cy="26%" r="76%"><stop stop-color="#c6c48c"/><stop offset=".68" stop-color="#95945a"/><stop offset="1" stop-color="#595734"/></radialGradient><radialGradient id="pip-speaker-init-f-pink" cx="34%" cy="26%" r="76%"><stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/></radialGradient></defs>
+      <defs><radialGradient id="pip-speaker-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-speaker-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-speaker-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-speaker-init-c-r" cx="32%" cy="20%" r="84%"><stop stop-color="#ffbeb6"/><stop offset=".68" stop-color="#f55f6b"/><stop offset="1" stop-color="#b52a45"/></radialGradient><radialGradient id="pip-speaker-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-speaker-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-speaker-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-speaker-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><filter id="pip-speaker-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
+      <g class="pj-rig-body" filter="url(#pip-speaker-init-depth)">
+        <ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-speaker-init-c-b)"/>
+        <g class="pj-rig-prop"><rect x="141" y="60" width="95" height="98" rx="9" fill="url(#pip-speaker-init-c-w)"/><g transform="translate(164 71) scale(.68)"><rect x="13" y="52" width="20" height="33" rx="9" fill="url(#pip-speaker-init-c-g)"/><rect x="40" y="33" width="20" height="52" rx="9" fill="url(#pip-speaker-init-c-b)"/><rect x="67" y="13" width="20" height="72" rx="9" fill="url(#pip-speaker-init-c-y)"/></g><path d="M88 150L70 183M146 147L178 162" stroke="url(#pip-speaker-init-c-b)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M176 161L213 98" stroke="url(#pip-speaker-init-c-n)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="175" cy="161" r="12" fill="url(#pip-speaker-init-c-s)"/><circle cx="70" cy="185" r="12" fill="url(#pip-speaker-init-c-s)"/></g><g transform="translate(-3 3) scale(.86)">
+      <g class="pj-rig-head" data-base-tilt="-3" transform="rotate(-3 100 138)">
+        <ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pip-speaker-init-f-hair)"/>
+        <g fill="url(#pip-speaker-init-f-skin)">
+          <ellipse cx="39" cy="103" rx="15" ry="19"/>
+          <ellipse cx="161" cy="103" rx="15" ry="19"/>
+          <rect x="40" y="33" width="120" height="118" rx="55"/>
+        </g>
+        <g fill="url(#pip-speaker-init-f-pink)" opacity=".78">
+          <ellipse cx="61" cy="112" rx="11" ry="6"/>
+          <ellipse cx="139" cy="112" rx="11" ry="6"/>
+        </g>
+        <path class="pj-rig-brows" d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <g class="pj-eyes-open"><ellipse cx="77" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="75.6" cy="93" r="1.4" fill="#fff" opacity=".82"/><ellipse cx="123" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="121.6" cy="93" r="1.4" fill="#fff" opacity=".82"/></g>
+        <g class="pj-eyes-shut" style="display:none"><path d="M71 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
+        <ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pip-speaker-init-f-skin)"/>
+        <g class="pj-rig-mouth">
+          <g class="pj-v-rest"><path d="M87 123q13 10 26 0" stroke="#592e24" stroke-width="3.6" stroke-linecap="round" fill="none"/></g>
+          <g class="pj-v-sm" style="display:none">
+            <ellipse cx="100" cy="125" rx="8.5" ry="6.2" fill="#47221c"/>
+            <ellipse cx="100" cy="128.2" rx="5.4" ry="2.6" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-open" style="display:none">
+            <path d="M84 119Q100 123 116 119C115 142 85 142 84 119" fill="#47221c"/>
+            <path d="M90 131Q100 124 110 131Q100 140 90 131" fill="#fc8176"/>
+          </g>
+          <g class="pj-v-oh" style="display:none">
+            <ellipse cx="100" cy="125.5" rx="6.6" ry="9.2" fill="#47221c"/>
+            <ellipse cx="100" cy="130" rx="4.2" ry="3.1" fill="#fc8176"/>
+          </g>
+        </g>
+        <g stroke="#392f2b" stroke-width="3.8" fill="#fff" fill-opacity=".09">
+                <rect x="57" y="78" width="37" height="35" rx="17.5"/>
+                <rect x="106" y="78" width="37" height="35" rx="17.5"/>
+                <path d="M94 94q6-4 12 0M57 93l-16-5m102 5 16-5" fill="none"/>
+              </g>
+              <path d="M63 92l7-8m43 8 7-8" stroke="#fff" opacity=".7" stroke-width="3" stroke-linecap="round"/>
+        <g fill="url(#pip-speaker-init-f-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
+          <path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
+          <ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
+          <path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
+          <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
+          <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
+          <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
+        </g>
+      </g></g>
+      </g>
+    </svg></div>
+    </div>
+    <div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div><span class="pip-cam-badge num" data-layout-ignore>VOICE · LIVE</span>
+  </div>
+  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Presenter · Park Juim</span></div>
 </div>
 </div>
 </div>
-<div id="pip-demo-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
-  
+<div id="pip-demo-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
+
   <div id="pip-demo-topbar" class="topbar" data-layout-ignore>
-  <div class="chapter-pill"><span class="chapter-num num">01</span><span>Self-Filmed · PiP Mode</span></div>
+  <div class="chapter-pill"><span class="chapter-num num">01</span><span>Talking Avatar · Clay PiP</span></div>
   <div class="progress-wrap">
     <span class="progress-label num">01 / 01</span>
     <div class="progress-track"><div id="pip-demo-prog" class="progress-fill"></div></div>
   </div>
 </div>
   <div class="caption-wrap-pip">
-  <div id="pip-demo-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="pip-demo-sub" data-var-text="pip-demo-sub">Overlay your recorded webcam or studio footage in a soft clay bezel</p></div>
+  <div id="pip-demo-caption" class="caption-pill cap-karaoke-pill"><span class="caption-dot" aria-hidden="true"></span><p id="pip-demo-sub" data-var-text="pip-demo-sub">Park Juim lip-syncs and switches poses in time with your voiceover</p></div>
 </div>
 
 </div>
@@ -329,15 +555,81 @@
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
+  const _c3d = document.getElementById('pip-demo-c3d');
+  const _c3dState = { t: 0 };
+  if (_c3d && window.Clay3D) {
+    window.Clay3D.render(_c3d, 'pip-demo', 0, 'day');
+    tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'pip-demo', _c3dState.t, 'day') }, 0);
+  }
 
-  
+
   tl.fromTo('#pip-demo-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#pip-demo-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#pip-demo-prog',{scaleX:0.0000},{scaleX:1.0000,duration:0.65,ease:'power3.inOut'},0.05);
-  tl.fromTo('#pip-demo-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
   tl.fromTo('#pip-demo-stage',{y:30,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.05);
-  tl.fromTo('#pip-alt',{scale:0.84,opacity:0},{scale:1,opacity:1,duration:0.55,ease:'back.out(1.5)'},0.22);
-  tl.fromTo('#pip-speaker',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.34);
+
+  tl.fromTo('#pip-bubble',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.2);
+  (function(){
+    const host = document.getElementById('pip-bubble');
+    if (!host || !window.ParkJuimRig) return;
+    const sched = null
+      ? window.ParkJuimRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
+      : window.ParkJuimRig.textToSchedule("Park Juim lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
+    const poses = [{"at":0,"pose":"park-13"},{"at":2.4,"pose":"park-4"}];
+    const st = { t: 0 };
+    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: 0.3 });
+    tl.to(st, {
+      t: 5,
+      duration: 5,
+      ease: 'none',
+      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 0.3 }),
+    }, 0);
+  })();
+
+  tl.fromTo('#pip-speaker',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.32);
+  (function(){
+    const host = document.getElementById('pip-speaker');
+    if (!host || !window.ParkJuimRig) return;
+    const sched = null
+      ? window.ParkJuimRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
+      : window.ParkJuimRig.textToSchedule("Park Juim lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
+    const poses = [{"at":0,"pose":"park-8"},{"at":2.5,"pose":"park-12"}];
+    const st = { t: 0 };
+    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: 1.1 });
+    tl.to(st, {
+      t: 5,
+      duration: 5,
+      ease: 'none',
+      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 1.1 }),
+    }, 0);
+  })();
+
+  (function(){
+    const pill = document.getElementById('pip-demo-caption');
+    const sub = document.getElementById('pip-demo-sub');
+    if (!pill || !sub) return;
+    const raw = (sub.textContent || '').trim();
+    const words = raw.split(/\s+/).filter(Boolean);
+    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === -1 ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    const spans = Array.from(sub.querySelectorAll('.cap-w'));
+    tl.fromTo(pill, { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.4)' }, 0.22);
+    const ks = { p: -0.01 };
+    tl.fromTo(ks, { p: -0.01 }, {
+      p: 1.02,
+      duration: 3.85,
+      ease: 'none',
+      onUpdate: () => {
+        const idx = ks.p < 0 ? -1 : Math.min(spans.length, Math.floor(ks.p * spans.length));
+        for (let i = 0; i < spans.length; i++) {
+          const active = i === idx;
+          const done = i < idx;
+          spans[i].classList.toggle('is-active', active);
+          spans[i].classList.toggle('is-done', done);
+          spans[i].style.transform = active ? 'translateY(-3px) scale(1.06)' : 'none';
+        }
+      }
+    }, 0.36);
+  })();
 
   window.__timelines['pip-demo'] = tl;
 })();</script>

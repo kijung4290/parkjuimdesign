@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>박주임 영상 · 클레이 모션그래픽</title>
+  <script src="../dist/park-rig.js"></script>
   <style>
     /* 로컬 Pretendard Variable 글꼴 등록 */
     @font-face {
@@ -971,6 +972,338 @@
       }
     }
 
+    /* 실시간 토킹 박주임 PiP & 6종 자막 FX 라이브 스튜디오 */
+    .studio-viewport-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--bg-canvas);
+      box-shadow: inset 3px 4px 10px var(--inner-shade), inset -2px -2px 6px var(--inner-light);
+    }
+    .studio-virtual-1280 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 0 0;
+      background:
+        radial-gradient(circle at 14% 12%, var(--ambient-glow), transparent 50%),
+        radial-gradient(circle, rgba(139, 149, 161, 0.14) 1.4px, transparent 1.4px) 0 0 / 28px 28px,
+        var(--bg-canvas);
+      overflow: hidden;
+      user-select: none;
+    }
+    .st-topbar {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .st-chap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px 6px 8px;
+      border-radius: 999px;
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 17px;
+      font-weight: 850;
+      box-shadow: 5px 8px 18px var(--shadow-drop), inset 2px 3px 5px var(--inner-light);
+    }
+    .st-chap b {
+      display: inline-grid;
+      place-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--clay-blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .st-mock-app {
+      position: absolute;
+      left: 56px;
+      top: 106px;
+      width: 780px;
+      height: 468px;
+      border-radius: 26px;
+      background: var(--surface-card);
+      box-shadow: 12px 18px 36px var(--shadow-drop), inset 3px 4px 8px var(--inner-light), inset -4px -5px 10px var(--inner-shade);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: left 0.25s ease;
+    }
+    .studio-virtual-1280.is-pip-left .st-mock-app { left: 444px; }
+    .st-mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--inner-shade);
+    }
+    .st-mock-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .st-mock-url {
+      margin-left: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--ink-secondary);
+    }
+    .st-mock-hero {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: var(--clay-blue-soft);
+      color: var(--ink-primary);
+    }
+    .st-mock-hero h4 { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; }
+    .st-mock-hero p { margin-top: 6px; font-size: 15.5px; font-weight: 700; color: var(--clay-blue-text); }
+    .st-mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+    .st-mock-kpi {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .st-mock-kpi strong { font-size: 28px; font-weight: 900; color: var(--clay-blue-text); }
+    .st-mock-kpi span { font-size: 14px; font-weight: 750; color: var(--ink-secondary); }
+
+    /* 라이브 스튜디오 내 박주임 PiP 프레임 */
+    .st-pip.pip-shell {
+      position: absolute;
+      z-index: 30;
+      padding: 10px;
+      background: var(--surface-card);
+      transition: left 0.25s ease, right 0.25s ease, width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+      box-shadow: 0 0 0 4px rgba(59, 134, 247, 0.3), 14px 20px 40px var(--shadow-deep), inset 3px 4px 8px var(--inner-light), inset -4px -5px 10px var(--inner-shade);
+    }
+    .st-pip.is-card { width: 336px; height: 204px; border-radius: 24px; bottom: 44px; }
+    .st-pip.is-circle { width: 224px; height: 224px; border-radius: 50%; bottom: 44px; }
+    .st-pip.pos-right { right: 56px; left: auto; }
+    .st-pip.pos-left { left: 56px; right: auto; }
+    .st-pip-vp {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: radial-gradient(circle at 24% 18%, rgba(255, 216, 158, 0.28), transparent 54%), linear-gradient(155deg, #2A3346 0%, #1A202D 100%);
+    }
+    .st-pip.is-circle .st-pip-vp { border-radius: 50%; }
+    .st-pip .pj-rig-mount { width: 168px; height: 176px; margin-bottom: -6px; position: relative; z-index: 2; }
+    .st-pip.is-circle .pj-rig-mount { width: 158px; height: 166px; margin-bottom: -10px; }
+    .st-pip .pj-rig-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.35)); }
+    .st-pip-eq {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+      height: 24px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(25, 31, 40, 0.75);
+    }
+    .st-pip.is-circle .st-pip-eq { left: 50%; transform: translateX(-50%); }
+    .st-pip-eq .pip-eq-bar {
+      width: 3.5px;
+      height: 13px;
+      border-radius: 999px;
+      background: #5FA4FF;
+      transform-origin: 50% 100%;
+      transform: scaleY(0.25);
+    }
+    .st-pip-badge {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 4;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(25, 31, 40, 0.7);
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 850;
+    }
+    .st-pip.is-circle .st-pip-badge { display: none; }
+    .st-pip-tag {
+      position: absolute;
+      left: 18px;
+      bottom: -14px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #191F28;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: 4px 8px 16px rgba(15, 23, 42, 0.34);
+    }
+    .st-pip.is-circle .st-pip-tag { left: 50%; transform: translateX(-50%); }
+    .st-pip-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--clay-green); box-shadow: 0 0 0 3px rgba(34, 181, 115, 0.3); display: inline-block; }
+
+    /* 라이브 스튜디오 자막 6종 스타일 */
+    .st-cap-wrap {
+      position: absolute;
+      left: 56px;
+      right: 420px;
+      bottom: 44px;
+      z-index: 25;
+      display: flex;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+    .studio-virtual-1280.is-pip-left .st-cap-wrap {
+      left: 420px;
+      right: 56px;
+      justify-content: flex-end;
+    }
+    .st-cap {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      max-width: 100%;
+    }
+    .st-cap-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--clay-blue); box-shadow: 0 0 0 4px rgba(59, 134, 247, 0.28); flex: none; }
+    .st-cap.s-clay-dark { background: #191F28; color: #FFFFFF; box-shadow: 8px 14px 28px rgba(15, 23, 42, 0.35), inset 2px 2px 5px rgba(255, 255, 255, 0.16); }
+    body.night-mode .st-cap.s-clay-dark { background: #F8F9FB; color: #191F28; }
+    .st-cap.s-karaoke-pill { background: var(--surface-card); color: var(--ink-primary); box-shadow: 8px 14px 28px var(--shadow-deep), inset 3px 3px 6px var(--inner-light); }
+    .st-cap.s-clay-glass { background: rgba(248, 250, 253, 0.92); color: #191F28; padding: 10px 24px 10px 12px; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 8px 14px 28px var(--shadow-deep); }
+    body.night-mode .st-cap.s-clay-glass { background: rgba(38, 44, 58, 0.94); color: #F2F4F8; border-color: rgba(132, 182, 255, 0.25); }
+    .st-cap-spk { padding: 6px 14px; border-radius: 999px; background: var(--clay-blue); color: #fff; font-size: 16px; font-weight: 900; flex: none; }
+    .st-cap.s-highlight-slab { background: #191F28; color: #fff; border-radius: 20px; box-shadow: 8px 14px 28px rgba(10, 15, 28, 0.44); }
+    .st-cap.s-editorial-bar { background: var(--surface-card); color: var(--ink-primary); border-radius: 20px; padding: 12px 24px 12px 18px; align-items: stretch; gap: 14px; box-shadow: 8px 14px 28px var(--shadow-deep); }
+    .st-cap-bar { width: 7px; border-radius: 999px; background: linear-gradient(180deg, var(--clay-blue), #6BA8FF); flex: none; }
+    .st-cap-kicker { display: block; font-size: 13px; font-weight: 850; color: var(--clay-blue-text); margin-bottom: 2px; }
+    .st-cap.s-speech-bubble { position: relative; background: var(--surface-card); color: var(--ink-primary); border-radius: 22px 22px 8px 22px; padding: 14px 24px; box-shadow: 8px 14px 28px var(--shadow-deep); }
+    .st-cap-btag { position: absolute; left: 18px; top: -12px; padding: 3px 11px; border-radius: 999px; background: var(--clay-blue); color: #fff; font-size: 12.5px; font-weight: 850; }
+
+    .st-w { display: inline-block; padding: 1px 6px; margin: 0 1px; border-radius: 9px; transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, opacity 0.2s ease, filter 0.22s ease; }
+    .s-karaoke-pill .st-w.is-active { background: var(--clay-blue); color: #fff; transform: translateY(-2px) scale(1.06); box-shadow: 2px 4px 10px rgba(59, 134, 247, 0.34); }
+    .s-karaoke-pill .st-w.is-done { color: var(--clay-blue-text); }
+    .s-highlight-slab .st-w.is-hi { background: #F5B82E; color: #191F28; font-weight: 900; transform: rotate(-1.4deg); }
+    .st-tw-cur { display: inline-block; width: 3px; height: 0.95em; background: var(--clay-blue); vertical-align: -0.1em; margin-left: 3px; }
+
+    /* 스튜디오 컨트롤 패널 */
+    .studio-controls { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 16px; }
+    .studio-box { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .studio-lbl { font-size: 13.5px; font-weight: 850; color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .char-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 7px; }
+    .char-chip, .fx-chip {
+      border: 0;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      box-shadow: 2px 4px 9px var(--shadow-drop), inset 1.5px 2px 4px var(--inner-light);
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+      min-width: 0;
+    }
+    .char-chip img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+    .char-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .char-chip:hover, .fx-chip:hover { color: var(--ink-primary); transform: translateY(-1px); }
+    .char-chip.is-active, .fx-chip.is-active {
+      background: var(--clay-blue);
+      color: #fff;
+      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.35);
+    }
+    .fx-chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .studio-input-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .studio-text-in {
+      flex: 1 1 240px;
+      min-width: 0;
+      border: 0;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
+    }
+    .studio-audio-lbl { cursor: pointer; font-size: 13px; padding: 10px 14px; }
+    @media (max-width: 900px) {
+      .studio-controls { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .char-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-box { padding: 12px; }
+    }
+
+    /* 6종 자막 디자인 & 이펙트 레퍼런스 키트 카드 그리드 */
+    .cap-kit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cap-kit-card {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cap-kit-card:hover { transform: translateY(-2px); }
+    .cap-kit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cap-kit-head strong { font-size: 14.5px; font-weight: 850; color: var(--ink-primary); }
+    .cap-kit-head code { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; background: var(--surface-card); color: var(--clay-blue-text); font-weight: 800; }
+    .cap-kit-demo {
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle, rgba(139,149,161,0.16) 1px, transparent 1px) 0 0 / 12px 12px, var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    .cap-kit-demo .st-cap { font-size: 13.5px; padding: 8px 14px; gap: 7px; }
+    .cap-kit-demo .st-cap-spk { font-size: 11.5px; padding: 4px 10px; }
+    .cap-kit-demo .st-cap-btag { font-size: 10px; top: -9px; left: 12px; padding: 2px 8px; }
+    .cap-kit-demo .st-cap-kicker { font-size: 10.5px; }
+    .cap-kit-foot { font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    @media (max-width: 960px) { .cap-kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .cap-kit-grid { grid-template-columns: minmax(0, 1fr); } }
+
     /* 동작 줄이기 환경 설정 존중 */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1140,8 +1473,158 @@
         </div>
 
         <div class="cmd-block" style="margin-top: 16px;">
-          <pre tabindex="0"><code id="pipSnippetCmd">pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })</code></pre>
+          <pre tabindex="0"><code id="pipSnippetCmd">talkingParkPip({ id: 'pip-host', character: 'park-8', label: '발표 · 박주임', shape: 'card', corner: 'bottom-right' })</code></pre>
           <button type="button" class="cmd-copy" data-copy-target="pipSnippetCmd" data-i18n="copyBtn">복사</button>
+        </div>
+      </section>
+
+      <!-- 섹션 2-1B: 토킹 박주임 14종 립싱크 PiP & 6×6 자막 이펙트 실시간 스튜디오 -->
+      <section id="talkCaptionStudio" class="clay-surface panel" aria-labelledby="studioHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="studioHeading" data-i18n="studioHeading">토킹 박주임 립싱크 PiP &amp; 자막 이펙트 스튜디오</h2>
+            <p class="panel-lead" data-i18n="studioLead">웹앱의 박주임 캐릭터 14종(표정 6종 · 업무 동작 8종)이 대본 모음이나 실제 음성 파일(MP3·WAV)에 맞춰 입 모양·눈 깜빡임·고개·손동작을 움직이고, 6가지 클레이 자막 디자인과 6가지 모션 이펙트를 실시간으로 조합해 바로 코드를 복사할 수 있습니다.</p>
+          </div>
+          <div class="meta-badges">
+            <span class="badge badge-blue" data-i18n="studioBadge1">박주임 14종 립싱크 · 포즈 전환</span>
+            <span class="badge badge-green" data-i18n="studioBadge2">자막 디자인 6종 × 모션 6종</span>
+          </div>
+        </div>
+
+        <div class="clay-sunken storyboard-strip" style="margin-top: 0;">
+          <div class="storyboard-strip-head">
+            <span data-i18n="studioStageLabel">실시간 16:9 프리뷰 (캐릭터·자막 디자인·모션 이펙트·내 음성 파일을 눌러 바로 확인하세요)</span>
+            <span class="num" id="studioStateTag">park-8 · karaoke-pill · word-karaoke</span>
+          </div>
+          <div id="studioViewportWrap" class="studio-viewport-wrap">
+            <div id="studioVirtual" class="studio-virtual-1280">
+              <div class="st-topbar">
+                <span class="st-chap"><b class="num">LIVE</b><span data-i18n="studioMockChap">토킹 박주임 PiP · 자막 FX 시연</span></span>
+                <span class="st-chap num" style="padding-left:16px;font-size:14px">1920 × 1080 · 30fps</span>
+              </div>
+              <div class="st-mock-app">
+                <div class="st-mock-bar">
+                  <i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i>
+                  <span class="st-mock-url">webapp.parkjuim.kr · 화면 녹화 / 발표 메인 영역</span>
+                </div>
+                <div class="st-mock-hero">
+                  <h4 data-i18n="studioMockTitle">이웃과 함께 만드는 우리 동네 변화</h4>
+                  <p data-i18n="studioMockSub">촬영 없이 대본이나 녹음 음성만 넣어도 박주임이 입 모양과 동작을 맞춰 발표합니다</p>
+                </div>
+                <div class="st-mock-kpis">
+                  <div class="st-mock-kpi"><strong class="num">14종</strong><span data-i18n="studioMockK1">표정 6 · 업무 동작 8</span></div>
+                  <div class="st-mock-kpi"><strong class="num">4단계</strong><span data-i18n="studioMockK2">아·오·어·휴지 립싱크</span></div>
+                  <div class="st-mock-kpi"><strong class="num">6 × 6</strong><span data-i18n="studioMockK3">자막 디자인 · 모션 FX</span></div>
+                </div>
+              </div>
+
+              <div id="stCapWrap" class="st-cap-wrap">
+                <div id="stCapBox" class="st-cap s-karaoke-pill"></div>
+              </div>
+
+              <div id="stPipShell" class="st-pip pip-shell is-card pos-right pip-talk-reactive">
+                <div class="st-pip-vp">
+                  <div id="stRigMount" class="pj-rig-mount"></div>
+                  <div class="st-pip-eq" aria-hidden="true">
+                    <span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span>
+                  </div>
+                  <span class="st-pip-badge num">VOICE · SYNC</span>
+                </div>
+                <div class="st-pip-tag"><i></i><span id="stPipLabel">발표 · 박주임</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-input-row">
+          <input id="studioScriptInput" class="studio-text-in" type="text" value="음성에 맞춰 박주임이 입 모양과 동작을 바꾸며 생동감 있게 발표합니다" aria-label="립싱크 및 자막 테스트 문장" />
+          <button id="studioReplayBtn" type="button" class="btn btn-primary" style="padding:10px 18px;font-size:14px" data-i18n="studioReplayBtn">▶ 립싱크 · 자막 재생</button>
+          <label class="btn btn-secondary studio-audio-lbl">
+            <span data-i18n="studioAudioUpload">🎙️ 내 음성(MP3/WAV) 연동</span>
+            <input id="studioAudioFile" type="file" accept="audio/*" hidden />
+          </label>
+          <audio id="studioAudioPlayer" hidden></audio>
+        </div>
+
+        <div class="studio-controls">
+          <div class="clay-sunken studio-box">
+            <div class="studio-lbl">
+              <span data-i18n="studioCharLabel">1. 박주임 캐릭터 14종 (표정 6 · 동작 8)</span>
+              <div class="fx-chip-row">
+                <button type="button" class="fx-chip is-active" data-pip-shape="card" data-i18n="studioShapeCard">16:9 카드</button>
+                <button type="button" class="fx-chip" data-pip-shape="circle" data-i18n="studioShapeCircle">1:1 원형</button>
+                <button type="button" class="fx-chip is-active" data-pip-pos="right" data-i18n="studioPosRight">우하단</button>
+                <button type="button" class="fx-chip" data-pip-pos="left" data-i18n="studioPosLeft">좌하단</button>
+                <button type="button" id="studioAutoSwapBtn" class="fx-chip is-active" aria-pressed="true" data-i18n="studioAutoSwap">자동 포즈 전환 ON</button>
+              </div>
+            </div>
+            <div id="studioCharGrid" class="char-chip-grid"></div>
+          </div>
+
+          <div class="clay-sunken studio-box">
+            <div class="studio-lbl"><span data-i18n="studioCapStyleLabel">2. 클레이 자막 디자인 (6종)</span></div>
+            <div id="studioStyleRow" class="fx-chip-row">
+              <button type="button" class="fx-chip is-active" data-cap-style="karaoke-pill" data-i18n="capStyle1">노래방 알약</button>
+              <button type="button" class="fx-chip" data-cap-style="clay-dark" data-i18n="capStyle2">다크 점토 알약</button>
+              <button type="button" class="fx-chip" data-cap-style="clay-glass" data-i18n="capStyle3">글래스 + 이름표</button>
+              <button type="button" class="fx-chip" data-cap-style="highlight-slab" data-i18n="capStyle4">예능 형광 슬랩</button>
+              <button type="button" class="fx-chip" data-cap-style="editorial-bar" data-i18n="capStyle5">브로드캐스트 바</button>
+              <button type="button" class="fx-chip" data-cap-style="speech-bubble" data-i18n="capStyle6">박주임 말풍선</button>
+            </div>
+
+            <div class="studio-lbl" style="margin-top:4px"><span data-i18n="studioCapFxLabel">3. 자막 모션 이펙트 (6종)</span></div>
+            <div id="studioEffectRow" class="fx-chip-row">
+              <button type="button" class="fx-chip is-active" data-cap-fx="word-karaoke" data-i18n="capFx1">어절 노래방</button>
+              <button type="button" class="fx-chip" data-cap-fx="word-pop" data-i18n="capFx2">단어 스프링 팝</button>
+              <button type="button" class="fx-chip" data-cap-fx="blur-reveal" data-i18n="capFx3">블러 디졸브</button>
+              <button type="button" class="fx-chip" data-cap-fx="typewriter" data-i18n="capFx4">타이핑 커서</button>
+              <button type="button" class="fx-chip" data-cap-fx="mask-slide" data-i18n="capFx5">마스크 슬라이드</button>
+              <button type="button" class="fx-chip" data-cap-fx="bounce-stamp" data-i18n="capFx6">도장 스탬프</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="captionKitGallery" class="cap-kit-grid" aria-label="6종 클레이 자막 디자인 레퍼런스 키트">
+          <article class="clay-sunken cap-kit-card" data-kit-style="karaoke-pill" data-kit-fx="word-karaoke">
+            <div class="cap-kit-head"><strong data-i18n="capStyle1">노래방 알약</strong><code>karaoke-pill</code></div>
+            <div class="cap-kit-demo"><div class="st-cap s-karaoke-pill"><span class="st-cap-dot"></span><span><span class="st-w is-done">음성에</span> <span class="st-w is-active">맞춰</span> <span class="st-w">발표합니다</span></span></div></div>
+            <div class="cap-kit-foot"><span>FX: word-karaoke</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+          <article class="clay-sunken cap-kit-card" data-kit-style="clay-glass" data-kit-fx="blur-reveal">
+            <div class="cap-kit-head"><strong data-i18n="capStyle3">글래스 + 이름표</strong><code>clay-glass</code></div>
+            <div class="cap-kit-demo"><div class="st-cap s-clay-glass"><span class="st-cap-spk">박주임</span><span>주민의 목소리를 경청합니다</span></div></div>
+            <div class="cap-kit-foot"><span>FX: blur-reveal</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+          <article class="clay-sunken cap-kit-card" data-kit-style="highlight-slab" data-kit-fx="word-pop">
+            <div class="cap-kit-head"><strong data-i18n="capStyle4">예능 형광 슬랩</strong><code>highlight-slab</code></div>
+            <div class="cap-kit-demo"><div class="st-cap s-highlight-slab"><span class="st-cap-dot"></span><span><span class="st-w is-hi">핵심 포인트</span>를 한눈에 강조</span></div></div>
+            <div class="cap-kit-foot"><span>FX: word-pop</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+          <article class="clay-sunken cap-kit-card" data-kit-style="editorial-bar" data-kit-fx="typewriter">
+            <div class="cap-kit-head"><strong data-i18n="capStyle5">브로드캐스트 바</strong><code>editorial-bar</code></div>
+            <div class="cap-kit-demo"><div class="st-cap s-editorial-bar"><span class="st-cap-bar"></span><span><span class="st-cap-kicker">ACTION · 리포트</span><span>현장 변화를 기록합니다<span class="st-tw-cur"></span></span></span></div></div>
+            <div class="cap-kit-foot"><span>FX: typewriter</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+          <article class="clay-sunken cap-kit-card" data-kit-style="speech-bubble" data-kit-fx="mask-slide">
+            <div class="cap-kit-head"><strong data-i18n="capStyle6">박주임 말풍선</strong><code>speech-bubble</code></div>
+            <div class="cap-kit-demo" style="padding-top:16px"><div class="st-cap s-speech-bubble"><span class="st-cap-btag">박주임</span><span class="st-cap-dot"></span><span>PiP 옆에서 말풍선으로 안내해요</span></div></div>
+            <div class="cap-kit-foot"><span>FX: mask-slide</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+          <article class="clay-sunken cap-kit-card" data-kit-style="clay-dark" data-kit-fx="bounce-stamp">
+            <div class="cap-kit-head"><strong data-i18n="capStyle2">다크 점토 알약</strong><code>clay-dark</code></div>
+            <div class="cap-kit-demo"><div class="st-cap s-clay-dark"><span class="st-cap-dot"></span><span>시그니처 고대비 스탬프 자막</span></div></div>
+            <div class="cap-kit-foot"><span>FX: bounce-stamp</span><span style="color:var(--clay-blue-text)">클릭해 적용 →</span></div>
+          </article>
+        </div>
+
+        <div class="cmd-block" style="margin-top: 16px;">
+          <pre tabindex="0"><code id="talkPromptCmd">$parkjuim-design 영상 제작: 우하단에 토킹 박주임 PiP(park-8 발표 → park-12 엄지 척 자동 전환, 대본 립싱크)를 넣고, 자막은 노래방 알약(karaoke-pill + word-karaoke)으로 적용해줘</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="talkPromptCmd" data-i18n="copyBtn">복사</button>
+        </div>
+
+        <div class="cmd-block" style="margin-top: 10px;">
+          <pre tabindex="0"><code id="talkStudioCmd">talkingParkPip({ id: 'pip-host', character: 'park-8', shape: 'card', corner: 'bottom-right' })</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="talkStudioCmd" data-i18n="copyBtn">복사</button>
         </div>
       </section>
 
@@ -1367,27 +1850,61 @@
         storyboardAlt: '시작·경청·모임·연결·실천·함께 6개 장면 클레이 모션그래픽 스토리보드',
         zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), 오디오 9종(<code>assets/audio/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build:light</code>(밝은 버전) 또는 <code>npm run build:dark</code>(어두운 버전)로 즉시 전환해 렌더링할 수 있습니다.',
 
-        // 직접 촬영 PiP 섹션
-        pipHeading: '직접 촬영 영상 · 클레이 PiP (화면 속 화면)',
-        pipLead: '웹캠·스마트폰·카메라로 직접 촬영한 영상을 화면 시연이나 발표 위에 올릴 때, 웹앱과 같은 무광 점토 베젤·발화 블루 링·충돌 방지 자막을 그대로 적용할 수 있습니다.',
-        pipBadge1: '16:9 카드형 · 1:1 원형 버블',
-        pipBadge2: '원본 음성 자동 유지',
-        pipStageLabel: '클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 좌측 정렬 안전 자막)',
-        pipAlt: '웹앱 화면 시연 위에 16:9 라운드 점토 카드 PiP와 1:1 원형 웹캠 버블을 배치한 클레이 모션그래픽 예시',
-        pipMode1Title: '코너 라운드 카드 PiP',
-        pipMode1Desc: '웹앱·시트·발표 메인 화면 위 우하단(또는 좌하단)에 16:9 점토 베젤·REC 배지·이름표와 함께 촬영자 영상을 띄웁니다.',
-        pipMode2Title: '원형 웹캠 버블 PiP',
-        pipMode2Desc: '화면 가림을 최소화하는 1:1 동그란 점토 버블과 발화 블루 링으로 튜토리얼·강의에 깔끔하게 어울립니다.',
+        // 직접 촬영 & 토킹 박주임 PiP 섹션
+        pipHeading: '토킹 박주임 캐릭터 & 직접 촬영 클레이 PiP',
+        pipLead: '웹앱의 박주임 캐릭터 14종이 대본·음성에 맞춰 입 모양과 동작을 움직이는 토킹 PiP와, 직접 촬영한 웹캠·카메라 영상을 무광 점토 베젤·충돌 방지 자막으로 결합하는 모드를 모두 지원합니다.',
+        pipBadge1: '박주임 14종 립싱크 · 직접 촬영 겸용',
+        pipBadge2: '6종 자막 디자인 · 이펙트 내장',
+        pipStageLabel: '토킹 박주임 & 클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 노래방 하이라이트 자막)',
+        pipAlt: '웹앱 화면 시연 위에 음성 반응형 박주임 토킹 캐릭터 PiP와 노래방 하이라이트 자막을 배치한 클레이 모션그래픽 예시',
+        pipMode1Title: '토킹 박주임 립싱크 PiP',
+        pipMode1Desc: '촬영 없이 대본이나 내레이션만 넣어도 박주임 14종이 4단계 입 모양·눈 깜빡임·포즈 전환으로 발표합니다.',
+        pipMode2Title: '직접 촬영 카드 · 원형 버블',
+        pipMode2Desc: 'assets/footage/presenter.mp4에 촬영본을 넣으면 16:9 점토 카드나 1:1 원형 버블로 즉시 전환됩니다.',
         pipMode3Title: '좌·우 분할 & 풀스크린',
         pipMode3Desc: '직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·하단 자막 알약·보조 클레이 카드만 얹을 수 있습니다.',
-        pipMode4Title: '자막 충돌 자동 방지',
-        pipMode4Desc: '우하단 PiP 배치 시 pipCaptionPill()이 하단 자막을 좌측 안전 영역에 정렬해 촬영자 화면을 가리지 않습니다.',
-        footagePathLabel: '직접 촬영 영상 저장 위치 표준 (assets/footage/)',
-        footagePresenter: '발표자 직접 촬영(웹캠·카메라) — 우하단 16:9 카드·원형 버블·좌측 분할용',
+        pipMode4Title: '6종 자막 디자인 & 충돌 방지',
+        pipMode4Desc: '노래방·글래스·형광 슬랩·브로드캐스트 바·말풍선·다크 알약 6종 자막이 PiP 위치를 피해 자동 정렬됩니다.',
+        footagePathLabel: '직접 촬영 영상 & 내레이션 저장 위치 표준 (assets/footage/)',
+        footagePresenter: '발표자 직접 촬영(웹캠·카메라) — 없으면 talkingParkPip() 캐릭터 모드로 대체 가능',
         footageScreen: '웹앱·구글 시트·PPT 화면 녹화 — 메인 점토 브라우저 창 내부 배치',
         footageBroll: '현장 스케치·보조 촬영본 — 풀스크린 배경 + 클레이 자막·챕터 오버레이',
-        footageAudio: '별도 녹음 음성(선택) — 표지 2초 이후 루트 타임라인에 연결',
-        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+        footageAudio: '내레이션 음성(선택) — 박주임 립싱크 엔벨로프 및 BGM 자동 더킹 연동',
+        pipCode: "talkingParkPip({ id: 'pip-host', character: 'park-8', label: '발표 · 박주임', shape: 'card', corner: 'bottom-right' })",
+        studioHeading: '토킹 박주임 립싱크 PiP & 자막 이펙트 스튜디오',
+        studioLead: '웹앱의 박주임 캐릭터 14종(표정 6종 · 업무 동작 8종)이 대본 모음이나 실제 음성 파일(MP3·WAV)에 맞춰 입 모양·눈 깜빡임·고개·손동작을 움직이고, 6가지 클레이 자막 디자인과 6가지 모션 이펙트를 실시간으로 조합해 바로 코드를 복사할 수 있습니다.',
+        studioBadge1: '박주임 14종 립싱크 · 포즈 전환',
+        studioBadge2: '자막 디자인 6종 × 모션 6종',
+        studioStageLabel: '실시간 16:9 프리뷰 (캐릭터·자막 디자인·모션 이펙트·내 음성 파일을 눌러 바로 확인하세요)',
+        studioMockChap: '토킹 박주임 PiP · 자막 FX 시연',
+        studioMockTitle: '이웃과 함께 만드는 우리 동네 변화',
+        studioMockSub: '촬영 없이 대본이나 녹음 음성만 넣어도 박주임이 입 모양과 동작을 맞춰 발표합니다',
+        studioMockK1: '표정 6 · 업무 동작 8',
+        studioMockK2: '아·오·어·휴지 립싱크',
+        studioMockK3: '자막 디자인 · 모션 FX',
+        studioReplayBtn: '▶ 립싱크 · 자막 재생',
+        studioAudioUpload: '🎙️ 내 음성(MP3/WAV) 연동',
+        studioCharLabel: '1. 박주임 캐릭터 14종 (표정 6 · 동작 8)',
+        studioShapeCard: '16:9 카드',
+        studioShapeCircle: '1:1 원형',
+        studioPosRight: '우하단',
+        studioPosLeft: '좌하단',
+        studioAutoSwap: '자동 포즈 전환 ON',
+        studioAutoSwapOff: '자동 포즈 전환 OFF',
+        studioCapStyleLabel: '2. 클레이 자막 디자인 (6종)',
+        capStyle1: '노래방 알약',
+        capStyle2: '다크 점토 알약',
+        capStyle3: '글래스 + 이름표',
+        capStyle4: '예능 형광 슬랩',
+        capStyle5: '브로드캐스트 바',
+        capStyle6: '박주임 말풍선',
+        studioCapFxLabel: '3. 자막 모션 이펙트 (6종)',
+        capFx1: '어절 노래방',
+        capFx2: '단어 스프링 팝',
+        capFx3: '블러 디졸브',
+        capFx4: '타이핑 커서',
+        capFx5: '마스크 슬라이드',
+        capFx6: '도장 스탬프',
 
         // 유튜브 썸네일 섹션
         thumbHeading: '유튜브 트렌디 클레이 썸네일',
@@ -1499,27 +2016,61 @@
         storyboardAlt: 'Six-scene Clay Motion Graphics storyboard covering Start, Listen, Gather, Connect, Act, and Together',
         zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 38 clay SVGs in <code>assets/art/</code>, 9 studio audio files in <code>assets/audio/</code>, Pretendard Variable, and <code>package.json</code>. Switch themes anytime with <code>npm run build:light</code> or <code>npm run build:dark</code>.',
 
-        // Self-filmed PiP section
-        pipHeading: 'Self-Filmed Footage · Clay PiP (Picture-in-Picture)',
-        pipLead: 'Drop webcam, smartphone, or studio recordings onto slides or screen demos inside a tactile matte clay bezel with an active speaking ring and collision-safe captions.',
-        pipBadge1: '16:9 Card · 1:1 Circle Bubble',
-        pipBadge2: 'Original Audio Synced',
-        pipStageLabel: 'Clay PiP Preview (16:9 Corner Card + 1:1 Circle Bubble + Left-Aligned Safe Caption)',
-        pipAlt: 'Clay Motion Graphics Picture-in-Picture example showing a 16:9 rounded clay card PiP and a 1:1 circular webcam bubble over a screen demo',
-        pipMode1Title: 'Rounded Corner Card PiP',
-        pipMode1Desc: 'Places your 16:9 camera clip in the bottom-right or bottom-left corner with a matte clay bezel, REC badge, and speaker tag.',
-        pipMode2Title: 'Circular Webcam Bubble',
-        pipMode2Desc: 'A compact 1:1 circular clay bubble with a Clay Blue speaking halo that keeps maximum screen space visible.',
+        // Talking Park Juim & Self-filmed PiP section
+        pipHeading: 'Talking Park Juim Avatar & Filmed Clay PiP',
+        pipLead: 'Use all 14 web-app Park Juim characters as voice-synced talking PiP presenters (4 mouth visemes, eye blinks, pose switches), or drop in self-filmed webcam clips with collision-safe captions.',
+        pipBadge1: '14 Lip-Sync Avatars · Webcam Ready',
+        pipBadge2: '6 Caption Designs & FX',
+        pipStageLabel: 'Talking Park Juim & Clay PiP Preview (16:9 Card + 1:1 Circle Bubble + Karaoke Highlight Caption)',
+        pipAlt: 'Clay Motion Graphics PiP example showing voice-synced Talking Park Juim PiP frames and karaoke highlight captions',
+        pipMode1Title: 'Talking Park Juim PiP',
+        pipMode1Desc: 'All 14 Park Juim poses lip-sync 4 clay mouth shapes, blink, nod, and switch gestures from script or audio.',
+        pipMode2Title: 'Filmed Card & Circle Bubble',
+        pipMode2Desc: 'Drop assets/footage/presenter.mp4 to frame real webcam or studio recordings in 16:9 card or 1:1 bubble.',
         pipMode3Title: 'Split-Screen & Full-Frame',
         pipMode3Desc: 'Put self-filmed studio or field footage center stage and layer Clay chapter pills, captions, and bento callouts on top.',
-        pipMode4Title: 'Collision-Safe Captions',
-        pipMode4Desc: 'Use pipCaptionPill() with corner PiP so lower-third subtitles stay left-aligned and never overlap your face.',
-        footagePathLabel: 'Standard Drop-In Directory for Self-Filmed Clips (assets/footage/)',
-        footagePresenter: 'Self-filmed host / webcam clip — bottom-right 16:9 card, circle bubble, or left split',
+        pipMode4Title: '6 Caption Styles & Safe Zone',
+        pipMode4Desc: 'Karaoke, Frosted Glass, Highlight Slab, Editorial Bar, Speech Bubble, and Dark Pill auto-clear PiP corners.',
+        footagePathLabel: 'Standard Directory for Filmed Clips & Voiceover (assets/footage/)',
+        footagePresenter: 'Self-filmed host clip — or omit and use talkingParkPip() with 14 rigged characters',
         footageScreen: 'App / Sheets / slide screen capture — framed inside the main Clay browser window',
         footageBroll: 'Field / b-roll footage — full-screen canvas with Clay chapter & caption overlays',
-        footageAudio: 'Optional voiceover recording — attached on the root timeline after the 2s cover',
-        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: 'Self-Filmed · Park Juim', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+        footageAudio: 'Optional voiceover MP3/WAV — drives Park Juim lip-sync envelope & BGM ducking',
+        pipCode: "talkingParkPip({ id: 'pip-host', character: 'park-8', label: 'Presenter · Park Juim', shape: 'card', corner: 'bottom-right' })",
+        studioHeading: 'Talking Park Juim Lip-Sync PiP & Caption FX Studio',
+        studioLead: 'Test all 14 rigged Park Juim characters lip-syncing to typed copy or your own MP3/WAV audio file, mix and match 6 Clay caption designs with 6 kinetic effects, and copy the snippet.',
+        studioBadge1: '14 Rigged Characters · Pose Swap',
+        studioBadge2: '6 Caption Styles × 6 Effects',
+        studioStageLabel: 'Live 16:9 Stage (click any character, caption style, motion effect, or upload audio)',
+        studioMockChap: 'Talking Park Juim PiP · Caption FX Demo',
+        studioMockTitle: 'Neighborhood Change Starts Together',
+        studioMockSub: 'Type any line or load an MP3 voiceover — Park Juim lip-syncs vowels and gestures automatically',
+        studioMockK1: '6 Faces · 8 Work Poses',
+        studioMockK2: '4 Clay Mouth Visemes',
+        studioMockK3: 'Caption Styles × FX',
+        studioReplayBtn: '▶ Replay Lip-Sync & Caption',
+        studioAudioUpload: '🎙️ Test My Audio (MP3/WAV)',
+        studioCharLabel: '1. 14 Park Juim Characters (6 Faces · 8 Poses)',
+        studioShapeCard: '16:9 Card',
+        studioShapeCircle: '1:1 Bubble',
+        studioPosRight: 'Bottom-Right',
+        studioPosLeft: 'Bottom-Left',
+        studioAutoSwap: 'Auto Pose Swap ON',
+        studioAutoSwapOff: 'Auto Pose Swap OFF',
+        studioCapStyleLabel: '2. Clay Caption Design (6)',
+        capStyle1: 'Karaoke Pill',
+        capStyle2: 'Dark Clay Pill',
+        capStyle3: 'Glass + Speaker',
+        capStyle4: 'Highlight Slab',
+        capStyle5: 'Editorial Bar',
+        capStyle6: 'Speech Bubble',
+        studioCapFxLabel: '3. Caption Motion Effect (6)',
+        capFx1: 'Word Karaoke',
+        capFx2: 'Word Spring Pop',
+        capFx3: 'Blur Dissolve',
+        capFx4: 'Typewriter',
+        capFx5: 'Mask Slide',
+        capFx6: 'Bounce Stamp',
 
         // YouTube thumbnail section
         thumbHeading: 'Trending YouTube Clay Thumbnail',
@@ -1816,6 +2367,316 @@
       themeButton.setAttribute('aria-pressed', 'true');
     }
     applyLanguage(getLangFromHash(), { updateHash: false, announceChange: false });
+
+    // ── 실시간 토킹 박주임 PiP & 6×6 자막 FX 라이브 스튜디오 엔진 ──
+    (function initTalkCaptionStudio() {
+      const Rig = window.ParkJuimRig;
+      const vpWrap = document.getElementById('studioViewportWrap');
+      const virt = document.getElementById('studioVirtual');
+      const rigMount = document.getElementById('stRigMount');
+      const pipShell = document.getElementById('stPipShell');
+      const pipLabel = document.getElementById('stPipLabel');
+      const capBox = document.getElementById('stCapBox');
+      const charGrid = document.getElementById('studioCharGrid');
+      const scriptInput = document.getElementById('studioScriptInput');
+      const replayBtn = document.getElementById('studioReplayBtn');
+      const autoSwapBtn = document.getElementById('studioAutoSwapBtn');
+      const stateTag = document.getElementById('studioStateTag');
+      const cmdCode = document.getElementById('talkStudioCmd');
+      const audioFile = document.getElementById('studioAudioFile');
+      const audioPlayer = document.getElementById('studioAudioPlayer');
+      if (!Rig || !vpWrap || !virt || !rigMount) return;
+
+      const st = {
+        charId: 'park-8',
+        shape: 'card',
+        pos: 'right',
+        autoSwap: true,
+        capStyle: 'karaoke-pill',
+        capFx: 'word-karaoke',
+        usingAudio: false,
+        cycleStart: performance.now(),
+        duration: 4.6,
+      };
+
+      // 1280×720 가상 스테이지 반응형 스케일링 (모바일 320px 가로 넘침 0 보장)
+      function fitStudio() {
+        const w = vpWrap.clientWidth || 320;
+        virt.style.transform = 'scale(' + (w / 1280).toFixed(5) + ')';
+      }
+      new ResizeObserver(fitStudio).observe(vpWrap);
+      fitStudio();
+
+      function buildCharChips() {
+        charGrid.innerHTML = '';
+        Rig.CHARACTERS.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'char-chip' + (c.id === st.charId ? ' is-active' : '');
+          btn.dataset.charId = c.id;
+          const name = currentLang === 'en' ? c.en : c.ko;
+          btn.innerHTML = `<img src="../avatars/${c.id}.svg" alt="" loading="lazy"><span>${name}</span>`;
+          btn.onclick = () => {
+            st.charId = c.id;
+            charGrid.querySelectorAll('.char-chip').forEach((b) => b.classList.toggle('is-active', b.dataset.charId === c.id));
+            mountCharacter(st.charId);
+            restartCycle();
+          };
+          charGrid.appendChild(btn);
+        });
+      }
+
+      function mountCharacter(charId) {
+        const meta = Rig.CHARACTERS.find((c) => c.id === charId) || Rig.CHARACTERS[7];
+        rigMount.setAttribute('data-current-pose', charId);
+        rigMount.innerHTML = Rig.renderCharacterSvg(charId, { uid: 'studio-' + charId });
+        pipLabel.textContent = (currentLang === 'en' ? meta.en + ' · Park Juim' : meta.ko + ' · 박주임');
+      }
+
+      function updateSnippet() {
+        const corner = st.pos === 'left' ? 'bottom-left' : 'bottom-right';
+        const pipSafeVal = st.pos === 'left' ? "'left'" : 'true';
+        const posesOpt = st.autoSwap ? `, poses: [{ at: 0, pose: '${st.charId}' }, { at: 2.3, pose: 'park-12' }]` : '';
+        stateTag.textContent = `${st.charId} · ${st.capStyle} · ${st.capFx}`;
+        cmdCode.textContent =
+          `talkingParkPip({ id: 'pip', character: '${st.charId}', shape: '${st.shape}', corner: '${corner}' })\n` +
+          `talkingParkMotion('pip', { script${posesOpt} })\n` +
+          `captionBar('scene', script, { style: '${st.capStyle}', pipSafe: ${pipSafeVal} }) + captionMotion('scene', { effect: '${st.capFx}' })`;
+        const promptEl = document.getElementById('talkPromptCmd');
+        if (promptEl) {
+          const meta = Rig.CHARACTERS.find((c) => c.id === st.charId) || Rig.CHARACTERS[7];
+          promptEl.textContent =
+            currentLang === 'en'
+              ? `$parkjuim-design video: place Talking Park Juim PiP (${st.charId} ${meta.en}, ${st.shape}, ${corner}${st.autoSwap ? ', auto pose swap to park-12' : ''}) with ${st.capStyle} caption design and ${st.capFx} effect`
+              : `$parkjuim-design 영상 제작: ${st.pos === 'left' ? '좌하단' : '우하단'}에 토킹 박주임 PiP(${st.charId} ${meta.ko}, ${st.shape === 'circle' ? '1:1 원형' : '16:9 카드'}${st.autoSwap ? ' · 핵심 구간 park-12 포즈 전환' : ''}, 음성·대본 립싱크)를 넣고 자막은 ${st.capStyle} 디자인 + ${st.capFx} 이펙트로 적용해줘`;
+        }
+      }
+
+      function renderCaptionDom() {
+        const text = (scriptInput.value || '').trim() || (currentLang === 'en' ? 'Park Juim lip-syncs with your voiceover' : '음성에 맞춰 박주임이 입 모양과 동작을 바꿉니다');
+        const words = text.split(/\s+/).filter(Boolean);
+        capBox.className = 'st-cap s-' + st.capStyle;
+        const spk = currentLang === 'en' ? 'Park Juim' : '박주임';
+        const wordSpans = words.map((w, i) => `<span class="st-w${i === 1 ? ' is-hi' : ''}" data-wi="${i}">${w.replace(/</g, '&lt;')}</span>`).join(' ');
+
+        if (st.capStyle === 'clay-glass') {
+          capBox.innerHTML = `<span class="st-cap-spk">${spk}</span><span class="st-sub-body">${wordSpans}</span>`;
+        } else if (st.capStyle === 'editorial-bar') {
+          const kick = currentLang === 'en' ? 'VOICE SYNC · LIVE' : '음성 연동 · 실시간 자막';
+          capBox.innerHTML = `<span class="st-cap-bar"></span><span><span class="st-cap-kicker">${kick}</span><span class="st-sub-body">${wordSpans}</span></span>`;
+        } else if (st.capStyle === 'speech-bubble') {
+          capBox.innerHTML = `<span class="st-cap-btag">${spk}</span><span class="st-cap-dot"></span><span class="st-sub-body">${wordSpans}</span>`;
+        } else {
+          capBox.innerHTML = `<span class="st-cap-dot"></span><span class="st-sub-body">${wordSpans}</span>`;
+        }
+        return { text, words };
+      }
+
+      let sched = [];
+      let rawText = '';
+      function restartCycle() {
+        const res = renderCaptionDom();
+        rawText = res.text;
+        st.duration = Math.max(3.6, Math.min(6.4, rawText.length * 0.13 + 1.1));
+        sched = Rig.textToSchedule(rawText, { start: 0.25, duration: st.duration - 0.8 });
+        st.cycleStart = performance.now();
+        updateSnippet();
+      }
+
+      // 6종 자막 모션 이펙트 실시간 프레임 업데이트
+      function applyCaptionFx(t) {
+        const body = capBox.querySelector('.st-sub-body');
+        if (!body) return;
+        const talkDur = st.duration - 0.8;
+        const prog = Math.max(0, Math.min(1.02, (t - 0.25) / talkDur));
+
+        if (st.capFx === 'typewriter') {
+          const k = Math.min(rawText.length, Math.floor(prog * rawText.length * 1.15));
+          const cur = k < rawText.length && Math.floor(t * 5) % 2 === 0 ? '<span class="st-tw-cur"></span>' : '';
+          body.innerHTML = rawText.slice(0, k).replace(/</g, '&lt;') + cur;
+          capBox.style.transform = 'none';
+          capBox.style.opacity = '1';
+          return;
+        }
+
+        if (!body.querySelector('.st-w')) renderCaptionDom();
+        const spans = body.querySelectorAll('.st-w');
+
+        if (st.capFx === 'bounce-stamp') {
+          if (t < 0.24) {
+            const p = t / 0.24;
+            capBox.style.transform = `translateY(${(-22 * (1 - p)).toFixed(1)}px) scale(${(1.12 - 0.16 * p).toFixed(3)}, ${(0.84 + 0.22 * p).toFixed(3)})`;
+            capBox.style.opacity = String(Math.min(1, p * 1.5));
+          } else if (t < 0.44) {
+            const p = (t - 0.24) / 0.2;
+            capBox.style.transform = `scale(${(0.96 + 0.04 * p).toFixed(3)}, ${(1.06 - 0.06 * p).toFixed(3)})`;
+            capBox.style.opacity = '1';
+          } else {
+            capBox.style.transform = 'none';
+            capBox.style.opacity = '1';
+          }
+          spans.forEach((s) => { s.style.opacity = '1'; s.style.transform = ''; s.style.filter = ''; });
+          return;
+        }
+
+        if (st.capFx === 'mask-slide') {
+          const p = Math.min(1, t / 0.45);
+          const ease = 1 - Math.pow(1 - p, 3);
+          capBox.style.transform = `translateY(${((1 - ease) * 24).toFixed(1)}px)`;
+          capBox.style.opacity = ease.toFixed(3);
+          spans.forEach((s) => { s.style.opacity = '1'; s.style.transform = ''; s.style.filter = ''; });
+          return;
+        }
+
+        capBox.style.transform = 'none';
+        capBox.style.opacity = '1';
+        const activeIdx = t < 0.25 ? -1 : Math.min(spans.length, Math.floor(prog * spans.length));
+
+        spans.forEach((s, i) => {
+          if (st.capFx === 'word-pop') {
+            const wt = Math.max(0, Math.min(1, (t - 0.12 - i * 0.09) / 0.32));
+            const back = wt >= 1 ? 1 : 1 - Math.pow(1 - wt, 3) + Math.sin(wt * Math.PI) * 0.14;
+            s.style.opacity = Math.min(1, wt * 1.6).toFixed(3);
+            s.style.transform = `translateY(${((1 - Math.min(1, wt)) * 14).toFixed(1)}px) scale(${Math.max(0.7, back).toFixed(3)})`;
+            s.style.filter = 'none';
+            s.classList.remove('is-active', 'is-done');
+          } else if (st.capFx === 'blur-reveal') {
+            const wt = Math.max(0, Math.min(1, (t - 0.1 - i * 0.08) / 0.38));
+            s.style.opacity = wt.toFixed(3);
+            s.style.filter = `blur(${((1 - wt) * 7).toFixed(1)}px)`;
+            s.style.transform = `translateY(${((1 - wt) * 8).toFixed(1)}px)`;
+            s.classList.remove('is-active', 'is-done');
+          } else {
+            s.style.opacity = '1';
+            s.style.filter = 'none';
+            s.classList.toggle('is-active', i === activeIdx);
+            s.classList.toggle('is-done', i < activeIdx);
+            s.style.transform = i === activeIdx ? 'translateY(-2px) scale(1.06)' : '';
+          }
+        });
+      }
+
+      let stopWebAudio = null;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function tick(now) {
+        const elapsed = ((now - st.cycleStart) / 1000) % st.duration;
+        if (!st.usingAudio && !reducedMotion.matches) {
+          const altPose = st.charId === 'park-12' ? 'park-8' : 'park-12';
+          const poses = st.autoSwap
+            ? [{ at: 0, pose: st.charId }, { at: st.duration * 0.55, pose: altPose }]
+            : [{ at: 0, pose: st.charId }];
+          Rig.applyFrame(pipShell, elapsed, sched, { poses });
+        }
+        if (!reducedMotion.matches) applyCaptionFx(elapsed);
+        requestAnimationFrame(tick);
+      }
+
+      // 컨트롤 이벤트 바인딩
+      document.querySelectorAll('[data-pip-shape]').forEach((btn) => {
+        btn.onclick = () => {
+          st.shape = btn.dataset.pipShape;
+          pipShell.classList.toggle('is-card', st.shape === 'card');
+          pipShell.classList.toggle('is-circle', st.shape === 'circle');
+          document.querySelectorAll('[data-pip-shape]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          updateSnippet();
+        };
+      });
+      document.querySelectorAll('[data-pip-pos]').forEach((btn) => {
+        btn.onclick = () => {
+          st.pos = btn.dataset.pipPos;
+          pipShell.classList.toggle('pos-right', st.pos === 'right');
+          pipShell.classList.toggle('pos-left', st.pos === 'left');
+          virt.classList.toggle('is-pip-left', st.pos === 'left');
+          document.querySelectorAll('[data-pip-pos]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          updateSnippet();
+        };
+      });
+      autoSwapBtn.onclick = () => {
+        st.autoSwap = !st.autoSwap;
+        autoSwapBtn.classList.toggle('is-active', st.autoSwap);
+        autoSwapBtn.setAttribute('aria-pressed', String(st.autoSwap));
+        const t = i18n[currentLang];
+        autoSwapBtn.textContent = st.autoSwap ? t.studioAutoSwap : t.studioAutoSwapOff;
+        if (!st.autoSwap) mountCharacter(st.charId);
+        updateSnippet();
+      };
+      document.querySelectorAll('[data-cap-style]').forEach((btn) => {
+        btn.onclick = () => {
+          st.capStyle = btn.dataset.capStyle;
+          document.querySelectorAll('[data-cap-style]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          restartCycle();
+        };
+      });
+      document.querySelectorAll('[data-cap-fx]').forEach((btn) => {
+        btn.onclick = () => {
+          st.capFx = btn.dataset.capFx;
+          document.querySelectorAll('[data-cap-fx]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          restartCycle();
+        };
+      });
+      document.querySelectorAll('.cap-kit-card').forEach((card) => {
+        card.onclick = () => {
+          st.capStyle = card.dataset.kitStyle;
+          st.capFx = card.dataset.kitFx;
+          document.querySelectorAll('[data-cap-style]').forEach((b) => b.classList.toggle('is-active', b.dataset.capStyle === st.capStyle));
+          document.querySelectorAll('[data-cap-fx]').forEach((b) => b.classList.toggle('is-active', b.dataset.capFx === st.capFx));
+          restartCycle();
+        };
+      });
+      replayBtn.onclick = () => {
+        if (st.usingAudio && audioPlayer.src) {
+          audioPlayer.currentTime = 0;
+          audioPlayer.play().catch(() => {});
+        }
+        restartCycle();
+      };
+      scriptInput.addEventListener('input', () => restartCycle());
+
+      // 내 음성 파일(MP3/WAV) 실시간 Web Audio 립싱크 연동
+      let sharedAudioCtx = null;
+      let mediaSourceAttached = false;
+      audioFile.addEventListener('change', () => {
+        const file = audioFile.files && audioFile.files[0];
+        if (!file) return;
+        if (stopWebAudio) { stopWebAudio(); stopWebAudio = null; }
+        audioPlayer.src = URL.createObjectURL(file);
+        st.usingAudio = true;
+        if (!mediaSourceAttached) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            sharedAudioCtx = new Ctx();
+            stopWebAudio = Rig.attachWebAudio(pipShell, audioPlayer, sharedAudioCtx);
+            mediaSourceAttached = true;
+          }
+        } else if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        audioPlayer.onended = () => { st.usingAudio = false; };
+        audioPlayer.play().catch(() => {});
+        restartCycle();
+      });
+
+      // 언어 전환 시 캐릭터 칩 이름·기본 문장 갱신
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buildCharChips();
+          mountCharacter(st.charId);
+          if (currentLang === 'en' && scriptInput.value.includes('음성에 맞춰')) {
+            scriptInput.value = 'Park Juim lip-syncs vowels and switches poses with your voiceover';
+          } else if (currentLang === 'ko' && scriptInput.value.includes('Park Juim lip-syncs')) {
+            scriptInput.value = '음성에 맞춰 박주임이 입 모양과 동작을 바꾸며 생동감 있게 발표합니다';
+          }
+          const t = i18n[currentLang];
+          autoSwapBtn.textContent = st.autoSwap ? t.studioAutoSwap : t.studioAutoSwapOff;
+          restartCycle();
+        });
+      });
+
+      buildCharChips();
+      mountCharacter(st.charId);
+      restartCycle();
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>
