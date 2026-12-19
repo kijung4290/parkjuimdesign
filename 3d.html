@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박주임 3D 디자인 레퍼런스 · 웹앱·영상·도표</title>
+  <style>
+    @font-face {
+      font-family: 'Pretendard Variable';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-canvas: #ECEEF2;
+      --surface-card: #F8F9FB;
+      --surface-strong: #FFFFFF;
+      --surface-sub: #E5E8EE;
+      --clay-blue: #3B86F7;
+      --clay-blue-dark: #2568CF;
+      --clay-blue-soft: #DCE9FE;
+      --clay-blue-text: #2266CC;
+      --clay-red: #EE5864;
+      --clay-red-soft: #FDE2E4;
+      --clay-green: #22B573;
+      --clay-green-soft: #D7F5E7;
+      --clay-green-text: #168A55;
+      --clay-yellow: #F5B82E;
+      --clay-yellow-soft: #FEF1D1;
+      --clay-yellow-text: #9A6500;
+      --ink-primary: #191F28;
+      --ink-secondary: #4E5968;
+      --ink-muted: #8B95A1;
+      --shadow-drop: rgba(25, 35, 52, 0.13);
+      --shadow-deep: rgba(25, 35, 52, 0.22);
+      --inner-light: rgba(255, 255, 255, 0.86);
+      --inner-shade: rgba(140, 152, 172, 0.27);
+      --ambient-glow: rgba(255, 245, 230, 0.55);
+      --stage-grad: radial-gradient(circle at 22% 16%, rgba(255, 248, 235, 0.92), rgba(226, 231, 240, 0.96));
+      --grid-dot: rgba(25, 35, 52, 0.08);
+    }
+
+    body.night-mode {
+      --bg-canvas: #1B1F27;
+      --surface-card: #262B36;
+      --surface-strong: #2E3544;
+      --surface-sub: #1F242E;
+      --clay-blue: #4A90F8;
+      --clay-blue-dark: #2862BA;
+      --clay-blue-soft: #243754;
+      --clay-blue-text: #84B6FF;
+      --clay-red: #E85D68;
+      --clay-red-soft: #44262B;
+      --clay-green: #2CC27E;
+      --clay-green-soft: #1E3A2F;
+      --clay-green-text: #5EE8A8;
+      --clay-yellow: #EAB338;
+      --clay-yellow-soft: #413720;
+      --clay-yellow-text: #FFD470;
+      --ink-primary: #F2F4F8;
+      --ink-secondary: #B4BDCB;
+      --ink-muted: #7C8594;
+      --shadow-drop: rgba(5, 8, 14, 0.5);
+      --shadow-deep: rgba(5, 8, 14, 0.68);
+      --inner-light: rgba(255, 224, 185, 0.14);
+      --inner-shade: rgba(8, 10, 16, 0.54);
+      --ambient-glow: rgba(255, 184, 108, 0.14);
+      --stage-grad: radial-gradient(circle at 20% 16%, rgba(255, 184, 108, 0.14), transparent 52%), radial-gradient(circle at 84% 86%, rgba(74, 144, 248, 0.22), transparent 56%), #191E28;
+      --grid-dot: rgba(242, 244, 248, 0.075);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      word-break: keep-all;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 84px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .clay-surface {
+      background: var(--surface-card);
+      border-radius: 26px 28px 25px 27px / 27px 25px 28px 26px;
+      box-shadow:
+        10px 14px 28px var(--shadow-drop),
+        inset 3px 4px 8px var(--inner-light),
+        inset -4px -6px 10px var(--inner-shade);
+      transition: background 0.25s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .clay-strong {
+      background: var(--surface-strong);
+      border-radius: 22px 24px 21px 23px;
+      box-shadow:
+        8px 14px 26px var(--shadow-drop),
+        inset 3px 4px 7px var(--inner-light),
+        inset -4px -5px 9px var(--inner-shade);
+    }
+
+    .clay-sunken {
+      background: var(--surface-sub);
+      border-radius: 18px 20px 17px 19px;
+      box-shadow:
+        inset 3px 4px 8px var(--inner-shade),
+        inset -3px -3px 6px var(--inner-light);
+    }
+
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    /* 상단 헤더 */
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      font-size: 17px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand .mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #5BA0FF, #2869D6);
+      box-shadow: 2px 3px 8px rgba(59, 134, 247, 0.35), inset 1.5px 2px 4px rgba(255, 255, 255, 0.48);
+      display: inline-block;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 750;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 14px 16px 13px 15px;
+      padding: 10px 16px;
+      font-size: 14px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:active { transform: translateY(1.5px) scale(0.98); }
+    .btn-primary {
+      background: var(--clay-blue);
+      color: #fff;
+      box-shadow: 4px 6px 14px rgba(59, 134, 247, 0.3), inset 2px 3px 5px rgba(255, 255, 255, 0.36), inset -3px -4px 7px var(--clay-blue-dark);
+    }
+    .btn-weak {
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      box-shadow: 3px 5px 10px var(--shadow-drop), inset 2px 2px 4px var(--inner-light), inset -2px -3px 5px var(--inner-shade);
+    }
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      box-shadow: 4px 6px 12px var(--shadow-drop), inset 2px 3px 5px var(--inner-light), inset -3px -4px 6px var(--inner-shade);
+    }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 11px; }
+
+    /* 히어로 */
+    .hero { display: flex; flex-direction: column; gap: 14px; padding: 6px 4px 0; }
+    .eyebrow { font-size: 12.5px; font-weight: 850; letter-spacing: 0.14em; color: var(--clay-blue-text); }
+    h1 { font-size: clamp(32px, 4.8vw, 54px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.15; }
+    h1 span { color: var(--clay-blue); }
+    .hero-desc { font-size: 16.5px; color: var(--ink-secondary); max-width: 760px; }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      background: var(--surface-card);
+      box-shadow: 5px 8px 16px var(--shadow-drop), inset 2px 3px 5px var(--inner-light), inset -3px -4px 6px var(--inner-shade);
+    }
+    .jump-pill:hover { transform: translateY(-2px); }
+    .jump-pill b {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      font-size: 12px;
+    }
+
+    .kit-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2px; }
+    .kit-links a { color: var(--clay-blue-text); font-size: 14.5px; font-weight: 750; text-decoration: none; }
+    .kit-links a:hover { text-decoration: underline; }
+
+    /* 공통 섹션 헤더 */
+    .sec-block { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 20px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -0.035em; }
+    .sec-head p { font-size: 15px; color: var(--ink-secondary); margin-top: 4px; max-width: 720px; }
+
+    /* 레퍼런스 카드 공통 레이아웃 */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ref-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ref-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+    }
+    .ref-stage {
+      position: relative;
+      border-radius: 20px;
+      background: var(--stage-grad);
+      overflow: hidden;
+      min-height: 248px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 3px 4px 10px var(--inner-shade), inset -2px -2px 6px var(--inner-light);
+    }
+    .ref-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--grid-dot) 1.4px, transparent 1.4px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    .ref-stage > * { position: relative; z-index: 2; }
+    .ref-stage .bg-3d {
+      position: absolute;
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .ref-info h3 { font-size: 18px; font-weight: 850; letter-spacing: -0.025em; }
+    .ref-info p { font-size: 13.8px; color: var(--ink-secondary); margin-top: 5px; line-height: 1.5; }
+    .ref-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--surface-sub);
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .ref-tip b { color: var(--clay-blue-text); white-space: nowrap; }
+    .ref-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .ref-actions .btn { flex: 1 1 auto; }
+
+    /* ── 1. 웹앱 레퍼런스 전용 목업 스타일 ── */
+    .mock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .mp-blue { background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    .mp-green { background: var(--clay-green-soft); color: var(--clay-green-text); }
+    .mp-yellow { background: var(--clay-yellow-soft); color: var(--clay-yellow-text); }
+
+    .web-hero-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+      gap: 14px;
+      min-height: 240px;
+    }
+    .web-hero-copy h4 { font-size: 24px; font-weight: 900; line-height: 1.22; letter-spacing: -0.035em; margin-top: 10px; }
+    .web-hero-copy h4 span { color: var(--clay-blue); }
+    .web-hero-copy p { font-size: 13.5px; color: var(--ink-secondary); margin-top: 8px; }
+    .web-hero-cta { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .mock-dialog {
+      max-width: 310px;
+      margin: auto;
+      padding: 18px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .mock-dialog h4 { font-size: 17px; font-weight: 900; }
+    .mock-dialog p { font-size: 12.5px; color: var(--ink-secondary); }
+
+    .kpi-stack { display: flex; flex-direction: column; gap: 12px; justify-content: center; height: 100%; }
+    .kpi-mini {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-mini strong { display: block; font-size: 26px; font-weight: 900; line-height: 1.1; }
+    .kpi-mini span { display: block; font-size: 12px; font-weight: 700; color: var(--ink-secondary); margin-top: 2px; }
+
+    /* ── 2. 영상 16:9 레퍼런스 목업 스타일 ── */
+    .video-stage {
+      min-height: 232px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .video-stage.is-night-stage {
+      background: radial-gradient(circle at 20% 16%, rgba(255, 184, 108, 0.16), transparent 50%), radial-gradient(circle at 82% 84%, rgba(74, 144, 248, 0.24), transparent 55%), #171B24;
+      color: #F2F4F8;
+    }
+    .v-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .v-chap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--ink-primary);
+      box-shadow: 3px 5px 10px var(--shadow-drop);
+    }
+    .is-night-stage .v-chap { background: #2A3140; color: #F2F4F8; }
+    .v-chap i {
+      font-style: normal;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--clay-blue);
+      color: #fff;
+      font-size: 10px;
+    }
+    .v-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: auto 0;
+    }
+    .v-headline { font-size: 17px; font-weight: 900; line-height: 1.22; letter-spacing: -0.03em; }
+    .v-headline span { color: var(--clay-blue); }
+    .is-night-stage .v-headline span { color: #6AA9FF; }
+    .v-caption {
+      align-self: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #191F28;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.28);
+    }
+    .is-night-stage .v-caption { background: #F8F9FB; color: #191F28; }
+    .v-tilted {
+      padding: 10px 12px;
+      transform: perspective(700px) rotateY(-12deg) rotateX(4deg);
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 118px;
+      text-align: center;
+    }
+
+    /* ── 3. 도표·인포그래픽 레퍼런스 목업 스타일 ── */
+    .chart-stage { min-height: 270px; gap: 12px; }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .chart-head strong { font-size: 15px; font-weight: 850; }
+    .chart-body-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      margin: auto 0;
+    }
+    .chart-legend { display: flex; flex-direction: column; gap: 8px; }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: var(--surface-strong);
+      font-size: 12.5px;
+      font-weight: 750;
+      box-shadow: 3px 5px 10px var(--shadow-drop);
+    }
+    .legend-item b { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .funnel-steps { display: flex; flex-direction: column; gap: 8px; }
+    .funnel-step {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface-strong);
+      box-shadow: 3px 5px 10px var(--shadow-drop);
+    }
+    .funnel-step strong { display: block; font-size: 12.5px; font-weight: 850; }
+    .funnel-step span { display: block; font-size: 11.5px; color: var(--ink-secondary); }
+
+    /* ── 4. 인터랙티브 3D 스튜디오 & 16종 카탈로그 ── */
+    .studio-panel {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .studio-stage {
+      position: relative;
+      min-height: 360px;
+      border-radius: 22px;
+      background: var(--stage-grad);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 4px 5px 12px var(--inner-shade), inset -3px -3px 8px var(--inner-light);
+    }
+    .studio-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--grid-dot) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    #studioCanvasWrap { position: relative; z-index: 2; width: min(320px, 84%); aspect-ratio: 1 / 1; }
+    .stage-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(25, 31, 40, 0.72);
+      color: #F2F4F8;
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .stage-top-badge {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 4px 6px 14px var(--shadow-drop);
+      pointer-events: none;
+    }
+    .studio-controls { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; min-width: 0; }
+    .ctrl-head h3 { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; }
+    .ctrl-head p { font-size: 14px; color: var(--ink-secondary); margin-top: 3px; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .ctrl-label { font-size: 12.5px; font-weight: 800; color: var(--ink-secondary); display: flex; justify-content: space-between; }
+    .swatch-row, .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: var(--surface-sub);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .swatch i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; box-shadow: inset 1.5px 2px 3px rgba(255, 255, 255, 0.55); }
+    .swatch.is-active { border-color: var(--clay-blue); background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    .chip {
+      border: 0;
+      background: var(--surface-sub);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 750;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.is-active { background: var(--clay-blue); color: #fff; box-shadow: 3px 5px 10px rgba(59, 134, 247, 0.28); }
+    .code-box {
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink-primary);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .studio-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .obj-card { padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .obj-card.is-selected {
+      box-shadow: 0 0 0 3px var(--clay-blue), 10px 14px 28px var(--shadow-drop), inset 3px 4px 8px var(--inner-light), inset -4px -6px 10px var(--inner-shade);
+    }
+    .obj-preview {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background: var(--stage-grad);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 6px var(--inner-light);
+    }
+    .obj-canvas-holder { width: 86%; height: 86%; }
+    .obj-tag {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      box-shadow: 2px 4px 8px var(--shadow-drop);
+      pointer-events: none;
+    }
+    .obj-meta h3 { font-size: 16px; font-weight: 850; }
+    .obj-meta small { display: block; font-size: 11.5px; font-weight: 700; color: var(--clay-blue-text); }
+    .obj-meta p { font-size: 12.5px; color: var(--ink-secondary); margin-top: 4px; line-height: 1.4; }
+    .obj-actions { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+    .obj-actions .btn { flex: 1 1 auto; }
+
+    /* 설치 안내 */
+    .usage-panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .usage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .usage-box { padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .usage-box h3 { font-size: 16.5px; font-weight: 850; }
+    .usage-box p { font-size: 13.5px; color: var(--ink-secondary); }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-card);
+      padding: 9px 11px;
+      border-radius: 12px;
+      box-shadow: 2px 4px 10px var(--shadow-drop);
+      min-width: 0;
+    }
+    .cmd-row code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+
+    footer.page-footer {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #191F28;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 750;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    body.night-mode #toast { background: #F8F9FB; color: #191F28; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1060px) {
+      .ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-panel { grid-template-columns: 1fr; }
+      .obj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 16px 14px 64px; gap: 24px; }
+      .ref-grid, .ref-grid-2, .web-hero-box, .chart-body-row { grid-template-columns: 1fr; }
+      .obj-grid { grid-template-columns: 1fr; }
+      .studio-panel, .usage-panel, .ref-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="clay-surface topbar">
+      <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit · 3D 레퍼런스</a>
+      <div class="top-actions">
+        <button id="theme" class="btn btn-secondary" type="button" aria-label="낮/밤 조명 전환" aria-pressed="false">🌙 밤 모드</button>
+        <a class="btn btn-weak" href="video/index.html">영상 키트 ↗</a>
+        <a class="btn btn-secondary" href="index.html">← 디자인 메인</a>
+        <a class="btn btn-primary" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">PARK JUIM &nbsp; / &nbsp; 3D DESIGN REFERENCES &amp; KIT</span>
+      <h1>웹앱 · 영상 · 도표 3D 레퍼런스<span>.</span></h1>
+      <p class="hero-desc">3D 점토 오브젝트를 실제 <strong>웹앱 화면</strong>, <strong>16:9 영상 장면</strong>, <strong>도표·인포그래픽</strong>에 어떻게 배치하면 트렌디하고 깔끔하게 보이는지 바로 참고할 수 있는 실전 레퍼런스 모음입니다. 각 카드에서 <strong>AI 프롬프트</strong>와 <strong>HTML 코드</strong>를 바로 복사하거나 아래 16종 키트에서 투명 PNG로 내려받으세요.</p>
+      <nav class="jump-bar" aria-label="레퍼런스 분야 바로가기">
+        <a class="jump-pill" href="#ref-web"><b>01</b>웹앱 3D 레퍼런스 (3)</a>
+        <a class="jump-pill" href="#ref-video"><b>02</b>영상 3D 레퍼런스 (3)</a>
+        <a class="jump-pill" href="#ref-chart"><b>03</b>도표·차트 3D 레퍼런스 (3)</a>
+        <a class="jump-pill" href="#kit-studio"><b>16</b>3D 스튜디오 · 전체 키트</a>
+      </nav>
+      <p class="kit-links">
+        <a href="index.html">← 디자인 메인</a>
+        <a href="art.html">캐릭터·아이콘 ↗</a>
+        <a href="docs_set/index.html">문서 서식 ↗</a>
+        <a href="docs_set/charts.html">도표 17종 ↗</a>
+        <a href="docs_set/ppt/gallery.html">PPT 39종 ↗</a>
+        <a href="video/index.html">클레이 영상 ↗</a>
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         01. 웹앱 3D 레퍼런스 (3종)
+         ══════════════════════════════════════════════════ -->
+    <section id="ref-web" class="sec-block" aria-labelledby="refWebTitle">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">01 · WEB APP 3D REFERENCES</span>
+          <h2 id="refWebTitle">웹앱에 쓰는 3D 디자인 레퍼런스</h2>
+          <p>히어로 배너, 빈 상태·완료 모달, KPI 대시보드 카드에 3D 점토 오브젝트를 절제해 배치해 입체감과 친근함을 살립니다.</p>
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <!-- 웹앱 레퍼런스 1: 히어로 배너 -->
+        <article class="clay-surface ref-card" data-ref-card="web-hero">
+          <div class="ref-stage">
+            <div class="web-hero-box">
+              <div class="web-hero-copy">
+                <span class="mock-pill mp-blue">● 원주 복지 포털</span>
+                <h4>주민과 함께<br><span>바로 연결</span>합니다</h4>
+                <p>복잡한 신청 절차를 점토 카드 한 화면에 담았습니다.</p>
+                <div class="web-hero-cta">
+                  <span class="btn btn-primary btn-sm" style="pointer-events:none">시작하기 →</span>
+                  <span class="btn btn-secondary btn-sm" style="pointer-events:none">안내 보기</span>
+                </div>
+              </div>
+              <div style="display:grid;place-items:center">
+                <div data-clay-3d="orbit" data-color="blue" data-motion="spin" data-size="168"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>① 웹앱 히어로 · 3D 키 비주얼</h3>
+            <p>좌측 텍스트 + 우측 3D 오비탈/토러스 1종 배치. 단색 일러스트 대신 360° 회전하는 3D 오브젝트로 첫 화면 주목도를 높입니다.</p>
+          </div>
+          <div class="ref-tip"><b>배치 팁</b><span>배경 오브젝트는 1~2개만 쓰고 글자 영역과 24px 이상 여백을 둡니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 웹앱 히어로 섹션을 좌측 제목·CTA, 우측 3D 오비탈 허브(clay-3d-kit.js orbit, blue, spin) 2단 구성으로 만들어줘. 낮/밤 모드 조명 자동 연동 적용.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<section class=&quot;clay-surface&quot; style=&quot;display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;gap:20px;padding:28px&quot;><div><h2>주민과 함께 바로 연결합니다</h2></div><div data-clay-3d=&quot;orbit&quot; data-color=&quot;blue&quot; data-motion=&quot;spin&quot; data-size=&quot;220&quot;></div></section>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 웹앱 레퍼런스 2: 완료·축하 모달 / Empty State -->
+        <article class="clay-surface ref-card" data-ref-card="web-modal">
+          <div class="ref-stage">
+            <div class="clay-strong mock-dialog">
+              <div data-clay-3d="heart" data-color="red" data-motion="bounce" data-size="112"></div>
+              <h4>주간 보고 제출 완료!</h4>
+              <p>이번 주 마을 활동 12건이 안전하게 기록되었습니다.</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;margin-top:4px;pointer-events:none">목록으로 돌아가기</span>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>② 완료 모달 · 빈 상태 (Empty State)</h3>
+            <p>체크 아이콘 대신 통통 튀는 3D 하트·스타·캡슐을 중앙에 배치해 완료 피드백과 감정적 만족감을 끌어올립니다.</p>
+          </div>
+          <div class="ref-tip"><b>배치 팁</b><span>완료·축하엔 <code>heart</code>/<code>star</code>(bounce), 빈 목록엔 <code>cube</code>/<code>capsule</code>(float)이 잘 어울립니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 제출 완료 모달 상단에 3D 점토 하트(clay-3d-kit.js heart, red, bounce, 120px)를 배치하고 아래에 요약 문구와 기본 버튼을 넣어줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div class=&quot;clay-surface&quot; style=&quot;text-align:center;padding:28px&quot;><div data-clay-3d=&quot;heart&quot; data-color=&quot;red&quot; data-motion=&quot;bounce&quot; data-size=&quot;120&quot; style=&quot;margin:0 auto&quot;></div><h3>제출 완료!</h3></div>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 웹앱 레퍼런스 3: KPI 요약 카드 -->
+        <article class="clay-surface ref-card" data-ref-card="web-kpi">
+          <div class="ref-stage">
+            <div class="kpi-stack">
+              <div class="clay-strong kpi-mini">
+                <div>
+                  <span class="mock-pill mp-green">이번 달 +24%</span>
+                  <strong class="num" style="margin-top:6px">128명</strong>
+                  <span>연결된 마을 이웃</span>
+                </div>
+                <div data-clay-3d="coin" data-color="blue" data-motion="spin" data-size="88"></div>
+              </div>
+              <div class="clay-strong kpi-mini">
+                <div>
+                  <span class="mock-pill mp-yellow">목표 초과</span>
+                  <strong class="num" style="margin-top:6px">92%</strong>
+                  <span>주민 계획 실천 달성률</span>
+                </div>
+                <div data-clay-3d="star" data-color="yellow" data-motion="float" data-size="88"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>③ KPI 지표 카드 · 3D 뱃지 포인트</h3>
+            <p>핵심 숫자 옆에 84~96px 크기의 3D 코인·스타·다이아를 얹어 정적인 숫자 대시보드에 생동감을 불어넣습니다.</p>
+          </div>
+          <div class="ref-tip"><b>배치 팁</b><span>지표 카드에선 <code>size="88"</code> 전후로 작게 써서 숫자(<code>tabular-nums</code>) 가독성을 우선합니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 대시보드 KPI 카드 2종에 우측 88px 3D 코인(coin, blue)과 3D 스타(star, yellow)를 얹고 tabular-nums 숫자와 증감 배지를 배치해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div class=&quot;clay-surface&quot; style=&quot;display:flex;align-items:center;justify-content:space-between;padding:18px&quot;><div><strong class=&quot;num&quot;>92%</strong><span>실천 달성률</span></div><div data-clay-3d=&quot;star&quot; data-color=&quot;yellow&quot; data-motion=&quot;float&quot; data-size=&quot;88&quot;></div></div>">HTML 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         02. 영상 16:9 3D 레퍼런스 (3종)
+         ══════════════════════════════════════════════════ -->
+    <section id="ref-video" class="sec-block" aria-labelledby="refVideoTitle">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">02 · VIDEO MOTION GRAPHICS 3D REFERENCES</span>
+          <h2 id="refVideoTitle">영상(16:9)에 쓰는 3D 모션 레퍼런스</h2>
+          <p>HyperFrames 클레이 영상에서 3D 오브젝트를 카드·제목 뒤 여백(`z-index: 0`)과 CSS 3D 원근 스테이지에 결합하는 대표 3장면입니다.</p>
+        </div>
+        <a class="btn btn-weak btn-sm" href="video/index.html#ko">32초 완성 영상 보기 ↗</a>
+      </div>
+
+      <div class="ref-grid">
+        <!-- 영상 레퍼런스 1: 인트로 & 바운스 궤적 -->
+        <article class="clay-surface ref-card" data-ref-card="vid-intro">
+          <div class="ref-stage video-stage">
+            <div class="bg-3d" style="right:-18px;top:-14px"><div data-clay-3d="torus" data-color="blue" data-motion="float" data-size="112"></div></div>
+            <div class="v-top">
+              <span class="v-chap"><i>01</i>시작</span>
+              <span class="num" style="opacity:0.75">01 / 06</span>
+            </div>
+            <div class="v-mid">
+              <div>
+                <div class="v-headline">마을의 변화는,<br><span>사람에서 시작</span></div>
+                <div style="margin-top:6px"><div data-clay-3d="bounce-arc" data-color="yellow" data-motion="bounce" data-size="110"></div></div>
+              </div>
+              <div class="clay-strong v-tilted">
+                3D 원근 틸트<br><span style="color:var(--clay-blue)">card3dEnter()</span>
+              </div>
+            </div>
+            <div class="v-caption">● 먼저 골목으로 찾아갑니다</div>
+          </div>
+          <div class="ref-info">
+            <h3>① 오프닝 씬 · 3D 바운스 궤적 + 틸트 카드</h3>
+            <p>좌하단 3D 점선 포물선 큐브, 우상단 카드 뒤로 빼꼼 나온 3D 토러스, 중앙 3D 회전 진입 카드로 첫 3초 시선을 잡습니다.</p>
+          </div>
+          <div class="ref-tip"><b>영상 규칙</b><span>3D 캔버스는 반드시 <code>z-index: 0</code> 배경층에 두어 제목·자막을 절대 가리지 않습니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 영상 01 오프닝 씬: 좌하단 3D 점선 바운스 궤적 큐브(clay-3d.js)와 우상단 카드 뒤 3D 블루 토러스, 우측 벤토 카드는 card3dEnter로 3D 회전 진입시켜줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="card3dEnter('#stage', 0.12, { x: 85, z: -170, ry: -20, toRy: -4, blurFeId: 'people-mblur-fe' })">코드 복사</button>
+          </div>
+        </article>
+
+        <!-- 영상 레퍼런스 2: 3D 오비탈 네트워크 + 매치 컷 -->
+        <article class="clay-surface ref-card" data-ref-card="vid-orbit">
+          <div class="ref-stage video-stage">
+            <div class="v-top">
+              <span class="v-chap"><i>04</i>연결</span>
+              <span class="num" style="opacity:0.75">04 / 06</span>
+            </div>
+            <div class="v-mid" style="justify-content:center">
+              <div class="clay-strong" style="padding:7px 10px;font-size:11px;font-weight:800">주민 24</div>
+              <div data-clay-3d="orbit" data-color="blue" data-motion="spin" data-size="118"></div>
+              <div class="clay-strong" style="padding:7px 10px;font-size:11px;font-weight:800">기관 5</div>
+            </div>
+            <div class="v-caption">● 사람과 자원을 3D 네트워크로 연결</div>
+          </div>
+          <div class="ref-info">
+            <h3>② 연결 씬 · 3D 공전 링 &amp; 원형 매치 컷</h3>
+            <p>중앙 허브 주위를 3D 링과 위성 구체가 실제 Z 깊이로 공전하다가, 컷 직전 카메라로 줌인하며 다음 장면 도넛 차트로 매치 컷됩니다.</p>
+          </div>
+          <div class="ref-tip"><b>영상 규칙</b><span>장면 전환 시 <code>z: 220</code>으로 전진시키며 원형 모티프를 이어주면 컷이 매끄럽습니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 영상 연결 씬: 중앙 허브 주위를 3D 오비탈 링과 위성 구체가 공전하고, 4.7초에 Z축 전진 원형 매치 컷으로 다음 도넛 차트 장면과 이어지게 해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6 })">코드 복사</button>
+          </div>
+        </article>
+
+        <!-- 영상 레퍼런스 3: 밤 모드 3D 돌리 줌 피날레 -->
+        <article class="clay-surface ref-card" data-ref-card="vid-night">
+          <div class="ref-stage video-stage is-night-stage">
+            <div class="bg-3d" style="left:-14px;top:24px"><div data-clay-3d="constellation" data-color="blue" data-motion="float" data-theme="night" data-size="126"></div></div>
+            <div class="bg-3d" style="right:-10px;bottom:20px"><div data-clay-3d="ring-duo" data-color="blue" data-motion="spin" data-theme="night" data-size="108"></div></div>
+            <div class="v-top">
+              <span class="v-chap"><i>06</i>함께</span>
+              <span class="num" style="opacity:0.75">06 / 06</span>
+            </div>
+            <div class="v-mid" style="justify-content:center;flex-direction:column;text-align:center;gap:6px">
+              <div class="v-headline">이웃이 이웃을 돕는<br><span>마을을 만듭니다</span></div>
+              <div data-clay-3d="heart" data-color="red" data-motion="bounce" data-theme="night" data-size="72"></div>
+            </div>
+            <div class="v-caption">● 주민 곁에서 함께합니다</div>
+          </div>
+          <div class="ref-info">
+            <h3>③ 피날레 씬 · 밤 모드 3D 돌리 줌</h3>
+            <p>다크 클레이(`#1B1F27`) + 골드·블루 림 조명 아래 3D 성좌 배경이 돌리 줌으로 입체 변형되며 몰입감 있는 엔딩을 완성합니다.</p>
+          </div>
+          <div class="ref-tip"><b>영상 규칙</b><span><code>npm run build:dark</code>로 전 장면을 이 밤 모드 스튜디오로 일괄 렌더링할 수 있습니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 영상 밤 모드 피날레: #1B1F27 다크 클레이 배경에 3D 성좌 클러스터와 3D 하트, dollyZoom3d와 BGM 아웃트로 페이드아웃을 적용해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="dollyZoom3d('#together-bg', '#together-stage', 0.18, 4.4)">코드 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         03. 도표·인포그래픽 3D 레퍼런스 (3종)
+         ══════════════════════════════════════════════════ -->
+    <section id="ref-chart" class="sec-block" aria-labelledby="refChartTitle">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">03 · CHART &amp; INFOGRAPHIC 3D REFERENCES</span>
+          <h2 id="refChartTitle">도표 · 보고서 · PPT에 쓰는 3D 레퍼런스</h2>
+          <p>정확한 수치(레이블·단위·범례)는 2D 텍스트로 선명하게 유지하고, 3D 조형을 시각적 앵커로 결합한 실무 도표 예시입니다.</p>
+        </div>
+        <a class="btn btn-weak btn-sm" href="docs_set/charts.html">기본 2D 도표 17종 ↗</a>
+      </div>
+
+      <div class="ref-grid">
+        <!-- 도표 레퍼런스 1: 3D 막대 추이 차트 -->
+        <article class="clay-surface ref-card" data-ref-card="chart-bars">
+          <div class="ref-stage chart-stage">
+            <div class="chart-head">
+              <strong>월별 주민 실천 참여 (명)</strong>
+              <span class="mock-pill mp-green num">+333% ↑</span>
+            </div>
+            <div class="chart-body-row">
+              <div style="display:grid;place-items:center">
+                <div data-clay-3d="bars" data-color="green" data-motion="float" data-size="168"></div>
+              </div>
+              <div class="chart-legend num">
+                <div class="legend-item"><b><i class="legend-dot" style="background:#70AEFF"></i>3월</b><span>18명</span></div>
+                <div class="legend-item"><b><i class="legend-dot" style="background:#3B86F7"></i>4월</b><span>34명</span></div>
+                <div class="legend-item"><b><i class="legend-dot" style="background:#22B573"></i>5월</b><span>56명</span></div>
+                <div class="legend-item"><b><i class="legend-dot" style="background:#F5B82E"></i>6월</b><span>78명</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>① 성장 추이 · 3D 입체 막대 + 수치 범례</h3>
+            <p>좌측 3D 막대 조형으로 상승 에너지를 직관적으로 보여주고, 우측 정렬 범례에 정확한 월별 수치와 단위를 함께 표기합니다.</p>
+          </div>
+          <div class="ref-tip"><b>도표 원칙</b><span>3D 도형은 원근 왜곡이 있으므로 정확한 숫자와 단위를 반드시 텍스트 범례로 병기합니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 월별 성장 추이 도표 카드: 좌측 3D 입체 막대(clay-3d-kit.js bars, green), 우측 3~6월 정확한 수치·단위 범례와 상단 +333% 상승 배지로 구성해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;bars&quot; data-color=&quot;green&quot; data-motion=&quot;float&quot; data-size=&quot;180&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 도표 레퍼런스 2: 3D 레이어 구조도 / 프로세스 -->
+        <article class="clay-surface ref-card" data-ref-card="chart-stack">
+          <div class="ref-stage chart-stage">
+            <div class="chart-head">
+              <strong>지역조직화 3단계 추진 구조</strong>
+              <span class="mock-pill mp-blue">3-Layer</span>
+            </div>
+            <div class="chart-body-row">
+              <div style="display:grid;place-items:center">
+                <div data-clay-3d="stack" data-color="blue" data-motion="float" data-size="168"></div>
+              </div>
+              <div class="funnel-steps">
+                <div class="funnel-step"><strong>3층 · 마을 확산</strong><span>주민 주도 지속 모델</span></div>
+                <div class="funnel-step"><strong>2층 · 모임·연결</strong><span>가게·기관 네트워크</span></div>
+                <div class="funnel-step"><strong>1층 · 현장 경청</strong><span>골목 방문·의제 발굴</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>② 시스템·추진 체계 · 3D 플로팅 레이어</h3>
+            <p>추상적인 사업 구조나 단계별 아키텍처를 3단 입체 점토 슬랩과 우측 단계 설명 카드로 한눈에 정리합니다.</p>
+          </div>
+          <div class="ref-tip"><b>도표 원칙</b><span>PPT 발표 슬라이드용이라면 아래 키트에서 <code>stack</code> 1024px 투명 PNG를 받아 바로 얹으세요.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 3단계 추진 체계 다이어그램: 좌측 3D 레이어 슬랩(clay-3d-kit.js stack, blue), 우측 1~3층 단계 설명 카드 3개를 세로로 맞춰 구성해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;stack&quot; data-color=&quot;blue&quot; data-motion=&quot;float&quot; data-size=&quot;180&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 도표 레퍼런스 3: 피라미드 / 계층·우선순위 인포그래픽 -->
+        <article class="clay-surface ref-card" data-ref-card="chart-pyramid">
+          <div class="ref-stage chart-stage">
+            <div class="chart-head">
+              <strong>사업 예산 · 핵심 우선순위</strong>
+              <span class="mock-pill mp-yellow num">총 100%</span>
+            </div>
+            <div class="chart-body-row">
+              <div style="display:grid;place-items:center">
+                <div data-clay-3d="pyramid" data-color="yellow" data-motion="spin" data-size="162"></div>
+              </div>
+              <div class="chart-legend num">
+                <div class="legend-item"><b><i class="legend-dot" style="background:#F5B82E"></i>핵심 돌봄</b><span>52%</span></div>
+                <div class="legend-item"><b><i class="legend-dot" style="background:#3B86F7"></i>주민 모임</b><span>31%</span></div>
+                <div class="legend-item"><b><i class="legend-dot" style="background:#22B573"></i>공간 공유</b><span>17%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>③ 비중·계층 인포그래픽 · 3D 피라미드</h3>
+            <p>예산 배분, 사업 우선순위, 목표 계층도를 3D 피라미드·이중 링과 합계 100% 검증 범례로 깔끔하게 시각화합니다.</p>
+          </div>
+          <div class="ref-tip"><b>도표 원칙</b><span>비율 합계가 100%인지 확인하고, 인쇄용 A4 문서는 <code>docs_set/charts.html</code> 2D 차트와 병행하세요.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 사업 예산 비중 인포그래픽 카드: 좌측 3D 피라미드(clay-3d-kit.js pyramid, yellow), 우측 3개 항목 비율(합계 100%) 범례 카드로 구성해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;pyramid&quot; data-color=&quot;yellow&quot; data-motion=&quot;spin&quot; data-size=&quot;180&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         04. 인터랙티브 3D 스튜디오 + 16종 오브젝트 키트
+         ══════════════════════════════════════════════════ -->
+    <section id="kit-studio" class="sec-block" aria-labelledby="kitStudioHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">04 · INTERACTIVE 3D STUDIO &amp; 16 OBJECTS KIT</span>
+          <h2 id="kitStudioHeading">직접 커스텀하는 3D 스튜디오 &amp; 16종 키트</h2>
+          <p>위 레퍼런스에 쓰인 16종 3D 점토 오브젝트의 색상·모션·각도를 자유롭게 바꾼 뒤 HTML 코드나 1024px 투명 PNG로 가져가세요.</p>
+        </div>
+      </div>
+
+      <div class="clay-surface studio-panel" aria-label="3D 오브젝트 스튜디오">
+        <div class="studio-stage">
+          <span id="stageLabel" class="stage-top-badge">점토 토러스 · 클레이 블루</span>
+          <div id="studioCanvasWrap"></div>
+          <span class="stage-hint">↔ 드래그해서 360° 입체 회전</span>
+        </div>
+
+        <div class="studio-controls">
+          <div class="ctrl-head">
+            <h3 id="studioTitle">점토 토러스</h3>
+            <p id="studioDesc">부드러운 무광 점토 도넛 링 · 히어로·배경 장식 기본형</p>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>무광 점토 컬러 (6종)</span><span id="colorName" class="num">클레이 블루</span></div>
+            <div id="swatchRow" class="swatch-row"></div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>모션 프리셋 (5종)</span><span id="motionName">부유 (Float)</span></div>
+            <div id="motionRow" class="chip-row"></div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>바로 붙여 넣는 HTML 코드</span><span>data-clay-3d</span></div>
+            <pre id="snippetBox" class="clay-sunken code-box"></pre>
+          </div>
+
+          <div class="studio-btns">
+            <button id="copySnippet" class="btn btn-primary btn-sm" type="button">HTML 코드 복사</button>
+            <button id="downloadStudioPng" class="btn btn-weak btn-sm" type="button">투명 PNG (1024px) ↓</button>
+            <button id="resetAngle" class="btn btn-secondary btn-sm" type="button">↺ 각도 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:8px">
+        <div>
+          <h3 style="font-size:20px;font-weight:900">전체 3D 오브젝트 팔레트 (16종)</h3>
+        </div>
+        <div id="filterBar" class="chip-row" role="tablist" aria-label="카테고리 필터">
+          <button class="chip is-active" data-cat="all" type="button">전체 16</button>
+          <button class="chip" data-cat="basic" type="button">기본 기하 4</button>
+          <button class="chip" data-cat="shape" type="button">입체 조형 4</button>
+          <button class="chip" data-cat="motion" type="button">모션 조합 4</button>
+          <button class="chip" data-cat="prop" type="button">브랜드 소품 4</button>
+        </div>
+      </div>
+
+      <div id="objGrid" class="obj-grid"></div>
+    </section>
+
+    <!-- 설치 및 연동 가이드 -->
+    <section class="clay-surface usage-panel" aria-labelledby="usageHeading">
+      <div class="sec-head">
+        <div>
+          <h2 id="usageHeading" style="font-size:22px">프로젝트에 3D 키트 바로 설치하기</h2>
+          <p><code>dist/clay-3d-kit.js</code> 파일 하나로 웹앱·대시보드·도표에, <code>video/*/assets/clay-3d.js</code>로 16:9 영상에 바로 적용합니다.</p>
+        </div>
+      </div>
+
+      <div class="usage-grid">
+        <div class="clay-sunken usage-box">
+          <h3>1. 스킬 CLI로 웹앱·자산 폴더에 설치</h3>
+          <p>새 웹앱 스캐폴딩 또는 기존 프로젝트에 <code>clay-3d-kit.js</code>만 복사할 때 사용합니다.</p>
+          <div class="cmd-row">
+            <code id="cmdWeb">node scripts/install-assets.js web my-app 3d</code>
+            <button class="btn btn-weak btn-sm" data-copy="cmdWeb" type="button">복사</button>
+          </div>
+          <div class="cmd-row">
+            <code id="cmdAssets">node scripts/install-assets.js assets my-app 3d</code>
+            <button class="btn btn-weak btn-sm" data-copy="cmdAssets" type="button">복사</button>
+          </div>
+        </div>
+
+        <div class="clay-sunken usage-box">
+          <h3>2. HTML 1줄 삽입 &amp; 영상 밝은/어두운 버전 설치</h3>
+          <p>웹앱에서는 <code>data-clay-3d</code> 태그를, 영상에서는 밝은/어두운 3D 템플릿을 바로 불러옵니다.</p>
+          <div class="cmd-row">
+            <code id="cmdVidDark">node scripts/install-assets.js video my-film ko dark</code>
+            <button class="btn btn-weak btn-sm" data-copy="cmdVidDark" type="button">복사</button>
+          </div>
+          <pre class="code-box" style="background:var(--surface-card);border-radius:12px;box-shadow:2px 4px 10px var(--shadow-drop)">&lt;script src="clay-3d-kit.js"&gt;&lt;/script&gt;
+&lt;div data-clay-3d="orbit" data-color="blue" data-motion="spin" data-size="220"&gt;&lt;/div&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="clay-surface page-footer">
+      <span>박주임 디자인 Clay Kit · 웹앱 UI, 문서, 도표 17종, PPT 39종, 3D 레퍼런스·키트 16종, 클레이 영상</span>
+      <div class="top-actions">
+        <a class="btn btn-secondary btn-sm" href="index.html">← 디자인 메인</a>
+        <a class="btn btn-primary btn-sm" href="video/index.html">클레이 영상 보기 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="dist/clay-3d-kit.js"></script>
+  <script>
+    (function () {
+      const Kit = window.ParkJuim3D;
+      const CAT_LABELS = { basic: '기본 기하', shape: '입체 조형', motion: '모션 조합', prop: '브랜드 소품' };
+      const state = { type: 'torus', color: 'blue', motion: 'float', cat: 'all' };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = 0;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      async function copyText(text, msg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg || '복사했습니다.');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(msg || '복사했습니다.');
+        }
+      }
+
+      function buildSnippet(type, color, motion, size) {
+        return `<div data-clay-3d="${type}" data-color="${color}" data-motion="${motion}" data-size="${size || 240}"></div>`;
+      }
+
+      // 1) 레퍼런스 카드 안의 data-clay-3d 요소들 자동 마운트
+      Kit.mountAll(document);
+
+      // 2) 레퍼런스 프롬프트·코드 복사 버튼
+      document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.copyText, btn.textContent.includes('프롬프트') ? 'AI 프롬프트를 복사했습니다.' : '코드 스니펫을 복사했습니다.');
+        });
+      });
+
+      // 3) 스튜디오 메인 3D 인스턴스
+      const studioWrap = document.getElementById('studioCanvasWrap');
+      const studioInst = Kit.mount(studioWrap, { type: state.type, color: state.color, motion: state.motion, size: 320 });
+
+      function syncStudioUI() {
+        const meta = Kit.OBJECTS.find((o) => o.id === state.type) || Kit.OBJECTS[0];
+        const pal = Kit.PALETTES[state.color] || Kit.PALETTES.blue;
+        const mot = Kit.MOTIONS[state.motion] || Kit.MOTIONS.float;
+
+        document.getElementById('studioTitle').textContent = `${meta.name} (${meta.en})`;
+        document.getElementById('studioDesc').textContent = meta.desc;
+        document.getElementById('stageLabel').textContent = `${meta.name} · ${pal.label}`;
+        document.getElementById('colorName').textContent = pal.label;
+        document.getElementById('motionName').textContent = mot.label;
+        document.getElementById('snippetBox').textContent = buildSnippet(state.type, state.color, state.motion, 240);
+
+        studioInst.update({ type: state.type, color: state.color, motion: state.motion });
+
+        document.querySelectorAll('#swatchRow .swatch').forEach((b) => b.classList.toggle('is-active', b.dataset.color === state.color));
+        document.querySelectorAll('#motionRow .chip').forEach((b) => b.classList.toggle('is-active', b.dataset.motion === state.motion));
+        document.querySelectorAll('#objGrid .obj-card').forEach((c) => c.classList.toggle('is-selected', c.dataset.id === state.type));
+      }
+
+      const swatchRow = document.getElementById('swatchRow');
+      Object.entries(Kit.PALETTES).forEach(([key, p]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch' + (key === state.color ? ' is-active' : '');
+        btn.dataset.color = key;
+        btn.innerHTML = `<i style="background:${p.hex}"></i><span>${p.label}</span>`;
+        btn.addEventListener('click', () => { state.color = key; syncStudioUI(); });
+        swatchRow.appendChild(btn);
+      });
+
+      const motionRow = document.getElementById('motionRow');
+      Object.entries(Kit.MOTIONS).forEach(([key, m]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (key === state.motion ? ' is-active' : '');
+        btn.dataset.motion = key;
+        btn.textContent = m.label;
+        btn.addEventListener('click', () => { state.motion = key; syncStudioUI(); });
+        motionRow.appendChild(btn);
+      });
+
+      document.getElementById('copySnippet').addEventListener('click', () => {
+        copyText(buildSnippet(state.type, state.color, state.motion, 240), 'HTML 스니펫을 복사했습니다.');
+      });
+      document.getElementById('downloadStudioPng').addEventListener('click', () => {
+        const isNight = document.body.classList.contains('night-mode');
+        Kit.downloadPng({
+          type: state.type,
+          color: state.color,
+          motion: 'still',
+          theme: isNight ? 'night' : 'day',
+          yaw: studioInst.state.yaw,
+          pitch: studioInst.state.pitch,
+          size: 1024,
+        }, `parkjuim-3d-${state.type}-${state.color}${isNight ? '-dark' : ''}.png`);
+        showToast('1024px 투명 PNG를 저장했습니다.');
+      });
+      document.getElementById('resetAngle').addEventListener('click', () => {
+        studioInst.update({ yaw: 0, pitch: 0 });
+        showToast('회전 각도를 초기화했습니다.');
+      });
+
+      // 4) 16종 카탈로그
+      const objGrid = document.getElementById('objGrid');
+      const cardInstances = [];
+      Kit.OBJECTS.forEach((obj) => {
+        const card = document.createElement('article');
+        card.className = 'clay-surface obj-card' + (obj.id === state.type ? ' is-selected' : '');
+        card.dataset.id = obj.id;
+        card.dataset.cat = obj.cat;
+        card.innerHTML = `
+          <div class="obj-preview">
+            <span class="obj-tag">${CAT_LABELS[obj.cat] || obj.cat}</span>
+            <div class="obj-canvas-holder"></div>
+          </div>
+          <div class="obj-meta">
+            <h3>${obj.name}</h3>
+            <small>${obj.en} · ${obj.id}</small>
+            <p>${obj.desc}</p>
+          </div>
+          <div class="obj-actions">
+            <button type="button" class="btn btn-weak btn-sm" data-act="edit">스튜디오</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-act="code">HTML</button>
+            <button type="button" class="btn btn-primary btn-sm" data-act="png">PNG ↓</button>
+          </div>
+        `;
+        const holder = card.querySelector('.obj-canvas-holder');
+        const inst = Kit.mount(holder, { type: obj.id, color: obj.color, motion: obj.motion, size: 200 });
+        cardInstances.push({ card, inst, obj });
+
+        card.querySelector('[data-act="edit"]').addEventListener('click', () => {
+          state.type = obj.id;
+          state.color = obj.color;
+          state.motion = obj.motion;
+          studioInst.update({ yaw: 0, pitch: 0 });
+          syncStudioUI();
+          document.getElementById('kit-studio').scrollIntoView({ behavior: 'smooth' });
+        });
+        card.querySelector('[data-act="code"]').addEventListener('click', () => {
+          copyText(buildSnippet(obj.id, obj.color, obj.motion, 220), `${obj.name} HTML 코드를 복사했습니다.`);
+        });
+        card.querySelector('[data-act="png"]').addEventListener('click', () => {
+          const isNight = document.body.classList.contains('night-mode');
+          Kit.downloadPng({
+            type: obj.id,
+            color: obj.color,
+            motion: 'still',
+            theme: isNight ? 'night' : 'day',
+            yaw: inst.state.yaw,
+            pitch: inst.state.pitch,
+            size: 1024,
+          }, `parkjuim-3d-${obj.id}-${obj.color}${isNight ? '-dark' : ''}.png`);
+          showToast(`${obj.name} 투명 PNG를 저장했습니다.`);
+        });
+        objGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('#filterBar .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cat = btn.dataset.cat;
+          document.querySelectorAll('#filterBar .chip').forEach((b) => b.classList.toggle('is-active', b === btn));
+          cardInstances.forEach(({ card, inst, obj }) => {
+            const visible = state.cat === 'all' || obj.cat === state.cat;
+            card.style.display = visible ? '' : 'none';
+            inst.paused = !visible;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (el) copyText(el.textContent.trim(), '명령어를 복사했습니다.');
+        });
+      });
+
+      // 낮/밤 모드 전환
+      const themeBtn = document.getElementById('theme');
+      function applyTheme(isNight) {
+        document.body.classList.toggle('night-mode', isNight);
+        themeBtn.setAttribute('aria-pressed', String(isNight));
+        themeBtn.textContent = isNight ? '☀️ 낮 모드' : '🌙 밤 모드';
+        Kit.redrawAll();
+      }
+      themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('night-mode')));
+      if (location.hash.toLowerCase().includes('dark')) applyTheme(true);
+
+      syncStudioUI();
+    })();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 박주임 Clay Kit
 
-[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html)
+[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html) · [3D 오브젝트 키트 16종](3d.html)
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
@@ -19,6 +19,7 @@
 - [발표 레이아웃 39종](docs_set/ppt/gallery.html)([PPTX](docs_set/ppt/gallery.pptx)·[JSON 명세](docs_set/ppt/gallery.json))은 `deck.py`로 JSON 명세 한 개에서 편집 가능한 PPTX와 웹 미리보기를 함께 생성한다. `preview.py`로 PowerPoint 슬라이드 이미지와 글자 넘침을 점검한다.
 - [선택형 PPT 15종](docs_set/ppt/layouts.html)과 [발표용 도표 11종](docs_set/ppt/plots.pptx)을 기존 8장 예제와 함께 이용한다. 필요한 슬라이드를 원본 서식 유지로 복사한다.
 - [자료에 맞는 표현 선택](skills/parkjuim-design/references/selection.md)은 문단, 도표, 슬라이드를 고르는 스킬의 기준이다.
+- [3D 오브젝트 키트 16종](3d.html)은 `dist/clay-3d-kit.js`(Zero-WebGL · 오프라인)로 웹앱·문서·PPT·영상에 바로 얹어 쓰는 무광 점토 3D 조형 16종(6색·5종 모션·360° 회전·1024px 투명 PNG 내보내기·낮/밤 조명 자동 연동)을 제공한다. `node scripts/install-assets.js web DIR 3d` 또는 `assets DIR 3d`로 설치한다.
 - [캐릭터와 아이콘](art.html)은 SVG와 투명 PNG를 함께 제공한다. 저장소에서 `node art.cjs`로 동작과 아이콘 SVG를 생성하고 `node render-art.cjs`로 PNG를 내보낸다. 먼저 `node build.cjs`로 얼굴 6종을 생성한다.
 
 ## Codex에서 사용하기

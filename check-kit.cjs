@@ -13,6 +13,7 @@ const art=[...Array.from({length:14},(_,i)=>'park-'+(i+1)),...require('./art.cjs
 install('assets','art',...art)
 for(const name of art)for(const type of ['svg','png'])assert(fs.statSync(files('art',name+'.'+type)).size>100)
 install('web','web',...components,'park-14','icon-help')
+install('web','web-3d','3d')
 install('doc','patterns','patterns')
 install('doc','charts','charts')
 install('ppt','slides')
@@ -64,7 +65,20 @@ assert.throws(()=>install('doc','patterns','results'))
    const ref=name.startsWith('park-')?'avatars/'+name:'icons/'+name.slice(5)
    for(const ext of ['svg','png'])assert(await p.locator('a[href$="'+ref+'.'+ext+'"]').count(),ref)
   }
+  await open(files('web-3d','index.html'))
+  assert.equal(await p.locator('canvas.pj-3d-canvas').count(),4)
+  await open(path.resolve('3d.html'))
+  assert.equal(await p.locator('[data-ref-card]').count(),9)
+  assert.equal(await p.locator('.obj-card').count(),16)
+  assert(await p.locator('canvas.pj-3d-canvas').count()>=28)
+  for(const width of [375,1280]){
+   await p.setViewportSize({width,height:900})
+   for(const dark of [false,true]){
+    await p.evaluate(d=>document.body.classList.toggle('night-mode',d),dark)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   }
+  }
   assert.deepEqual(errors,[])
-  console.log('동작 8종, 표정 6종, 아이콘 24종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
+  console.log('동작 8종, 표정 6종, 아이콘 24종, 3D 오브젝트 16종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
  }finally{await browser.close()}
 })()

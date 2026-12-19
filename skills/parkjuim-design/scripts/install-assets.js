@@ -58,6 +58,10 @@ if(mode==='video'){
    copy(docAssets+'clay-charts.js','clay-charts.js')
    scripts.push('clay-charts.js')
    html.push('<figure><div data-chart="bar" data-labels="문서|파일" data-values="24|16" data-unit="개"></div><figcaption>예시 데이터</figcaption></figure>')
+  }else if(id==='3d'){
+   copy('dist/clay-3d-kit.js','clay-3d-kit.js')
+   scripts.push('clay-3d-kit.js')
+   html.push('<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center"><div data-clay-3d="torus" data-color="blue" data-motion="float" data-size="180"></div><div data-clay-3d="cube" data-color="yellow" data-motion="float" data-size="180"></div><div data-clay-3d="orbit" data-color="blue" data-motion="spin" data-size="180"></div><div data-clay-3d="heart" data-color="red" data-motion="bounce" data-size="180"></div></div>')
   }else if(/^\d{2}$/.test(id)){
    const fragment=read('dist/components/'+id+'.html')
    if(mode==='assets')files.set(id+'.html',fragment)
