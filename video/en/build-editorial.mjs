@@ -84,10 +84,10 @@ const scenes = [
           </div>
         </div>
       </div>
-      ${captionBar('people', 'Community organizing · Stepping out to meet neighbors first', { style: 'karaoke-pill' })}`,
+      ${captionBar('people', 'Community organizing · Stepping out to meet neighbors first', { style: 'yt-dialogue' })}`,
     motionJs: `
       ${ambientScript('people', 1, TOTAL, { customCaption: true })}
-      ${captionMotion('people', { effect: 'word-karaoke', at: 0.2, talkStart: 0.35, talkDuration: 3.9 })}
+      ${captionMotion('people', { effect: 'still', at: 0.2, talkStart: 0.35, talkDuration: 3.9 })}
       ${camera3dOrbit('#people-world', { ryFrom: -3.2, ryTo: 3.4, rxFrom: 1.8, rxTo: -1.4, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       tl.fromTo('#people-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       tl.fromTo('#people-l2',{y:'110%'},{y:'0%',duration:0.68,ease:'power4.out'},0.16);
@@ -184,10 +184,10 @@ const scenes = [
           <span class="k-mask"><span id="listen-l2" class="k-line hl-blue">to residents</span></span>
         </h1>
       </div>
-      ${captionBar('listen', 'What feels hard right now? What could change together?', { style: 'clay-glass', speaker: 'Park Juim' })}`,
+      ${captionBar('listen', 'What feels hard right now? What could change together?', { style: 'yt-interview', speaker: 'Park Juim' })}`,
     motionJs: `
       ${ambientScript('listen', 2, TOTAL, { customCaption: true })}
-      ${captionMotion('listen', { effect: 'blur-reveal', at: 0.2 })}
+      ${captionMotion('listen', { effect: 'mask-slide', at: 0.2 })}
       ${camera3dOrbit('#listen-world', { ryFrom: 3.0, ryTo: -3.2, rxFrom: 1.6, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#listen-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#listen-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
@@ -295,10 +295,10 @@ const scenes = [
           <span class="k-mask"><span id="gather-l1" class="k-line">Bring neighbors <span class="hl-blue">together</span></span></span>
         </h1>
       </div>
-      ${captionBar('gather', 'Help residents form groups and plan what comes next', { style: 'highlight-slab' })}`,
+      ${captionBar('gather', 'Help residents form groups and plan what comes next', { style: 'yt-shorts' })}`,
     motionJs: `
       ${ambientScript('gather', 3, TOTAL, { customCaption: true })}
-      ${captionMotion('gather', { effect: 'word-pop', at: 0.2, highlightIdx: 2 })}
+      ${captionMotion('gather', { effect: 'word-karaoke', at: 0.2 })}
       ${camera3dOrbit('#gather-world', { ryFrom: -3.2, ryTo: 3.2, rxFrom: 1.8, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#gather-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       ${card3dEnter('#gather-board', 0.14, { x: -65, y: 30, z: -165, rx: 10, ry: 18, toRx: 1.5, toRy: 3.6, duration: 0.66 })}
@@ -413,11 +413,11 @@ const scenes = [
           <span class="k-mask"><span id="connect-l1" class="k-line">Connect <span class="hl-blue">people and resources</span></span></span>
         </h1>
       </div>
-      ${captionBar('connect', 'Linking residents, local shops, and partners into one network', { style: 'speech-bubble', speaker: 'Park Juim · Voice Sync', pipSafe: 'left' })}`,
+      ${captionBar('connect', 'Linking residents, local shops, and partners into one network', { style: 'yt-narration', speaker: 'Park Juim · Voice Sync', pipSafe: 'left' })}`,
     motionJs: `
       ${ambientScript('connect', 4, TOTAL, { customCaption: true })}
       ${talkingParkMotion('connect-pip', { script: 'Linking residents, local shops, and partners into one network', poses: [{ at: 0, pose: 'park-13' }, { at: 2.5, pose: 'park-4' }], enterAt: 0.26 })}
-      ${captionMotion('connect', { effect: 'mask-slide', at: 0.22 })}
+      ${captionMotion('connect', { effect: 'still', at: 0.22 })}
       ${camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       ${slowDrift('#connect-grid', { scale: 1.05, x: -16, y: -8, duration: 4.7 })}
       tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
@@ -466,7 +466,7 @@ const scenes = [
       .a-ring-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;flex:1}
       .a-ring-wrap{position:relative;width:230px;height:230px;display:grid;place-items:center}
       .a-ring-num{position:absolute;font-size:52px;font-weight:900;color:var(--ink-primary)}
-      .a-toast{position:absolute;right:24px;bottom:24px;z-index:20;will-change:transform,opacity}
+      #act-toast.a-toast{background:#096446;color:#fff;position:absolute;right:136px;bottom:218px;font-size:25px;z-index:20;will-change:transform,opacity}
     `,
     graphicsHtml: `
       <div id="act-actor" class="clay-card-strong a-actor-card">
@@ -506,7 +506,6 @@ const scenes = [
               </div>
             </div>
           </div>
-          <div id="act-toast" class="clay-pill clay-pill-green a-toast z-front">✓ First block project launched!</div>
         </div>
       </div>`,
     textHtml: `
@@ -524,11 +523,12 @@ const scenes = [
           <span id="act-s3" class="clay-pill clay-pill-green a-step">3. Grow</span>
         </div>
       </div>
-      ${captionBar('act', 'Residents pick a first step and move it forward together', { style: 'editorial-bar', kicker: 'ACTION · RESIDENT REPORT' })}`,
+      <div id="act-toast" class="clay-pill clay-pill-green a-toast">✓ First block project launched!</div>
+      ${captionBar('act', 'Residents pick a first step and move it forward together', { style: 'yt-guide', kicker: 'ACTION' })}`,
     motionJs: `
       ${ambientScript('act', 5, TOTAL, { customCaption: true })}
       ${talkingParkMotion('act-pip', { script: 'Residents pick a first step and move it forward together', poses: [{ at: 0, pose: 'park-8' }, { at: 2.15, pose: 'park-12' }], enterAt: 0.36 })}
-      ${captionMotion('act', { effect: 'typewriter', at: 0.2, talkStart: 0.38, talkDuration: 3.4 })}
+      ${captionMotion('act', { effect: 'mask-slide', at: 0.2, talkStart: 0.38, talkDuration: 3.4 })}
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
       ${flip3dPop("['#act-s1','#act-s2','#act-s3']", 0.32, { axis: 'X', angle: -52, z: -70, y: 18, stagger: 0.14, duration: 0.48, blur: 5 })}
@@ -586,10 +586,10 @@ const scenes = [
           <span class="k-mask"><span id="together-l2" class="k-line hl-blue">that truly cares</span></span>
         </h1>
       </div>
-      ${captionBar('together', 'Community organizing · Neighbors supporting one another', { style: 'clay-dark' })}`,
+      ${captionBar('together', 'Community organizing · Neighbors supporting one another', { style: 'yt-vlog' })}`,
     motionJs: `
       ${ambientScript('together', 6, TOTAL, { customCaption: true })}
-      ${captionMotion('together', { effect: 'bounce-stamp', at: 0.24 })}
+      ${captionMotion('together', { effect: 'blur-reveal', at: 0.24 })}
       ${camera3dOrbit('#together-world', { ryFrom: -4.2, ryTo: 4.2, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 24, at: 0.02, duration: 4.85 })}
       ${dollyZoom3d('#together-bg', '#together-stage', 0.18, 4.4)}
       tl.fromTo('#together-l1',{y:'110%'},{y:'0%',duration:0.64,ease:'power4.out'},0.06);

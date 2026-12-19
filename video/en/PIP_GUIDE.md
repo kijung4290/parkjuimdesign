@@ -1,6 +1,6 @@
-# Talking Park Juim Avatar · Filmed PiP & 6 Caption FX Guide
+# Talking Park Juim Avatar · Filmed PiP & Scene Caption Guide
 
-Standard specification for combining **(1) Voice-reactive Talking Park Juim Avatar PiP (all 14 rigged web-app characters)**, **(2) Self-filmed webcam/camera footage PiP**, and **(3) 6 Trendy Clay Caption Designs × 6 Kinetic Caption Effects** in Park Juim Clay Motion Graphics. See `references/pip-example.png` and `compositions/pip-demo.html` (`build-pip.mjs`).
+Standard specification for combining **(1) Voice-reactive Talking Park Juim Avatar PiP (all 14 rigged web-app characters)**, **(2) Self-filmed webcam/camera footage PiP**, and **(3) 8 YouTube styles, 6 classic Clay styles and 7 effects including still captions** in Park Juim Clay Motion Graphics. See `references/pip-example.png` and `compositions/pip-demo.html` (`build-pip.mjs`).
 
 ## 1. Talking Park Juim Avatar PiP (`talkingParkPip` · 14 Characters)
 
@@ -33,7 +33,22 @@ const motion = `
 
 > Include `<script src="assets/park-rig.js"></script>` in root `index.html` (included automatically by `build-editorial.mjs`).
 
-## 2. 6 Trendy Clay Caption Designs × 6 Kinetic Effects
+## 2. YouTube captions by scene
+
+| Scene | Style | Suggested effect | Treatment |
+| --- | --- | --- | --- |
+| Dialogue | `yt-dialogue` | `still` | White text with a dark outline |
+| Narration | `yt-narration` | `still` | Translucent black strip over busy footage |
+| Interview | `yt-interview` | `mask-slide` | Mint name tag set with `speaker` |
+| Shorts | `yt-shorts` | `word-karaoke` | Yellow word focus timed evenly over `talkDuration` from `talkStart` |
+| Reaction | `yt-variety` | `bounce-stamp` | Slanted lettering with a red shadow. Use `highlightIdx: 0` for the first word. |
+| Aside | `yt-aside` | `word-pop` | Automatic parentheses for a quiet punchline |
+| Tutorial | `yt-guide` | `mask-slide` | Set the step number or action with `kicker` |
+| Vlog | `yt-vlog` | `blur-reveal` | Serif type on warm paper |
+
+Use a steady line for speech and a brief accent for a reveal. The web preview and the project share styles from `assets/yt-captions.js`. The preview pairs each scene with a suggested effect. In code, pass both the style to `captionBar` and the effect to `captionMotion`.
+
+### Classic Clay styles
 
 Pair `captionBar(id, text, options)` with `captionMotion(id, options)`. Pass `pipSafe: true` (clears bottom-right PiP) or `pipSafe: 'left'` (clears bottom-left PiP) for automatic collision prevention.
 
@@ -46,7 +61,7 @@ Pair `captionBar(id, text, options)` with `captionMotion(id, options)`. Pass `pi
 | `editorial-bar` | Broadcast lower-third with vertical accent bar + `kicker` label | `typewriter` · `mask-slide` |
 | `speech-bubble` | Tactile 3D clay speech bubble next to Talking Park Juim PiP | `word-karaoke` · `mask-slide` |
 
-- **6 Motion Effects (`effect`)**: `word-karaoke` · `word-pop` · `blur-reveal` · `typewriter` · `mask-slide` · `bounce-stamp`
+- **7 Effects (`effect`)**: `still` · `word-karaoke` · `word-pop` · `blur-reveal` · `typewriter` · `mask-slide` · `bounce-stamp`
 
 ## 3. Self-Filmed Footage (`assets/footage/` + `pipFrame`)
 

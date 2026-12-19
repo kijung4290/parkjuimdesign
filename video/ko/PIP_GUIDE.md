@@ -1,6 +1,6 @@
-# 토킹 박주임 캐릭터 · 직접 촬영 PiP & 6종 자막 이펙트 가이드
+# 토킹 박주임 캐릭터 · 직접 촬영 PiP & 상황별 자막 가이드
 
-박주임 클레이 모션그래픽에서 **① 음성/대본에 맞춰 입 모양·눈 깜빡임·고개·동작이 움직이는 박주임 토킹 캐릭터 PiP(14종)**, **② 직접 촬영 웹캠·카메라 영상 PiP**, **③ 트렌디 자막 디자인 6종 × 모션 이펙트 6종**을 사용하는 표준 규격입니다. 기준 화면은 `references/pip-example.png`, 실행 데모는 `compositions/pip-demo.html`(`build-pip.mjs`)입니다.
+박주임 클레이 모션그래픽에서 **① 음성/대본에 맞춰 입 모양·눈 깜빡임·고개·동작이 움직이는 박주임 토킹 캐릭터 PiP(14종)**, **② 직접 촬영 웹캠·카메라 영상 PiP**, **③ 유튜브 상황별 8종과 기존 클레이 6종, 고정 및 모션 효과**을 사용하는 표준 규격입니다. 기준 화면은 `references/pip-example.png`, 실행 데모는 `compositions/pip-demo.html`(`build-pip.mjs`)입니다.
 
 ## 1. 음성 반응형 박주임 토킹 캐릭터 PiP (`talkingParkPip` · 14종)
 
@@ -35,7 +35,22 @@ const motion = `
 
 > 루트 `index.html`의 `<head>`에 `<script src="assets/park-rig.js"></script>`가 포함되어야 타임라인 탐색 시 립싱크가 구동됩니다(`build-editorial.mjs` 기본 포함).
 
-## 2. 트렌디 클레이 자막 디자인 6종 × 모션 이펙트 6종
+## 2. 장면에 맞는 유튜브 자막
+
+| 상황 | 스타일 | 권장 효과 | 연출 |
+| --- | --- | --- | --- |
+| 기본 대사 | `yt-dialogue` | `still` | 흰 글자와 검은 외곽선으로 대사를 한 번에 표시 |
+| 내레이션 | `yt-narration` | `still` | 복잡한 배경 위에 반투명 검정 띠 |
+| 인터뷰 | `yt-interview` | `mask-slide` | `speaker`로 화자를 구분하는 민트색 이름표 |
+| 쇼츠 | `yt-shorts` | `word-karaoke` | 어절마다 노란색으로 강조. `talkStart`와 `talkDuration` 사이에 어절을 균등 배분 |
+| 예능 반전 | `yt-variety` | `bounce-stamp` | 강한 사선과 입체 그림자. `highlightIdx: 0`으로 첫 어절 대비 |
+| 속마음 | `yt-aside` | `word-pop` | 잠깐 덧붙이는 한마디에 괄호를 자동으로 추가 |
+| 강의 | `yt-guide` | `mask-slide` | `kicker`에 단계 번호 또는 동작 이름을 지정 |
+| 브이로그 | `yt-vlog` | `blur-reveal` | 일상 기록에 어울리는 미색 바탕과 명조체 |
+
+대사와 설명은 한 문장씩 유지하고 강조 효과는 짧은 구간에 사용한다. `assets/yt-captions.js`에 웹과 편집본이 함께 쓰는 스타일과 추천 효과가 있다. 웹에서 장면을 선택하면 효과가 자동으로 바뀐다. 직접 코드를 작성할 때는 `captionBar`와 `captionMotion`에 각각 스타일과 효과를 지정한다.
+
+### 기존 클레이 스타일 6종
 
 `captionBar(id, text, options)`와 `captionMotion(id, options)`을 조합해 장면 성격에 맞는 자막 스타일과 모션을 적용합니다. `pipSafe: true`(우하단 PiP 회피) 또는 `pipSafe: 'left'`(좌하단 PiP 회피)를 주면 PiP 창과 절대 겹치지 않습니다.
 
@@ -48,7 +63,7 @@ const motion = `
 | `editorial-bar` | 뉴스·다큐 스타일 좌측 수직 블루 액센트 바 + 상단 `kicker` 소제목 | `typewriter` · `mask-slide` |
 | `speech-bubble` | 토킹 박주임 PiP 옆에서 튀어나오는 입체 점토 말풍선 + 이름 태그 | `word-karaoke` · `mask-slide` |
 
-- **지원 이펙트 6종 (`effect`)**: `word-karaoke`(어절별 노래방 하이라이트) · `word-pop`(단어별 스프링 팝) · `blur-reveal`(가우시안 블러 디졸브) · `typewriter`(타이핑 커서) · `mask-slide`(키노트 마스크 슬라이드 업) · `bounce-stamp`(디즈니 스쿼시 도장 스탬프)
+- **고정 및 모션 7종 (`effect`)**: `still`(고정) · `word-karaoke`(어절별 노래방 하이라이트) · `word-pop`(단어별 스프링 팝) · `blur-reveal`(가우시안 블러 디졸브) · `typewriter`(타이핑 커서) · `mask-slide`(키노트 마스크 슬라이드 업) · `bounce-stamp`(디즈니 스쿼시 도장 스탬프)
 
 ## 3. 직접 촬영 영상 넣기 (`assets/footage/` + `pipFrame`)
 

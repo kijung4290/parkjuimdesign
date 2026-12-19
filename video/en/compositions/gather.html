@@ -272,6 +272,42 @@
   width:4px;height:15px;border-radius:999px;background:#5FA4FF;
   transform-origin:50% 100%;transform:scaleY(0.24);
 }
+
+.yt-cap {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  font-size:var(--yt-size,42px); line-height:1.25; font-weight:820;
+  letter-spacing:-.035em; color:#fff; max-width:100%; box-sizing:border-box;
+  text-align:center; word-break:keep-all; overflow-wrap:anywhere;
+}
+.yt-cap .yt-line { min-width:0; margin:0; color:inherit; font:inherit; letter-spacing:inherit; text-wrap:balance; }
+.yt-cap :is(.cap-w,.st-w) { display:inline-block; max-width:100%; padding:0; margin:0; border-radius:0; transition:none; }
+.yt-cap .yt-label { flex:none; font-size:.78em; font-weight:860; letter-spacing:-.015em; max-width:33%; }
+.yt-dialogue,.yt-shorts,.yt-variety,.yt-aside {
+  -webkit-text-stroke:.12em #10111a; paint-order:stroke fill;
+  text-shadow:0 .075em .03em #10111a,0 .1em .2em #11152665;
+}
+.yt-cap * { paint-order:stroke fill; }
+.yt-narration { padding:.24em .62em .28em; background:rgba(9,11,17,.86); font-weight:650; border-radius:.08em; }
+.yt-interview { background:#101622f5; padding:.31em .62em; font-weight:680; text-align:left; }
+.yt-interview .yt-label { color:#67f5cf; padding-right:.7em; border-right:.06em solid #ffffff70; }
+.yt-shorts,.yt-variety { font-size:calc(var(--yt-size,42px) * 1.17); font-weight:920; letter-spacing:-.025em; word-spacing:.13em; }
+.yt-shorts .is-active,.yt-shorts .is-hi { color:#ffdf36; }
+.yt-shorts:has(.is-active) .is-hi:not(.is-active) { color:white; }
+.yt-variety { color:#ffde38; font-style:italic; text-shadow:.055em .095em 0 #14141d,.105em .16em 0 #ff5239; padding:0 .2em .12em; }
+.yt-variety .is-hi { color:white; }
+.yt-aside { font-weight:720; color:#c1f5ff; letter-spacing:.015em; }
+.yt-aside .yt-line::before { content:'( '; }
+.yt-aside .yt-line::after { content:' )'; }
+.yt-guide { color:#111622; background:#fff; padding:.22em .55em .22em .23em; box-shadow:0 .09em 0 #101622; border:.055em solid #101622; }
+.yt-guide .yt-label { background:#ffe150; color:#101622; padding:.19em .46em; font-weight:900; }
+.yt-vlog { color:#362820; background:#fff9e7f5; padding:.32em .9em; font-family:Georgia,'Batang','바탕',serif; font-weight:600; letter-spacing:.035em; box-shadow:0 .05em .25em #241a1026; }
+.yt-cap:not(.yt-shorts) .is-active { text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.095em; }
+.yt-cap :is(.tw-cursor,.st-tw-cur) { background:currentColor; }
+.yt-cap .cap-mask-box { padding:.2em; margin:-.2em; }
+.yt-zone { position:absolute; left:192px; right:192px; bottom:88px; display:flex; justify-content:center; }
+.yt-zone.pip-right { right:620px; }
+.yt-zone.pip-left { left:620px; }
+
 /* ── 트렌디 클레이 자막 디자인 6종 ── */
 .cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
 .cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
@@ -453,8 +489,8 @@
           <span class="k-mask"><span id="gather-l1" class="k-line">Bring neighbors <span class="hl-blue">together</span></span></span>
         </h1>
       </div>
-      <div class="caption-wrap">
-  <div id="gather-caption" class="caption-pill cap-highlight-slab"><span class="caption-dot" aria-hidden="true"></span><p id="gather-sub" data-var-text="gather-sub">Help residents form groups and plan what comes next</p></div>
+      <div class="yt-zone" style="--yt-size:42px">
+  <div id="gather-caption" class="yt-cap yt-shorts"><p class="yt-line" id="gather-sub" data-var-text="gather-sub">Help residents form groups and plan what comes next</p></div>
 </div>
 </div>
 <div class="bg-vignette" aria-hidden="true"></div>
@@ -478,11 +514,27 @@
     const sub = document.getElementById('gather-sub');
     if (!pill || !sub) return;
     const raw = (sub.textContent || '').trim();
+    const safe = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     const words = raw.split(/\s+/).filter(Boolean);
-    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === 2 ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === -1 ? ' is-hi' : '') + '">' + safe(w) + '</span>').join(' ');
     const spans = Array.from(sub.querySelectorAll('.cap-w'));
     tl.fromTo(pill, { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.4)' }, 0.2);
-    tl.fromTo(spans, { y: 18, scale: 0.78, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(1.75)' }, 0.28);
+    const ks = { p: -0.01 };
+    tl.fromTo(ks, { p: -0.01 }, {
+      p: 1.02,
+      duration: 3.85,
+      ease: 'none',
+      onUpdate: () => {
+        const idx = ks.p < 0 ? -1 : Math.min(spans.length, Math.floor(ks.p * spans.length));
+        for (let i = 0; i < spans.length; i++) {
+          const active = i === idx;
+          const done = i < idx;
+          spans[i].classList.toggle('is-active', active);
+          spans[i].classList.toggle('is-done', done);
+          spans[i].style.transform = active ? 'translateY(-3px) scale(1.06)' : 'none';
+        }
+      }
+    }, 0.36);
   })();
 
   tl.fromTo('#gather-world',{rotationY:-3.2,rotationX:1.8,z:-22,transformPerspective:1500},{rotationY:3.2,rotationX:-1.2,z:16,duration:4.55,ease:'power1.inOut'},0.02);

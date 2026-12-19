@@ -18,6 +18,11 @@ for(const lang of langs){
  assert.equal((html.match(/data-composition-src=/g)||[]).length,7)
  assert(!html.includes('https://cdn.'))
  const scene=name=>fs.readFileSync(path.join(cwd,'compositions',name+'.html'),'utf8')
+ assert.equal(fs.readFileSync(path.join(cwd,'assets/yt-captions.js'),'utf8').replaceAll('\r',''),
+   fs.readFileSync('video/ko/assets/yt-captions.js','utf8').replaceAll('\r',''))
+ for (const [name,style] of Object.entries({people:'dialogue',listen:'interview',gather:'shorts',connect:'narration',act:'guide',together:'vlog'})) {
+  assert(scene(name).includes('class="yt-cap yt-'+style+'"'),name)
+ }
  assert(scene('people').includes('--bg-canvas:#ECEEF2')&&scene('people').includes('assets/art/park-13.svg'))
  assert(scene('listen').includes('id="eq1"')&&scene('listen').includes('assets/art/park-2.svg'))
  assert.equal((scene('gather').match(/class="g-tick tick"/g)||[]).length,3)
@@ -82,6 +87,27 @@ for(const lang of langs){
    assert.equal(await p.locator('#thumbPreview').count(),1)
    assert.equal(await p.locator('#motion24Section').count(),1)
    assert.equal(await p.locator('#walkthroughVideo').count(),0)
+   // 실제 장면 선택, 효과 추천, 사용자 대사 보존과 복사 코드까지 함께 확인한다.
+   assert.equal(await p.locator('[data-cap-style]').count(),14)
+   assert.equal(await p.locator('[data-cap-fx]').count(),7)
+   const cards=p.locator('[data-kit-style]')
+   assert.equal(await cards.count(),8)
+   const input=p.locator('#studioScriptInput')
+   const line='A & B <C> 123'
+   await input.fill(line)
+   for (const card of await cards.all()) {
+    const style=await card.getAttribute('data-kit-style')
+    const fx=await card.getAttribute('data-kit-fx')
+    await card.click()
+    assert.equal(await input.inputValue(),line)
+    assert.equal(await p.locator('#stCapBox.'+style).count(),1)
+    assert.equal(await p.locator('[data-cap-fx][aria-pressed="true"]').getAttribute('data-cap-fx'),fx)
+    const snippet=await p.locator('#talkStudioCmd').textContent()
+    assert(snippet.includes(style)&&snippet.includes(fx)&&snippet.includes(line))
+    assert.equal(await p.locator('#stCapBox c').count(),0)
+   }
+   await input.fill('')
+   await cards.nth(3).click()
    for(const width of [1440,375,320]){
     await p.setViewportSize({width,height:1050})
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
@@ -90,6 +116,6 @@ for(const lang of langs){
    await p.locator('#theme').click()
   }
   assert.deepEqual(errors,[])
-  console.log('한·영 클레이 영상 설치, 빌드, 재생, 스토리보드, 내려받기, 화면 너비 통과')
+  console.log('한·영 영상 설치, 자막 14종과 효과 7종, 빌드, 재생, 스토리보드, 내려받기, 화면 너비 통과')
  }finally{await b.close()}
 })()

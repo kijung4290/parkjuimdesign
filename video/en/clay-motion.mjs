@@ -1,6 +1,8 @@
 // 박주임 클레이 모션그래픽 공통 디자인 토큰 · 컴포넌트 · 타임라인 도우미
 // Clay Kit(dist/clay.css)의 낮·밤 색상, 무광 점토 입체감, Pretendard Variable 타이포그래피를 1920×1080 영상에 맞게 스케일링한다.
 
+import './assets/yt-captions.js';
+const yt = globalThis.YTCaptions;
 import { createRequire } from 'node:module';
 const _req = createRequire(import.meta.url);
 const _mod = _req('./assets/park-rig.js');
@@ -334,6 +336,7 @@ export function baseCss(theme = 'day', lang = 'ko') {
   width:4px;height:15px;border-radius:999px;background:#5FA4FF;
   transform-origin:50% 100%;transform:scaleY(0.24);
 }
+${yt.css}
 /* ── 트렌디 클레이 자막 디자인 6종 ── */
 .cap-w{display:inline-block;padding:2px 7px;margin:0 1px;border-radius:12px;will-change:transform,opacity,background-color,color}
 .cap-mask-box{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:4px;margin-bottom:-4px}
@@ -583,17 +586,26 @@ export function talkingParkMotion(
   })();`;
 }
 
-// ── 트렌디 클레이 자막 디자인 6종 & 모션 이펙트 6종 ──
+// 상황별 유튜브 자막 8종과 기존 클레이 자막 6종
 export function captionBar(
   id,
   text,
   {
-    style = 'clay-dark', // 'clay-dark' | 'karaoke-pill' | 'clay-glass' | 'highlight-slab' | 'editorial-bar' | 'speech-bubble'
+    style = 'clay-dark',
     speaker = '박주임',
     kicker = '',
     pipSafe = false, // false | true | 'right' | 'left'
   } = {}
 ) {
+  if (yt.find(style)) {
+    const side = pipSafe === 'left' ? ' pip-left' : pipSafe ? ' pip-right' : '';
+    const tag = yt.label(style, speaker, kicker);
+    const units = Array.from(text).reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 1 : 0.56), 0);
+    const size = Math.min(42, Math.max(32, Math.floor(((pipSafe ? 1080 : 1500) - (tag ? 200 : 30)) / (units * 1.12))));
+    return `<div class="yt-zone${side}" style="--yt-size:${size}px">
+  <div id="${id}-caption" class="yt-cap ${style}">${tag}<p class="yt-line" id="${id}-sub" data-var-text="${id}-sub">${yt.escape(text)}</p></div>
+</div>`;
+  }
   const wrapCls =
     pipSafe === 'left'
       ? 'caption-wrap-pip-left'
@@ -628,7 +640,7 @@ export function captionBar(
 </div>`;
 }
 
-// 6종 자막 모션 이펙트 ('word-karaoke' | 'word-pop' | 'blur-reveal' | 'typewriter' | 'mask-slide' | 'bounce-stamp')
+// 고정 자막과 모션 6종 ('word-karaoke' | 'word-pop' | 'blur-reveal' | 'typewriter' | 'mask-slide' | 'bounce-stamp')
 // 정적 분석기(StaticGuard) 중복 트윈 경고를 피하도록 선택된 이펙트 코드만 생성한다.
 export function captionMotion(
   id,
@@ -640,6 +652,9 @@ export function captionMotion(
     highlightIdx = -1,
   } = {}
 ) {
+  if (effect === 'still') {
+    return `tl.fromTo('#${id}-caption', { opacity: 0 }, { opacity: 1, duration: 0.1, ease: 'none' }, ${at});`;
+  }
   if (effect === 'bounce-stamp') {
     return `
   (function(){
@@ -647,9 +662,10 @@ export function captionMotion(
     const sub = document.getElementById('${id}-sub');
     if (!pill || !sub) return;
     const raw = (sub.textContent || '').trim();
+    const safe = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     if (${highlightIdx} >= 0) {
       const ws = raw.split(/\\s+/);
-      sub.innerHTML = ws.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+      sub.innerHTML = ws.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + safe(w) + '</span>').join(' ');
     }
     tl.fromTo(pill, { scaleX: 1.14, scaleY: 0.82, y: -26, opacity: 0 }, { scaleX: 0.95, scaleY: 1.06, y: 3, opacity: 1, duration: 0.26, ease: 'power3.out' }, ${at});
     tl.to(pill, { scaleX: 1, scaleY: 1, y: 0, duration: 0.24, ease: 'back.out(1.8)' }, ${(at + 0.26).toFixed(2)});
@@ -663,7 +679,8 @@ export function captionMotion(
     const sub = document.getElementById('${id}-sub');
     if (!pill || !sub) return;
     const raw = (sub.textContent || '').trim();
-    sub.innerHTML = '<span class="cap-mask-box"><span class="cap-mask-inner">' + raw + '</span></span>';
+    const safe = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    sub.innerHTML = '<span class="cap-mask-box"><span class="cap-mask-inner">' + safe(raw) + '</span></span>';
     const inner = sub.querySelector('.cap-mask-inner');
     tl.fromTo(pill, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, ${at});
     if (inner) tl.fromTo(inner, { y: '115%' }, { y: '0%', duration: 0.52, ease: 'power4.out' }, ${(at + 0.06).toFixed(2)});
@@ -677,6 +694,7 @@ export function captionMotion(
     const sub = document.getElementById('${id}-sub');
     if (!pill || !sub) return;
     const raw = (sub.textContent || '').trim();
+    const safe = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     tl.fromTo(pill, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }, ${at});
     const st = { n: 0 };
     tl.fromTo(st, { n: 0 }, {
@@ -686,7 +704,7 @@ export function captionMotion(
       onUpdate: () => {
         const k = Math.round(st.n);
         const blink = (Math.floor(tl.time() * 5) % 2 === 0) && k < raw.length;
-        sub.innerHTML = raw.slice(0, k) + (blink ? '<span class="tw-cursor"></span>' : '');
+        sub.innerHTML = safe(raw.slice(0, k)) + (blink ? '<span class="tw-cursor"></span>' : '');
       }
     }, ${talkStart});
   })();`;
@@ -720,8 +738,9 @@ export function captionMotion(
     const sub = document.getElementById('${id}-sub');
     if (!pill || !sub) return;
     const raw = (sub.textContent || '').trim();
+    const safe = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
     const words = raw.split(/\\s+/).filter(Boolean);
-    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + w + '</span>').join(' ');
+    sub.innerHTML = words.map((w, i) => '<span class="cap-w' + (i === ${highlightIdx} ? ' is-hi' : '') + '">' + safe(w) + '</span>').join(' ');
     const spans = Array.from(sub.querySelectorAll('.cap-w'));
     tl.fromTo(pill, { y: 20, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.4)' }, ${at});
     ${subTween}

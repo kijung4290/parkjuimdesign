@@ -52,7 +52,7 @@ const graphicsHtml = `
           </div>
           <div class="clay-card pip-mini" data-layout-ignore>
             <div class="clay-icon-badge pip-mini-ico">${artImg('camera', '직접 촬영 겸용', '')}</div>
-            <div><strong class="num">6종 자막 FX</strong><span>노래방 · 말풍선 · 형광 슬랩</span></div>
+            <div><strong class="num">상황 자막 8종</strong><span>쇼츠 · 인터뷰 · 예능</span></div>
           </div>
         </div>
       </div>
@@ -60,7 +60,7 @@ const graphicsHtml = `
         <div style="font-size:20px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">PiP &amp; 자막 모드 선택</div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>토킹 박주임 PiP</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>직접 촬영 MP4</b><span>assets/footage/presenter.mp4 자동 전환</span></div></div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>6종 자막 · 이펙트</b><span>captionBar + captionMotion 충돌 방지</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>상황별 자막 8종</b><span>captionBar + captionMotion 충돌 방지</span></div></div>
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@ const graphicsHtml = `
 
 const textHtml = `
   ${topbar('pip-demo', 1, 1, '토킹 박주임 · 클레이 PiP')}
-  ${captionBar('pip-demo', SUB, { style: 'karaoke-pill', speaker: '박주임', pipSafe: true })}
+  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: '박주임', pipSafe: true })}
 `;
 
 const motionJs = `

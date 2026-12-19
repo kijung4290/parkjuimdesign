@@ -1,6 +1,6 @@
 # 박주임 영상 키트 레퍼런스 · 토킹 캐릭터 PiP 14종 & 자막 디자인·이펙트 키트
 
-영상 제작 시 직접 촬영 영상 대신(또는 함께) **음성·대본에 반응해 입 모양·눈 깜빡임·고개·손동작이 움직이는 박주임 토킹 캐릭터 PiP 14종**과 **6종 클레이 자막 디자인 × 6종 모션 이펙트**를 조합하는 공식 키트 명세다.
+영상 제작 시 직접 촬영 영상 대신(또는 함께) **음성·대본에 반응해 입 모양·눈 깜빡임·고개·손동작이 움직이는 박주임 토킹 캐릭터 PiP 14종**과 **유튜브 상황별 8종과 기존 클레이 6종, 고정·모션 효과 7종**를 조합하는 공식 키트 명세다.
 
 ## 1. 토킹 박주임 PiP 키트 (`talkingParkPip` + `talkingParkMotion`)
 
@@ -31,11 +31,24 @@
 
 ---
 
-## 2. 자막 디자인 키트 6종 (`captionBar`) × 모션 이펙트 키트 6종 (`captionMotion`)
+## 2. 장면별 자막 선택
 
-모든 자막 디자인은 낮(`day`)·밤(`night`) 클레이 테마에 자동 대응하며, 우하단 PiP가 있을 때는 `pipSafe: true`, 좌하단 PiP가 있을 때는 `pipSafe: 'left'`를 주면 안전 영역으로 자동 정렬된다.
+| 상황 | 스타일 | 권장 효과 | 연출 |
+| --- | --- | --- | --- |
+| 기본 대사 | `yt-dialogue` | `still` | 흰 글자와 검은 외곽선으로 대사를 한 번에 표시 |
+| 내레이션 | `yt-narration` | `still` | 복잡한 배경 위에 반투명 검정 띠 |
+| 인터뷰 | `yt-interview` | `mask-slide` | `speaker`로 화자를 구분하는 민트색 이름표 |
+| 쇼츠 | `yt-shorts` | `word-karaoke` | 어절마다 노란색으로 강조. `talkStart`와 `talkDuration` 사이에 어절을 균등 배분 |
+| 예능 반전 | `yt-variety` | `bounce-stamp` | 강한 사선과 입체 그림자. `highlightIdx: 0`으로 첫 어절 대비 |
+| 속마음 | `yt-aside` | `word-pop` | 잠깐 덧붙이는 한마디에 괄호를 자동으로 추가 |
+| 강의 | `yt-guide` | `mask-slide` | `kicker`에 단계 번호 또는 동작 이름을 지정 |
+| 브이로그 | `yt-vlog` | `blur-reveal` | 일상 기록에 어울리는 미색 바탕과 명조체 |
 
-### 자막 디자인 6종 (`style`)
+대사와 설명은 한 문장씩 유지하고 강조 효과는 짧은 구간에 사용한다. `assets/yt-captions.js`에 웹과 편집본이 함께 쓰는 스타일과 추천 효과가 있다. 웹에서 장면을 선택하면 효과가 자동으로 바뀐다. 직접 코드를 작성할 때는 `captionBar`와 `captionMotion`에 각각 스타일과 효과를 지정한다.
+
+유튜브 자막은 낮과 밤에 같은 색을 쓴다. 우하단 PiP가 있을 때는 `pipSafe: true`, 좌하단 PiP가 있을 때는 `pipSafe: 'left'`를 주면 안전 영역으로 자동 정렬된다.
+
+### 기존 클레이 자막 6종 (`style`)
 1. **`karaoke-pill`** — 유튜브·릴스 스타일 화이트(밤 모드 다크) 점토 알약 + 현재 읽는 어절 클레이 블루 알약 하이라이트
 2. **`clay-dark`** — 시그니처 고대비 다크(밤 모드 화이트) 무광 점토 알약 + 블루 발화 도트
 3. **`clay-glass`** — 반투명 소프트 클레이 글래스 베젤 + 좌측 화자 이름표 배지(`speaker: '박주임'`)
@@ -44,7 +57,7 @@
 6. **`speech-bubble`** — 토킹 박주임 PiP 옆에서 대화하듯 떠오르는 입체 점토 말풍선 + 상단 화자 태그
 
 ### 자막 모션 이펙트 6종 (`effect`)
-1. **`word-karaoke`** — 발화 시간(`talkStart`~`talkDuration`)에 맞춰 어절마다 순차 블루 하이라이트 + 미세 점프(`scale: 1.06`)
+1. **`word-karaoke`** — 발화 시간(`talkStart`~`talkDuration`)에 맞춰 어절마다 스타일별 순차 강조 + 미세 점프(`scale: 1.06`)
 2. **`word-pop`** — 어절 단위로 쫀득한 점토 스프링 탄성(`back.out(1.75)`) 순차 팝업
 3. **`blur-reveal`** — 시네마틱 가우시안 블러(`blur(8px) → 0px`)가 어절별로 풀리며 초점 등장
 4. **`typewriter`** — 글자가 한 자씩 타이핑되며 블루 커서(`.tw-cursor`) 점멸
@@ -56,8 +69,8 @@
 ```js
 // textHtml 내부
 ${captionBar('act', '계획에서 멈추지 않고, 주민이 직접 움직입니다', {
-  style: 'editorial-bar',
-  kicker: 'ACTION · 현장 리포트',
+  style: 'yt-guide',
+  kicker: '실천',
   pipSafe: true,
 })}
 
@@ -67,5 +80,5 @@ ${talkingParkMotion('act-pip', {
   script: '계획에서 멈추지 않고, 주민이 직접 움직입니다',
   poses: [{ at: 0, pose: 'park-8' }, { at: 2.2, pose: 'park-12' }],
 })}
-${captionMotion('act', { effect: 'typewriter', at: 0.2, talkStart: 0.36, talkDuration: 3.6 })}
+${captionMotion('act', { effect: 'mask-slide', at: 0.2, talkStart: 0.36, talkDuration: 3.6 })}
 ```

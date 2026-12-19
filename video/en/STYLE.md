@@ -29,7 +29,7 @@ Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
 - **Thumbnail headline**: 900 weight, 128 px, up to 2 lines (accent line in `#3B86F7`)
 - **Scene kinetic headline**: 900 weight, 70–80 px, masked slide-up reveal
 - **Top chrome**: chapter pill + `tabular-nums` progress bar
-- **Bottom caption pill**: 700 weight, 30 px on dark clay pill `#191F28` (inverts to `#F8F9FB` on night scenes)
+- **Captions** use one of eight scene styles. See PIP_GUIDE.md for dialogue, interview, Shorts and five more options, plus the six classic Clay styles.
 
 ## YouTube Thumbnail & Product Walkthroughs
 

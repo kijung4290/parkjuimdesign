@@ -1,6 +1,8 @@
 # Park Juim Clay Motion Graphics
 
-A 32-second silent Community Organizing video starter combining Park Juim Clay Kit tactile surfaces, 3D clay characters & icons, and modern kinetic bento motion graphics. It opens with a 2-second static cover followed by six 5-second scenes (five Day Clay beats + one Night Clay finale).
+A 32-second Community Organizing video starter combining Park Juim Clay Kit tactile surfaces, 3D clay characters & icons, and modern kinetic bento motion graphics. It opens with a 2-second static cover followed by six 5-second scenes (five Day Clay beats + one Night Clay finale).
+
+[Eight YouTube styles and six classic captions](PIP_GUIDE.md)
 
 ## Edit and export
 

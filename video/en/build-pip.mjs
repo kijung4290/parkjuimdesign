@@ -50,7 +50,7 @@ const graphicsHtml = `
           </div>
           <div class="clay-card pip-mini" data-layout-ignore>
             <div class="clay-icon-badge pip-mini-ico">${artImg('camera', 'Caption FX', '')}</div>
-            <div><strong class="num">6 Caption FX</strong><span>Karaoke · Bubble · Highlight Slab</span></div>
+            <div><strong class="num">8 Caption Styles</strong><span>Shorts · Interview · Reaction</span></div>
           </div>
         </div>
       </div>
@@ -58,7 +58,7 @@ const graphicsHtml = `
         <div style="font-size:19px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">Choose PiP &amp; Caption Mode</div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Park Juim</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Filmed Webcam MP4</b><span>Drop assets/footage/presenter.mp4</span></div></div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>6 Caption Designs</b><span>captionBar + captionMotion auto-safe</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>8 Caption Styles</b><span>captionBar + captionMotion auto-safe</span></div></div>
       </div>
     </div>
   </div>
@@ -85,7 +85,7 @@ const graphicsHtml = `
 
 const textHtml = `
   ${topbar('pip-demo', 1, 1, 'Talking Avatar · Clay PiP')}
-  ${captionBar('pip-demo', SUB, { style: 'karaoke-pill', speaker: 'Park Juim', pipSafe: true })}
+  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: 'Park Juim', pipSafe: true })}
 `;
 
 const motionJs = `

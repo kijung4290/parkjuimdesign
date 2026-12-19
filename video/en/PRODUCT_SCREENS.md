@@ -2,7 +2,7 @@
 
 ## Preserving the Clay Frame
 
-Keep the outer Clay Kit studio canvas (`#ECEEF2`), top chapter pill & progress bar, 3D Park Juim clay guide (`assets/art/park-*.svg`), and dark clay caption pill.
+Keep the outer Clay Kit studio canvas (`#ECEEF2`), top chapter pill & progress bar, 3D Park Juim clay guide (`assets/art/park-*.svg`), and captions suited to the screen. Use `yt-guide` for steps or `yt-narration` for busy footage.
 
 ## Authentic Software Walkthroughs
 

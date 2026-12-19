@@ -10,7 +10,7 @@
 
 [클레이 모션그래픽 한국어](video/index.html#ko) · [English](video/index.html#en) · [편집용 프로젝트 사용법](video/README.md)
 
-웹앱 키트와 같은 무광 점토 질감, 3D 점토 박주임 캐릭터 14종·아이콘 24종, 음성·대본 모음에 맞춰 입 모양·눈 깜빡임·동작을 바꾸는 **토킹 박주임 PiP(`talkingParkPip`)**, **6종 클레이 자막 디자인 × 6종 모션 이펙트**(`karaoke-pill`·`clay-glass`·`highlight-slab`·`editorial-bar`·`speech-bubble`·`clay-dark`), 24가지 모션그래픽 기법(`MOTION_24.md`: 디즈니 12원칙·스태거+블러·패럴랙스·하드 컷·돌리 줌·매치 컷·타입라이터·모션 블러·비네팅·스톱모션 프레임 드랍), 피치 변주 미키마우징 효과음과 BGM 오디오 더킹, 직접 촬영 영상용 클레이 PiP(`assets/footage/`)와 유튜브 고클릭률 썸네일이 담긴 32초 예제를 확인하고 언어별 MP4·썸네일·편집용 ZIP을 내려받을 수 있다. 두 언어 모두 1920×1080, 초당 30프레임이다. 처음 2초는 표지이고 이어지는 여섯 장면은 5초씩이다.
+웹앱 키트와 같은 무광 점토 질감, 3D 점토 박주임 캐릭터 14종·아이콘 24종, 음성·대본 모음에 맞춰 입 모양·눈 깜빡임·동작을 바꾸는 **토킹 박주임 PiP(`talkingParkPip`)**, **[유튜브 상황별 자막 8종](video/index.html#youtubeCaptions)**과 기존 클레이 6종, 고정·모션 효과 7종, 24가지 모션그래픽 기법(`MOTION_24.md`: 디즈니 12원칙·스태거+블러·패럴랙스·하드 컷·돌리 줌·매치 컷·타입라이터·모션 블러·비네팅·스톱모션 프레임 드랍), 피치 변주 미키마우징 효과음과 BGM 오디오 더킹, 직접 촬영 영상용 클레이 PiP(`assets/footage/`)와 유튜브 고클릭률 썸네일이 담긴 32초 예제를 확인하고 언어별 MP4·썸네일·편집용 ZIP을 내려받을 수 있다. 두 언어 모두 1920×1080, 초당 30프레임이다. 처음 2초는 표지이고 이어지는 여섯 장면은 5초씩이다.
 
 ## 새로 추가한 서식
 
@@ -79,6 +79,6 @@ node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 작업 폴더의 build.cjs는 같은 폴더 design.html의 현재 줄 범위를 참조한다. 원본 구조가 바뀌면 범위를 갱신한다. node build.cjs로 index.html을 다시 생성한다. check.cjs는 로컬 Chrome과 Playwright로 테스트하고 examples를 생성한다.
 
 
-node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 영상 편집용 ZIP 두 개와 스킬 ZIP을 갱신한다.
+node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. FFmpeg가 설치된 상태에서 인수를 생략하면 영상 편집용 ZIP 두 개와 스킬 ZIP을 갱신한다.
 
 추가 검사는 `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-deck.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장, `python deck.py 명세.json`은 JSON 명세 기반 발표 자료를 만든다.
