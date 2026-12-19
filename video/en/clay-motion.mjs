@@ -212,6 +212,66 @@ export function baseCss(theme = 'day', lang = 'ko') {
   position:absolute;width:54px;height:54px;border-radius:50%;pointer-events:none;z-index:35;
   border:4px solid var(--clay-blue);background:rgba(59,134,247,0.16);will-change:transform,opacity;
 }
+/* PiP (Picture-in-Picture) 직접 촬영 영상용 무광 점토 프레임 */
+.pip-shell{
+  position:absolute;z-index:30;padding:12px;
+  background:var(--surface-strong);
+  box-shadow:
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+  will-change:transform,opacity;
+}
+.pip-card{
+  width:468px;height:276px;
+  border-radius:30px 32px 28px 31px / 31px 28px 32px 30px;
+}
+.pip-circle{
+  width:296px;height:296px;border-radius:50%;padding:12px;
+}
+.pip-split-box{
+  position:relative;width:100%;height:100%;padding:14px;
+  border-radius:34px 36px 32px 35px / 35px 32px 36px 34px;
+}
+.pip-speaking{
+  box-shadow:
+    0 0 0 5px rgba(59,134,247,0.34),
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+}
+.pip-viewport{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  background:#1B1F27;border-radius:20px;
+}
+.pip-circle .pip-viewport{border-radius:50%}
+.pip-split-box .pip-viewport{border-radius:24px}
+.pip-media{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+.pip-tag{
+  position:absolute;left:22px;bottom:-18px;z-index:5;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 18px;border-radius:999px;
+  background:#191F28;color:#FFFFFF;
+  font-size:20px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;
+  box-shadow:6px 10px 22px rgba(15,23,42,0.34),inset 2px 2px 4px rgba(255,255,255,0.16);
+}
+.pip-circle .pip-tag{left:50%;transform:translateX(-50%)}
+.pip-rec-dot{
+  width:10px;height:10px;border-radius:50%;flex:none;
+  background:var(--clay-green);box-shadow:0 0 0 4px rgba(34,181,115,0.3);
+}
+.pip-cam-badge{
+  position:absolute;right:14px;top:14px;z-index:4;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(25,31,40,0.68);color:#F8FAFC;
+  font-size:14px;font-weight:800;letter-spacing:0.04em;
+}
+.caption-wrap-pip{
+  position:absolute;left:112px;right:620px;bottom:56px;
+  display:flex;justify-content:flex-start;pointer-events:none;
+}
 `;
 }
 
@@ -254,6 +314,57 @@ export function cursorSvg(id) {
     <path d="M11 6L37 22.5L24.5 26L18.5 39L11 6Z" fill="#191F28" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
   </svg>
 </div>`;
+}
+
+// 직접 촬영 영상(MP4/WebM) 또는 프리뷰 미디어를 클레이 PiP 프레임에 배치한다.
+// HyperFrames 계약: 타이밍(data-start/data-duration)은 <video>가 소유하고, 위치·크기·등장은 바깥 .pip-shell 래퍼가 소유한다.
+export function pipFrame({
+  id = 'pip',
+  src = '',
+  poster = '',
+  label = '직접 촬영 · 박주임',
+  camBadge = 'CAM',
+  shape = 'card', // 'card' | 'circle'
+  corner = 'bottom-right', // 'bottom-right' | 'bottom-left' | 'top-right'
+  start = 0,
+  duration = 5,
+  mediaStart = 0,
+  hasAudio = true,
+  trackIndex = 2,
+  speaking = true,
+  placeholderHtml = '',
+} = {}) {
+  const posMap = {
+    'bottom-right': 'right:96px;bottom:58px',
+    'bottom-left': 'left:96px;bottom:58px',
+    'top-right': 'right:96px;top:150px',
+  };
+  const shapeCls = shape === 'circle' ? 'pip-circle' : 'pip-card';
+  const speakCls = speaking ? ' pip-speaking' : '';
+  const audioAttr = hasAudio ? 'data-has-audio="true"' : 'muted';
+  const posterAttr = poster ? ` poster="${poster}"` : '';
+  const media = src
+    ? `<video id="${id}-video" class="clip pip-media" data-start="${start}" data-duration="${duration}" data-media-start="${mediaStart}" data-track-index="${trackIndex}" src="${src}"${posterAttr} ${audioAttr} playsinline></video>`
+    : placeholderHtml ||
+      `<div class="pip-media" style="display:grid;place-items:center;background:linear-gradient(145deg,#252C3A,#1B1F27)">${artImg('park-2', label, 'clay-art')}</div>`;
+  const badgeHtml = shape === 'card' && camBadge ? `<span class="pip-cam-badge num" data-layout-ignore>${camBadge}</span>` : '';
+  const tagHtml = label
+    ? `<div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>${label}</span></div>`
+    : '';
+  return `<div id="${id}" class="pip-shell ${shapeCls}${speakCls}" style="${posMap[corner] || posMap['bottom-right']}">
+  <div class="pip-viewport">${media}${badgeHtml}</div>
+  ${tagHtml}
+</div>`;
+}
+
+export function pipCaptionPill(id, text) {
+  return `<div class="caption-wrap-pip">
+  <div id="${id}-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="${id}-sub" data-var-text="${id}-sub">${text}</p></div>
+</div>`;
+}
+
+export function pipEnterMotion(id = 'pip', at = 0.28) {
+  return `tl.fromTo('#${id}',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},${at});`;
 }
 
 export function ambientScript(id, step, total) {

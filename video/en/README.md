@@ -18,7 +18,7 @@ npm run dev
 - Run `npm run render` to generate `renders/video.mp4` and `renders/thumbnail.png`. The `references/` folder holds finished examples.
 - To add voiceover, read `ELEVENLABS_NARRATION.md` and attach the audio track starting after the 2-second opening card.
 
-[Example](references/example-video.mp4) · [Assets & Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
+[Example](references/example-video.mp4) · [Self-Filmed PiP Guide](PIP_GUIDE.md) · [Assets & Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
 
 ## Bundled Clay Assets (`assets/art/`)
 

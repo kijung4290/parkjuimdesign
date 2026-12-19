@@ -85,14 +85,22 @@
     "thumbnail": "references/thumbnail.png",
     "scene": "references/scene.png",
     "storyboard": "references/storyboard.png",
+    "pip": "references/pip-example.png",
     "video": "references/example-video.mp4",
     "productScreen": "references/product-screen-example.png"
+  },
+  "pip": {
+    "guide": "PIP_GUIDE.md",
+    "demoComposition": "compositions/pip-demo.html",
+    "helper": "clay-motion.mjs -> pipFrame(), pipCaptionPill(), pipEnterMotion()",
+    "presets": ["card (16:9 corner)", "circle (1:1 webcam bubble)", "split (presenter + content)", "full-frame + clay overlays"]
   },
   "guides": [
     "AGENTS.md",
     "STYLE.md",
     "MOTION.md",
     "HOW_TO_BUILD.md",
+    "PIP_GUIDE.md",
     "PRODUCT_SCREENS.md",
     "ELEVENLABS_NARRATION.md"
   ],

@@ -1001,6 +1001,56 @@
       <section id="exampleSection" class="clay-surface panel" aria-labelledby="exampleHeading"></section>
 
 
+      <!-- 섹션 2: 직접 촬영 영상 · 클레이 PiP(화면 속 화면) 디자인 -->
+      <section id="pipSection" class="clay-surface panel" aria-labelledby="pipHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="pipHeading" data-i18n="pipHeading">직접 촬영 영상 · 클레이 PiP (화면 속 화면)</h2>
+            <p class="panel-lead" data-i18n="pipLead">웹캠·스마트폰·카메라로 직접 촬영한 영상을 화면 시연이나 발표 위에 올릴 때, 웹앱과 같은 무광 점토 베젤·발화 블루 링·충돌 방지 자막을 그대로 적용할 수 있습니다.</p>
+          </div>
+          <div class="meta-badges">
+            <span class="badge badge-blue" data-i18n="pipBadge1">16:9 카드형 · 1:1 원형 버블</span>
+            <span class="badge badge-green" data-i18n="pipBadge2">원본 음성 자동 유지</span>
+          </div>
+        </div>
+
+        <div class="clay-sunken storyboard-strip" style="margin-top: 0;">
+          <div class="storyboard-strip-head">
+            <span data-i18n="pipStageLabel">클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 좌측 정렬 안전 자막)</span>
+            <span class="num">pipFrame()</span>
+          </div>
+          <img id="pipPreview" src="ko/references/pip-example.png" alt="직접 촬영 영상 클레이 PiP 예시" loading="lazy" width="1920" height="1080">
+        </div>
+
+        <div class="style-grid" style="margin-top: 18px;">
+          <article class="clay-sunken style-card">
+            <span class="style-index num">A</span>
+            <h3 data-i18n="pipMode1Title">코너 라운드 카드 PiP</h3>
+            <p data-i18n="pipMode1Desc">웹앱·시트·발표 메인 화면 위 우하단(또는 좌하단)에 16:9 점토 베젤·REC 배지·이름표와 함께 촬영자 영상을 띄웁니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">B</span>
+            <h3 data-i18n="pipMode2Title">원형 웹캠 버블 PiP</h3>
+            <p data-i18n="pipMode2Desc">화면 가림을 최소화하는 1:1 동그란 점토 버블과 발화 블루 링으로 튜토리얼·강의에 깔끔하게 어울립니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">C</span>
+            <h3 data-i18n="pipMode3Title">좌·우 분할 &amp; 풀스크린</h3>
+            <p data-i18n="pipMode3Desc">직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·하단 자막 알약·보조 클레이 카드만 얹을 수 있습니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">D</span>
+            <h3 data-i18n="pipMode4Title">자막 충돌 자동 방지</h3>
+            <p data-i18n="pipMode4Desc">우하단 PiP 배치 시 <code>pipCaptionPill()</code>이 하단 자막을 좌측 안전 영역에 정렬해 촬영자 화면을 가리지 않습니다.</p>
+          </article>
+        </div>
+
+        <div class="cmd-block" style="margin-top: 16px;">
+          <pre tabindex="0"><code id="pipSnippetCmd">pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="pipSnippetCmd" data-i18n="copyBtn">복사</button>
+        </div>
+      </section>
+
       <!-- 섹션 3: 클레이 모션그래픽 핵심 설계 원칙 -->
       <section aria-labelledby="rulesHeading">
         <div class="panel-head" style="margin-bottom: 16px;">
@@ -1138,6 +1188,23 @@
         storyboardAlt: '시작·경청·모임·연결·실천·함께 6개 장면 클레이 모션그래픽 스토리보드',
         zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, <code>npm run render</code>를 바로 실행할 수 있습니다.',
 
+        // 직접 촬영 PiP 섹션
+        pipHeading: '직접 촬영 영상 · 클레이 PiP (화면 속 화면)',
+        pipLead: '웹캠·스마트폰·카메라로 직접 촬영한 영상을 화면 시연이나 발표 위에 올릴 때, 웹앱과 같은 무광 점토 베젤·발화 블루 링·충돌 방지 자막을 그대로 적용할 수 있습니다.',
+        pipBadge1: '16:9 카드형 · 1:1 원형 버블',
+        pipBadge2: '원본 음성 자동 유지',
+        pipStageLabel: '클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 좌측 정렬 안전 자막)',
+        pipAlt: '웹앱 화면 시연 위에 16:9 라운드 점토 카드 PiP와 1:1 원형 웹캠 버블을 배치한 클레이 모션그래픽 예시',
+        pipMode1Title: '코너 라운드 카드 PiP',
+        pipMode1Desc: '웹앱·시트·발표 메인 화면 위 우하단(또는 좌하단)에 16:9 점토 베젤·REC 배지·이름표와 함께 촬영자 영상을 띄웁니다.',
+        pipMode2Title: '원형 웹캠 버블 PiP',
+        pipMode2Desc: '화면 가림을 최소화하는 1:1 동그란 점토 버블과 발화 블루 링으로 튜토리얼·강의에 깔끔하게 어울립니다.',
+        pipMode3Title: '좌·우 분할 & 풀스크린',
+        pipMode3Desc: '직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·하단 자막 알약·보조 클레이 카드만 얹을 수 있습니다.',
+        pipMode4Title: '자막 충돌 자동 방지',
+        pipMode4Desc: '우하단 PiP 배치 시 pipCaptionPill()이 하단 자막을 좌측 안전 영역에 정렬해 촬영자 화면을 가리지 않습니다.',
+        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+
         // 구성 원칙
         rulesHeading: '클레이 모션그래픽 구성 원칙',
         rulesLead: '박주임 Clay Kit 웹앱의 따뜻한 점토 톤과 최신 SaaS·키노트 스타일의 키네틱 모션을 결합해 웹앱·문서·PPT·영상까지 한 브랜드로 통일했습니다.',
@@ -1210,6 +1277,23 @@
         storyboardLabel: 'All 6 Scenes Storyboard (5 Day Clay Beats + Night Clay Finale)',
         storyboardAlt: 'Six-scene Clay Motion Graphics storyboard covering Start, Listen, Gather, Connect, Act, and Together',
         zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, 38 clay SVGs in <code>assets/art/</code>, Pretendard Variable, and <code>package.json</code> at the root. Run <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, or <code>npm run render</code>.',
+
+        // Self-filmed PiP section
+        pipHeading: 'Self-Filmed Footage · Clay PiP (Picture-in-Picture)',
+        pipLead: 'Drop webcam, smartphone, or studio recordings onto slides or screen demos inside a tactile matte clay bezel with an active speaking ring and collision-safe captions.',
+        pipBadge1: '16:9 Card · 1:1 Circle Bubble',
+        pipBadge2: 'Original Audio Synced',
+        pipStageLabel: 'Clay PiP Preview (16:9 Corner Card + 1:1 Circle Bubble + Left-Aligned Safe Caption)',
+        pipAlt: 'Clay Motion Graphics Picture-in-Picture example showing a 16:9 rounded clay card PiP and a 1:1 circular webcam bubble over a screen demo',
+        pipMode1Title: 'Rounded Corner Card PiP',
+        pipMode1Desc: 'Places your 16:9 camera clip in the bottom-right or bottom-left corner with a matte clay bezel, REC badge, and speaker tag.',
+        pipMode2Title: 'Circular Webcam Bubble',
+        pipMode2Desc: 'A compact 1:1 circular clay bubble with a Clay Blue speaking halo that keeps maximum screen space visible.',
+        pipMode3Title: 'Split-Screen & Full-Frame',
+        pipMode3Desc: 'Put self-filmed studio or field footage center stage and layer Clay chapter pills, captions, and bento callouts on top.',
+        pipMode4Title: 'Collision-Safe Captions',
+        pipMode4Desc: 'Use pipCaptionPill() with corner PiP so lower-third subtitles stay left-aligned and never overlap your face.',
+        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: 'Self-Filmed · Park Juim', shape: 'card', corner: 'bottom-right', hasAudio: true })",
 
         // Style principles
         rulesHeading: 'Clay Motion-Graphics Principles',
@@ -1348,6 +1432,10 @@
       });
 
       const still = document.getElementById('scene'); still.src = nextLang + '/references/scene.png'; still.alt = t.heroSvgAria;
+      const pipImg = document.getElementById('pipPreview');
+      if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
+      const pipSnippet = document.getElementById('pipSnippetCmd');
+      if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
 
       // 스킬 설치 명령어 순서: 현재 언어 우선 표시
       const primaryCmd = document.getElementById('primaryInstallCmd');

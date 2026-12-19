@@ -24,6 +24,8 @@ for(const lang of langs){
  assert(scene('gather').includes('id="gather-cursor"'))
  assert(scene('act').includes('id="act-ring"')&&scene('act').includes('id="act-toast"'))
  assert(scene('together').includes('--bg-canvas:#1B1F27')&&scene('together').includes('class="t-heart love"'))
+ execFileSync(process.execPath,['build-pip.mjs'],{cwd})
+ assert(scene('pip-demo').includes('pip-shell pip-card')&&scene('pip-demo').includes('pip-circle'))
  const scriptText=fs.readFileSync(path.join(cwd,'SCRIPT.md'),'utf8')
  for(const name of ['people','listen','gather','connect','act','together']){
   const footer=scene(name).match(/<p[^>]*id="[^"]*-sub"[^>]*>([^<]*)<\/p>/)[1]
@@ -55,7 +57,8 @@ for(const lang of langs){
    await v.evaluate(e=>e.pause())
    assert.equal(await p.locator('a[href="'+lang+'.zip"][download]').count(),1)
    assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
-   assert.equal(await p.locator('.storyboard-strip img').count(),1)
+   assert.equal(await p.locator('.storyboard-strip img').count(),2)
+   assert.equal(await p.locator('#pipPreview').count(),1)
    assert.equal(await p.locator('#walkthroughVideo').count(),0)
    for(const width of [1440,375,320]){
     await p.setViewportSize({width,height:1050})
