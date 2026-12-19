@@ -122,23 +122,6 @@ nav strong,nav small{display:none}nav a,button{font-size:13px;padding:9px;margin
 @media screen{.footnotes :target{background:var(--tint)}}
 
 /* A4 실무 서식과 입력 안내 */
-.form-page { --strong:#104b99; --section:27px; --bar:var(--strong); }
-.form-page h3 { color:var(--strong); font-size:19px }
-.form-page .lead { border-left:4px solid var(--strong); padding-left:16px; margin-top:20px }
-.form-page table,.form-page th { box-shadow:none; border-radius:0 }
-.form-page th { background:var(--strong);color:white }
-.form-page .source { border-top:1px solid var(--rule);padding-top:15px;font-size:14px;margin-top:29px }
-.minutes { --strong:#135b50 }
-.minutes:before { top:73px;left:38px;width:5px;height:975px }
-.minutes h1 { font-weight:750 }
-.minutes .lead { background:#edf6f1;border:0;padding:15px }
-.invite { --strong:#984028; --section:24px; font-size:16px }
-.invite:before {height:225px;background:#fff1da}
-.invite>*:not(footer){position:relative}
-.invite h1 {font-family:Georgia,Batang,serif;font-size:36px}
-.invite .lead {margin-top:40px;border:0;padding:0}
-.invite td:first-child {width:28%;font-weight:700}
-.invite .source { background:#fff1da;padding:16px;border:0;color:var(--strong);font-weight:700 }
 .blank:empty::before { content:attr(data-hint) }
 nav .fillable::after {content:'작성';float:right;font-size:11px;color:#176650;background:#d9f4e9;padding:2px 5px;border-radius:5px;margin-left:6px}
 .edit-note {display:grid;gap:6px;padding:12px;font-size:13px;background:white;border-radius:10px}

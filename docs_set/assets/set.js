@@ -53,7 +53,7 @@ if(form){
  }
  function update(){
   const left=fields.filter(el=>!el.textContent.trim()).length;
-  const over=form.querySelector('.source').getBoundingClientRect().bottom>form.querySelector('footer').getBoundingClientRect().top-15;
+  const over=form.querySelector('footer').previousElementSibling.getBoundingClientRect().bottom>form.querySelector('footer').getBoundingClientRect().top-15;
   note.querySelector('output').textContent=over?'본문이 깁니다. 내용을 줄여 주세요.':'남은 빈칸 '+left+'개';
   note.classList.toggle('over',over);
  }
