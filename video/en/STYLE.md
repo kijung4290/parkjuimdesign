@@ -1,29 +1,36 @@
-# Visual style
+# Park Juim Clay Motion Graphics — Visual Style
 
-Use a white canvas with black ink lines, white interiors, and occasional solid black details. Build a scene around a recognizable person, object, or interaction. The [thumbnail](references/thumbnail.png) and [body frame](references/scene.png) show the target composition.
+## Reference frames
 
-## Illustration
+`references/thumbnail.png`, `references/scene.png`, and `references/storyboard.png` define the target look. `references/example-video.mp4` is the rendered 32-second output.
 
-Edit the vector drawings in `round-art.mjs`, then run `npm run build` for the cover and scenes. The guide and neighbors share `person()`. Use a face width of 120, an eye spacing of 46 and a base stroke of 4.5 units. Keep white interiors, rounded joins and round line caps. The PNGs are separate still exports.
-- Use the atlas for stills and the vector module for the additional storefront. It contains adults in conversation, a checklist, a community building, hands holding a heart, and a plant. The crop coordinates are in [the atlas map](assets/atlas-map.json).
-- Keep line weight, proportions, and the balance of black and white consistent across a video. Leave breathing room around faces, hands, and objects.
+## Color & Tactile Clay Depth
 
-## Typography
+`clay-motion.mjs` brings the exact Clay Kit (`dist/clay.css`) Day & Night tokens and matte 3D clay surfaces to 1920 × 1080 video:
 
-| Role | Size at 1920 × 1080 |
-| --- | --- |
-| Scene title | Pretendard 60 px, regular with bold keywords |
-| Scene explanation | Pretendard 40 px |
-| Handwritten note | Nanum Pen Script about 56 px |
-| Thumbnail title | Pretendard Bold 146–152 px, up to two lines |
-| Thumbnail annotation | Nanum Pen Script 54–68 px |
+| Role | Day Mode (default) | Night Mode (finale / impact beat) |
+| --- | --- | --- |
+| Studio canvas | `#ECEEF2` + warm top-left glow & subtle dot grid | `#1B1F27` + warm lamp glow & blue bloom |
+| Elevated clay card | `#F8F9FB` / `#FFFFFF` (3-layer directional shadow) | `#262B36` / `#2E3544` |
+| Sunken clay well | `#E5E8EE` (inset shadow) | `#1F242E` |
+| Clay Blue | `#3B86F7` (dark `#2568CF`, soft `#DCE9FE`) | `#4A90F8` (dark `#2862BA`) |
+| Accent colors | Green `#22B573` · Yellow `#F5B82E` · Red `#EE5864` | Green `#2CC27E` · Yellow `#EAB338` · Red `#E85D68` |
+| Ink | `#191F28` (secondary `#4E5968`, muted `#8B95A1`) | `#F2F4F8` (secondary `#B4BDCB`) |
 
-Keep headlines short, use sentence case in the body, and hold the text still while it is read. Use handwritten arrows and underlines where they point to an action or relationship. The [asset credits](ASSETS.md) include the bundled font licenses.
+## Clay Character & Icon Library (`assets/art/`)
 
-## Product walkthroughs
+38 razor-sharp Clay Kit vector SVGs are bundled in `assets/art/`:
+- **14 Park Juim characters**: `park-1.svg` through `park-14.svg` (6 expressions + 8 work poses)
+- **24 clay icons**: `home`, `people`, `chat`, `list`, `calendar`, `heart`, `gift`, `approve`, `idea`, `location`, `chart`, `document`, etc.
 
-Place a capture or clearly labeled instructional recreation at a readable scale. Preserve the product's controls, labels, and native colors. Keep the surrounding canvas and guide character in black and white. [Product-screen guide](PRODUCT_SCREENS.md)
+## Typography (Pretendard Variable)
 
-## Thumbnail
+Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
+- **Thumbnail headline**: 900 weight, 128 px, up to 2 lines (accent line in `#3B86F7`)
+- **Scene kinetic headline**: 900 weight, 70–80 px, masked slide-up reveal
+- **Top chrome**: chapter pill + `tabular-nums` progress bar
+- **Bottom caption pill**: 700 weight, 30 px on dark clay pill `#191F28` (inverts to `#F8F9FB` on night scenes)
 
-Use the same character, paper-white background, and typography as the body. Place the large title on one side and the supporting illustration on the other. Export a matching PNG and show it once at the start, normally for two seconds within the total runtime.
+## Layout & Product Walkthroughs
+
+Vary layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a high-contrast Night Clay finale. For software tutorials, frame authentic UI captures inside `.clay-card-strong` + `.browser-top`. See `PRODUCT_SCREENS.md`.

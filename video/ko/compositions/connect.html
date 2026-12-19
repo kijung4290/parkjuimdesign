@@ -1,9 +1,284 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><title>주민·가게·기관의 힘을 연결하고</title></head><body><template>
-<style>@font-face{font-family:Editorial;src:url('assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:block}@font-face{font-family:Editorial;src:url('assets/fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:block}@font-face{font-family:Notes;src:url('assets/fonts/nanumpen.ttf') format('truetype');font-weight:400;font-display:block}#root{position:absolute;inset:0;width:100%;height:100%;background:#fff;color:#000;font-family:Editorial,sans-serif}.scene-layer{position:absolute;inset:0}.headline{position:absolute;left:180px;top:115px;width:1560px;height:100px;margin:0;font-size:60px;line-height:1.5;font-weight:400;text-align:center;letter-spacing:-2px}.headline strong{font-weight:700}.footer{position:absolute;left:180px;top:909px;width:1560px;height:65px;margin:0;font-size:40px;line-height:1.5;text-align:center;letter-spacing:-1px}.illustration{position:absolute;will-change:transform,opacity}.note{position:absolute;height:80px;line-height:1.2;font-family:Notes,sans-serif;font-size:56px;text-align:center;letter-spacing:-1px;white-space:nowrap}.arrows{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#000;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}</style>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>주민·가게·기관의 힘을 연결하고</title>
+</head>
+<body>
+<template>
+<style>@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+#root{
+  --bg-canvas:#ECEEF2;
+  --surface-card:#F8F9FB;
+  --surface-strong:#FFFFFF;
+  --surface-sub:#E5E8EE;
+  --clay-blue:#3B86F7;
+  --clay-blue-dark:#2568CF;
+  --clay-blue-soft:#DCE9FE;
+  --clay-blue-text:#2266CC;
+  --clay-green:#22B573;
+  --clay-green-dark:#168A55;
+  --clay-green-soft:#D7F5E7;
+  --clay-yellow:#F5B82E;
+  --clay-yellow-soft:#FEF1D1;
+  --clay-red:#EE5864;
+  --clay-red-dark:#C63B47;
+  --clay-red-soft:#FDE2E4;
+  --ink-primary:#191F28;
+  --ink-secondary:#4E5968;
+  --ink-muted:#8B95A1;
+  --shadow-drop:rgba(25,35,52,0.14);
+  --shadow-deep:rgba(25,35,52,0.22);
+  --inner-light:rgba(255,255,255,0.88);
+  --inner-shade:rgba(140,152,172,0.28);
+  --grid-dot:rgba(25,35,52,0.065);
+  position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
+  background:var(--bg-canvas);color:var(--ink-primary);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;
+}
+.scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
+.bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
+.bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
+.bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.clay-card{
+  background:var(--surface-card);
+  border-radius:30px 33px 29px 32px / 32px 29px 33px 30px;
+  box-shadow:12px 18px 36px var(--shadow-drop),inset 4px 5px 10px var(--inner-light),inset -5px -7px 14px var(--inner-shade);
+}
+.clay-card-strong{
+  background:var(--surface-strong);
+  border-radius:32px 35px 30px 34px / 33px 30px 35px 32px;
+  box-shadow:16px 24px 48px var(--shadow-drop),inset 4px 6px 12px var(--inner-light),inset -6px -8px 16px var(--inner-shade);
+}
+.clay-sunken{
+  background:var(--surface-sub);
+  border-radius:20px 22px 19px 21px;
+  box-shadow:inset 4px 5px 10px var(--inner-shade),inset -4px -4px 8px var(--inner-light);
+}
+.clay-pill{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:12px 26px;border-radius:999px;
+  background:var(--surface-strong);color:var(--ink-primary);
+  font-weight:800;font-size:28px;letter-spacing:-0.02em;
+  box-shadow:6px 10px 22px var(--shadow-drop),inset 3px 3px 6px var(--inner-light),inset -3px -4px 8px var(--inner-shade);
+}
+.clay-pill-blue{
+  background:var(--clay-blue);color:#FFFFFF;
+  box-shadow:6px 10px 24px rgba(59,134,247,0.34),inset 3px 4px 7px rgba(255,255,255,0.38),inset -4px -5px 9px var(--clay-blue-dark);
+}
+.clay-pill-green{
+  background:var(--clay-green);color:#FFFFFF;
+  box-shadow:6px 10px 24px rgba(34,181,115,0.30),inset 3px 4px 7px rgba(255,255,255,0.36),inset -4px -5px 9px var(--clay-green-dark);
+}
+.clay-pill-soft{
+  background:var(--clay-blue-soft);color:var(--clay-blue-text);
+  box-shadow:5px 8px 16px var(--shadow-drop),inset 2px 3px 6px var(--inner-light),inset -3px -4px 7px var(--inner-shade);
+}
+.clay-pill-dark{background:#191F28;color:#FFFFFF;box-shadow:8px 14px 30px rgba(15,23,42,0.34),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -5px 10px rgba(0,0,0,0.45);}
+.topbar{
+  position:absolute;left:112px;right:112px;top:64px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chapter-pill{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:9px 26px 9px 10px;border-radius:999px;
+  background:var(--surface-strong);color:var(--ink-primary);
+  font-size:26px;font-weight:800;letter-spacing:-0.02em;
+  box-shadow:6px 10px 22px var(--shadow-drop),inset 3px 3px 6px var(--inner-light),inset -3px -4px 8px var(--inner-shade);
+}
+.chapter-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:52px;height:42px;padding:0 12px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;font-size:22px;font-weight:900;
+  box-shadow:inset 2px 2px 4px rgba(255,255,255,0.38),inset -2px -3px 5px var(--clay-blue-dark);
+}
+.progress-wrap{display:flex;align-items:center;gap:18px}
+.progress-label{font-size:24px;font-weight:800;color:var(--ink-secondary);letter-spacing:0.04em}
+.progress-track{
+  width:210px;height:14px;border-radius:999px;padding:3px;
+  background:var(--surface-sub);
+  box-shadow:inset 2px 3px 5px var(--inner-shade),inset -2px -2px 4px var(--inner-light);
+  overflow:hidden;
+}
+.progress-fill{
+  width:100%;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#3B86F7,#5FA0FF);
+  transform-origin:left center;will-change:transform;
+  box-shadow:inset 1px 2px 3px rgba(255,255,255,0.45);
+}
+.k-mask{display:block;overflow:hidden;padding-bottom:6px;margin-bottom:-6px}
+.k-line{display:block;will-change:transform,opacity}
+.hl-blue{color:var(--clay-blue)}
+.hl-green{color:var(--clay-green)}
+.hl-yellow{color:var(--clay-yellow)}
+.caption-wrap{
+  position:absolute;left:160px;right:160px;bottom:56px;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.caption-pill{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:17px 38px;border-radius:999px;
+  font-size:31px;font-weight:700;line-height:1.28;letter-spacing:-0.02em;
+  background:#191F28;color:#FFFFFF;box-shadow:10px 16px 34px rgba(15,23,42,0.34),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -5px 10px rgba(0,0,0,0.48);
+  will-change:transform,opacity;
+}
+.caption-dot{
+  width:13px;height:13px;border-radius:50%;flex:none;
+  background:var(--clay-blue);
+  box-shadow:0 0 0 4px rgba(59,134,247,0.28);
+}
+.clay-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(25,35,52,0.18))}
+.clay-icon-badge{
+  display:grid;place-items:center;border-radius:22px 24px 21px 23px;
+  background:var(--surface-strong);
+  box-shadow:6px 10px 20px var(--shadow-drop),inset 3px 3px 6px var(--inner-light),inset -3px -4px 7px var(--inner-shade);
+}
+.clay-icon-badge img{width:64%;height:64%;object-fit:contain}
+.browser-top{
+  height:52px;padding:0 22px;display:flex;align-items:center;gap:14px;
+  border-bottom:1.5px solid rgba(140,152,172,0.18);
+}
+.browser-dots{display:flex;gap:10px}
+.browser-dots i{width:14px;height:14px;border-radius:50%;display:block}
+.browser-url{
+  flex:1;height:32px;border-radius:999px;padding:0 18px;
+  display:flex;align-items:center;font-size:17px;font-weight:700;color:var(--ink-secondary);
+  background:var(--surface-sub);
+  box-shadow:inset 2px 3px 5px var(--inner-shade),inset -2px -2px 4px var(--inner-light);
+}
+.flow-svg{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+.cursor-actor{
+  position:absolute;width:44px;height:44px;pointer-events:none;z-index:40;
+  filter:drop-shadow(4px 8px 12px rgba(25,35,52,0.28));will-change:transform,opacity;
+}
+.click-ripple{
+  position:absolute;width:54px;height:54px;border-radius:50%;pointer-events:none;z-index:35;
+  border:4px solid var(--clay-blue);background:rgba(59,134,247,0.16);will-change:transform,opacity;
+}
+
+      .c-head{position:absolute;left:160px;right:160px;top:154px;text-align:center}
+      .c-h1{font-size:72px;font-weight:900;line-height:1.18;letter-spacing:-0.045em}
+      .c-hub-wrap{position:absolute;left:792px;top:418px;width:336px;height:336px;display:grid;place-items:center}
+      .c-ring{position:absolute;inset:-24px;border-radius:50%;border:4px solid rgba(59,134,247,0.34);will-change:transform,opacity}
+      .c-hub{width:316px;height:316px;border-radius:50%;background:linear-gradient(145deg,#4C94FF,#2C74E5);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:14px 22px 46px rgba(59,134,247,0.36),inset 5px 6px 12px rgba(255,255,255,0.42),inset -6px -8px 16px #1E54B3;will-change:transform,opacity}
+      .c-hub-ico{width:118px;height:118px;border-radius:30px}
+      .c-hub strong{font-size:34px;font-weight:900;letter-spacing:-0.03em}
+      .c-hub span{font-size:20px;font-weight:700;opacity:0.9}
+      .c-node{position:absolute;width:430px;padding:28px 30px;display:flex;align-items:center;gap:22px;will-change:transform,opacity}
+      .c-node-ico{width:96px;height:96px;flex:none}
+      .c-node h2{font-size:32px;font-weight:900;letter-spacing:-0.03em}
+      .c-node p{font-size:21px;font-weight:600;color:var(--ink-secondary);margin-top:4px}
+      .c-nbadge{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;font-size:18px;font-weight:800}
+      .c-n1{left:128px;top:476px}
+      .c-n2{right:128px;top:338px}
+      .c-n3{right:128px;top:620px}
+      .c-summary{position:absolute;left:50%;top:814px;width:620px;margin-left:-310px;padding:16px 32px;display:flex;align-items:center;justify-content:space-around;font-size:23px;font-weight:800;will-change:transform,opacity}
+      .c-summary b{color:var(--clay-blue-text);margin-left:6px}
+    </style>
 <div id="root" data-composition-id="connect" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
-<div id="connect-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics"><div id="connect-world" class="scene-layer"><div id="connect-worker" class="illustration" style="left:260px;top:410px;width:305px;height:320.25px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" width="100%" height="100%" fill="white" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M31 182Q38 151 78 148H122Q163 152 169 182Q174 202 100 201Q26 202 31 182Z" /><rect x="68" y="137" width="64" height="30" rx="13"/><path d="M78 156v5m44-5v5" stroke-width="3"/><path d="M57 181v16m86-16v16" stroke-width="3.5"/><g class="head" transform="translate(0 0)"><ellipse cx="39" cy="103" rx="15" ry="17"/><ellipse cx="161" cy="103" rx="15" ry="17"/><rect x="40" y="33" width="120" height="118" rx="55"/><path d="M41 90Q8 67 32 42Q23 36 25 26Q38 34 49 20Q69 0 102 12Q131-3 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 90L147 62Q131 77 113 64Q95 77 81 65Q67 76 53 64Z" /><path d="M81 65Q73 59 80 43M113 64Q101 56 107 38M147 62Q135 57 132 43" fill="none" stroke-width="3.5"/><path d="M68 81q9-5 18 0m28 0q9-6 18 0" fill="none" stroke-width="3.5"/><g class="eyes" transform="translate(0 0)"><ellipse cx="77" cy="96" rx="5" ry="7" fill="black" stroke="none"/><circle cx="76" cy="93" r="1.6" stroke="none"/><ellipse cx="123" cy="96" rx="5" ry="7" fill="black" stroke="none"/><circle cx="122" cy="93" r="1.6" stroke="none"/></g><path d="M56 110l-3 5m11-5-3 5m78-5-3 5m11-5-3 5" stroke-width="3"/><path d="M87 123q13 11 26 0M98 105q-5 7 4 7" fill="none" stroke-width="3.5"/></g></svg></div><div id="connect-center" class="illustration" style="left:715px;top:330px;width:455px;height:420.875px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185" width="100%" height="100%" fill="white" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="63" width="152" height="111" rx="18"/><path d="M19 53L85 14Q100 5 115 14L181 53Q197 69 174 71H26Q3 69 19 53Z" /><g class="" transform="translate(100 45) scale(0.72)"><path d="M0 16C-5 12-23 1-19-10Q-13-23 0-12Q13-23 19-10C23 1 5 12 0 16Z" /></g><rect x="45" y="83" width="26" height="28" rx="8"/><rect x="87" y="83" width="26" height="28" rx="8"/><rect x="129" y="83" width="26" height="28" rx="8"/><rect x="78" y="128" width="44" height="46" rx="10"/><path d="M100 130V174M13 175H187" /><rect x="39" y="133" width="21" height="23" rx="7"/><rect x="140" y="133" width="21" height="23" rx="7"/></svg></div><div id="connect-partner" class="illustration" style="left:1320px;top:440px;width:310px;height:286.75px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185" width="100%" height="100%" fill="white" stroke="black" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="65" width="150" height="109" rx="16"/><rect x="44" y="100" width="60" height="48" rx="10"/><rect x="122" y="99" width="35" height="75" rx="10"/><path d="M13 175H187M58 125l11-11m-4 22 17-17M133 137v6" /><path d="M30 25h28L46 60v8a18 18 0 0 1-36 0v-8Z" /><path d="M58 25h28L82 60v8a18 18 0 0 1-36 0v-8Z" fill="black"/><path d="M86 25h28L118 60v8a18 18 0 0 1-36 0v-8Z" /><path d="M114 25h28L154 60v8a18 18 0 0 1-36 0v-8Z" fill="black"/><path d="M142 25h28L190 60v8a18 18 0 0 1-36 0v-8Z" /><rect x="27" y="14" width="146" height="17" rx="8"/></svg></div><div id="connect-note-a" class="note" style="left:282px;top:764px;width:260px">주민</div><div id="connect-note-b" class="note" style="left:820px;top:770px;width:300px">복지관</div><div id="connect-note-c" class="note" style="left:1275px;top:764px;width:400px">가게·기관</div><svg class="arrows" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M 580 555 Q 625 515 680 555 M 655 537 L 680 555 L 653 566"/><path d="M 1200 555 Q 1245 515 1290 555 M 1265 537 L 1290 555 L 1263 566"/></svg></div></div>
-<div id="connect-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics"><h1 id="connect-title" class="headline">주민·가게·기관의 <strong>힘을 연결하고</strong></h1><p class="footer" id="connect-sub" data-var-text="connect-sub">마을 안의 사람과 자원을 잇습니다</p></div>
-</div><script>(function(){const tl=gsap.timeline({paused:true});tl.fromTo('#connect-center',{scale:.86,opacity:0,transformOrigin:'50% 100%'},{scale:1,opacity:1,duration:.65,ease:'power3.out'},0);tl.fromTo('#connect-worker',{x:-85,opacity:0},{x:0,opacity:1,duration:.65,ease:'power3.out'},.25);tl.fromTo('#connect-partner',{x:85,opacity:0},{x:0,opacity:1,duration:.65,ease:'power3.out'},.5);tl.fromTo('#connect-note-a,#connect-note-b,#connect-note-c',{opacity:0},{opacity:1,duration:.15,stagger:.2},1.1);tl.to('#connect-center',{y:-12,duration:.32,ease:'power2.out',repeat:1,yoyo:true},2.7);
- tl.to('#connect-worker .eyes',{scaleY:.08,transformOrigin:'50% 50%',duration:.09,repeat:1,yoyo:true},1.94);
- tl.to('#connect-worker .head',{rotation:4,transformOrigin:'50% 92%',duration:.38,ease:'sine.inOut',repeat:1,repeatDelay:.55,yoyo:true},2.27);tl.to('#connect-world',{x:-65,opacity:0,duration:.22,ease:'power2.in'},4.78);window.__timelines['connect']=tl;})();</script>
-</template></body></html>
+<div class="bg-studio" aria-hidden="true">
+  <div class="bg-studio-light"></div>
+  <div class="bg-grid"></div>
+  <div id="connect-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
+  <div id="connect-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+</div>
+<div id="connect-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
+  <div id="connect-world" class="scene-layer">
+      <svg class="flow-svg" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+        <path id="conn-p1" d="M 800 584 C 700 584, 650 572, 560 572" stroke="#3B86F7" stroke-width="6" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280"/>
+        <path id="conn-p2" d="M 1118 536 C 1220 500, 1265 446, 1362 436" stroke="#F5B82E" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+        <path id="conn-p3" d="M 1118 632 C 1220 668, 1265 710, 1362 716" stroke="#22B573" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+      </svg>
+      <div class="c-hub-wrap">
+        <div id="connect-ring" class="c-ring"></div>
+        <div id="connect-hub" class="c-hub">
+          <div class="clay-icon-badge c-hub-ico"><img class="" src="assets/art/home.svg" alt="복지관" draggable="false"></div>
+          <strong>복지관 허브</strong>
+          <span data-layout-ignore>이웃과 자원의 다리</span>
+        </div>
+      </div>
+      <div id="connect-n1" class="clay-card-strong c-node c-n1">
+        <div style="width:106px;height:112px;flex:none"><img class="clay-art" src="assets/art/park-1.svg" alt="주민" draggable="false"></div>
+        <div>
+          <h2>지역 주민</h2>
+          <p data-layout-ignore>골목의 주인 · 활동가</p>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-blue-soft);color:var(--clay-blue-text)">24명 참여</span>
+        </div>
+      </div>
+      <div id="connect-n2" class="clay-card-strong c-node c-n2">
+        <div class="clay-icon-badge c-node-ico"><img class="" src="assets/art/gift.svg" alt="동네 가게" draggable="false"></div>
+        <div>
+          <h2>동네 가게</h2>
+          <p data-layout-ignore>나눔 공간 · 물품 협력</p>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-yellow-soft);color:#9A6500">8곳 협력</span>
+        </div>
+      </div>
+      <div id="connect-n3" class="clay-card-strong c-node c-n3">
+        <div class="clay-icon-badge c-node-ico"><img class="" src="assets/art/approve.svg" alt="지역 기관" draggable="false"></div>
+        <div>
+          <h2>지역 기관</h2>
+          <p data-layout-ignore>행정 · 학교 · 단체 연계</p>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-green-soft);color:var(--clay-green-dark)">5곳 연계</span>
+        </div>
+      </div>
+      <div id="connect-sum" class="clay-card c-summary num" data-layout-ignore>
+        <span>주민<b>24</b></span>
+        <span>·</span>
+        <span>가게<b>8</b></span>
+        <span>·</span>
+        <span>기관<b>5</b></span>
+        <span>·</span>
+        <span style="color:var(--clay-green-dark)">연결 완료</span>
+      </div></div>
+</div>
+<div id="connect-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
+  
+      <div id="connect-topbar" class="topbar" data-layout-ignore>
+  <div class="chapter-pill"><span class="chapter-num num">04</span><span>연결</span></div>
+  <div class="progress-wrap">
+    <span class="progress-label num">04 / 06</span>
+    <div class="progress-track"><div id="connect-prog" class="progress-fill"></div></div>
+  </div>
+</div>
+      <div class="c-head">
+        <h1 id="connect-title" class="c-h1">
+          <span class="k-mask"><span id="connect-l1" class="k-line">주민·가게·기관의 <span class="hl-blue">힘을 연결하고</span></span></span>
+        </h1>
+      </div>
+      <div class="caption-wrap">
+  <div id="connect-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="connect-sub" data-var-text="connect-sub">마을 안의 사람과 자원을 하나의 네트워크로 잇습니다</p></div>
+</div>
+</div>
+</div>
+<script>(function(){
+  const tl = gsap.timeline({ paused: true });
+
+      
+  tl.fromTo('#connect-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
+  tl.fromTo('#connect-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
+  tl.fromTo('#connect-prog',{scaleX:0.5000},{scaleX:0.6667,duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#connect-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
+      tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
+      tl.fromTo('#connect-hub',{scale:0.65,opacity:0},{scale:1,opacity:1,duration:0.65,ease:'back.out(1.6)'},0.16);
+      tl.fromTo('#connect-ring',{scale:0.85,opacity:0.9},{scale:1.28,opacity:0,duration:1.35,ease:'power2.out',repeat:2},0.6);
+      tl.fromTo('#conn-p1',{strokeDashoffset:280},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.58);
+      tl.fromTo('#conn-p2',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.72);
+      tl.fromTo('#conn-p3',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.86);
+      tl.fromTo('#connect-n1',{x:140,scale:0.86,opacity:0},{x:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.72);
+      tl.fromTo('#connect-n2',{x:-140,y:60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.86);
+      tl.fromTo('#connect-n3',{x:-140,y:-60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},1.0);
+      tl.fromTo('#connect-sum',{y:26,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.5,ease:'back.out(1.4)'},1.45);
+      tl.to('#connect-hub',{y:-10,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
+      tl.to('#connect-world',{scale:0.95,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+    
+  window.__timelines['connect'] = tl;
+})();</script>
+</template>
+</body>
+</html>

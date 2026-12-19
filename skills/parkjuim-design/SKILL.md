@@ -1,6 +1,6 @@
 ---
 name: parkjuim-design
-description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(JSON 명세로 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 흑백 모션그래픽 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·사업 보고 발표를 요청하면 사용한다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
+description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(JSON 명세로 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 클레이 모션그래픽 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·영상·사업 보고 발표를 요청하면 사용한다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
 ---
 
 스킬 폴더 기준으로 필요한 모드만 선택한다. Node.js로 scripts/install-assets.js를 실행한다. 대상은 작업 프로젝트 안의 새 폴더로 지정한다. 다른 내용의 기존 파일은 덮어쓰지 않는다. 전체 갤러리와 SVG 원문을 읽지 않는다.
@@ -9,9 +9,9 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 
 ## 영상
 
-흑백 모션그래픽은 요청한 언어를 우선하고 그다음 시청자 언어, 요청문 언어 순서로 고른다. 스킬 폴더에서 `node scripts/install-assets.js video DIR ko` 또는 `node scripts/install-assets.js video DIR en`을 실행한다. 두 언어가 필요하면 별도 폴더에 각각 설치한다. 프로젝트의 README.md와 STYLE.md, MOTION.md를 읽고 HyperFrames 작업 지침을 따른다.
+클레이 모션그래픽은 요청한 언어를 우선하고 그다음 시청자 언어, 요청문 언어 순서로 고른다. 스킬 폴더에서 `node scripts/install-assets.js video DIR ko` 또는 `node scripts/install-assets.js video DIR en`을 실행한다. 두 언어가 필요하면 별도 폴더에 각각 설치한다. 프로젝트의 README.md와 STYLE.md, MOTION.md를 읽고 HyperFrames 작업 지침을 따른다.
 
-설치한 프로젝트의 `round-art.mjs`를 기준으로 박주임의 둥근 얼굴, 곱슬 앞머리, 터틀넥과 소품의 둥근 윤곽을 유지한다. 흰 바탕에 검은 선을 쓰고 제목과 손글씨 메모는 고정한다. 32초 무음 예제는 표지 2초와 장면 6개로 구성된다. 새 영상은 주제와 지정 시간에 맞게 조정하고, 별도 요청이 없으면 대상 언어의 내레이션을 준비한다. 실명과 비공개 기록은 외부로 보내지 않는다.
+설치한 프로젝트의 `clay-motion.mjs`와 `assets/art/`(박주임 클레이 캐릭터 14종 · 업무 아이콘 24종)를 기준으로 Clay Kit 웜 그레이 점토 바탕(`#ECEEF2`), 3중 점토 입체 카드, Pretendard Variable 키네틱 타이포그래피, 하단 어두운 점토 자막 알약, 밤 모드 피날레 구성을 유지한다. 32초 무음 예제는 표지 2초와 장면 6개로 구성된다. 새 영상은 주제와 지정 시간에 맞게 조정하고, 별도 요청이 없으면 대상 언어의 내레이션을 준비한다. 실명과 비공개 기록은 외부로 보내지 않는다.
 
 ## 웹앱
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.

@@ -1,11 +1,18 @@
-# Motion and timing
+# Motion and Choreography
 
-- Move complete ink drawings with translation, scale, or a small tilt. An illustrated person or object usually lands in 0.6–0.8 seconds with `power3.out`.
-- Give each scene one purposeful motion. Let a visual reaction, such as a brief tilt of a clipboard, follow the action it describes. Use one short move out, around 0.2–0.3 seconds, when it helps the cut.
-- Hold titles and explanations still. Keep motion bounded in time and choose a different entrance when the next action calls for it.
-- In a software walkthrough, move the cursor to the relevant control, show the click, and show the actual result. Hold the view long enough to read the active control or dialog.
-- With voiceover, cue the click around the spoken control name. Keep the music and click effects low enough for the line to stay clear. [ElevenLabs narration](ELEVENLABS_NARRATION.md)
+Every scene runs on a single paused GSAP timeline (`window.__timelines[id] = tl`) that is 100% deterministic and seek-safe in both directions.
 
-The matching thumbnail is static from 0 to 2 seconds in the starter. Keep the opening duration consistent across the root composition, motion assertions, and scene script when you adjust the timeline.
+## Modern Motion Vocabulary
 
-Set gestures in `detailMotion` in `build-editorial.mjs`. Preserve SVG group classes for the head tilt, blink, speech bubble, checks, water drop and heart pulse.
+1. **Kinetic Masked Headlines**: Headline lines rise out of `.k-mask` (`y: 110% → 0`, `0.62s`, `power4.out`).
+2. **Bento Clay Spring Pop**: Tactile clay cards, chat bubbles, and chips spring in (`y: 30, scale: 0.92 → 1`, `back.out(1.45)`) with `0.1–0.14s` staggers.
+3. **Driven Cursor & Click Ripple**: Interactive UI beats move a soft cursor actor across targets, depress on click (`scale: 0.94`), emit an expanding Clay Blue ripple, and spring checkmarks green while updating live progress bars.
+4. **Data-in-Motion**: Seek-safe numeric count-ups (`tabular-nums`), staggered vertical clay bars (`scaleY`), SVG stroke-draw connectors and donut rings, and pulsing audio-wave equalizers.
+5. **Ambient Studio Life**: Dual breathing glow orbs (`sine.inOut`) + advancing top-right chapter progress bar (`scaleX`).
+
+## Pacing & Contract
+
+- **Opening thumbnail (0–2 s)**: Static Clay Bento cover matching `renders/thumbnail.png`.
+- **Crisp scene exits (4.72 s)**: Fast `0.26s`, `power2.in` exit on the world layer.
+- **Night Clay Finale**: Final scene switches to `#1B1F27` dark clay mode for visual contrast.
+- Never use `Math.random()`, `Date.now()`, `repeat: -1`, CSS `transition`, or `width`/`height`/`left`/`top` tweens. Always verify with `npm run build && npm run check`.

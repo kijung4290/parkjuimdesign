@@ -1,11 +1,11 @@
-# Assets and credits
+# Assets and Credits
 
 | Asset | Source or license notice |
 | --- | --- |
-| Park Juim outline and illustration atlas | Park Juim Clay Kit · avatars/park-1.svg → round-art.mjs → PNG |
-| Pretendard Regular and Bold | Kil Hyung-jin, SIL Open Font License 1.1. [Bundled license](assets/fonts/Pretendard-OFL.txt) · [Upstream license](https://github.com/orioncactus/pretendard/blob/main/LICENSE) |
-| Nanum Pen Script | [Bundled SIL Open Font License](assets/fonts/NanumPenScript-OFL.txt) |
-| GSAP 3.14.2 | The local runtime carries the original GreenSock notice. [GSAP Standard License](https://gsap.com/standard-license/) |
-| Product-screen image | Supplied instructional reconstruction with fictional data, labeled within the image |
+| 14 Park Juim Clay Characters (`assets/art/park-1..14.svg`) | Park Juim Clay Kit (`avatars/`) vector originals |
+| 24 Clay Work Icons (`assets/art/*.svg`) | Park Juim Clay Kit (`icons/`) vector originals |
+| Pretendard Variable (`assets/fonts/PretendardVariable.woff2`) | Kil Hyung-jin, SIL Open Font License 1.1 ([Bundled license](assets/fonts/Pretendard-OFL.txt)) |
+| GSAP 3.14.2 (`assets/gsap.min.js`) | GreenSock Standard License ([License](https://gsap.com/standard-license/)) |
+| Product-screen image | Instructional UI reconstruction using demo data |
 
-The kit includes the font license text beside each font family. For newly generated narration, use the credentials and usage terms of the ElevenLabs account generating that audio. [ElevenLabs narration](ELEVENLABS_NARRATION.md)
+For newly generated narration, supply `ELEVENLABS_API_KEY` via environment variables only. [ElevenLabs narration](ELEVENLABS_NARRATION.md)

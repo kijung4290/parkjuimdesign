@@ -1,5 +1,0 @@
-Use the person() vector in round-art.mjs as the master. Match the rounded neck, scalloped fringe, cheek marks and eye highlights in assets/parkjuim-outline.png.
-
-Use the existing assets/parkjuim-outline.png wherever possible. It is the user's requested monochrome derivative of the Park Juim reference. Do not regenerate merely to change size or position.
-
-When another pose is explicitly needed, reference this existing outline asset and preserve: rounded adult male face, curly fringe, simple oval dot eyes, gentle smile, rounded ears and turtleneck. Smooth crisp black contour strokes, white interiors in hair/face/neck/clothing, transparent background outside the silhouette. No skin tone, cheek color, olive fill, solid black hair or clothing, gray shading, gradients, texture or chest markings. Keep the original mascot proportions and approachable flat Korean webtoon identity. Do not substitute a generic anime presenter or stick figure. Inspect the result for gray smudges and unwanted fills before use.

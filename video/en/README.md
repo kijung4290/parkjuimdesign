@@ -1,10 +1,10 @@
-# Park Juim Monochrome Motion Graphics
+# Park Juim Clay Motion Graphics
 
-This silent, 32-second community organizing example opens on a two-second cover and continues through six five-second scenes. Adjust the duration to suit your subject.
+A 32-second silent Community Organizing video starter combining Park Juim Clay Kit tactile surfaces, 3D clay characters & icons, and modern kinetic bento motion graphics. It opens with a 2-second static cover followed by six 5-second scenes (five Day Clay beats + one Night Clay finale).
 
 ## Edit and export
 
-Extract the entire ZIP to a new folder. Install Node.js, FFmpeg and FFprobe. The first run may fetch Node 22 and HyperFrames 0.9.35 from npm. From the project folder run
+Extract the ZIP into a new folder. Install Node.js (18+), FFmpeg, and FFprobe. From the project folder run:
 
 ```sh
 npm run build
@@ -12,10 +12,17 @@ npm run check
 npm run dev
 ```
 
-Edit the main scenes in build-editorial.mjs and the opening and timing in build-thumbnail.mjs. A build regenerates index.html, compositions, SCRIPT.md and index.motion.json. Save any manual HTML edits before rebuilding. Check the script, scene timings and the cut at two seconds in the preview.
+- Shared Clay tokens & UI helpers live in `clay-motion.mjs`.
+- Edit the six body scenes in `build-editorial.mjs` and the opening cover & timings in `build-thumbnail.mjs`.
+- Running `npm run build` regenerates `index.html`, `compositions/*.html`, `SCRIPT.md`, and `index.motion.json`.
+- Run `npm run render` to generate `renders/video.mp4` and `renders/thumbnail.png`. The `references/` folder holds finished examples.
+- To add voiceover, read `ELEVENLABS_NARRATION.md` and attach the audio track starting after the 2-second opening card.
 
-Run `npm run render` to create renders/video.mp4 and renders/thumbnail.png. The references folder holds finished examples and is left intact. To add voiceover, read ELEVENLABS_NARRATION.md and include the audio in the timeline before exporting.
+[Example](references/example-video.mp4) · [Assets & Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
 
-[Example](references/example-video.mp4) · [Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
+## Bundled Clay Assets (`assets/art/`)
 
-Edit the vector drawings in `round-art.mjs`, then run `npm run build` for the cover and scenes. The guide and neighbors share `person()`. Use a face width of 120, an eye spacing of 46 and a base stroke of 4.5 units. Keep white interiors, rounded joins and round line caps. The PNGs are separate still exports.
+- 14 Park Juim clay character SVGs (`park-1.svg` – `park-14.svg`)
+- 24 clay work icon SVGs (`home.svg`, `people.svg`, `chat.svg`, `list.svg`, `heart.svg`, etc.)
+- Pretendard Variable font (`assets/fonts/PretendardVariable.woff2`)
+- Local GSAP 3.14.2 (`assets/gsap.min.js`)

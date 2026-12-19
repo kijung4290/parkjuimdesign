@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박주임 영상 · 흑백 모션그래픽</title>
+  <title>박주임 영상 · 클레이 모션그래픽</title>
   <style>
     /* 로컬 Pretendard Variable 글꼴 등록 */
     @font-face {
@@ -47,7 +47,7 @@
       --ink-secondary: #4E5968;
       --ink-muted: #8B95A1;
 
-      /* 흑백 모션그래픽 무대 전용 토큰 */
+      /* 영상 무대 전용 토큰 */
       --paper-white: #FFFFFF;
       --paper-ink: #14161A;
       --paper-ink-soft: #4A515C;
@@ -440,17 +440,12 @@
       text-decoration: underline;
     }
 
-    /* 히어로 우측 흑백 선화 미리보기 프레임 */
-    .hero-stage {
-      padding: 14px;
-      min-width: 0;
-    }
-
+    /* 영상 무대 프레임 */
     .paper-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--paper-white);
+      background: var(--surface-sub);
       border-radius: 16px;
       border: 1.5px solid var(--paper-border);
       overflow: hidden;
@@ -461,6 +456,39 @@
       display: block;
       width: 100%;
       height: 100%;
+      object-fit: cover;
+    }
+
+    .storyboard-strip {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 18px;
+    }
+
+    .storyboard-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .storyboard-strip img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1.5px solid var(--paper-border);
+    }
+
+    .hero-stage {
+      padding: 14px;
+      min-width: 0;
     }
 
     .stage-caption {
@@ -531,7 +559,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--paper-white);
+      background: #1B1F27;
       border-radius: 14px;
       overflow: hidden;
       border: 1.5px solid var(--paper-border);
@@ -542,7 +570,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: var(--paper-white);
+      background: #1B1F27;
     }
 
     .action-bar {
@@ -570,7 +598,7 @@
       font-weight: 700;
     }
 
-    /* examples===false 전용 흑백 스토리보드 소개 스트립 */
+    /* 스토리보드 소개 스트립 */
     .storyboard-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -933,25 +961,25 @@
       </div>
     </header>
 
-    <!-- 히어로: 흑백 모션그래픽 소개 및 선화 무대 미리보기 -->
+    <!-- 히어로: 클레이 모션그래픽 소개 및 대표 장면 미리보기 -->
     <section class="hero" aria-labelledby="heroHeading">
       <div>
-        <small data-i18n="eyebrow">PARK JUIM &nbsp; / &nbsp; MOTION GRAPHICS</small>
+        <small data-i18n="eyebrow">PARK JUIM &nbsp; / &nbsp; CLAY MOTION GRAPHICS</small>
         <h1 id="heroHeading"><span data-i18n="heroTitle">박주임 영상</span><span class="accent-dot" aria-hidden="true">.</span></h1>
         <p class="hero-desc" data-i18n="heroDesc">
-          흰색 화면 위에 검은 선화와 손글씨 주석으로 이야기를 전하는 1080p 30fps 흑백 모션그래픽 템플릿입니다. 한국어와 영어 버전을 전환하며 복지관 지역조직화 예제와 제작 흐름을 살펴보세요.
+          웹앱 키트와 같은 무광 점토 질감, 3D 점토 박주임 캐릭터 14종·아이콘 24종, 키네틱 벤토·커서 인터랙션·밤 모드 피날레를 담은 1080p 30fps 클레이 모션그래픽 템플릿입니다.
         </p>
         <div class="hero-badges">
           <span class="badge badge-ink num">1080p · 30fps</span>
-          <span class="badge badge-blue" data-i18n="badgeStyle">흰 배경 · 검은 선화 · 손글씨</span>
-          <span class="badge badge-green" data-i18n="badgeTopic">복지관 지역조직화</span>
+          <span class="badge badge-blue" data-i18n="badgeStyle">무광 점토 · 3D 캐릭터 14 · 아이콘 24</span>
+          <span class="badge badge-green" data-i18n="badgeTopic">키네틱 벤토 · 밤 모드 피날레</span>
           <span class="badge badge-yellow" data-i18n="badgeLang">한국어 · English</span>
         </div>
         <nav class="kit-links" data-i18n-aria="navAria" aria-label="박주임 디자인 메뉴">
           <a href="../index.html" data-i18n="navHome">← 디자인 메인으로 돌아가기</a>
           <a href="../docs_set/index.html" data-i18n="navDocs">문서 서식 ↗</a>
           <a href="../docs_set/charts.html" data-i18n="navCharts">도표 ↗</a>
-          <a href="../docs_set/ppt/index.html" data-i18n="navPpt">PPT ↗</a>
+          <a href="../docs_set/ppt/gallery.html" data-i18n="navPpt">PPT 39종 ↗</a>
           <a href="../art.html" data-i18n="navArt">캐릭터·아이콘 ↗</a>
           <a href="../parkjuim-design.zip" download data-i18n="navSkill">스킬 받기 ↓</a>
         </nav>
@@ -962,45 +990,45 @@
           <img id="scene" width="1920" height="1080" alt="">
         </div>
         <div class="stage-caption">
-          <span data-i18n="stageCaptionLeft">흑백 선화 · 손글씨 주석 프리뷰</span>
+          <span data-i18n="stageCaptionLeft">클레이 모션그래픽 · 3D 대시보드 &amp; 벤토 프리뷰</span>
           <span class="num">16:9 · 1080p · 30fps</span>
         </div>
       </div>
     </section>
 
     <div class="section-stack">
-      <!-- 섹션 1: 예제 영상 재생·다운로드 (examples===true) 또는 스타일 소개 (examples===false) -->
+      <!-- 섹션 1: 예제 영상 재생·다운로드 및 6장면 스토리보드 -->
       <section id="exampleSection" class="clay-surface panel" aria-labelledby="exampleHeading"></section>
 
 
-      <!-- 섹션 3: 흑백 모션그래픽 핵심 설계 원칙 -->
+      <!-- 섹션 3: 클레이 모션그래픽 핵심 설계 원칙 -->
       <section aria-labelledby="rulesHeading">
         <div class="panel-head" style="margin-bottom: 16px;">
           <div>
-            <h2 id="rulesHeading" data-i18n="rulesHeading">흑백 모션그래픽 구성 원칙</h2>
-            <p class="panel-lead" data-i18n="rulesLead">색을 덜어내고 선의 움직임과 주석에 집중해, 보고서·안내·교육 자료 어디에 놓아도 또렷하게 읽히도록 설계했습니다.</p>
+            <h2 id="rulesHeading" data-i18n="rulesHeading">클레이 모션그래픽 구성 원칙</h2>
+            <p class="panel-lead" data-i18n="rulesLead">박주임 Clay Kit 웹앱의 따뜻한 점토 톤과 최신 SaaS·키노트 스타일의 키네틱 모션을 결합해 웹앱·문서·PPT·영상까지 한 브랜드로 통일했습니다.</p>
           </div>
         </div>
         <div class="style-grid">
           <article class="clay-surface style-card">
             <span class="style-index num">01</span>
-            <h3 data-i18n="rule1Title">흰색 화면과 검은 선화</h3>
-            <p data-i18n="rule1Desc">순백색 배경 위에 선명한 검은 선으로 인물·공간·흐름을 그려 프로젝터나 모바일에서도 대비가 또렷합니다.</p>
+            <h3 data-i18n="rule1Title">웹앱과 같은 무광 점토 톤</h3>
+            <p data-i18n="rule1Desc">#ECEEF2 웜 그레이 스튜디오 배경, 방향성 자연광, 3중 점토 입체 카드와 박주임 3D 점토 SVG 38종을 그대로 씁니다.</p>
           </article>
           <article class="clay-surface style-card">
             <span class="style-index num">02</span>
-            <h3 data-i18n="rule2Title">손글씨 주석 강조</h3>
-            <p data-i18n="rule2Desc">화살표, 밑줄, 짧은 손글씨 메모가 장면 흐름에 맞춰 나타나 핵심 메시지를 직관적으로 짚어 줍니다.</p>
+            <h3 data-i18n="rule2Title">최신 키네틱 · 인터랙션 모션</h3>
+            <p data-i18n="rule2Desc">마스크 슬라이드 헤드라인, 스프링 팝 벤토 카드, 구동 커서 클릭 리플, SVG 차트·네트워크 연결선을 탐색 안전 GSAP로 구현합니다.</p>
           </article>
           <article class="clay-surface style-card">
             <span class="style-index num">03</span>
-            <h3 data-i18n="rule3Title">1080p · 30fps 표준</h3>
-            <p data-i18n="rule3Desc">16:9 풀HD(1920×1080) 30fps 규격으로 렌더링해 발표 자료, 웹 페이지, 현장 안내 화면에 바로 넣을 수 있습니다.</p>
+            <h3 data-i18n="rule3Title">낮·밤 대비 &amp; 브로드캐스트 크롬</h3>
+            <p data-i18n="rule3Desc">상단 챕터 알약·진행 막대와 하단 어두운 점토 자막 알약으로 리듬을 잡고, 마지막 장면은 밤 모드(#1B1F27) 피날레로 몰입감을 높입니다.</p>
           </article>
           <article class="clay-surface style-card">
             <span class="style-index num">04</span>
-            <h3 data-i18n="rule4Title">한/영 이중 언어 구성</h3>
-            <p data-i18n="rule4Desc">복지관 지역조직화(Community Organizing) 예제를 한국어와 영어 구성으로 모두 다룰 수 있습니다.</p>
+            <h3 data-i18n="rule4Title">한/영 이중 언어 · 즉시 편집</h3>
+            <p data-i18n="rule4Desc">Pretendard Variable과 clay-motion.mjs 공통 엔진으로 한국어·영어 1080p 30fps 영상을 코드에서 바로 수정·렌더링합니다.</p>
           </article>
         </div>
       </section>
@@ -1062,7 +1090,7 @@
 
     <!-- 하단 푸터: 메인 돌아가기 및 스킬 ZIP 링크 -->
     <footer class="clay-surface page-footer">
-      <p class="footer-copy" data-i18n="footerCopy">박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식, 흑백 모션그래픽을 한곳에서 연결합니다.</p>
+      <p class="footer-copy" data-i18n="footerCopy">박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식 39종, 클레이 모션그래픽을 한 모양으로 연결합니다.</p>
       <div class="footer-actions">
         <a class="btn btn-secondary" href="../index.html" data-i18n="footerHome">← 디자인 메인으로 돌아가기</a>
         <a class="btn btn-primary" href="../parkjuim-design.zip" download data-i18n="footerSkill">박주임 스킬 ZIP 받기 ↓</a>
@@ -1075,144 +1103,146 @@
     // 한국어 / 영어 전체 번역 사전
     const i18n = {
       ko: {
-        pageTitle: '박주임 영상 · 흑백 모션그래픽',
+        pageTitle: '박주임 영상 · 클레이 모션그래픽',
         skipLink: '본문으로 바로가기',
         brandAria: '박주임 디자인 메인으로 이동',
         langGroupAria: '언어 선택',
         backHomeShort: '디자인 메인',
         themeAria: '야간 모드 전환',
-        eyebrow: 'PARK JUIM  /  MOTION GRAPHICS',
+        eyebrow: 'PARK JUIM  /  CLAY MOTION GRAPHICS',
         heroTitle: '박주임 영상',
-        heroDesc: '흰색 화면 위에 검은 선화와 손글씨 주석으로 이야기를 전하는 1080p 30fps 흑백 모션그래픽 템플릿입니다. 한국어와 영어 버전을 전환하며 복지관 지역조직화 예제와 제작 흐름을 살펴보세요.',
-        badgeStyle: '흰 배경 · 검은 선화 · 손글씨',
-        badgeTopic: '복지관 지역조직화',
+        heroDesc: '웹앱 키트와 같은 무광 점토 질감, 3D 점토 박주임 캐릭터 14종·아이콘 24종, 키네틱 벤토·커서 인터랙션·밤 모드 피날레를 담은 1080p 30fps 클레이 모션그래픽 템플릿입니다.',
+        badgeStyle: '무광 점토 · 3D 캐릭터 14 · 아이콘 24',
+        badgeTopic: '키네틱 벤토 · 밤 모드 피날레',
         badgeLang: '한국어 · English',
         navAria: '박주임 디자인 메뉴',
         navHome: '← 디자인 메인으로 돌아가기',
         navDocs: '문서 서식 ↗',
         navCharts: '도표 ↗',
-        navPpt: 'PPT ↗',
+        navPpt: 'PPT 39종 ↗',
         navArt: '캐릭터·아이콘 ↗',
         navSkill: '스킬 받기 ↓',
-        heroSvgAria: '흰색 화면 위에 검은 선화와 손글씨 주석으로 표현한 복지관 지역조직화 모션그래픽 스타일 미리보기',
-        stageCaptionLeft: '흑백 선화 · 손글씨 주석 프리뷰',
+        heroSvgAria: '무광 점토 스튜디오 바탕에 3D 대시보드와 박주임 점토 캐릭터가 어우러진 클레이 모션그래픽 대표 장면',
+        stageCaptionLeft: '클레이 모션그래픽 · 3D 대시보드 & 벤토 프리뷰',
 
-        // 예제 섹션 (examples === true)
-        exampleHeading: '복지관 지역조직화 예제 영상',
-        exampleLead: '지역 주민들이 만나고, 의견을 모으고, 함께 실천하는 과정을 32초에 담았습니다. 언어를 바꾸면 영상과 다운로드 파일도 함께 바뀝니다.',
+        // 예제 섹션
+        exampleHeading: '복지관 지역조직화 클레이 예제 영상',
+        exampleLead: '스플릿 벤토, 실시간 채팅 피드, 구동 커서 체크리스트, 네트워크 허브, 3D 대시보드, 밤 모드 피날레까지 6가지 트렌디 구성을 32초에 담았습니다.',
         badgeDuration: '32초 · 무음',
         badgeCurrentLang: '한국어 버전',
-        videoAria: '복지관 지역조직화 흑백 모션그래픽 예제 영상 (한국어, 32초, 무음)',
+        videoAria: '복지관 지역조직화 클레이 모션그래픽 예제 영상 (한국어, 32초, 무음)',
         downloadMp4: '한국어 MP4 다운로드 ↓',
         downloadThumb: '한국어 썸네일 PNG ↓',
         downloadZip: '편집용 템플릿 (ko.zip) ↓',
-        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 프로젝트 루트에 <code>package.json</code>이 들어 있습니다. 터미널에서 <code>npm run dev</code>, <code>npm run build</code>, <code>npm run check</code>, <code>npm run render</code>를 바로 실행할 수 있습니다.',
-
+        storyboardLabel: '전체 6장면 스토리보드 (낮 모드 5장면 + 밤 모드 피날레)',
+        storyboardAlt: '시작·경청·모임·연결·실천·함께 6개 장면 클레이 모션그래픽 스토리보드',
+        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, <code>npm run render</code>를 바로 실행할 수 있습니다.',
 
         // 구성 원칙
-        rulesHeading: '흑백 모션그래픽 구성 원칙',
-        rulesLead: '색을 덜어내고 선의 움직임과 주석에 집중해, 보고서·안내·교육 자료 어디에 놓아도 또렷하게 읽히도록 설계했습니다.',
-        rule1Title: '흰색 화면과 검은 선화',
-        rule1Desc: '순백색 배경 위에 선명한 검은 선으로 인물·공간·흐름을 그려 프로젝터나 모바일에서도 대비가 또렷합니다.',
-        rule2Title: '손글씨 주석 강조',
-        rule2Desc: '화살표, 밑줄, 짧은 손글씨 메모가 장면 흐름에 맞춰 나타나 핵심 메시지를 직관적으로 짚어 줍니다.',
-        rule3Title: '1080p · 30fps 표준',
-        rule3Desc: '16:9 풀HD(1920×1080) 30fps 규격으로 렌더링해 발표 자료, 웹 페이지, 현장 안내 화면에 바로 넣을 수 있습니다.',
-        rule4Title: '한/영 이중 언어 구성',
-        rule4Desc: '복지관 지역조직화(Community Organizing) 예제를 한국어와 영어 구성으로 모두 다룰 수 있습니다.',
+        rulesHeading: '클레이 모션그래픽 구성 원칙',
+        rulesLead: '박주임 Clay Kit 웹앱의 따뜻한 점토 톤과 최신 SaaS·키노트 스타일의 키네틱 모션을 결합해 웹앱·문서·PPT·영상까지 한 브랜드로 통일했습니다.',
+        rule1Title: '웹앱과 같은 무광 점토 톤',
+        rule1Desc: '#ECEEF2 웜 그레이 스튜디오 배경, 방향성 자연광, 3중 점토 입체 카드와 박주임 3D 점토 SVG 38종을 그대로 씁니다.',
+        rule2Title: '최신 키네틱 · 인터랙션 모션',
+        rule2Desc: '마스크 슬라이드 헤드라인, 스프링 팝 벤토 카드, 구동 커서 클릭 리플, SVG 차트·네트워크 연결선을 탐색 안전 GSAP로 구현합니다.',
+        rule3Title: '낮·밤 대비 & 브로드캐스트 크롬',
+        rule3Desc: '상단 챕터 알약·진행 막대와 하단 어두운 점토 자막 알약으로 리듬을 잡고, 마지막 장면은 밤 모드(#1B1F27) 피날레로 몰입감을 높입니다.',
+        rule4Title: '한/영 이중 언어 · 즉시 편집',
+        rule4Desc: 'Pretendard Variable과 clay-motion.mjs 공통 엔진으로 한국어·영어 1080p 30fps 영상을 코드에서 바로 수정·렌더링합니다.',
 
         // 사용법
         usageHeading: '템플릿 사용법 및 스킬 설치',
         usageLead: '박주임 디자인 스킬로 새 영상 프로젝트를 만들거나, 프로젝트 폴더에서 개발·점검·렌더링 명령을 실행하세요.',
         skillZipBtn: '박주임 스킬 ZIP 받기 ↓',
         installTitle: '1. 스킬 스크립트로 영상 템플릿 설치',
-        installDesc: '스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 영상 템플릿이 새 폴더에 생성됩니다.',
+        installDesc: '스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 클레이 영상 템플릿이 새 폴더에 생성됩니다.',
         altInstallLabel: '영어 버전(en)으로 생성할 때:',
         scriptsTitle: '2. 프로젝트 실행 및 렌더링',
-        scriptsDescPublic: '생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 의존성을 설치한 뒤 아래 4가지 npm 명령으로 작업합니다.',
+        scriptsDescPublic: '생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 아래 4가지 npm 명령으로 작업합니다.',
         scriptsDescWithZip: '편집용 ko.zip 또는 en.zip 압축을 풀거나 스킬로 설치하면 루트에 package.json이 배치됩니다. 해당 폴더에서 아래 4가지 npm 명령으로 작업합니다.',
         cmdDev: '로컬 미리보기 서버를 열어 장면을 실시간 확인합니다.',
-        cmdBuild: '배포·렌더링에 필요한 정적 결과물을 빌드합니다.',
-        cmdCheck: '타임라인 구성과 영상 렌더링 조건을 점검합니다.',
-        cmdRender: '1080p 30fps MP4 영상 파일을 최종 렌더링합니다.',
+        cmdBuild: 'clay-motion.mjs와 대본으로 7개 장면을 다시 생성합니다.',
+        cmdCheck: '타임라인·레이아웃·가독성·렌더링 조건을 점검합니다.',
+        cmdRender: '1080p 30fps MP4 영상과 썸네일 PNG를 렌더링합니다.',
         copyBtn: '복사',
         copiedBtn: '복사 완료',
         copyFailed: '직접 복사',
 
         // 푸터 및 알림
-        footerCopy: '박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식, 흑백 모션그래픽을 한곳에서 연결합니다.',
+        footerCopy: '박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식 39종, 클레이 모션그래픽을 한 모양으로 연결합니다.',
         footerHome: '← 디자인 메인으로 돌아가기',
         footerSkill: '박주임 스킬 ZIP 받기 ↓',
         langChangedStatus: '한국어로 전환했습니다.',
         copiedStatus: '명령어를 클립보드에 복사했습니다.'
       },
       en: {
-        pageTitle: 'Parkjuim Video · Monochrome Motion Graphics',
+        pageTitle: 'Parkjuim Video · Clay Motion Graphics',
         skipLink: 'Skip to main content',
         brandAria: 'Go to Parkjuim Design Home',
         langGroupAria: 'Language switcher',
         backHomeShort: 'Design Home',
         themeAria: 'Toggle night mode',
-        eyebrow: 'PARK JUIM  /  MOTION GRAPHICS',
+        eyebrow: 'PARK JUIM  /  CLAY MOTION GRAPHICS',
         heroTitle: 'Parkjuim Video',
-        heroDesc: 'A 1080p 30fps monochrome motion-graphics template pairing a white canvas with crisp black line art and handwritten annotations. Switch between Korean and English to explore the Community Organizing example and template workflow.',
-        badgeStyle: 'White Canvas · Black Line Art · Handwritten Notes',
-        badgeTopic: 'Community Organizing',
+        heroDesc: 'A 1080p 30fps Clay Motion Graphics template uniting the tactile matte clay aesthetic of Clay Kit with 38 bundled 3D clay SVGs, kinetic bento layouts, cursor interactions, 3D dashboards, and a Night Clay finale.',
+        badgeStyle: 'Matte Clay · 14 Characters · 24 Icons',
+        badgeTopic: 'Kinetic Bento · Night Finale',
         badgeLang: '한국어 · English',
         navAria: 'Parkjuim Design navigation',
         navHome: '← Back to Design Home',
         navDocs: 'Documents ↗',
         navCharts: 'Charts ↗',
-        navPpt: 'Slides ↗',
+        navPpt: 'Slides 39 ↗',
         navArt: 'Characters & Icons ↗',
         navSkill: 'Download Skill ↓',
-        heroSvgAria: 'Preview of the Community Organizing monochrome motion-graphics style with black line art and handwritten annotations on a white canvas',
-        stageCaptionLeft: 'Black line art · Handwritten annotation preview',
+        heroSvgAria: 'Preview of Park Juim Clay Motion Graphics featuring a 3D tilted clay dashboard and Park Juim character',
+        stageCaptionLeft: 'Clay Motion Graphics · 3D Dashboard & Bento Preview',
 
-        // Example section (examples === true)
-        exampleHeading: 'Community Organizing Example Video',
-        exampleLead: 'See how neighbors meet, plan and work together in 32 seconds. Switch languages to change the video and its downloads.',
+        // Example section
+        exampleHeading: 'Community Organizing Clay Example Video',
+        exampleLead: 'Six modern motion layouts in 32 seconds — split bento KPIs, live chat feed, cursor-clicked checklist, ecosystem hub, 3D dashboard, and a Night Clay finale.',
         badgeDuration: '32s · Silent',
         badgeCurrentLang: 'English Edition',
-        videoAria: 'Community Organizing monochrome motion-graphics example video (English, 32 seconds, silent)',
+        videoAria: 'Community Organizing Clay Motion Graphics example video (English, 32 seconds, silent)',
         downloadMp4: 'Download English MP4 ↓',
         downloadThumb: 'English Thumbnail PNG ↓',
         downloadZip: 'Editable Template (en.zip) ↓',
-        zipNote: 'Unzipping <code>en.zip</code> places <code>package.json</code> directly at the project root. From that folder, run <code>npm run dev</code>, <code>npm run build</code>, <code>npm run check</code>, or <code>npm run render</code>.',
-
+        storyboardLabel: 'All 6 Scenes Storyboard (5 Day Clay Beats + Night Clay Finale)',
+        storyboardAlt: 'Six-scene Clay Motion Graphics storyboard covering Start, Listen, Gather, Connect, Act, and Together',
+        zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, 38 clay SVGs in <code>assets/art/</code>, Pretendard Variable, and <code>package.json</code> at the root. Run <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, or <code>npm run render</code>.',
 
         // Style principles
-        rulesHeading: 'Monochrome Motion-Graphics Principles',
-        rulesLead: 'By removing color clutter and focusing on line motion and annotations, every frame stays legible in presentations, reports, and mobile screens.',
-        rule1Title: 'White Canvas & Black Line Art',
-        rule1Desc: 'High-contrast black line illustrations on pure white stay sharp on projectors, documentation, and phones.',
-        rule2Title: 'Handwritten Annotations',
-        rule2Desc: 'Arrows, underlines, and brief handwritten notes appear in sync with each beat to highlight key ideas.',
-        rule3Title: '1080p · 30fps Standard',
-        rule3Desc: 'Rendered in 16:9 Full HD (1920×1080) at 30fps for seamless reuse across web pages, slides, and screens.',
-        rule4Title: 'Bilingual KO / EN Setup',
-        rule4Desc: 'Designed from the ground up for Korean and English editions around Community Organizing.',
+        rulesHeading: 'Clay Motion-Graphics Principles',
+        rulesLead: 'Unifying the soft matte clay palette of Parkjuim Web Clay Kit with contemporary SaaS & keynote kinetic motion across web, docs, slides, and video.',
+        rule1Title: 'True Clay Kit Palette & Depth',
+        rule1Desc: 'Uses the #ECEEF2 warm-gray studio canvas, directional natural lighting, 3-layer tactile clay cards, and 38 bundled 3D clay SVGs.',
+        rule2Title: 'Trending Kinetic & UI Motion',
+        rule2Desc: 'Masked headline reveals, spring-pop bento cards, driven cursor click ripples, animated SVG connectors, rising bars, and donut progress rings.',
+        rule3Title: 'Day/Night Contrast & Chrome',
+        rule3Desc: 'Top chapter pills, live progress bar, and sleek dark-clay caption pills anchor pacing, culminating in a #1B1F27 Night Clay finale.',
+        rule4Title: 'Bilingual KO / EN & Editable',
+        rule4Desc: 'Built on Pretendard Variable and clay-motion.mjs so both Korean and English 1080p 30fps videos are quick to customize and render.',
 
         // Usage & skill install
         usageHeading: 'Template Workflow & Skill Installation',
-        usageLead: 'Scaffold a new video project with the Parkjuim Design skill, then preview, verify, and render from the project root.',
+        usageLead: 'Scaffold a new Clay video project with the Parkjuim Design skill, then preview, verify, and render from the project root.',
         skillZipBtn: 'Download Parkjuim Skill ZIP ↓',
         installTitle: '1. Scaffold Video Template via Skill Script',
-        installDesc: 'Run the command below from the skill folder to create a new video template directory in your chosen language (ko or en).',
+        installDesc: 'Run the command below from the skill folder to create a new Clay video template directory in your chosen language (ko or en).',
         altInstallLabel: 'For the Korean edition (ko):',
         scriptsTitle: '2. Run, Check, and Render',
-        scriptsDescPublic: 'The generated template folder has package.json at its root. Install dependencies there and use the four npm scripts below.',
+        scriptsDescPublic: 'The generated template folder has package.json at its root. Run the four npm scripts below inside that folder.',
         scriptsDescWithZip: 'Unzipping ko.zip or en.zip (or scaffolding via the skill) puts package.json at the root. Run the four npm scripts below inside that folder.',
         cmdDev: 'Launch the local preview server to inspect scenes live.',
-        cmdBuild: 'Build the static composition assets for verification or output.',
-        cmdCheck: 'Validate timeline structure and rendering readiness.',
-        cmdRender: 'Render the final 1080p 30fps MP4 video file.',
+        cmdBuild: 'Regenerate all 7 compositions from clay-motion.mjs.',
+        cmdCheck: 'Validate timeline, layout, readability, and render contract.',
+        cmdRender: 'Render the final 1080p 30fps MP4 and matching thumbnail PNG.',
         copyBtn: 'Copy',
         copiedBtn: 'Copied',
         copyFailed: 'Copy manually',
 
         // Footer & live announcements
-        footerCopy: 'Parkjuim Design Clay Kit · Connecting web UI, A4 documents, presentation slides, and monochrome motion graphics.',
+        footerCopy: 'Parkjuim Design Clay Kit · Connecting web UI, A4 documents, 39 slide layouts, and Clay Motion Graphics.',
         footerHome: '← Back to Design Home',
         footerSkill: 'Download Parkjuim Skill ZIP ↓',
         langChangedStatus: 'Switched language to English.',
@@ -1254,6 +1284,7 @@
 
         const videoSrc = lang + '/references/example-video.mp4';
         const posterSrc = lang + '/references/thumbnail.png';
+        const boardSrc = lang + '/references/storyboard.png';
         const zipHref = lang + '.zip';
 
         exampleSection.innerHTML = `
@@ -1277,6 +1308,13 @@
             <a class="btn btn-primary" href="${videoSrc}" download="community-organizing-${lang}.mp4">${t.downloadMp4}</a>
             <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail.png">${t.downloadThumb}</a>
             <a class="btn btn-secondary" href="${zipHref}" download="${lang}.zip">${t.downloadZip}</a>
+          </div>
+          <div class="clay-sunken storyboard-strip">
+            <div class="storyboard-strip-head">
+              <span>${t.storyboardLabel}</span>
+              <span class="num">01 → 06</span>
+            </div>
+            <img src="${boardSrc}" alt="${t.storyboardAlt}" loading="lazy" width="1920" height="720">
           </div>
           <p class="clay-sunken helper-note">${t.zipNote}</p>
         `;
