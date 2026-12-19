@@ -194,7 +194,8 @@
     .seg-btn.is-active { background: var(--clay-blue); color: #fff; box-shadow: 2px 4px 10px rgba(59, 134, 247, 0.3); }
 
     /* 템플릿 선택 스트립 */
-    .preset-strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 8px 4px; }
+    [hidden] { display:none!important }
+    .preset-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 4px; }
     .preset-pill {
       border: 0; flex: none; padding: 9px 14px; border-radius: 14px;
       background: var(--surface-card); color: var(--ink-secondary);
@@ -240,7 +241,7 @@
     }
     .field-hint { font-size: 11.5px; color: var(--ink-muted); }
 
-    /* 전체 6종 포스터 갤러리 */
+    /* 전체 12종 포스터 갤러리 */
     .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .sec-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
     .sec-head p { font-size: 14.5px; color: var(--ink-secondary); margin-top: 3px; }
@@ -354,7 +355,7 @@
     <section class="hero">
       <span class="eyebrow">PARK JUIM &nbsp; / &nbsp; CLAY PROMO POSTER KIT</span>
       <h1>박주임 홍보포스터 키트<span>.</span></h1>
-      <p class="hero-desc">행사·모집·특강·캠페인·공지 포스터를 <strong>캐릭터 없이</strong> 깔끔한 에디토리얼 타이포그래피, 무광 점토 벤토 카드, 3D 아이콘·기하 도형만으로 완성하는 6종 홍보포스터 키트입니다. A4/A3 인쇄(<code>1240×1754</code>)와 SNS 세로형(<code>1080×1440</code>) PNG·PDF로 바로 저장하세요.</p>
+      <p class="hero-desc">축제 타이포그래피부터 종이 콜라주, 문학 살롱, 영화 티켓까지 12가지 포스터를 만나보세요. <strong>포스터 레이아웃</strong>에서 작성한 내용을 그대로 두고 디자인만 바꿀 수 있습니다. 일정은 예시입니다. <a href="#galleryTitle">전체 디자인 보기 ↓</a></p>
     </section>
 
     <section class="clay-surface toolbar" aria-label="포스터 전역 설정">
@@ -364,7 +365,7 @@
           <button type="button" class="seg-btn" data-size="sns">SNS 3:4 (1080×1440)</button>
         </div>
         <div class="seg-group" role="group" aria-label="포스터 테마 선택">
-          <button type="button" class="seg-btn is-active" data-ptheme="day">☀️ 밝은 클레이</button>
+          <button type="button" class="seg-btn is-active" data-ptheme="day">☀️ 장면에 맞는 디자인</button>
           <button type="button" class="seg-btn" data-ptheme="night">🌙 어두운 클레이</button>
         </div>
       </div>
@@ -375,7 +376,7 @@
       </div>
     </section>
 
-    <div id="presetStrip" class="preset-strip" role="tablist" aria-label="포스터 템플릿 6종"></div>
+    <div id="presetStrip" class="preset-strip" role="tablist" aria-label="포스터 템플릿 12종"></div>
 
     <section class="clay-surface studio" aria-label="홍보포스터 라이브 편집기">
       <div class="preview-col">
@@ -387,7 +388,7 @@
       <div class="editor-col">
         <div class="field-grid">
           <div class="field">
-            <label for="fTemplate">포스터 레이아웃 (6종)</label>
+            <label for="fTemplate">포스터 레이아웃 (12종)</label>
             <select id="fTemplate"></select>
           </div>
           <div class="field">
@@ -465,7 +466,7 @@
     <section aria-labelledby="galleryTitle">
       <div class="sec-head">
         <div>
-          <h2 id="galleryTitle">홍보포스터 6종 템플릿 한눈에 보기</h2>
+          <h2 id="galleryTitle">홍보포스터 12종 템플릿 한눈에 보기</h2>
           <p>원하는 포스터를 누르면 위 편집기에 즉시 불러오며, 고화질 PNG 다운로드도 바로 가능합니다.</p>
         </div>
       </div>
@@ -476,7 +477,7 @@
       <div class="sec-head">
         <div>
           <h2 id="usageTitle" style="font-size:21px">프로젝트에 홍보포스터 키트 설치 &amp; AI 활용</h2>
-          <p>스킬 CLI로 오프라인 홍보포스터 생성기를 설치하거나, `$parkjuim-design`으로 행사 정보만 알려주면 캐릭터 없는 깔끔한 클레이 포스터를 바로 만들어 줍니다.</p>
+          <p>스킬 CLI로 오프라인 홍보포스터 생성기를 설치하거나, `$parkjuim-design`으로 행사 정보만 알려주면 행사 성격에 맞는 포스터를 바로 만들어 줍니다.</p>
         </div>
       </div>
       <div class="usage-grid">
@@ -492,7 +493,7 @@
           <h3>2. AI에게 홍보포스터 요청하는 법</h3>
           <p>행사 일시·장소·대상·문의처만 적어 붙여 넣으면 A4 인쇄·SNS 겸용 클레이 포스터를 작성합니다.</p>
           <div class="cmd-row">
-            <code id="cmdPrompt">$parkjuim-design 홍보포스터 키트(캐릭터 없이, A4 세로, 밝은 클레이)로 [행사명] 포스터를 일시·장소·대상·문의 4칸과 3D 아이콘 조합으로 만들어줘.</code>
+            <code id="cmdPrompt">$parkjuim-design 홍보포스터 키트(캐릭터 없이, A4 세로, 장면에 맞는 디자인)로 [행사명] 포스터를 일시·장소·대상·문의 4칸과 어울리는 그래픽 조합으로 만들어줘.</code>
             <button class="btn btn-weak btn-sm" data-copy="cmdPrompt" type="button">복사</button>
           </div>
         </div>
@@ -515,7 +516,7 @@
       const Kit3D = window.ParkJuim3D;
 
       let presets = JSON.parse(JSON.stringify(P.PRESETS));
-      let activeIdx = 0;
+      let activeIdx = 6;
       let sizeMode = 'a4';
       let posterTheme = 'day';
 
@@ -587,6 +588,7 @@
       }
 
       function renderMain() {
+        fObj.closest(".field").hidden = Boolean(P.TEMPLATES[presets[activeIdx].template]?.flat);
         P.renderPoster(mainCanvas, presets[activeIdx], { size: sizeMode, theme: posterTheme });
       }
 
@@ -596,8 +598,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'preset-pill' + (i === activeIdx ? ' is-active' : '');
-          const lbl = (P.TEMPLATES[d.template]?.label || d.template).replace(/^\d+\s*/, '');
-          btn.innerHTML = `<b class="num">0${i + 1}</b><span>${lbl}</span>`;
+          const lbl = (P.TEMPLATES[d.id]?.label || d.id).replace(/^\d+\s*/, '');
+          btn.innerHTML = `<b class="num">${String(i + 1).padStart(2,"0")}</b><span>${lbl}</span>`;
           btn.addEventListener('click', () => { activeIdx = i; syncAll(); });
           presetStrip.appendChild(btn);
         });
@@ -606,7 +608,7 @@
         presets.forEach((d, i) => {
           const card = document.createElement('article');
           card.className = 'clay-surface poster-thumb' + (i === activeIdx ? ' is-active' : '');
-          const lbl = P.TEMPLATES[d.template]?.label || d.template;
+          const lbl = P.TEMPLATES[d.id]?.label || d.id;
           card.innerHTML = `
             <div class="poster-thumb-wrap"><canvas></canvas></div>
             <div class="poster-thumb-foot">
@@ -619,7 +621,7 @@
             if (e.target.closest('[data-dl]')) return;
             activeIdx = i;
             syncAll();
-            window.scrollTo({ top: 180, behavior: 'smooth' });
+            document.querySelector('.studio').scrollIntoView({block:'start'});
           });
           card.querySelector('[data-dl]').addEventListener('click', () => {
             P.downloadPosterPng(d, { size: sizeMode, theme: posterTheme });

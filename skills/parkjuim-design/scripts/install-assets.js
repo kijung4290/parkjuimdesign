@@ -73,7 +73,7 @@ main{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
 .card canvas{width:100%;height:auto;border-radius:14px;display:block}
 button{border:0;cursor:pointer;padding:10px 16px;border-radius:12px;background:#3B86F7;color:#fff;font:800 14px inherit}
 </style></head><body><main>
-<h1>박주임 클레이 홍보포스터 (캐릭터 제외 · 6종)</h1>
+<h1>박주임 클레이 홍보포스터 (캐릭터 제외 · 12종)</h1>
 <div id="grid" class="grid"></div>
 </main><script src="clay-3d-kit.js"></script><script src="clay-poster.js"></script><script>
 const P=window.ParkJuimPoster;const opts={size:'a4',theme:'day'};

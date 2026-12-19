@@ -1,6 +1,6 @@
 # 박주임 Clay Kit
 
-[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html) · [3D 레퍼런스 · 캐릭터 · 아이콘 28종](3d.html) · [카드뉴스 키트 8종](cardnews.html) · [홍보포스터 키트 6종](poster.html)
+[웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html) · [3D 레퍼런스 · 캐릭터 · 아이콘 28종](3d.html) · [카드뉴스 키트 8종](cardnews.html) · [홍보포스터 키트 12종](poster.html)
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
@@ -18,7 +18,7 @@
 - [문단과 각주](docs_set/patterns.html)는 자동 목차, 사진과 캡션, 인용, 비교표와 부록을 담은 A4 3쪽 예시다.
 - [발표 서식 통합 39종](docs_set/ppt/gallery.html)([통합 PPTX](docs_set/ppt/gallery.pptx)·[도표 11종 PPTX](docs_set/ppt/plots.pptx)·[JSON 명세](docs_set/ppt/gallery.json))은 기존 기본 8장·선택형 15장을 모두 포함한 단일 PPT 허브로, `deck.py`로 JSON 명세 한 개에서 편집 가능한 PPTX와 웹 미리보기를 함께 생성하고 `preview.py`로 PowerPoint 슬라이드 이미지와 글자 넘침을 점검한다.
 - [자료에 맞는 표현 선택](skills/parkjuim-design/references/selection.md)은 문단, 도표, 슬라이드를 고르는 스킬의 기준이다.
-- [클레이 홍보포스터 키트 6종](poster.html)은 `dist/clay-poster.js`로 캐릭터 없이 깔끔한 에디토리얼 타이포그래피·점토 카드·3D 아이콘/도형만으로 행사·모집·특강·캠페인·공지·밤모드 포스터를 실시간 편집하고 A4/A3 인쇄(`1240×1754`)·SNS(`1080×1440`) 고화질 PNG 및 PDF 인쇄를 지원한다. `node scripts/install-assets.js poster DIR`로 설치한다.
+- [클레이 홍보포스터 키트 12종](poster.html)은 `dist/clay-poster.js`로 캐릭터 없이 깔끔한 에디토리얼 타이포그래피·점토 카드·3D 아이콘/도형과 타이포그래피·콜라주·티켓 등 새 레이아웃으로 행사·모집·특강·캠페인·공지·밤모드 포스터를 실시간 편집하고 A4/A3 인쇄(`1240×1754`)·SNS(`1080×1440`) 고화질 PNG 및 PDF 인쇄를 지원한다. `node scripts/install-assets.js poster DIR`로 설치한다.
 - [클레이 카드뉴스 키트 8종](cardnews.html)은 `dist/clay-cardnews.js`로 캐릭터 없이 깔끔한 인스타그램(4:5 · 1080×1350)과 정사각형(1:1 · 1080×1080) 8장 카드뉴스(표지·공감·핵심수치·3단계·전후비교·체크리스트·일정안내·밤모드 마무리)를 브라우저에서 실시간 편집하고 고화질 PNG로 1클릭 일괄 저장한다. `node scripts/install-assets.js cardnews DIR`로 설치한다.
 - [3D 디자인 레퍼런스 · 오브젝트 키트 28종](3d.html)은 `dist/clay-3d-kit.js`(Zero-WebGL · 오프라인)로 웹앱·영상·도표·캐릭터·아이콘 실전 레퍼런스 12종과 3D 박주임 캐릭터 4종, 3D 업무 아이콘 8종, 3D 기하·모션 조형 16종(6색·5종 모션·360° 회전·1024px 투명 PNG·낮/밤 조명 자동 연동)을 제공한다. `node scripts/install-assets.js web DIR 3d` 또는 `assets DIR 3d`로 설치한다.
 - [캐릭터와 아이콘](art.html)은 SVG와 투명 PNG를 함께 제공한다. 저장소에서 `node art.cjs`로 동작과 아이콘 SVG를 생성하고 `node render-art.cjs`로 PNG를 내보낸다. 먼저 `node build.cjs`로 얼굴 6종을 생성한다.

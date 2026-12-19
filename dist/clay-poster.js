@@ -165,6 +165,121 @@
     },
   ];
 
+  // 용도에 따라 제목과 그래픽의 위치를 달리하는 인쇄용 판형
+  const editions = [
+    ['block','07 타이포 축제','blue','골목을\n열다!','우리 동네 거리 축제','낮부터 저녁까지, 골목 곳곳에서 이웃을 만나요.','거리 공연|동네 밴드 라이브','체험 마당|나만의 배지 만들기','이웃 장터|수공예 소품 판매','복지관 앞 골목','자유롭게 들러 주세요'],
+    ['scrap','08 종이 콜라주','green','우리 동네\n바꿔 장터','다시 쓰는 즐거움','쓰지 않는 물건에 새로운 주인을 찾아 주세요.','준비물|깨끗한 물건 세 점','교환|물건 한 점에 쿠폰 한 장','마무리|남은 물건은 가져가기','복지관 앞마당','장바구니를 꼭 챙겨 오세요'],
+    ['serif','09 문학 살롱','red','문장과\n문장 사이','낭독 모임 참여자 모집','좋아하는 책 한 권과 함께, 천천히 읽고 듣는 시간.','첫 인사|가져온 책 소개','함께 읽기|마음에 남은 한 쪽','이야기|내가 고른 문장의 이유','마을 작은도서관','도서관 안내 데스크에서 신청하세요'],
+    ['ticket','10 레트로 티켓','yellow','한여름 밤의\n작은 극장','야외 영화 상영회','돗자리를 펴고 별빛 아래에서 영화를 즐겨요.','18:30|입장 및 자리 안내','19:00|단편 영화 상영','20:00|감독과의 대화','복지관 옥상정원','상영 10분 전까지 입장해 주세요'],
+    ['bloom','11 플라워 그래픽','red','마음이\n피는 날','가족 정원 교실','작은 화분에서 시작하는 우리 집 첫 정원.','관찰|봄꽃과 잎 살피기','실습|화분에 모종 심기','기록|우리 가족 식물 일기','복지관 온실','가족 대표 한 분이 신청해 주세요'],
+    ['orbit-print','12 빛의 파동','blue','내일을 여는\n디지털 수업','생활 속 AI 공개 특강','스마트폰 하나로 따라 하는 디지털 생활의 첫걸음.','01|사진과 글 정리하기','02|내 일정 계획하기','03|안전하게 공유하기','복지관 배움실','충전한 스마트폰을 가져오세요']
+  ];
+  const dates = ['05. 15.   13:00 – 19:00','04. 24.   11:00 – 15:00','09. 11.   15:00 – 17:00','07. 17.   18:30 – 21:00','04. 10.   10:00 – 12:00','06. 12.   14:00 – 16:00'];
+  editions.forEach(([template,label,accentColor,title,highlight,subtitle,a,b,c,place,cta],i)=>{
+    TEMPLATES[template]={label,desc:highlight,flat:true};
+    PRESETS.push({id:template,template,accentColor,title,highlight,subtitle,cta,color:accentColor,
+      host:'원주종합사회복지관',badge:['입장 무료','주민 누구나','선착순 12명','무료 초대','열 가족 모집','사전 신청'][i],
+      obj:'none',points:[a,b,c],info:['일시 | 2027. '+dates[i],'장소 | '+place,'대상 | '+['지역 주민 누구나','이웃과 나누고 싶은 분','책을 좋아하는 성인','지역 주민 누구나','초등학생과 보호자','스마트폰 사용자'][i],'문의 | 복지관 안내 데스크'],
+      footer:'원주종합사회복지관   /   지역문화 프로그램'});
+  });
+
+  function drawEdition(g,d,night,font) {
+    const k=d.template, dark=k==='orbit-print'?!night:night;
+    const accent={blue:'#2548ed',green:'#008e63',red:'#ec4935',yellow:'#ffbc26'}[d.accentColor]||'#2548ed';
+    const paper=dark?'#151625':k==='bloom'?'#ffdeeb':'#fff5db', ink=dark?'#fff8e4':'#181a25';
+    const pop=dark?({red:'#ffa99d',green:'#85ffca',blue:'#94bbff',yellow:'#ffdf66'}[d.accentColor]||'#c5f86b'):accent, onAccent=accent==='#ffbc26'?'#181a25':'#fff';
+    const mid='center';
+    function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+    function oval(x,y,w,h,c,r=0,stroke=0){
+      g.beginPath();g.ellipse(x,y,w,h,r,0,Math.PI*2);
+      if(stroke){g.strokeStyle=c;g.lineWidth=stroke;g.stroke()}else{g.fillStyle=c;g.fill()}
+    }
+    function text(t,x,y,w,s,c=ink,align='left',weight=800,f=font){
+      g.font=weight+' '+s+'px '+f;g.textAlign=align;g.textBaseline='middle';g.fillStyle=c;
+      g.fillText(String(t||'').trim(),x,y,w);
+    }
+    function headline(x,y,w,s,c,align='left',face=font){
+      const lines=(d.title||'').split('\n');
+      if(lines.length===1&&lines[0].length>6){
+        const str=lines.pop(),i=Math.ceil(str.length/2);lines.push(str.slice(0,i),str.slice(i));
+      }
+      const step=Math.min(1.04*s,390/lines.length);
+      lines.forEach((v,i)=>text(v,x,y+(i-(lines.length-1)/2)*step,w,step*.96,c,align,face===font?950:600,face));
+    }
+    function flower(x,y,r,n,c,b){
+      for(let i=0;i<n;i++){
+        const a=i*2*Math.PI/n;
+        oval(x+Math.cos(a)*r*.52,y+Math.sin(a)*r*.52,r*.5,r*.24,c,a);
+      }
+      oval(x,y,r*.29,r*.29,b);
+    }
+    box(0,0,1240,1754,paper);
+    if(k==='block'){
+      box(0,0,1240,970,accent);
+      for(let i=0;i<12;i++)for(let j=0;j<2;j++)if((i+j)%2)box(i*104,775+j*98,104,98,'#191924');
+      flower(935,435,263,13,'#ffdd41','#191924');
+      headline(64,438,645,211,onAccent);
+      g.save();g.translate(620,780);g.rotate(-.062);box(-700,-63,1400,126,'#dfff64');
+      text(d.highlight,0,0,1030,69,'#181a25',mid);g.restore();
+    }else if(k==='scrap'){
+      for(let i=0;i<32;i++){box(i*40,0,1,977,ink+'24');if(i<25)box(0,i*40,1240,1,ink+'24')}
+      g.save();g.translate(608,426);g.rotate(-.075);
+      box(-493,-221,986,449,accent);box(-142,-254,284,69,'#ffcf56e8');
+      headline(0,7,883,175,onAccent,mid);g.restore();
+      flower(1060,601,136,9,'#ff834e','#231b16');flower(120,278,96,8,'#efbbee','#282138');
+      g.save();g.translate(620,829);g.rotate(.04);box(-508,-65,1016,130,'#ffd545');
+      text(d.highlight,0,0,955,60,'#191924',mid);g.restore();
+    }else if(k==='serif'){
+      box(80,136,1080,3,ink);
+      for(let i=0;i<24;i++)oval(901,525,196,335,pop,i*.043,3);
+      headline(73,436,492,139,ink,'left','Georgia,Batang,serif');
+      text(d.highlight,80,830,568,48,ink);
+      box(80,958,1080,3,ink);
+    }else if(k==='ticket'){
+      box(0,0,1240,980,accent);
+      box(61,150,1118,751,paper);
+      for(let i=0;i<16;i++){oval(61,176+i*47,13,13,accent);oval(1179,176+i*47,13,13,accent)}
+      for(let y=155;y<901;y+=30)box(930,y,3,15,ink);
+      headline(490,456,755,150,ink,mid);
+      box(129,691,727,124,ink);text(d.highlight,492,753,679,52,paper,mid);
+      for(let i=0;i<62;i++)box(982,220+i*10,138,2+(i*i%7),ink);
+    }else if(k==='bloom'){
+      flower(280,433,263,8,accent,'#fff76b');flower(963,599,243,7,'#8265ef','#fff5db');
+      flower(900,221,91,9,'#ffac23',ink);flower(231,809,107,6,'#168556','#faff95');
+      oval(620,499,366,341,paper);
+      headline(620,437,557,147,ink,mid);text(d.highlight,620,690,533,52,ink,mid);
+    }else{
+      const glow=g.createRadialGradient(947,518,20,947,518,593);
+      glow.addColorStop(0,'#ffabcf');glow.addColorStop(.43,accent);glow.addColorStop(1,paper);
+      box(0,0,1240,980,glow);
+      for(let i=0;i<28;i++)oval(1040,536,122+i*4,325,ink,.052*i,2);
+      headline(70,439,622,136,ink);text(d.highlight,77,811,652,56,ink);
+    }
+    const top=['block','ticket'].includes(k)?onAccent:ink;
+    text(d.host,71,78,720,34,top);text(d.badge,1168,78,345,36,top,'right');
+    const list=(rows,x,y,w,step)=>{
+      rows.forEach((row,i)=>{
+        const [name,...rest]=row.split('|'),cy=y+i*step;
+        box(x,cy-step*.5,w,2,ink+'75');
+        text(name,x,cy,w*.29,32,ink);
+        text(rest.join(' '),x+w*.33,cy,w*.67,31,ink,'left',560);
+      });
+    };
+    text(d.subtitle,620,1046,1080,42,ink,mid);
+    const pts=(d.points||[]).slice(0,3),info=(d.info||[]).slice(0,4);
+    if(['serif','ticket','orbit-print'].includes(k)){
+      list(pts,75,1183,520,116);list(info,633,1169,532,87);
+    }else{
+      pts.forEach((row,i)=>{
+        const [a,...b]=row.split('|'),x=260+360*i;
+        text(a,x,1160,321,41,ink,mid);text(b.join(' '),x,1220,321,30,ink,mid,570);
+      });
+      list(info.slice(0,2),75,1332,533,91);list(info.slice(2),645,1332,520,91);
+    }
+    box(73,1520,1094,125,ink);text(d.cta,620,1583,1016,44,paper,mid);
+    text(d.footer,620,1700,1060,27,ink,mid,600);
+  }
+
   function getTheme(isNight) {
     if (isNight) {
       return {
@@ -347,6 +462,11 @@
 
     ctx.save();
     ctx.scale(sx, sy);
+    if (editions.some(([id]) => id === data.template)) {
+      drawEdition(ctx,data,isNight,fontFam);
+      ctx.restore();
+      return;
+    }
 
     // 1240 x 1754 기준 가상 좌표계로 균일하게 렌더링
     const VW = 1240, VH = 1754, pad = 76, CW = VW - pad * 2;

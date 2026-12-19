@@ -93,9 +93,9 @@ assert.throws(()=>install('doc','patterns','results'))
    }
   }
   await open(files('posters','index.html'))
-  assert.equal(await p.locator('.card canvas').count(),6)
+  assert.equal(await p.locator('.card canvas').count(),12)
   await open(path.resolve('poster.html'))
-  assert.equal(await p.locator('.poster-thumb').count(),6)
+  assert.equal(await p.locator('.poster-thumb').count(),12)
   assert.equal(await p.locator('#fObj option[value^="park-"]').count(),0)
   for(const width of [375,1280]){
    await p.setViewportSize({width,height:900})
@@ -105,6 +105,6 @@ assert.throws(()=>install('doc','patterns','results'))
    }
   }
   assert.deepEqual(errors,[])
-  console.log('동작 8종, 표정 6종, 아이콘 24종, 3D 28종, 카드뉴스 8종, 홍보포스터 6종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
+  console.log('동작 8종, 표정 6종, 아이콘 24종, 3D 28종, 카드뉴스 8종, 홍보포스터 12종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
  }finally{await browser.close()}
 })()
