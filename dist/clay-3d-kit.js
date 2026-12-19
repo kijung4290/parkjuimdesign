@@ -37,6 +37,20 @@
     { id: 'heart',         cat: 'prop',   name: '3D 점토 하트',      en: 'Clay Heart',        color: 'red',    motion: 'bounce', desc: '통통하게 부푼 입체 하트 · 돌봄·복지·피날레 포인트' },
     { id: 'spring',        cat: 'prop',   name: '헬릭스 스프링',     en: 'Clay Helix Coil',   color: 'sky',    motion: 'float',  desc: '입체 나선 코일 조형 · 탄성·에너지·유연한 연결 표현' },
     { id: 'constellation', cat: 'prop',   name: '3D 점토 성좌',      en: 'Clay Constellation',color: 'blue',   motion: 'float',  desc: '토러스·위성 구체·점선 궤도 조합 · 히어로 배경·밤 모드 연출' },
+    // 박주임 3D 캐릭터 4종
+    { id: 'park-basic',    cat: 'char',   name: '3D 박주임 (인사)',   en: '3D Park Juim Wave',   color: 'blue',   motion: 'float',  desc: '한 손을 흔들며 인사하는 3D 무광 점토 박주임 피규어' },
+    { id: 'park-glasses',  cat: 'char',   name: '3D 박주임 (안경)',   en: '3D Park Juim Glasses',color: 'green',  motion: 'float',  desc: '시그니처 3D 둥근 안경을 쓴 경청·안내 박주임 피규어' },
+    { id: 'park-laptop',   cat: 'char',   name: '3D 박주임 (노트북)', en: '3D Park Juim Laptop', color: 'blue',   motion: 'float',  desc: '3D 노트북으로 실무를 처리하는 웹앱·대시보드용 박주임' },
+    { id: 'park-cheer',    cat: 'char',   name: '3D 박주임 (하트)',   en: '3D Park Juim Heart',  color: 'yellow', motion: 'bounce', desc: '3D 점토 하트를 들고 응원하는 완료 모달·피날레용 박주임' },
+    // 박주임 3D 업무 아이콘 8종
+    { id: 'icon-home',     cat: 'icon',   name: '3D 복지관 집',      en: '3D Clay Home',        color: 'blue',   motion: 'float',  desc: '둥근 지붕과 따뜻한 창문이 있는 3D 복지관·홈 아이콘' },
+    { id: 'icon-calendar', cat: 'icon',   name: '3D 일정 캘린더',    en: '3D Clay Calendar',    color: 'red',    motion: 'float',  desc: '링 바인더와 6개 날짜 도트가 입체로 살아 있는 일정 아이콘' },
+    { id: 'icon-chat',     cat: 'icon',   name: '3D 대화 말풍선',    en: '3D Clay Chat',        color: 'blue',   motion: 'bounce', desc: '3D 말풍선 속 점 3개가 리듬 있게 움직이는 상담·소통 아이콘' },
+    { id: 'icon-bell',     cat: 'icon',   name: '3D 알림 종',        en: '3D Clay Bell',        color: 'yellow', motion: 'wobble', desc: '빨간 알림 배지 구슬이 달린 3D 종 · 공지·알림 포인트' },
+    { id: 'icon-folder',   cat: 'icon',   name: '3D 서류 폴더',      en: '3D Clay Folder',      color: 'yellow', motion: 'float',  desc: '화이트 문서 시트가 살짝 나온 3D 자료실·문서취합 아이콘' },
+    { id: 'icon-search',   cat: 'icon',   name: '3D 돋보기 검색',    en: '3D Clay Search',      color: 'blue',   motion: 'float',  desc: '3D 토러스 렌즈 테와 원통 손잡이로 만든 검색·분석 아이콘' },
+    { id: 'icon-gift',     cat: 'icon',   name: '3D 후원 선물상자',  en: '3D Clay Gift',        color: 'red',    motion: 'bounce', desc: '노란 십자 리본이 묶인 3D 선물상자 · 나눔·후원·이벤트용' },
+    { id: 'icon-location', cat: 'icon',   name: '3D 위치 핀',        en: '3D Clay Pin',         color: 'red',    motion: 'bounce', desc: '입체 원뿔 핀과 중앙 링으로 표현한 골목·현장 방문 아이콘' },
   ];
 
   // ── 3D 벡터 수학 ──
@@ -270,17 +284,89 @@
     return polys;
   }
 
+  function makeCone(radius, height, segs, invert) {
+    const polys = [];
+    const tipY = invert ? height * 0.5 : -height * 0.5;
+    const baseY = invert ? -height * 0.5 : height * 0.5;
+    const tip = [0, tipY, 0];
+    const center = [0, baseY, 0];
+    const ring = [];
+    for (let i = 0; i < segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      ring.push([Math.cos(a) * radius, baseY, Math.sin(a) * radius]);
+    }
+    for (let i = 0; i < segs; i++) {
+      const j = (i + 1) % segs;
+      if (invert) {
+        polys.push([tip, ring[i], ring[j]]);
+        polys.push([center, ring[j], ring[i]]);
+      } else {
+        polys.push([tip, ring[j], ring[i]]);
+        polys.push([center, ring[i], ring[j]]);
+      }
+    }
+    return polys;
+  }
+
+  function makeBell(segsU, segsV) {
+    const polys = [];
+    const rings = [];
+    for (let j = 0; j <= segsV; j++) {
+      const u = j / segsV;
+      const y = -0.82 + u * 1.56;
+      let r;
+      if (u < 0.25) r = Math.sin((u / 0.25) * Math.PI * 0.5) * 0.62;
+      else if (u < 0.78) r = 0.62 + (u - 0.25) * 0.35;
+      else r = 0.805 + Math.pow((u - 0.78) / 0.22, 1.5) * 0.36;
+      const ring = [];
+      for (let i = 0; i < segsU; i++) {
+        const a = (i / segsU) * Math.PI * 2;
+        ring.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+      }
+      rings.push(ring);
+    }
+    for (let j = 0; j < segsV; j++) {
+      for (let i = 0; i < segsU; i++) {
+        const ni = (i + 1) % segsU;
+        polys.push([rings[j][i], rings[j][ni], rings[j + 1][ni], rings[j + 1][i]]);
+      }
+    }
+    return polys;
+  }
+
   const GEO = {
     torus: makeTorus(1.12, 0.42, 42, 18),
     torusSlim: makeTorus(1.42, 0.16, 48, 12),
     torusRing: makeTorus(1.05, 0.22, 38, 14),
+    glassesRim: makeTorus(0.28, 0.055, 22, 10),
     cube: makeBox(1.52, 1.52, 1.52, 0.72),
     cubeSmall: makeBox(0.95, 0.95, 0.95, 0.72),
     slab: makeBox(2.25, 0.28, 1.55, 0.78),
     bar: makeBox(0.42, 1.0, 0.42, 0.72),
+    torso: makeBox(1.12, 0.95, 0.72, 0.68),
+    calBody: makeBox(1.66, 1.48, 0.44, 0.78),
+    calTop: makeBox(1.7, 0.44, 0.48, 0.78),
+    chatBox: makeBox(1.88, 1.24, 0.56, 0.7),
+    folderBack: makeBox(1.82, 1.32, 0.18, 0.78),
+    folderFront: makeBox(1.86, 1.04, 0.22, 0.78),
+    folderTab: makeBox(0.76, 0.34, 0.18, 0.78),
+    sheet: makeBox(1.52, 1.1, 0.1, 0.82),
+    giftBox: makeBox(1.42, 1.12, 1.42, 0.76),
+    giftLid: makeBox(1.58, 0.36, 1.58, 0.76),
+    ribbonX: makeBox(1.62, 1.24, 0.24, 0.8),
+    ribbonZ: makeBox(0.24, 1.24, 1.62, 0.8),
+    houseBody: makeBox(1.46, 1.16, 1.28, 0.76),
+    houseDoor: makeBox(0.44, 0.66, 0.16, 0.78),
+    laptopBase: makeBox(1.36, 0.12, 0.86, 0.78),
+    laptopLid: makeBox(1.36, 0.84, 0.1, 0.78),
     capsule: makeCapsule(0.56, 0.72, 26, 7),
+    arm: makeCapsule(0.18, 0.34, 16, 5),
+    handle: makeCapsule(0.16, 0.58, 18, 5),
     octa: makeOcta(1.24),
     pyramid: makePyramid(1.65, 1.85),
+    roof: makePyramid(1.56, 1.16),
+    coneDown: makeCone(0.62, 1.12, 24, true),
+    bell: makeBell(28, 14),
     coin: makeCylinder(1.28, 0.34, 34),
     star: makeStar(1.42, 0.64, 0.42),
     heart: makeHeart(),
@@ -357,6 +443,79 @@
     const accentGreen = colorRgb('green', night);
     const accentRed = colorRgb('red', night);
     const accentSky = colorRgb('sky', night);
+    const accentIvory = colorRgb('ivory', night);
+    const skinRgb = [255, 202, 164];
+    const hairRgb = night ? [58, 60, 68] : [44, 43, 46];
+    const navyRgb = night ? [78, 92, 122] : [56, 68, 96];
+    const cheekRgb = [248, 144, 130];
+    const eyeRgb = [28, 30, 36];
+
+    // 3D 박주임 캐릭터 공통 조형 빌더 (모든 파츠가 함께 3D 회전!)
+    function pushParkCharacter(poseKind) {
+      const swayRy = motion === 'spin' ? mRy : Math.sin(t * 1.1) * 0.44;
+      const swayRx = 0.08 + mRx * 0.42;
+      const baseY = mY * 0.65;
+      const P = (v) => {
+        const r = rot(v, swayRx, swayRy, 0);
+        return [r[0], r[1] + baseY, r[2]];
+      };
+      // 상체 & 넥
+      pushMesh(GEO.torso, P([0, 0.9, 0]), [swayRx, swayRy, 0], 1, mainRgb);
+      pushSphere(P([0, 0.42, 0.02]), 0.26, skinRgb);
+      // 머리 & 양 귀
+      pushSphere(P([0, -0.34, 0.04]), 0.86, skinRgb);
+      pushSphere(P([-0.82, -0.26, 0.02]), 0.22, skinRgb);
+      pushSphere(P([0.82, -0.26, 0.02]), 0.22, skinRgb);
+      // 둥근 점토 머리카락 (상단 돔 + 앞머리 3볼륨 + 뒷머리)
+      pushSphere(P([0, -0.72, -0.1]), 0.86, hairRgb);
+      pushSphere(P([-0.46, -0.82, 0.34]), 0.42, hairRgb);
+      pushSphere(P([0.04, -0.92, 0.38]), 0.44, hairRgb);
+      pushSphere(P([0.5, -0.8, 0.32]), 0.4, hairRgb);
+      pushSphere(P([0, -0.45, -0.32]), 0.84, hairRgb);
+      // 눈 · 볼터치 · 미소 입
+      pushSphere(P([-0.28, -0.28, 0.81]), 0.095, eyeRgb);
+      pushSphere(P([0.28, -0.28, 0.81]), 0.095, eyeRgb);
+      pushSphere(P([-0.48, -0.06, 0.72]), 0.145, cheekRgb, 0.75);
+      pushSphere(P([0.48, -0.06, 0.72]), 0.145, cheekRgb, 0.75);
+      pushSphere(P([0, 0.04, 0.82]), 0.105, [222, 102, 92]);
+
+      if (poseKind === 'glasses') {
+        // 박주임 시그니처 3D 둥근 안경
+        pushMesh(GEO.glassesRim, P([-0.29, -0.28, 0.84]), [swayRx, swayRy, 0], 0.96, navyRgb);
+        pushMesh(GEO.glassesRim, P([0.29, -0.28, 0.84]), [swayRx, swayRy, 0], 0.96, navyRgb);
+        pushSphere(P([0, -0.28, 0.86]), 0.055, navyRgb);
+        // 양팔 단정하게 모으기
+        pushMesh(GEO.arm, P([-0.72, 0.95, 0.18]), [swayRx + 0.25, swayRy, 0.35], 1, mainRgb);
+        pushMesh(GEO.arm, P([0.72, 0.95, 0.18]), [swayRx + 0.25, swayRy, -0.35], 1, mainRgb);
+        pushSphere(P([-0.6, 1.24, 0.34]), 0.18, skinRgb);
+        pushSphere(P([0.6, 1.24, 0.34]), 0.18, skinRgb);
+      } else if (poseKind === 'laptop') {
+        // 3D 안경 + 앞쪽 3D 노트북
+        pushMesh(GEO.glassesRim, P([-0.29, -0.28, 0.84]), [swayRx, swayRy, 0], 0.92, navyRgb);
+        pushMesh(GEO.glassesRim, P([0.29, -0.28, 0.84]), [swayRx, swayRy, 0], 0.92, navyRgb);
+        pushMesh(GEO.arm, P([-0.68, 0.94, 0.36]), [swayRx + 0.75, swayRy, 0.22], 0.95, mainRgb);
+        pushMesh(GEO.arm, P([0.68, 0.94, 0.36]), [swayRx + 0.75, swayRy, -0.22], 0.95, mainRgb);
+        pushMesh(GEO.laptopBase, P([0, 1.32, 0.86]), [swayRx, swayRy, 0], 1, accentIvory);
+        pushMesh(GEO.laptopLid, P([0, 0.95, 1.24]), [swayRx - 0.22, swayRy, 0], 1, navyRgb);
+        pushSphere(P([0, 0.96, 1.32]), 0.12, accentIvory);
+      } else if (poseKind === 'cheer') {
+        // 양팔 위로 응원 + 통통 튀는 3D 점토 하트
+        const wave = Math.sin(t * 4.2) * 0.14;
+        pushMesh(GEO.arm, P([-0.82, 0.62, 0.22]), [swayRx, swayRy, 0.95 + wave], 1, mainRgb);
+        pushMesh(GEO.arm, P([0.82, 0.62, 0.22]), [swayRx, swayRy, -0.95 - wave], 1, mainRgb);
+        pushSphere(P([-1.06, 0.36, 0.28]), 0.19, skinRgb);
+        pushSphere(P([1.06, 0.36, 0.28]), 0.19, skinRgb);
+        const hBeat = 0.44 + Math.abs(Math.sin(t * 2.8)) * 0.08;
+        pushMesh(GEO.heart, P([0, -1.62 + Math.sin(t * 2.8) * 0.1, 0.2]), [swayRx, swayRy + t * 0.8, 0], hBeat, accentRed);
+      } else {
+        // 기본 인사: 오른손 흔들기
+        const wave = Math.sin(t * 4.5) * 0.22;
+        pushMesh(GEO.arm, P([-0.74, 0.98, 0.1]), [swayRx, swayRy, 0.26], 1, mainRgb);
+        pushSphere(P([-0.82, 1.32, 0.14]), 0.18, skinRgb);
+        pushMesh(GEO.arm, P([0.86, 0.56, 0.22]), [swayRx, swayRy, -1.1 + wave], 1, mainRgb);
+        pushSphere(P([1.14, 0.24 - wave * 0.35, 0.28]), 0.2, skinRgb);
+      }
+    }
 
     function pushMesh(polys, pos, rxyz, scaleVec, rgb, alpha) {
       const a = alpha == null ? 1 : alpha;
@@ -494,6 +653,85 @@
         const u = (i / 14) * Math.PI * 2;
         pushDot([Math.cos(u) * 1.68, Math.sin(u) * 0.58, Math.sin(u) * 0.95], 0.045, night ? [136, 184, 255] : [132, 148, 178], 0.48);
       }
+    } else if (type === 'park-basic') {
+      pushParkCharacter('basic');
+    } else if (type === 'park-glasses') {
+      pushParkCharacter('glasses');
+    } else if (type === 'park-laptop') {
+      pushParkCharacter('laptop');
+    } else if (type === 'park-cheer') {
+      pushParkCharacter('cheer');
+    } else if (type === 'icon-home') {
+      const ry = motion === 'spin' ? mRy : (0.38 + Math.sin(t * 1.1) * 0.36);
+      const rx = 0.2 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.houseBody, P([0, 0.42, 0]), [rx, ry, 0], mScale, accentIvory);
+      pushMesh(GEO.roof, P([0, -0.52, 0]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.houseDoor, P([0, 0.66, 0.64]), [rx, ry, 0], mScale, mainRgb);
+      pushSphere(P([0.46, 0.25, 0.66]), 0.14 * mScale, accentYellow);
+    } else if (type === 'icon-calendar') {
+      const ry = motion === 'spin' ? mRy : (0.32 + Math.sin(t * 1.05) * 0.38);
+      const rx = 0.16 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.calBody, P([0, 0.18, 0]), [rx, ry, 0], mScale, accentIvory);
+      pushMesh(GEO.calTop, P([0, -0.58, 0.02]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.arm, P([-0.46, -0.92, 0.02]), [rx, ry, 0], 0.58 * mScale, navyRgb);
+      pushMesh(GEO.arm, P([0.46, -0.92, 0.02]), [rx, ry, 0], 0.58 * mScale, navyRgb);
+      const pts = [[-0.44, 0.08], [0, 0.08], [0.44, 0.08], [-0.44, 0.52], [0, 0.52], [0.44, 0.52]];
+      pts.forEach(([px, py], idx) => {
+        pushSphere(P([px, py, 0.26]), 0.11 * mScale, idx === 4 ? accentGreen : accentBlue);
+      });
+    } else if (type === 'icon-chat') {
+      const ry = motion === 'spin' ? mRy : (0.28 + Math.sin(t * 1.2) * 0.36);
+      const rx = 0.14 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.chatBox, P([0, -0.08, 0]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.coneDown, P([-0.42, 0.78, 0.02]), [rx, ry, 0.32], 0.54 * mScale, mainRgb);
+      for (let i = 0; i < 3; i++) {
+        const hop = motion === 'still' ? 0 : Math.sin(t * 4.2 - i * 0.85) * 0.1;
+        pushSphere(P([-0.42 + i * 0.42, -0.08 + hop, 0.34]), 0.145 * mScale, accentIvory);
+      }
+    } else if (type === 'icon-bell') {
+      const swing = motion === 'still' ? 0.16 : Math.sin(t * 4.0) * 0.24;
+      const ry = motion === 'spin' ? mRy : 0.32;
+      const rx = 0.14 + mRx * 0.35;
+      const P = (v) => { const r = rot(v, rx, ry, swing); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.bell, P([0, 0.04, 0]), [rx, ry, swing], mScale, mainRgb);
+      pushSphere(P([0, -0.96, 0]), 0.18 * mScale, mainRgb);
+      pushSphere(P([0, 0.92, 0]), 0.26 * mScale, navyRgb);
+      pushSphere(P([0.78, -0.66, 0.36]), 0.28 * mScale, accentRed);
+    } else if (type === 'icon-folder') {
+      const ry = motion === 'spin' ? mRy : (0.36 + Math.sin(t * 1.1) * 0.36);
+      const rx = 0.16 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.folderBack, P([0, 0.04, -0.24]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.folderTab, P([-0.52, -0.66, -0.24]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.sheet, P([0, -0.14 + Math.sin(t * 2.2) * 0.06, -0.02]), [rx, ry, 0], mScale, accentIvory);
+      pushMesh(GEO.folderFront, P([0, 0.24, 0.24]), [rx - 0.14, ry, 0], mScale, mainRgb);
+    } else if (type === 'icon-search') {
+      const ry = motion === 'spin' ? mRy : (0.3 + Math.sin(t * 1.1) * 0.4);
+      const rx = 0.16 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.torusRing, P([-0.24, -0.26, 0]), [rx, ry, 0], 0.88 * mScale, mainRgb);
+      pushSphere(P([-0.24, -0.26, -0.05]), 0.68 * mScale, accentSky, 0.36);
+      pushMesh(GEO.handle, P([0.66, 0.64, 0.05]), [rx, ry, -0.78], 0.92 * mScale, navyRgb);
+    } else if (type === 'icon-gift') {
+      const ry = motion === 'spin' ? mRy : (0.45 + Math.sin(t * 1.1) * 0.4);
+      const rx = 0.2 + mRx * 0.45;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushMesh(GEO.giftBox, P([0, 0.34, 0]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.giftLid, P([0, -0.34, 0]), [rx, ry, 0], mScale, mainRgb);
+      pushMesh(GEO.ribbonX, P([0, 0.26, 0]), [rx, ry, 0], mScale, accentYellow);
+      pushMesh(GEO.ribbonZ, P([0, 0.26, 0]), [rx, ry, 0], mScale, accentYellow);
+      pushMesh(GEO.glassesRim, P([-0.28, -0.72, 0]), [rx + 0.3, ry, 0.55], 1.15 * mScale, accentYellow);
+      pushMesh(GEO.glassesRim, P([0.28, -0.72, 0]), [rx + 0.3, ry, -0.55], 1.15 * mScale, accentYellow);
+    } else if (type === 'icon-location') {
+      const ry = motion === 'spin' ? mRy : (0.35 + Math.sin(t * 1.2) * 0.45);
+      const rx = 0.14 + mRx * 0.4;
+      const P = (v) => { const r = rot(v, rx, ry, 0); return [r[0], r[1] + mY, r[2]]; };
+      pushSphere(P([0, -0.38, 0]), 0.84 * mScale, mainRgb);
+      pushMesh(GEO.coneDown, P([0, 0.64, 0]), [rx, ry, 0], mScale, mainRgb);
+      pushSphere(P([0, -0.38, 0.66]), 0.34 * mScale, accentIvory);
     }
 
     drawList.sort((a, b) => b.z - a.z);

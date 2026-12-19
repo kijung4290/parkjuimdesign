@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박주임 카드뉴스 키트 · Clay Kit</title>
+  <style>
+    @font-face {
+      font-family: 'Pretendard Variable';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('docs_set/assets/PretendardVariable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-canvas: #ECEEF2;
+      --surface-card: #F8F9FB;
+      --surface-strong: #FFFFFF;
+      --surface-sub: #E5E8EE;
+      --clay-blue: #3B86F7;
+      --clay-blue-dark: #2568CF;
+      --clay-blue-soft: #DCE9FE;
+      --clay-blue-text: #2266CC;
+      --clay-green: #22B573;
+      --clay-green-soft: #D7F5E7;
+      --clay-green-text: #168A55;
+      --clay-yellow: #F5B82E;
+      --clay-yellow-soft: #FEF1D1;
+      --clay-red: #EE5864;
+      --ink-primary: #191F28;
+      --ink-secondary: #4E5968;
+      --ink-muted: #8B95A1;
+      --shadow-drop: rgba(25, 35, 52, 0.13);
+      --shadow-deep: rgba(25, 35, 52, 0.22);
+      --inner-light: rgba(255, 255, 255, 0.86);
+      --inner-shade: rgba(140, 152, 172, 0.27);
+      --ambient-glow: rgba(255, 245, 230, 0.55);
+    }
+
+    body.night-mode {
+      --bg-canvas: #1B1F27;
+      --surface-card: #262B36;
+      --surface-strong: #2E3544;
+      --surface-sub: #1F242E;
+      --clay-blue: #4A90F8;
+      --clay-blue-dark: #2862BA;
+      --clay-blue-soft: #243754;
+      --clay-blue-text: #84B6FF;
+      --clay-green: #2CC27E;
+      --clay-green-soft: #1E3A2F;
+      --clay-green-text: #5EE8A8;
+      --clay-yellow: #EAB338;
+      --clay-yellow-soft: #413720;
+      --clay-red: #E85D68;
+      --ink-primary: #F2F4F8;
+      --ink-secondary: #B4BDCB;
+      --ink-muted: #7C8594;
+      --shadow-drop: rgba(5, 8, 14, 0.5);
+      --shadow-deep: rgba(5, 8, 14, 0.68);
+      --inner-light: rgba(255, 224, 185, 0.14);
+      --inner-shade: rgba(8, 10, 16, 0.54);
+      --ambient-glow: rgba(255, 184, 108, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      word-break: keep-all;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 12% 8%, var(--ambient-glow), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 84px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .clay-surface {
+      background: var(--surface-card);
+      border-radius: 26px 28px 25px 27px / 27px 25px 28px 26px;
+      box-shadow: 10px 14px 28px var(--shadow-drop), inset 3px 4px 8px var(--inner-light), inset -4px -6px 10px var(--inner-shade);
+      transition: background 0.25s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .clay-sunken {
+      background: var(--surface-sub);
+      border-radius: 18px 20px 17px 19px;
+      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -3px -3px 6px var(--inner-light);
+    }
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+    /* 공통 상단 바 + 통일된 클레이 탭 네비게이션 */
+    header.topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      font-size: 17px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand .mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #5BA0FF, #2869D6);
+      box-shadow: 2px 3px 8px rgba(59, 134, 247, 0.35), inset 1.5px 2px 4px rgba(255, 255, 255, 0.48);
+      display: inline-block;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pj-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
+    }
+    .pj-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .pj-tab:hover {
+      color: var(--ink-primary);
+      background: var(--surface-card);
+      box-shadow: 3px 5px 10px var(--shadow-drop);
+      transform: translateY(-1px);
+    }
+    .pj-tab.is-active, .pj-tab[aria-current="page"] {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-dark);
+    }
+    .pj-tab-dl {
+      margin-left: auto;
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 750;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 14px 16px 13px 15px;
+      padding: 10px 16px;
+      font-size: 14px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:active { transform: translateY(1.5px) scale(0.98); }
+    .btn-primary {
+      background: var(--clay-blue);
+      color: #fff;
+      box-shadow: 4px 6px 14px rgba(59, 134, 247, 0.3), inset 2px 3px 5px rgba(255, 255, 255, 0.36), inset -3px -4px 7px var(--clay-blue-dark);
+    }
+    .btn-weak {
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
+      box-shadow: 3px 5px 10px var(--shadow-drop), inset 2px 2px 4px var(--inner-light), inset -2px -3px 5px var(--inner-shade);
+    }
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      box-shadow: 4px 6px 12px var(--shadow-drop), inset 2px 3px 5px var(--inner-light), inset -3px -4px 6px var(--inner-shade);
+    }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 11px; }
+
+    /* 히어로 */
+    .hero { display: flex; flex-direction: column; gap: 12px; padding: 4px 4px 0; }
+    .eyebrow { font-size: 12.5px; font-weight: 850; letter-spacing: 0.14em; color: var(--clay-blue-text); }
+    h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.15; }
+    h1 span { color: var(--clay-blue); }
+    .hero-desc { font-size: 16px; color: var(--ink-secondary); max-width: 760px; }
+
+    /* 글로벌 컨트롤 바 */
+    .toolbar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seg-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-btn.is-active {
+      background: var(--clay-blue);
+      color: #fff;
+      box-shadow: 2px 4px 10px rgba(59, 134, 247, 0.3);
+    }
+
+    /* 슬라이드 선택 스트립 */
+    .slide-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 6px;
+    }
+    .slide-pill {
+      border: 0;
+      flex: none;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: var(--surface-card);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 4px 6px 12px var(--shadow-drop), inset 2px 2px 4px var(--inner-light);
+    }
+    .slide-pill b {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      font-size: 11.5px;
+    }
+    .slide-pill.is-active {
+      background: var(--clay-blue);
+      color: #fff;
+      box-shadow: 4px 7px 16px rgba(59, 134, 247, 0.34);
+    }
+    .slide-pill.is-active b { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    /* 메인 편집 스튜디오 */
+    .studio {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .canvas-frame {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 12px 18px 36px var(--shadow-deep);
+      background: var(--surface-sub);
+    }
+    #mainCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .preview-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 470px;
+      flex-wrap: wrap;
+    }
+
+    .editor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field label { font-size: 12.5px; font-weight: 800; color: var(--ink-secondary); }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink-primary);
+      background: var(--surface-sub);
+      padding: 11px 13px;
+      border-radius: 13px;
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
+    }
+    .field textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      box-shadow: 0 0 0 2.5px var(--clay-blue), inset 2px 3px 6px var(--inner-shade);
+    }
+    .field-hint { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* 전체 8장 한눈에 보기 갤러리 */
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
+    .sec-head p { font-size: 14.5px; color: var(--ink-secondary); margin-top: 3px; }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .thumb-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .thumb-card.is-active {
+      box-shadow: 0 0 0 3px var(--clay-blue), 10px 14px 28px var(--shadow-drop);
+    }
+    .thumb-canvas-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 4px 8px 16px var(--shadow-drop);
+    }
+    .thumb-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+    .thumb-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* CLI & AI 프롬프트 가이드 */
+    .usage-panel { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .usage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .usage-box { padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .usage-box h3 { font-size: 16px; font-weight: 850; }
+    .usage-box p { font-size: 13.5px; color: var(--ink-secondary); }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-card);
+      padding: 9px 11px;
+      border-radius: 12px;
+      box-shadow: 2px 4px 10px var(--shadow-drop);
+      min-width: 0;
+    }
+    .cmd-row code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+
+    footer.page-footer {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #191F28;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 750;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    body.night-mode #toast { background: #F8F9FB; color: #191F28; }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1020px) {
+      .studio { grid-template-columns: 1fr; }
+      .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 16px 14px 64px; }
+      .studio, .usage-panel { padding: 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .deck-grid { grid-template-columns: 1fr; }
+      .pj-tab-dl { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="clay-surface topbar">
+      <div class="topbar-row">
+        <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit · 카드뉴스</a>
+        <div class="top-actions">
+          <button id="theme" class="btn btn-secondary btn-sm" type="button" aria-label="낮/밤 모드 전환" aria-pressed="false">🌙 밤 모드</button>
+          <a class="btn btn-primary btn-sm" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+        </div>
+      </div>
+      <nav class="pj-tabs" aria-label="박주임 디자인 전체 메뉴">
+        <a class="pj-tab" href="index.html">웹앱 UI</a>
+        <a class="pj-tab" href="docs_set/index.html">문서 서식</a>
+        <a class="pj-tab" href="docs_set/charts.html">도표 17종</a>
+        <a class="pj-tab" href="docs_set/ppt/gallery.html">PPT 39종</a>
+        <a class="pj-tab" href="art.html">캐릭터·아이콘</a>
+        <a class="pj-tab" href="3d.html">3D 레퍼런스</a>
+        <a class="pj-tab is-active" href="cardnews.html" aria-current="page">카드뉴스</a>
+        <a class="pj-tab" href="poster.html">홍보포스터</a>
+        <a class="pj-tab" href="video/index.html">영상</a>
+        <a class="pj-tab pj-tab-dl" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">PARK JUIM &nbsp; / &nbsp; CLAY CARD NEWS KIT</span>
+      <h1>박주임 카드뉴스 키트<span>.</span></h1>
+      <p class="hero-desc">인스타그램(4:5 · 1080×1350)과 카카오채널·블로그(1:1 · 1080×1080)에 바로 올리는 무광 점토 카드뉴스 8종 레이아웃 세트입니다. 캐릭터 없이 깔끔한 타이포그래피와 3D 점토 아이콘·도형만으로 편집하고 고화질 PNG로 1클릭 저장하세요.</p>
+    </section>
+
+    <!-- 비율 · 테마 · 일괄 내보내기 툴바 -->
+    <section class="clay-surface toolbar" aria-label="카드뉴스 전역 설정">
+      <div class="top-actions">
+        <div class="seg-group" role="group" aria-label="카드 비율 선택">
+          <button type="button" class="seg-btn is-active" data-ratio="4:5">4:5 인스타 (1080×1350)</button>
+          <button type="button" class="seg-btn" data-ratio="1:1">1:1 정사각 (1080×1080)</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="카드 테마 선택">
+          <button type="button" class="seg-btn is-active" data-ctheme="day">☀️ 밝은 클레이</button>
+          <button type="button" class="seg-btn" data-ctheme="night">🌙 어두운 클레이</button>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="copyPrompt" class="btn btn-weak btn-sm" type="button">AI 프롬프트 복사</button>
+        <button id="downloadOne" class="btn btn-secondary btn-sm" type="button">현재 장 PNG ↓</button>
+        <button id="downloadAll" class="btn btn-primary btn-sm" type="button">전체 8장 PNG 받기 ↓</button>
+      </div>
+    </section>
+
+    <!-- 슬라이드 선택 탭 스트립 -->
+    <div id="slideStrip" class="slide-strip" role="tablist" aria-label="슬라이드 목록"></div>
+
+    <!-- 라이브 미리보기 + 실시간 편집기 -->
+    <section class="clay-surface studio" aria-label="카드뉴스 라이브 편집기">
+      <div class="preview-col">
+        <div class="canvas-frame">
+          <canvas id="mainCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="preview-nav">
+          <button id="prevSlide" class="btn btn-secondary btn-sm" type="button">‹ 이전 장</button>
+          <span id="slideCounter" class="num" style="font-size:14px;font-weight:850">01 / 08</span>
+          <button id="nextSlide" class="btn btn-secondary btn-sm" type="button">다음 장 ›</button>
+        </div>
+      </div>
+
+      <div class="editor-col">
+        <div class="field-grid">
+          <div class="field">
+            <label for="fLayout">레이아웃 템플릿 (8종)</label>
+            <select id="fLayout"></select>
+          </div>
+          <div class="field">
+            <label for="fKicker">상단 배지 (키커)</label>
+            <input id="fKicker" type="text" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fTitle">큰 제목 (줄바꿈 Enter 가능)</label>
+          <textarea id="fTitle" rows="2"></textarea>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="fHighlight">강조 문구 / 핵심 수치</label>
+            <input id="fHighlight" type="text" />
+          </div>
+          <div class="field">
+            <label for="fFooter">하단 출처 · 기관명</label>
+            <input id="fFooter" type="text" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fBody">부제 / 설명 문장</label>
+          <textarea id="fBody" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fItems">세부 항목 (줄바꿈으로 구분 · 라벨|내용 형식 지원)</label>
+          <textarea id="fItems" rows="4"></textarea>
+          <span class="field-hint">예: 01 현장 경청 | 동네에서 바꾸고 싶은 작은 의제 나누기</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="fObj">3D 아이콘 · 도형 오브젝트 (캐릭터 제외 24종)</label>
+            <select id="fObj"></select>
+          </div>
+          <div class="field">
+            <label for="fColor">3D 오브젝트 컬러</label>
+            <select id="fColor"></select>
+          </div>
+        </div>
+
+        <div class="top-actions" style="margin-top:4px">
+          <button id="addSlide" class="btn btn-weak btn-sm" type="button">+ 슬라이드 추가</button>
+          <button id="copyJson" class="btn btn-secondary btn-sm" type="button">JSON 데이터 복사</button>
+          <button id="resetDeck" class="btn btn-secondary btn-sm" type="button">↺ 기본 예시 복원</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 전체 8장 한눈에 보기 -->
+    <section aria-labelledby="deckGalleryTitle">
+      <div class="sec-head">
+        <div>
+          <h2 id="deckGalleryTitle">전체 카드뉴스 한눈에 보기 (8장 세트)</h2>
+          <p>카드를 클릭하면 위 편집기로 바로 불러오며, 개별 PNG 저장도 즉시 할 수 있습니다.</p>
+        </div>
+      </div>
+      <div id="deckGrid" class="deck-grid"></div>
+    </section>
+
+    <!-- 스킬 CLI 설치 가이드 -->
+    <section class="clay-surface usage-panel" aria-labelledby="usageTitle">
+      <div class="sec-head">
+        <div>
+          <h2 id="usageTitle" style="font-size:21px">프로젝트에 카드뉴스 키트 설치 &amp; AI 활용</h2>
+          <p>스킬 CLI로 오프라인 편집용 카드뉴스 폴더를 바로 생성하거나, `$parkjuim-design`으로 주제만 말해 8장 세트를 자동 작성하세요.</p>
+        </div>
+      </div>
+      <div class="usage-grid">
+        <div class="clay-sunken usage-box">
+          <h3>1. 스킬 CLI 설치 명령</h3>
+          <p><code>cardnews</code> 모드로 실행하면 <code>clay-cardnews.js</code>, <code>clay-3d-kit.js</code>, Pretendard 글꼴, 편집 페이지가 한 폴더에 설치됩니다.</p>
+          <div class="cmd-row">
+            <code id="cmdCard">node scripts/install-assets.js cardnews my-cardnews</code>
+            <button class="btn btn-weak btn-sm" data-copy="cmdCard" type="button">복사</button>
+          </div>
+        </div>
+        <div class="clay-sunken usage-box">
+          <h3>2. AI에게 카드뉴스 요청하는 법</h3>
+          <p>아래 프롬프트를 복사해 주제와 핵심 정보만 바꿔 넣으면 8장 카드뉴스 JSON과 고화질 PNG용 페이지를 만들어 줍니다.</p>
+          <div class="cmd-row">
+            <code id="cmdPrompt">$parkjuim-design 카드뉴스 키트(4:5 인스타, 밝은 클레이)로 [사업명] 안내 8장을 표지·공감·수치·3단계·체크리스트·일정·마무리 구성으로 만들어줘.</code>
+            <button class="btn btn-weak btn-sm" data-copy="cmdPrompt" type="button">복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="clay-surface page-footer">
+      <span>박주임 디자인 Clay Kit · 웹앱 UI, 문서, 도표 17종, PPT 39종, 캐릭터·아이콘, 3D 레퍼런스, 카드뉴스, 영상</span>
+      <a class="btn btn-secondary btn-sm" href="index.html">← 디자인 메인</a>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="dist/clay-3d-kit.js"></script>
+  <script src="dist/clay-cardnews.js"></script>
+  <script>
+    (function () {
+      const CN = window.ParkJuimCardNews;
+      const Kit3D = window.ParkJuim3D;
+
+      let deck = JSON.parse(JSON.stringify(CN.DEFAULT_DECK));
+      let activeIdx = 0;
+      let ratio = '4:5';
+      let cardTheme = 'day';
+
+      const mainCanvas = document.getElementById('mainCanvas');
+      const slideStrip = document.getElementById('slideStrip');
+      const deckGrid = document.getElementById('deckGrid');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = 0;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      async function copyText(text, msg) {
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        showToast(msg || '복사했습니다.');
+      }
+
+      // 셀렉트 옵션 채우기
+      const fLayout = document.getElementById('fLayout');
+      Object.entries(CN.LAYOUTS).forEach(([k, v]) => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = v.label;
+        fLayout.appendChild(opt);
+      });
+
+      const fObj = document.getElementById('fObj');
+      const noneOpt = document.createElement('option');
+      noneOpt.value = 'none'; noneOpt.textContent = '없음 (텍스트 전용)';
+      fObj.appendChild(noneOpt);
+      Kit3D.OBJECTS.filter((o) => o.cat !== 'char').forEach((o) => {
+        const opt = document.createElement('option');
+        opt.value = o.id; opt.textContent = `${o.name} (${o.id})`;
+        fObj.appendChild(opt);
+      });
+
+      const fColor = document.getElementById('fColor');
+      Object.entries(Kit3D.PALETTES).forEach(([k, p]) => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = p.label;
+        fColor.appendChild(opt);
+      });
+
+      const fKicker = document.getElementById('fKicker');
+      const fTitle = document.getElementById('fTitle');
+      const fHighlight = document.getElementById('fHighlight');
+      const fBody = document.getElementById('fBody');
+      const fItems = document.getElementById('fItems');
+      const fFooter = document.getElementById('fFooter');
+
+      function loadForm() {
+        const s = deck[activeIdx];
+        fLayout.value = s.layout;
+        fKicker.value = s.kicker || '';
+        fTitle.value = s.title || '';
+        fHighlight.value = s.highlight || '';
+        fBody.value = s.body || '';
+        fItems.value = (s.items || []).join('\n');
+        fObj.value = s.obj || 'none';
+        fColor.value = s.color || 'blue';
+        fFooter.value = s.footer || '';
+      }
+
+      function renderMain() {
+        CN.renderSlide(mainCanvas, deck[activeIdx], {
+          ratio, theme: cardTheme, index: activeIdx, total: deck.length,
+        });
+        document.getElementById('slideCounter').textContent =
+          String(activeIdx + 1).padStart(2, '0') + ' / ' + String(deck.length).padStart(2, '0');
+      }
+
+      function renderAllThumbs() {
+        // 상단 스트립
+        slideStrip.innerHTML = '';
+        deck.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slide-pill' + (i === activeIdx ? ' is-active' : '');
+          const shortLbl = (CN.LAYOUTS[s.layout]?.label || s.layout).replace(/^\d+\s*/, '').split(' ')[0];
+          btn.innerHTML = `<b class="num">${String(i + 1).padStart(2, '0')}</b><span>${shortLbl}</span>`;
+          btn.addEventListener('click', () => { activeIdx = i; syncAll(); });
+          slideStrip.appendChild(btn);
+        });
+
+        // 하단 8장 갤러리
+        deckGrid.innerHTML = '';
+        deck.forEach((s, i) => {
+          const card = document.createElement('article');
+          card.className = 'clay-surface thumb-card' + (i === activeIdx ? ' is-active' : '');
+          card.innerHTML = `
+            <div class="thumb-canvas-wrap"><canvas></canvas></div>
+            <div class="thumb-foot">
+              <span class="num">${String(i + 1).padStart(2, '0')} · ${(CN.LAYOUTS[s.layout]?.label || s.layout).replace(/^\d+\s*/, '').split(' ')[0]}</span>
+              <button type="button" class="btn btn-weak btn-sm" data-dl="${i}">PNG ↓</button>
+            </div>
+          `;
+          const c = card.querySelector('canvas');
+          CN.renderSlide(c, s, { ratio, theme: cardTheme, index: i, total: deck.length });
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-dl]')) return;
+            activeIdx = i;
+            syncAll();
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+          });
+          card.querySelector('[data-dl]').addEventListener('click', () => {
+            CN.downloadSlidePng(s, { ratio, theme: cardTheme, index: i, total: deck.length });
+            showToast(`${String(i + 1).padStart(2, '0')}번 카드 PNG를 저장했습니다.`);
+          });
+          deckGrid.appendChild(card);
+        });
+      }
+
+      function syncAll() {
+        loadForm();
+        renderMain();
+        renderAllThumbs();
+      }
+
+      function onFormInput() {
+        const s = deck[activeIdx];
+        s.layout = fLayout.value;
+        s.kicker = fKicker.value;
+        s.title = fTitle.value;
+        s.highlight = fHighlight.value;
+        s.body = fBody.value;
+        s.items = fItems.value.split('\n').map((x) => x.trim()).filter(Boolean);
+        s.obj = fObj.value;
+        s.color = fColor.value;
+        s.footer = fFooter.value;
+        renderMain();
+        const thumbCanvas = deckGrid.querySelectorAll('canvas')[activeIdx];
+        if (thumbCanvas) CN.renderSlide(thumbCanvas, s, { ratio, theme: cardTheme, index: activeIdx, total: deck.length });
+      }
+
+      [fLayout, fKicker, fTitle, fHighlight, fBody, fItems, fObj, fColor, fFooter].forEach((el) => {
+        el.addEventListener('input', onFormInput);
+        el.addEventListener('change', onFormInput);
+      });
+
+      document.getElementById('prevSlide').addEventListener('click', () => {
+        activeIdx = (activeIdx - 1 + deck.length) % deck.length;
+        syncAll();
+      });
+      document.getElementById('nextSlide').addEventListener('click', () => {
+        activeIdx = (activeIdx + 1) % deck.length;
+        syncAll();
+      });
+
+      document.querySelectorAll('[data-ratio]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ratio = btn.dataset.ratio;
+          document.querySelectorAll('[data-ratio]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderMain();
+          renderAllThumbs();
+        });
+      });
+
+      const themeBtn = document.getElementById('theme');
+      function setCardTheme(nextTheme, syncPage) {
+        cardTheme = nextTheme === 'night' ? 'night' : 'day';
+        document.querySelectorAll('[data-ctheme]').forEach((b) => b.classList.toggle('is-active', b.dataset.ctheme === cardTheme));
+        if (syncPage) {
+          const isNight = cardTheme === 'night';
+          document.body.classList.toggle('night-mode', isNight);
+          themeBtn.setAttribute('aria-pressed', String(isNight));
+          themeBtn.textContent = isNight ? '☀️ 낮 모드' : '🌙 밤 모드';
+        }
+        renderMain();
+        renderAllThumbs();
+      }
+      document.querySelectorAll('[data-ctheme]').forEach((btn) => {
+        btn.addEventListener('click', () => setCardTheme(btn.dataset.ctheme, true));
+      });
+      themeBtn.addEventListener('click', () => {
+        setCardTheme(document.body.classList.contains('night-mode') ? 'day' : 'night', true);
+      });
+
+      document.getElementById('downloadOne').addEventListener('click', () => {
+        CN.downloadSlidePng(deck[activeIdx], { ratio, theme: cardTheme, index: activeIdx, total: deck.length });
+        showToast('현재 카드 고화질 PNG를 저장했습니다.');
+      });
+      document.getElementById('downloadAll').addEventListener('click', () => {
+        CN.downloadAllPngs(deck, { ratio, theme: cardTheme });
+        showToast(`전체 ${deck.length}장 PNG 다운로드를 시작했습니다.`);
+      });
+      document.getElementById('addSlide').addEventListener('click', () => {
+        deck.push(JSON.parse(JSON.stringify(deck[activeIdx])));
+        activeIdx = deck.length - 1;
+        syncAll();
+        showToast('새 슬라이드를 추가했습니다.');
+      });
+      document.getElementById('copyJson').addEventListener('click', () => {
+        copyText(JSON.stringify(deck, null, 2), '전체 카드뉴스 JSON을 복사했습니다.');
+      });
+      document.getElementById('resetDeck').addEventListener('click', () => {
+        deck = JSON.parse(JSON.stringify(CN.DEFAULT_DECK));
+        activeIdx = 0;
+        syncAll();
+        showToast('기본 8장 예시로 복원했습니다.');
+      });
+      document.getElementById('copyPrompt').addEventListener('click', () => {
+        copyText(document.getElementById('cmdPrompt').textContent.trim(), '카드뉴스 AI 프롬프트를 복사했습니다.');
+      });
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.copy);
+          if (el) copyText(el.textContent.trim(), '복사했습니다.');
+        });
+      });
+
+      if (location.hash.toLowerCase().includes('dark')) setCardTheme('night', true);
+      document.fonts.ready.then(() => syncAll());
+    })();
+  </script>
+</body>
+</html>

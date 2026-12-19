@@ -142,11 +142,55 @@
     /* 상단 헤더 */
     header.topbar {
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+    }
+    .topbar-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 20px;
+    }
+    .pj-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
+    }
+    .pj-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .pj-tab:hover {
+      color: var(--ink-primary);
+      background: var(--surface-card);
+      box-shadow: 3px 5px 10px var(--shadow-drop);
+      transform: translateY(-1px);
+    }
+    .pj-tab.is-active, .pj-tab[aria-current="page"] {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-dark);
+    }
+    .pj-tab-dl {
+      margin-left: auto;
+      background: var(--clay-blue-soft);
+      color: var(--clay-blue-text);
     }
 
     .brand {
@@ -700,13 +744,25 @@
 <body>
   <div class="container">
     <header class="clay-surface topbar">
-      <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit · 3D 레퍼런스</a>
-      <div class="top-actions">
-        <button id="theme" class="btn btn-secondary" type="button" aria-label="낮/밤 조명 전환" aria-pressed="false">🌙 밤 모드</button>
-        <a class="btn btn-weak" href="video/index.html">영상 키트 ↗</a>
-        <a class="btn btn-secondary" href="index.html">← 디자인 메인</a>
-        <a class="btn btn-primary" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+      <div class="topbar-row">
+        <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit · 3D 레퍼런스</a>
+        <div class="top-actions">
+          <button id="theme" class="btn btn-secondary btn-sm" type="button" aria-label="낮/밤 조명 전환" aria-pressed="false">🌙 밤 모드</button>
+          <a class="btn btn-primary btn-sm" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+        </div>
       </div>
+      <nav class="pj-tabs" aria-label="박주임 디자인 전체 메뉴">
+        <a class="pj-tab" href="index.html">웹앱 UI</a>
+        <a class="pj-tab" href="docs_set/index.html">문서 서식</a>
+        <a class="pj-tab" href="docs_set/charts.html">도표 17종</a>
+        <a class="pj-tab" href="docs_set/ppt/gallery.html">PPT 39종</a>
+        <a class="pj-tab" href="art.html">캐릭터·아이콘</a>
+        <a class="pj-tab is-active" href="3d.html" aria-current="page">3D 레퍼런스</a>
+        <a class="pj-tab" href="cardnews.html">카드뉴스</a>
+        <a class="pj-tab" href="poster.html">홍보포스터</a>
+        <a class="pj-tab" href="video/index.html">영상</a>
+        <a class="pj-tab pj-tab-dl" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+      </nav>
     </header>
 
     <section class="hero">
@@ -717,16 +773,9 @@
         <a class="jump-pill" href="#ref-web"><b>01</b>웹앱 3D 레퍼런스 (3)</a>
         <a class="jump-pill" href="#ref-video"><b>02</b>영상 3D 레퍼런스 (3)</a>
         <a class="jump-pill" href="#ref-chart"><b>03</b>도표·차트 3D 레퍼런스 (3)</a>
-        <a class="jump-pill" href="#kit-studio"><b>16</b>3D 스튜디오 · 전체 키트</a>
+        <a class="jump-pill" href="#ref-char-icon"><b>04</b>캐릭터·아이콘 3D (3)</a>
+        <a class="jump-pill" href="#kit-studio"><b>28</b>3D 스튜디오 · 전체 키트</a>
       </nav>
-      <p class="kit-links">
-        <a href="index.html">← 디자인 메인</a>
-        <a href="art.html">캐릭터·아이콘 ↗</a>
-        <a href="docs_set/index.html">문서 서식 ↗</a>
-        <a href="docs_set/charts.html">도표 17종 ↗</a>
-        <a href="docs_set/ppt/gallery.html">PPT 39종 ↗</a>
-        <a href="video/index.html">클레이 영상 ↗</a>
-      </p>
     </section>
 
     <!-- ══════════════════════════════════════════════════
@@ -1029,14 +1078,114 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════
-         04. 인터랙티브 3D 스튜디오 + 16종 오브젝트 키트
+         04. 박주임 3D 캐릭터 · 3D 업무 아이콘 레퍼런스 (3종)
+         ══════════════════════════════════════════════════ -->
+    <section id="ref-char-icon" class="sec-block" aria-labelledby="refCharIconTitle">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">04 · 3D CHARACTER &amp; WORK ICONS REFERENCES</span>
+          <h2 id="refCharIconTitle">박주임 3D 캐릭터 · 3D 업무 아이콘 레퍼런스</h2>
+          <p>기존 2D SVG 캐릭터·아이콘을 360° 회전 가능한 3D 무광 점토 피규어(4종)와 3D 업무 아이콘(8종)으로 확장했습니다.</p>
+        </div>
+        <a class="btn btn-weak btn-sm" href="art.html">2D SVG·PNG 자산실 보기 ↗</a>
+      </div>
+
+      <div class="ref-grid">
+        <!-- 캐릭터·아이콘 레퍼런스 1: 3D 박주임 온보딩 카드 -->
+        <article class="clay-surface ref-card" data-ref-card="char-welcome">
+          <div class="ref-stage">
+            <div class="web-hero-box">
+              <div class="web-hero-copy">
+                <span class="mock-pill mp-green">● 3D 박주임 안내</span>
+                <h4>안녕하세요,<br><span>박주임</span>입니다!</h4>
+                <p>마우스로 3D 박주임을 돌려보세요. 온보딩·도움말 배너에 딱 맞습니다.</p>
+              </div>
+              <div style="display:grid;place-items:center">
+                <div data-clay-3d="park-glasses" data-color="green" data-motion="float" data-size="168"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>① 3D 박주임 캐릭터 · 온보딩 &amp; 안내</h3>
+            <p>인사·안경·노트북·하트 응원 4종의 3D 박주임 피규어로 2D 일러스트보다 입체적인 첫인상을 연출합니다.</p>
+          </div>
+          <div class="ref-tip"><b>컬러 팁</b><span><code>data-color</code>를 바꾸면 박주임 셔츠 색이 6종 클레이 컬러로 즉시 바뀝니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 웹앱 안내 배너에 3D 박주임 안경 피규어(clay-3d-kit.js park-glasses, green, float, 180px)를 배치하고 인사 문구를 넣어줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;park-glasses&quot; data-color=&quot;green&quot; data-motion=&quot;float&quot; data-size=&quot;180&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 캐릭터·아이콘 레퍼런스 2: 3D 업무 아이콘 퀵메뉴 도크 -->
+        <article class="clay-surface ref-card" data-ref-card="icon-dock">
+          <div class="ref-stage" style="justify-content:center;gap:10px;padding:16px">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <div class="clay-strong" style="padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+                <div data-clay-3d="icon-calendar" data-color="red" data-motion="float" data-size="58"></div>
+                <strong style="font-size:13px">일정 관리</strong>
+                <span style="font-size:11px;color:var(--ink-secondary)">이번 주 4건</span>
+              </div>
+              <div class="clay-strong" style="padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+                <div data-clay-3d="icon-chat" data-color="blue" data-motion="bounce" data-size="58"></div>
+                <strong style="font-size:13px">이웃 상담</strong>
+                <span style="font-size:11px;color:var(--ink-secondary)">새 글 3건</span>
+              </div>
+              <div class="clay-strong" style="padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+                <div data-clay-3d="icon-bell" data-color="yellow" data-motion="wobble" data-size="58"></div>
+                <strong style="font-size:13px">공지 알림</strong>
+                <span style="font-size:11px;color:var(--ink-secondary)">미확인 2건</span>
+              </div>
+              <div class="clay-strong" style="padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+                <div data-clay-3d="icon-home" data-color="blue" data-motion="float" data-size="58"></div>
+                <strong style="font-size:13px">복지관 홈</strong>
+                <span style="font-size:11px;color:var(--ink-secondary)">지역조직화</span>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>② 3D 업무 아이콘 · 앱 퀵메뉴 도크</h3>
+            <p>일정·상담·알림·복지관·폴더·검색·후원·위치 등 8종 3D 업무 아이콘으로 앱 메뉴 타일에 생동감을 더합니다.</p>
+          </div>
+          <div class="ref-tip"><b>크기 팁</b><span>타일·도크에서는 <code>size="64~76"</code>으로 쓰면 텍스트와 균형이 가장 좋습니다.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 2x2 퀵메뉴 타일에 3D 업무 아이콘 4종(icon-calendar, icon-chat, icon-bell, icon-home, 각 72px)을 배치해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;icon-calendar&quot; data-color=&quot;red&quot; data-motion=&quot;float&quot; data-size=&quot;72&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+
+        <!-- 캐릭터·아이콘 레퍼런스 3: 3D 박주임 + 후원/현장 소품 조합 -->
+        <article class="clay-surface ref-card" data-ref-card="char-campaign">
+          <div class="ref-stage">
+            <div style="display:flex;align-items:center;justify-content:space-around;gap:8px;margin:auto 0">
+              <div data-clay-3d="park-cheer" data-color="yellow" data-motion="bounce" data-size="146"></div>
+              <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+                <div data-clay-3d="icon-gift" data-color="red" data-motion="bounce" data-size="94"></div>
+                <span class="mock-pill mp-yellow">나눔 캠페인</span>
+              </div>
+            </div>
+          </div>
+          <div class="ref-info">
+            <h3>③ 캠페인 · 발표 썸네일 3D 조합</h3>
+            <p>응원하는 3D 박주임과 3D 후원 선물상자·위치 핀을 나란히 세워 이벤트 카드, PPT 표지, 유튜브 썸네일에 활용합니다.</p>
+          </div>
+          <div class="ref-tip"><b>내보내기</b><span>아래 스튜디오에서 원하는 각도로 돌린 뒤 1024px 투명 PNG로 받아 PPT·문서에 바로 붙이세요.</span></div>
+          <div class="ref-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy-text="$parkjuim-design 나눔 캠페인 배너에 3D 박주임 응원 피규어(park-cheer, yellow)와 3D 후원 선물상자(icon-gift, red)를 나란히 배치해줘.">AI 프롬프트 복사</button>
+            <button class="btn btn-weak btn-sm" type="button" data-copy-text="<div data-clay-3d=&quot;park-cheer&quot; data-color=&quot;yellow&quot; data-motion=&quot;bounce&quot; data-size=&quot;160&quot;></div>">HTML 복사</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         05. 인터랙티브 3D 스튜디오 + 28종 오브젝트 키트
          ══════════════════════════════════════════════════ -->
     <section id="kit-studio" class="sec-block" aria-labelledby="kitStudioHeading">
       <div class="sec-head">
         <div>
-          <span class="sec-eyebrow">04 · INTERACTIVE 3D STUDIO &amp; 16 OBJECTS KIT</span>
-          <h2 id="kitStudioHeading">직접 커스텀하는 3D 스튜디오 &amp; 16종 키트</h2>
-          <p>위 레퍼런스에 쓰인 16종 3D 점토 오브젝트의 색상·모션·각도를 자유롭게 바꾼 뒤 HTML 코드나 1024px 투명 PNG로 가져가세요.</p>
+          <span class="sec-eyebrow">05 · INTERACTIVE 3D STUDIO &amp; 28 OBJECTS KIT</span>
+          <h2 id="kitStudioHeading">직접 커스텀하는 3D 스튜디오 &amp; 28종 키트</h2>
+          <p>3D 박주임 캐릭터 4종, 3D 업무 아이콘 8종, 3D 기하·모션 조형 16종의 색상·모션·각도를 자유롭게 바꾼 뒤 HTML 코드나 1024px 투명 PNG로 가져가세요.</p>
         </div>
       </div>
 
@@ -1078,10 +1227,12 @@
 
       <div class="sec-head" style="margin-top:8px">
         <div>
-          <h3 style="font-size:20px;font-weight:900">전체 3D 오브젝트 팔레트 (16종)</h3>
+          <h3 style="font-size:20px;font-weight:900">전체 3D 오브젝트 · 캐릭터 · 아이콘 팔레트 (28종)</h3>
         </div>
         <div id="filterBar" class="chip-row" role="tablist" aria-label="카테고리 필터">
-          <button class="chip is-active" data-cat="all" type="button">전체 16</button>
+          <button class="chip is-active" data-cat="all" type="button">전체 28</button>
+          <button class="chip" data-cat="char" type="button">박주임 캐릭터 4</button>
+          <button class="chip" data-cat="icon" type="button">업무 아이콘 8</button>
           <button class="chip" data-cat="basic" type="button">기본 기하 4</button>
           <button class="chip" data-cat="shape" type="button">입체 조형 4</button>
           <button class="chip" data-cat="motion" type="button">모션 조합 4</button>
@@ -1143,7 +1294,7 @@
   <script>
     (function () {
       const Kit = window.ParkJuim3D;
-      const CAT_LABELS = { basic: '기본 기하', shape: '입체 조형', motion: '모션 조합', prop: '브랜드 소품' };
+      const CAT_LABELS = { char: '3D 캐릭터', icon: '3D 아이콘', basic: '기본 기하', shape: '입체 조형', motion: '모션 조합', prop: '브랜드 소품' };
       const state = { type: 'torus', color: 'blue', motion: 'float', cat: 'all' };
 
       const toastEl = document.getElementById('toast');

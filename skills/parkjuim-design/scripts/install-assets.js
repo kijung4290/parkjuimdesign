@@ -7,7 +7,7 @@ const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'
 const src=file=>path.join(root,file)
 const read=file=>fs.readFileSync(src(file),'utf8')
 const fail=message=>{throw Error(message)}
-if(!target||!['assets','web','doc','ppt','video'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, or video DIR ko|en [light|dark]')
+if(!target||!['assets','web','doc','ppt','video','cardnews','poster'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, cardnews DIR, poster DIR, or video DIR ko|en [light|dark]')
 const files=new Map()
 function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
@@ -22,6 +22,72 @@ if(mode==='video'){
   if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.split('/').some(s=>!s||s.startsWith('.')))fail('잘못된 영상 파일 경로')
   copy('video/'+lang+'/'+file,file)
  }
+}else if(mode==='cardnews'){
+ for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,f)
+ copy('dist/clay-3d-kit.js','clay-3d-kit.js')
+ copy('dist/clay-cardnews.js','clay-cardnews.js')
+ files.set('index.html',`<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박주임 클레이 카드뉴스</title>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url('PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard Variable',-apple-system,sans-serif;background:#ECEEF2;color:#191F28;padding:24px}
+main{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:#F8F9FB;padding:14px;border-radius:22px;box-shadow:8px 12px 24px rgba(25,35,52,.13);display:flex;flex-direction:column;gap:10px}
+.card canvas{width:100%;height:auto;border-radius:14px;display:block}
+button{border:0;cursor:pointer;padding:10px 16px;border-radius:12px;background:#3B86F7;color:#fff;font:800 14px inherit}
+</style></head><body><main>
+<header><h1>박주임 클레이 카드뉴스</h1><div><button id="dlAll" type="button">전체 PNG 저장 ↓</button></div></header>
+<div id="grid" class="grid"></div>
+</main><script src="clay-3d-kit.js"></script><script src="clay-cardnews.js"></script><script>
+const CN=window.ParkJuimCardNews;const deck=CN.DEFAULT_DECK;const opts={ratio:'4:5',theme:'day'};
+document.fonts.ready.then(()=>{
+ const g=document.getElementById('grid');
+ deck.forEach((s,i)=>{
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML='<canvas></canvas><button type="button">'+(i+1)+'번 PNG ↓</button>';
+  CN.renderSlide(el.querySelector('canvas'),s,{...opts,index:i,total:deck.length});
+  el.querySelector('button').onclick=()=>CN.downloadSlidePng(s,{...opts,index:i,total:deck.length});
+  g.appendChild(el);
+ });
+ document.getElementById('dlAll').onclick=()=>CN.downloadAllPngs(deck,opts);
+});
+</script></body></html>`)
+}else if(mode==='poster'){
+ for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,f)
+ copy('dist/clay-3d-kit.js','clay-3d-kit.js')
+ copy('dist/clay-poster.js','clay-poster.js')
+ files.set('index.html',`<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박주임 클레이 홍보포스터</title>
+<style>
+@font-face{font-family:'Pretendard Variable';src:url('PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard Variable',-apple-system,sans-serif;background:#ECEEF2;color:#191F28;padding:24px}
+main{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#F8F9FB;padding:14px;border-radius:22px;box-shadow:8px 12px 24px rgba(25,35,52,.13);display:flex;flex-direction:column;gap:10px}
+.card canvas{width:100%;height:auto;border-radius:14px;display:block}
+button{border:0;cursor:pointer;padding:10px 16px;border-radius:12px;background:#3B86F7;color:#fff;font:800 14px inherit}
+</style></head><body><main>
+<h1>박주임 클레이 홍보포스터 (캐릭터 제외 · 6종)</h1>
+<div id="grid" class="grid"></div>
+</main><script src="clay-3d-kit.js"></script><script src="clay-poster.js"></script><script>
+const P=window.ParkJuimPoster;const opts={size:'a4',theme:'day'};
+document.fonts.ready.then(()=>{
+ const g=document.getElementById('grid');
+ P.PRESETS.forEach(d=>{
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML='<canvas></canvas><button type="button">'+(P.TEMPLATES[d.template]?.label||d.template)+' PNG ↓</button>';
+  P.renderPoster(el.querySelector('canvas'),d,opts);
+  el.querySelector('button').onclick=()=>P.downloadPosterPng(d,opts);
+  g.appendChild(el);
+ });
+});
+</script></body></html>`)
 }else if(mode==='ppt'){
  for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
  for(const dirName of ['avatars','icons']){

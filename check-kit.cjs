@@ -14,6 +14,8 @@ install('assets','art',...art)
 for(const name of art)for(const type of ['svg','png'])assert(fs.statSync(files('art',name+'.'+type)).size>100)
 install('web','web',...components,'park-14','icon-help')
 install('web','web-3d','3d')
+install('cardnews','cards')
+install('poster','posters')
 install('doc','patterns','patterns')
 install('doc','charts','charts')
 install('ppt','slides')
@@ -68,9 +70,33 @@ assert.throws(()=>install('doc','patterns','results'))
   await open(files('web-3d','index.html'))
   assert.equal(await p.locator('canvas.pj-3d-canvas').count(),4)
   await open(path.resolve('3d.html'))
-  assert.equal(await p.locator('[data-ref-card]').count(),9)
-  assert.equal(await p.locator('.obj-card').count(),16)
-  assert(await p.locator('canvas.pj-3d-canvas').count()>=28)
+  assert.equal(await p.locator('[data-ref-card]').count(),12)
+  assert.equal(await p.locator('.obj-card').count(),28)
+  assert(await p.locator('canvas.pj-3d-canvas').count()>=40)
+  for(const width of [375,1280]){
+   await p.setViewportSize({width,height:900})
+   for(const dark of [false,true]){
+    await p.evaluate(d=>document.body.classList.toggle('night-mode',d),dark)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   }
+  }
+  await open(files('cards','index.html'))
+  assert.equal(await p.locator('.card canvas').count(),8)
+  await open(path.resolve('cardnews.html'))
+  assert.equal(await p.locator('.thumb-card').count(),8)
+  assert.equal(await p.locator('#fObj option[value^="park-"]').count(),0)
+  for(const width of [375,1280]){
+   await p.setViewportSize({width,height:900})
+   for(const dark of [false,true]){
+    await p.evaluate(d=>document.body.classList.toggle('night-mode',d),dark)
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   }
+  }
+  await open(files('posters','index.html'))
+  assert.equal(await p.locator('.card canvas').count(),6)
+  await open(path.resolve('poster.html'))
+  assert.equal(await p.locator('.poster-thumb').count(),6)
+  assert.equal(await p.locator('#fObj option[value^="park-"]').count(),0)
   for(const width of [375,1280]){
    await p.setViewportSize({width,height:900})
    for(const dark of [false,true]){
@@ -79,6 +105,6 @@ assert.throws(()=>install('doc','patterns','results'))
    }
   }
   assert.deepEqual(errors,[])
-  console.log('동작 8종, 표정 6종, 아이콘 24종, 3D 오브젝트 16종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
+  console.log('동작 8종, 표정 6종, 아이콘 24종, 3D 28종, 카드뉴스 8종, 홍보포스터 6종, 웹 15종, 도표 17종, 문단과 각주, PPT 설치 확인')
  }finally{await browser.close()}
 })()
