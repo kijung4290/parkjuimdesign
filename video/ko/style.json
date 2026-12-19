@@ -43,7 +43,7 @@
     "starterBodySeconds": 30,
     "tutorialTargetSeconds": 180,
     "tutorialRangeSeconds": [120, 300],
-    "starterAudio": "silent-reference",
+    "starterAudio": "bgm-ducking-and-mickey-mousing-sfx",
     "explicitDurationIncludesOpening": true
   },
   "thumbnail": {
@@ -106,6 +106,7 @@
     "AGENTS.md",
     "STYLE.md",
     "MOTION.md",
+    "MOTION_24.md",
     "HOW_TO_BUILD.md",
     "PIP_GUIDE.md",
     "PRODUCT_SCREENS.md",

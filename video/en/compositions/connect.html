@@ -20,8 +20,10 @@
   --clay-green:#22B573;
   --clay-green-dark:#168A55;
   --clay-green-soft:#D7F5E7;
+  --clay-green-text:#168A55;
   --clay-yellow:#F5B82E;
   --clay-yellow-soft:#FEF1D1;
+  --clay-yellow-text:#9A6500;
   --clay-red:#EE5864;
   --clay-red-dark:#C63B47;
   --clay-red-soft:#FDE2E4;
@@ -39,12 +41,22 @@
   -webkit-font-smoothing:antialiased;word-break:normal;overflow-wrap:break-word;
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 62%, rgba(25,35,52,0.13) 100%);z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -242,14 +254,20 @@
       .c-summary b{color:var(--clay-blue-text);margin-left:6px}
     </style>
 <div id="root" data-composition-id="connect" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
-<div class="bg-studio" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="connect-mblur"><feGaussianBlur id="connect-mblur-fe" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<div id="connect-bg" class="bg-studio" aria-hidden="true">
   <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
+  <div id="connect-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="connect-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="connect-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+  <canvas id="connect-c3d" class="clay-3d-layer" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
-<div id="connect-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
-  <div id="connect-world" class="scene-layer">
+<div id="connect-graphics" class="clip scene-layer scene-3d-stage" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
+  <div id="connect-world" class="scene-layer scene-3d-world">
       <svg class="flow-svg" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
         <path id="conn-p1" d="M 800 584 C 700 584, 650 572, 560 572" stroke="#3B86F7" stroke-width="6" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280"/>
         <path id="conn-p2" d="M 1118 536 C 1220 500, 1265 446, 1362 436" stroke="#F5B82E" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
@@ -276,7 +294,7 @@
         <div>
           <h2>Local Shops</h2>
           <p data-layout-ignore>Shared space &amp; goods</p>
-          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-yellow-soft);color:#9A6500">8 shops</span>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-yellow-soft);color:var(--clay-yellow-text)">8 shops</span>
         </div>
       </div>
       <div id="connect-n3" class="clay-card-strong c-node c-n3">
@@ -284,7 +302,7 @@
         <div>
           <h2>Local Partners</h2>
           <p data-layout-ignore>Schools &amp; civic teams</p>
-          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-green-soft);color:var(--clay-green-dark)">5 partners</span>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-green-soft);color:var(--clay-green-text)">5 partners</span>
         </div>
       </div>
       <div id="connect-sum" class="clay-card c-summary num" data-layout-ignore>
@@ -294,10 +312,10 @@
         <span>·</span>
         <span>Partners<b>5</b></span>
         <span>·</span>
-        <span style="color:var(--clay-green-dark)">Connected</span>
+        <span style="color:var(--clay-green-text)">Connected</span>
       </div></div>
 </div>
-<div id="connect-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
+<div id="connect-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
   
       <div id="connect-topbar" class="topbar" data-layout-ignore>
   <div class="chapter-pill"><span class="chapter-num num">04</span><span>Connect</span></div>
@@ -315,27 +333,41 @@
   <div id="connect-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="connect-sub" data-var-text="connect-sub">Linking residents, local shops, and partners into one network</p></div>
 </div>
 </div>
+<div class="bg-vignette" aria-hidden="true"></div>
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
+  const _c3d = document.getElementById('connect-c3d');
+  const _c3dState = { t: 0 };
+  if (_c3d && window.Clay3D) {
+    window.Clay3D.render(_c3d, 'connect', 0, 'day');
+    tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'connect', _c3dState.t, 'day') }, 0);
+  }
 
       
   tl.fromTo('#connect-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#connect-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#connect-prog',{scaleX:0.5000},{scaleX:0.6667,duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#connect-prog',{scaleX:0.5000},{scaleX:0.6667,duration:0.65,ease:'power3.inOut'},0.05);
   tl.fromTo('#connect-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
+      
+  tl.fromTo('#connect-world',{rotationY:-3.6,rotationX:2.2,z:-24,transformPerspective:1500},{rotationY:3.6,rotationX:-1.6,z:18,duration:4.55,ease:'power1.inOut'},0.02);
+      tl.fromTo('#connect-grid',{scale:1,x:0,y:0},{scale:1.05,x:-16,y:-8,duration:4.7,ease:'none'},0);
       tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
-      tl.fromTo('#connect-hub',{scale:0.65,opacity:0},{scale:1,opacity:1,duration:0.65,ease:'back.out(1.6)'},0.16);
+      
+  tl.fromTo('#connect-hub',{scale:0.55,opacity:0},{scale:0.96,opacity:1,duration:0.28,ease:'power3.out'},0.14);
+  tl.to('#connect-hub',{scale:1.05,duration:0.85,ease:'none'},0.42);
+  tl.to('#connect-hub',{scale:1,duration:0.26,ease:'back.out(2)'},1.27);
       tl.fromTo('#connect-ring',{scale:0.85,opacity:0.9},{scale:1.28,opacity:0,duration:1.35,ease:'power2.out',repeat:2},0.6);
-      tl.fromTo('#conn-p1',{strokeDashoffset:280},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.58);
-      tl.fromTo('#conn-p2',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.72);
-      tl.fromTo('#conn-p3',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.86);
-      tl.fromTo('#connect-n1',{x:140,scale:0.86,opacity:0},{x:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.72);
-      tl.fromTo('#connect-n2',{x:-140,y:60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.86);
-      tl.fromTo('#connect-n3',{x:-140,y:-60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},1.0);
-      tl.fromTo('#connect-sum',{y:26,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.5,ease:'back.out(1.4)'},1.45);
-      tl.to('#connect-hub',{y:-10,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
-      tl.to('#connect-world',{scale:0.95,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.fromTo('#conn-p1',{strokeDashoffset:280},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.58);
+      tl.fromTo('#conn-p2',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.72);
+      tl.fromTo('#conn-p3',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.86);
+      tl.fromTo('#connect-n1',{x:150,z:-150,rotationY:26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,z:24,rotationY:7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},0.72);
+      tl.fromTo('#connect-n2',{x:-150,y:56,z:-150,rotationY:-26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,y:0,z:24,rotationY:-7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},0.86);
+      tl.fromTo('#connect-n3',{x:-150,y:-56,z:-150,rotationY:-26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,y:0,z:24,rotationY:-7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},1.0);
+      tl.fromTo('#connect-sum',{y:26,z:-60,rotationX:-32,opacity:0,scale:0.94,transformPerspective:1300},{y:0,z:32,rotationX:0,opacity:1,scale:1,duration:0.54,ease:'back.out(1.4)'},1.45);
+      tl.to('#connect-hub',{y:-10,z:42,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
+      tl.to('#connect-hub',{scale:1.22,z:220,rotationY:22,opacity:0,duration:0.28,ease:'power3.in'},4.70);
+      tl.to(['#connect-n1','#connect-n2','#connect-n3','#connect-sum'],{opacity:0,z:-80,scale:0.92,duration:0.24,ease:'power3.in'},4.72);
     
   window.__timelines['connect'] = tl;
 })();</script>

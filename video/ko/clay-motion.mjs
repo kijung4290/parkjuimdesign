@@ -18,8 +18,10 @@ export function baseCss(theme = 'day', lang = 'ko') {
   --clay-green:#2CC27E;
   --clay-green-dark:#178453;
   --clay-green-soft:#1E3A2F;
+  --clay-green-text:#5EE8A8;
   --clay-yellow:#EAB338;
   --clay-yellow-soft:#413720;
+  --clay-yellow-text:#FFD470;
   --clay-red:#E85D68;
   --clay-red-dark:#A83540;
   --clay-red-soft:#44262B;
@@ -43,8 +45,10 @@ export function baseCss(theme = 'day', lang = 'ko') {
   --clay-green:#22B573;
   --clay-green-dark:#168A55;
   --clay-green-soft:#D7F5E7;
+  --clay-green-text:#168A55;
   --clay-yellow:#F5B82E;
   --clay-yellow-soft:#FEF1D1;
+  --clay-yellow-text:#9A6500;
   --clay-red:#EE5864;
   --clay-red-dark:#C63B47;
   --clay-red-soft:#FDE2E4;
@@ -77,6 +81,10 @@ export function baseCss(theme = 'day', lang = 'ko') {
     ? `background:#2E3646;color:#F8FAFC;box-shadow:8px 14px 30px rgba(0,0,0,0.52),inset 2px 3px 6px rgba(255,224,185,0.16),inset -3px -5px 10px rgba(0,0,0,0.55);`
     : `background:#191F28;color:#FFFFFF;box-shadow:8px 14px 30px rgba(15,23,42,0.34),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -5px 10px rgba(0,0,0,0.45);`;
 
+  const vignetteBg = isNight
+    ? `radial-gradient(ellipse at center, transparent 54%, rgba(4,7,14,0.46) 100%)`
+    : `radial-gradient(ellipse at center, transparent 62%, rgba(25,35,52,0.13) 100%)`;
+
   const artShadow = isNight ? '0 18px 30px rgba(0,0,0,0.52)' : '0 16px 26px rgba(25,35,52,0.18)';
   const hlBlue = isNight ? '#6AA9FF' : 'var(--clay-blue)';
   const wordBreak = lang === 'ko' ? 'word-break:keep-all;' : 'word-break:normal;overflow-wrap:break-word;';
@@ -90,12 +98,22 @@ export function baseCss(theme = 'day', lang = 'ko') {
   -webkit-font-smoothing:antialiased;${wordBreak}
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:${studioLight};}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:${orbA};}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:${orbB};}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:${vignetteBg};z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -282,11 +300,17 @@ export function artImg(name, alt = '', cls = 'clay-art') {
 }
 
 export function studioBg(id) {
-  return `<div class="bg-studio" aria-hidden="true">
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="${id}-mblur"><feGaussianBlur id="${id}-mblur-fe" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<div id="${id}-bg" class="bg-studio" aria-hidden="true">
   <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
+  <div id="${id}-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="${id}-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="${id}-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+  <canvas id="${id}-c3d" class="clay-3d-layer" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>`;
 }
 
@@ -367,13 +391,185 @@ export function pipEnterMotion(id = 'pip', at = 0.28) {
   return `tl.fromTo('#${id}',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},${at});`;
 }
 
+// ── 24가지 모션그래픽 핵심 기법 프리셋 & 탐색 안전 GSAP 헬퍼 ──
+export const EASE = {
+  out: 'power4.out',        // #6 이즈 아웃 (등장 기본)
+  in: 'power3.in',          // #7 이즈 인 (퇴장 기본)
+  inOut: 'power3.inOut',    // #8 이즈 인 아웃 (S자 곡선 · 이동/전환 최우선)
+  spring: 'back.out(1.55)', // #9 스프링 (점토 오버슈트 탄성)
+  bounce: 'bounce.out',     // #10 바운스 (에너지 감쇠 착지)
+  stop: 'steps(4)',         // #23 스톱모션 / #24 프레임 드랍
+};
+
+// #12 디즈니 애니메이션 12원칙: 예비 동작(Anticipation) → 스쿼시&스트레치 → 팔로우 스루 안착
+export function disneySquashPop(selector, at = 0.4) {
+  return `
+  tl.fromTo('${selector}',{scaleX:1.09,scaleY:0.88,y:28,opacity:0,transformOrigin:'50% 100%'},{scaleX:0.93,scaleY:1.09,y:-14,opacity:1,duration:0.32,ease:'power3.out'},${at});
+  tl.to('${selector}',{scaleX:1.04,scaleY:0.96,y:2,duration:0.18,ease:'power2.inOut'},${(at + 0.32).toFixed(2)});
+  tl.to('${selector}',{scaleX:1,scaleY:1,y:0,duration:0.24,ease:'back.out(1.6)'},${(at + 0.5).toFixed(2)});`;
+}
+
+// #13 스태거 & 캐스케이드 + 가우시안 블러 해제
+export function staggerBlurIn(targetsJs, at = 0.35, { stagger = 0.14, y = 28, blur = 8, duration = 0.54, ease = 'back.out(1.4)' } = {}) {
+  return `
+  tl.fromTo(${targetsJs},{y:${y},scale:0.93,opacity:0,filter:'blur(${blur}px)'},{y:0,scale:1,opacity:1,filter:'blur(0px)',duration:${duration},stagger:${stagger},ease:'${ease}'},${at});`;
+}
+
+// #14 켄 번스 + #16 슬로 드리프트 (정지 화면이 죽어 보이지 않게 1.0 → 1.04 미세 호흡)
+export function slowDrift(selector, { scale = 1.035, x = -12, y = -6, duration = 4.6 } = {}) {
+  return `tl.fromTo('${selector}',{scale:1,x:0,y:0},{scale:${scale},x:${x},y:${y},duration:${duration},ease:'none'},0);`;
+}
+
+// #15 패럴랙스 (배경 0.35x · 중경 0.75x · 근경 1.45x 다층 시차 이동 — 등장 완료 후 0.85s부터 적용)
+export function parallaxDrift(bgSel, midSel, fgSel, { shift = 24, at = 0.85, duration = 3.7 } = {}) {
+  return `
+  tl.to('${bgSel}',{x:${(-shift * 0.35).toFixed(1)},duration:${duration},ease:'power1.inOut'},${at});
+  tl.to('${midSel}',{x:${(-shift * 0.75).toFixed(1)},duration:${duration},ease:'power1.inOut'},${at});
+  tl.to('${fgSel}',{x:${(-shift * 1.45).toFixed(1)},duration:${duration},ease:'power1.inOut'},${at});`;
+}
+
+// #11 스피드 램프 (빠른 진입 → 극적 슬로모션 홀드 → 쫀득한 스냅 복귀)
+export function speedRampScale(selector, at = 0.18) {
+  return `
+  tl.fromTo('${selector}',{scale:0.55,opacity:0},{scale:0.96,opacity:1,duration:0.28,ease:'power3.out'},${at});
+  tl.to('${selector}',{scale:1.05,duration:0.85,ease:'none'},${(at + 0.28).toFixed(2)});
+  tl.to('${selector}',{scale:1,duration:0.26,ease:'back.out(2)'},${(at + 1.13).toFixed(2)});`;
+}
+
+// #17 하드 컷 / 펀치 인 (중요 순간 0.1초 만에 확 당겨 시선 집중)
+export function hardCutPunch(selector, at = 2.15, { scale = 1.07, origin = '66% 52%', hold = 1.45 } = {}) {
+  return `
+  tl.to('${selector}',{scale:${scale},transformOrigin:'${origin}',duration:0.10,ease:'power4.out'},${at});
+  tl.to('${selector}',{scale:1,duration:0.32,ease:'power3.inOut'},${(at + hold).toFixed(2)});`;
+}
+
+// #18 돌리 줌 (피사체는 고정·미세 확대, 배경은 반대 방향으로 축소해 입체 긴장감 연출)
+export function dollyZoom(bgSel, fgSel, at = 0.2, duration = 4.2) {
+  return `
+  tl.fromTo('${bgSel}',{scale:1.24},{scale:0.96,duration:${duration},ease:'power2.inOut'},${at});
+  tl.fromTo('${fgSel}',{scale:0.96},{scale:1.03,duration:${duration},ease:'power2.inOut'},${at});`;
+}
+
+// #20 타입라이터 이펙트 (탐색 양방향 안전한 인덱스 기반 한 글자씩 출력 + 커서 점멸)
+export function typewriterCue(selector, text, at = 1.85, duration = 1.15) {
+  const safe = JSON.stringify(text);
+  return `
+  (function(){
+    const el=document.querySelector('${selector}');
+    const full=${safe};
+    const p={n:0};
+    tl.fromTo(p,{n:0},{n:full.length,duration:${duration},ease:'none',onUpdate:()=>{
+      if(!el)return;
+      const k=Math.round(p.n);
+      const blink=(Math.floor(tl.time()*5)%2===0)&&k<full.length;
+      el.innerHTML=full.slice(0,k)+(blink?'<span class="tw-cursor"></span>':'');
+    }},${at});
+  })();`;
+}
+
+// #21 모션 블러 (SVG feGaussianBlur stdDeviation을 이동 속도에 맞춰 피크 후 0으로 복귀)
+export function motionBlurEntry(selector, blurFeId, at = 0.12, { fromX = 90, duration = 0.56 } = {}) {
+  return `
+  (function(){
+    const fe=document.getElementById('${blurFeId}');
+    const el=document.querySelector('${selector}');
+    if(el)el.style.filter='url(#'+'${blurFeId}'.replace(/-fe$/,'')+')';
+    const mb={v:0};
+    tl.fromTo('${selector}',{x:${fromX},opacity:0},{x:0,opacity:1,duration:${duration},ease:'power4.out'},${at});
+    tl.fromTo(mb,{v:14},{v:0,duration:${duration},ease:'power3.out',onUpdate:()=>{if(fe)fe.setAttribute('stdDeviation',mb.v.toFixed(2)+' 0');}},${at});
+  })();`;
+}
+
+// #23 스톱모션 & #24 프레임 드랍 (수공예 점토 질감의 8~10fps 계단식 스텝 애니메이션)
+export function stopMotionStep(selector, at = 1.4, { y = -10, rot = -3, duration = 0.85, repeat = 3 } = {}) {
+  return `
+  tl.to('${selector}',{y:${y},rotation:${rot},duration:${duration},ease:'steps(4)',repeat:${repeat},yoyo:true},${at});`;
+}
+
+// ── 3D 입체 모션 헬퍼 (CSS 3D 원근 스테이지 + Z축 깊이 이동 + 3D 카메라 패닝) ──
+// 3D 카드 회전·깊이 진입 (선택적으로 SVG 모션 블러 결합 가능)
+export function card3dEnter(
+  selector,
+  at = 0.14,
+  { x = 75, y = 26, z = -170, rx = 10, ry = -22, toRx = 1.5, toRy = -4, scale = 0.92, duration = 0.72, ease = 'back.out(1.3)', blurFeId = '' } = {}
+) {
+  const blurSetup = blurFeId
+    ? `const _fe=document.getElementById('${blurFeId}');const _el=document.querySelector('${selector}');if(_el)_el.style.filter='url(#'+'${blurFeId}'.replace(/-fe$/,'')+')';const _mb={v:0};tl.fromTo(_mb,{v:11},{v:0,duration:${duration},ease:'power3.out',onUpdate:()=>{if(_fe)_fe.setAttribute('stdDeviation',_mb.v.toFixed(2)+' 0');}},${at});`
+    : '';
+  return `
+  (function(){
+    ${blurSetup}
+    tl.fromTo('${selector}',{x:${x},y:${y},z:${z},rotationX:${rx},rotationY:${ry},scale:${scale},opacity:0,transformPerspective:1450},{x:0,y:0,z:0,rotationX:${toRx},rotationY:${toRy},scale:1,opacity:1,duration:${duration},ease:'${ease}'},${at});
+  })();`;
+}
+
+// 3D 플립 스태거 (KPI·배지·미니카드가 X/Y축으로 입체 회전하며 블러 해제)
+export function flip3dPop(targetsJs, at = 0.36, { axis = 'X', angle = -58, z = -90, y = 24, stagger = 0.14, duration = 0.62, blur = 7 } = {}) {
+  const rotKey = axis === 'Y' ? 'rotationY' : 'rotationX';
+  return `
+  tl.fromTo(${targetsJs},{${rotKey}:${angle},z:${z},y:${y},scale:0.9,opacity:0,filter:'blur(${blur}px)',transformPerspective:1300},{${rotKey}:0,z:0,y:0,scale:1,opacity:1,filter:'blur(0px)',duration:${duration},stagger:${stagger},ease:'back.out(1.45)'},${at});`;
+}
+
+// 3D 카메라 오빗 (장면 전체 월드가 미세하게 3D 선회해 입체 깊이감과 Z-패럴랙스를 살림)
+export function camera3dOrbit(selector, { ryFrom = -3.8, ryTo = 3.8, rxFrom = 2.0, rxTo = -1.4, zFrom = -26, zTo = 16, at = 0.02, duration = 4.6 } = {}) {
+  return `
+  tl.fromTo('${selector}',{rotationY:${ryFrom},rotationX:${rxFrom},z:${zFrom},transformPerspective:1500},{rotationY:${ryTo},rotationX:${rxTo},z:${zTo},duration:${duration},ease:'power1.inOut'},${at});`;
+}
+
+// 3D 하드 컷 펀치인 (0.10초 만에 3D 앵글로 확 당겼다가 부드럽게 복귀)
+export function hardCutPunch3d(selector, at = 2.12, { scale = 1.07, ry = -6.5, rx = 2.8, z = 68, origin = '72% 54%', hold = 1.52 } = {}) {
+  return `
+  tl.to('${selector}',{scale:${scale},rotationY:${ry},rotationX:${rx},z:${z},transformOrigin:'${origin}',transformPerspective:1450,duration:0.10,ease:'power4.out'},${at});
+  tl.to('${selector}',{scale:1,rotationY:0,rotationX:0,z:0,duration:0.34,ease:'power3.inOut'},${(at + hold).toFixed(2)});`;
+}
+
+// 3D 돌리 줌 (배경 역스케일 + 전경 스테이지 Z축 접근 및 3D 입체 틸트 — 등장 후 시작해 트랜스폼 충돌 방지)
+export function dollyZoom3d(bgSel, fgSel, at = 0.18, duration = 4.4) {
+  const fgAt = +(at + 0.74).toFixed(2);
+  const fgDur = +(duration - 0.74).toFixed(2);
+  return `
+  tl.fromTo('${bgSel}',{scale:1.22},{scale:0.96,duration:${duration},ease:'power2.inOut'},${at});
+  tl.to('${fgSel}',{scale:1.03,z:38,rotationX:-1.5,transformPerspective:1450,duration:${fgDur},ease:'power2.inOut'},${fgAt});`;
+}
+
+// #3 미키 마우징(피치 변주 SFX) + #4 오디오 더킹(BGM 자동 감쇠) 루트 오디오 믹스 생성기
+export function audioMixMarkup({ bgmSrc = 'assets/audio/bgm-clay.mp3', duration = 32, duckPoints = [], sfxCues = [] } = {}) {
+  const esc = (obj) => JSON.stringify(obj).replace(/"/g, '&quot;');
+  const bgmAuto = {
+    version: 1,
+    lanes: [
+      {
+        target: 'volume',
+        points: duckPoints.length
+          ? duckPoints
+          : [
+              { t: 0, v: 0.36 },
+              { t: 2.0, v: 0.36 },
+              { t: 2.4, v: 0.2 },
+              { t: 30.8, v: 0.24 },
+              { t: duration, v: 0.02 },
+            ],
+      },
+    ],
+  };
+  const sfxTags = sfxCues
+    .map(
+      (c, idx) =>
+        `<audio id="sfx-${idx + 1}" class="clip" data-start="${c.t}" data-duration="${c.dur || 0.16}" data-track-index="${c.track ?? 2}" data-audio-group="sfx" data-volume="${c.vol ?? 0.52}" src="assets/audio/${c.file}"></audio>`
+    )
+    .join('\n');
+  return `<hf-audio-group id="sfx" data-label="Mickey Mousing SFX" data-volume="0.82"></hf-audio-group>
+<audio id="bgm-bed" class="clip" data-start="0" data-duration="${duration}" data-track-index="1" data-automation="${esc(bgmAuto)}" src="${bgmSrc}"></audio>
+${sfxTags}`;
+}
+
 export function ambientScript(id, step, total) {
   const prev = ((step - 1) / total).toFixed(4);
   const curr = (step / total).toFixed(4);
   return `
   tl.fromTo('#${id}-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#${id}-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#${id}-prog',{scaleX:${prev}},{scaleX:${curr},duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#${id}-prog',{scaleX:${prev}},{scaleX:${curr},duration:0.65,ease:'power3.inOut'},0.05);
   tl.fromTo('#${id}-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);`;
 }
 
@@ -389,15 +585,22 @@ export function writeSceneHtml({ id, lang, title, duration = 5, theme = 'day', e
 <style>${baseCss(theme, lang)}${extraCss}</style>
 <div id="root" data-composition-id="${id}" data-width="1920" data-height="1080" data-duration="${duration}" data-fps="30">
 ${studioBg(id)}
-<div id="${id}-graphics" class="clip scene-layer" data-start="0" data-duration="${duration}" data-track-index="0" data-track-kind="graphics">
-  <div id="${id}-world" class="scene-layer">${graphicsHtml}</div>
+<div id="${id}-graphics" class="clip scene-layer scene-3d-stage" data-start="0" data-duration="${duration}" data-track-index="0" data-track-kind="graphics">
+  <div id="${id}-world" class="scene-layer scene-3d-world">${graphicsHtml}</div>
 </div>
-<div id="${id}-text" class="clip scene-layer" data-start="0" data-duration="${duration}" data-track-index="1" data-track-kind="graphics">
+<div id="${id}-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="${duration}" data-track-index="1" data-track-kind="graphics">
   ${textHtml}
 </div>
+<div class="bg-vignette" aria-hidden="true"></div>
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
+  const _c3d = document.getElementById('${id}-c3d');
+  const _c3dState = { t: 0 };
+  if (_c3d && window.Clay3D) {
+    window.Clay3D.render(_c3d, '${id}', 0, '${theme}');
+    tl.to(_c3dState, { t: ${duration}, duration: ${duration}, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, '${id}', _c3dState.t, '${theme}') }, 0);
+  }
 ${motionJs}
   window.__timelines['${id}'] = tl;
 })();</script>

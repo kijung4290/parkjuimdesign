@@ -20,8 +20,10 @@
   --clay-green:#22B573;
   --clay-green-dark:#168A55;
   --clay-green-soft:#D7F5E7;
+  --clay-green-text:#168A55;
   --clay-yellow:#F5B82E;
   --clay-yellow-soft:#FEF1D1;
+  --clay-yellow-text:#9A6500;
   --clay-red:#EE5864;
   --clay-red-dark:#C63B47;
   --clay-red-soft:#FDE2E4;
@@ -39,12 +41,22 @@
   -webkit-font-smoothing:antialiased;word-break:normal;overflow-wrap:break-word;
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 62%, rgba(25,35,52,0.13) 100%);z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -224,7 +236,7 @@
 
       .g-top{position:absolute;left:112px;top:174px;width:960px}
       .g-h1{font-size:72px;font-weight:900;line-height:1.15;letter-spacing:-0.04em}
-      .g-board{position:absolute;left:112px;top:314px;width:916px;height:576px;padding:34px;will-change:transform,opacity}
+      .g-board{position:absolute;left:112px;top:314px;width:916px;height:576px;padding:34px;transform-style:preserve-3d;will-change:transform,opacity}
       .g-bhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
       .g-btitle{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:900}
       .g-btitle img{width:42px;height:42px}
@@ -237,7 +249,7 @@
       .g-rtxt{font-size:26px;font-weight:800;flex:1;letter-spacing:-0.015em}
       .g-rtag{padding:8px 16px;border-radius:999px;background:var(--clay-blue-soft);color:var(--clay-blue-text);font-size:18px;font-weight:800}
       .g-right{position:absolute;left:1076px;top:200px;width:732px;display:flex;flex-direction:column;gap:24px}
-      .g-team{padding:32px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;will-change:transform,opacity}
+      .g-team{padding:32px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transform-style:preserve-3d;will-change:transform,opacity}
       .g-faces{display:flex;align-items:flex-end;justify-content:center;gap:16px}
       .g-face{width:205px;height:215px;will-change:transform}
       .g-face-mid{width:236px;height:248px;will-change:transform}
@@ -248,14 +260,20 @@
       .g-mini span{display:block;font-size:17px;font-weight:600;color:var(--ink-secondary);margin-top:2px}
     </style>
 <div id="root" data-composition-id="gather" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
-<div class="bg-studio" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="gather-mblur"><feGaussianBlur id="gather-mblur-fe" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<div id="gather-bg" class="bg-studio" aria-hidden="true">
   <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
+  <div id="gather-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="gather-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="gather-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+  <canvas id="gather-c3d" class="clay-3d-layer" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
-<div id="gather-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
-  <div id="gather-world" class="scene-layer">
+<div id="gather-graphics" class="clip scene-layer scene-3d-stage" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
+  <div id="gather-world" class="scene-layer scene-3d-world">
       <div id="gather-board" class="clay-card-strong g-board">
         <div class="g-bhead">
           <div class="g-btitle"><img class="" src="assets/art/list.svg" alt="Checklist" draggable="false"><span>Resident Group Action Plan</span></div>
@@ -309,7 +327,7 @@
   </svg>
 </div></div>
 </div>
-<div id="gather-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
+<div id="gather-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
   
       <div id="gather-topbar" class="topbar" data-layout-ignore>
   <div class="chapter-pill"><span class="chapter-num num">03</span><span>Gather</span></div>
@@ -327,40 +345,60 @@
   <div id="gather-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="gather-sub" data-var-text="gather-sub">Help residents form groups and plan what comes next</p></div>
 </div>
 </div>
+<div class="bg-vignette" aria-hidden="true"></div>
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
+  const _c3d = document.getElementById('gather-c3d');
+  const _c3dState = { t: 0 };
+  if (_c3d && window.Clay3D) {
+    window.Clay3D.render(_c3d, 'gather', 0, 'day');
+    tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'gather', _c3dState.t, 'day') }, 0);
+  }
 
       
   tl.fromTo('#gather-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#gather-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#gather-prog',{scaleX:0.3333},{scaleX:0.5000,duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#gather-prog',{scaleX:0.3333},{scaleX:0.5000,duration:0.65,ease:'power3.inOut'},0.05);
   tl.fromTo('#gather-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
+      
+  tl.fromTo('#gather-world',{rotationY:-3.2,rotationX:1.8,z:-22,transformPerspective:1500},{rotationY:3.2,rotationX:-1.2,z:16,duration:4.55,ease:'power1.inOut'},0.02);
       tl.fromTo('#gather-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
-      tl.fromTo('#gather-board',{y:38,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.14);
-      tl.fromTo(['#gather-r1','#gather-r2','#gather-r3'],{x:-28,opacity:0},{x:0,opacity:1,duration:0.45,stagger:0.1,ease:'power3.out'},0.28);
-      tl.fromTo('#gather-team',{x:55,scale:0.95,opacity:0},{x:0,scale:1,opacity:1,duration:0.62,ease:'back.out(1.3)'},0.22);
-      tl.fromTo(['#gather-m1','#gather-m2'],{y:26,opacity:0},{y:0,opacity:1,duration:0.48,stagger:0.12,ease:'back.out(1.4)'},0.48);
+      
+  (function(){
+    
+    tl.fromTo('#gather-board',{x:-65,y:30,z:-165,rotationX:10,rotationY:18,scale:0.92,opacity:0,transformPerspective:1450},{x:0,y:0,z:0,rotationX:1.5,rotationY:3.6,scale:1,opacity:1,duration:0.66,ease:'back.out(1.3)'},0.14);
+  })();
+      
+  tl.fromTo(['#gather-r1','#gather-r2','#gather-r3'],{y:20,scale:0.93,opacity:0,filter:'blur(6px)'},{y:0,scale:1,opacity:1,filter:'blur(0px)',duration:0.46,stagger:0.11,ease:'back.out(1.4)'},0.28);
+      
+  (function(){
+    
+    tl.fromTo('#gather-team',{x:75,y:20,z:-165,rotationX:8,rotationY:-20,scale:0.92,opacity:0,transformPerspective:1450},{x:0,y:0,z:0,rotationX:1.2,rotationY:-4.2,scale:1,opacity:1,duration:0.66,ease:'back.out(1.3)'},0.22);
+  })();
+      
+  tl.fromTo(['#gather-m1','#gather-m2'],{rotationY:-58,z:-85,y:20,scale:0.9,opacity:0,filter:'blur(6px)',transformPerspective:1300},{rotationY:0,z:0,y:0,scale:1,opacity:1,filter:'blur(0px)',duration:0.54,stagger:0.14,ease:'back.out(1.45)'},0.48);
       tl.set(['#gather-t1','#gather-t2','#gather-t3'],{scale:0,opacity:0});
       tl.set(['#gather-rip1','#gather-rip2','#gather-rip3'],{scale:0.3,opacity:0});
       tl.set('#gather-bar',{scaleX:0});
-      tl.fromTo('#gather-cursor',{x:420,y:860,opacity:0},{x:192,y:514,opacity:1,duration:0.62,ease:'power3.out'},0.45);
+      tl.fromTo('#gather-cursor',{x:420,y:860,opacity:0},{x:192,y:514,opacity:1,duration:0.62,ease:'power3.inOut'},0.45);
       const pct = { v: 0 };
       const clickRow = (idx, t, cy, nextPct) => {
-        tl.to(['#gather-cursor','#gather-r'+idx],{scale:0.94,duration:0.09,ease:'power2.in'},t);
-        tl.to(['#gather-cursor','#gather-r'+idx],{scale:1,duration:0.22,ease:'back.out(2)'},t+0.09);
+        tl.to(['#gather-cursor','#gather-r'+idx],{scale:0.94,z:-16,duration:0.09,ease:'power2.in'},t);
+        tl.to(['#gather-cursor','#gather-r'+idx],{scale:1,z:18,duration:0.22,ease:'back.out(2)'},t+0.09);
         tl.fromTo('#gather-rip'+idx,{scale:0.3,opacity:0.95},{scale:1.9,opacity:0,duration:0.45,ease:'power2.out'},t+0.06);
         tl.fromTo('#gather-t'+idx,{scale:0,opacity:0},{scale:1,opacity:1,duration:0.34,ease:'back.out(2)'},t+0.08);
-        tl.to('#gather-bar',{scaleX:nextPct/100,duration:0.42,ease:'power3.out'},t+0.1);
+        tl.to('#gather-bar',{scaleX:nextPct/100,duration:0.42,ease:'power3.inOut'},t+0.1);
         tl.to(pct,{v:nextPct,duration:0.4,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('gather-pct');if(el)el.textContent=Math.round(pct.v)+'%';}},t+0.1);
-        if (idx < 3) tl.to('#gather-cursor',{x:192,y:cy+130,duration:0.46,ease:'power2.inOut'},t+0.42);
+        if (idx < 3) tl.to('#gather-cursor',{x:192,y:cy+130,duration:0.46,ease:'power3.inOut'},t+0.42);
       };
       clickRow(1, 1.12, 514, 34);
       clickRow(2, 2.02, 644, 68);
       clickRow(3, 2.92, 774, 100);
-      tl.to('#gather-cursor',{x:340,y:860,opacity:0,duration:0.45,ease:'power2.in'},3.55);
-      tl.to('#gather-f2',{y:-10,duration:0.6,ease:'sine.inOut',repeat:1,yoyo:true},3.1);
-      tl.to('#gather-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.to('#gather-cursor',{x:340,y:860,opacity:0,duration:0.45,ease:'power3.in'},3.55);
+      
+  tl.to('#gather-f2',{y:-12,rotation:3,duration:0.65,ease:'steps(4)',repeat:1,yoyo:true},3.05);
+      tl.to('#gather-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     
   window.__timelines['gather'] = tl;
 })();</script>

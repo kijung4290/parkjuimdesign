@@ -20,8 +20,10 @@
   --clay-green:#22B573;
   --clay-green-dark:#168A55;
   --clay-green-soft:#D7F5E7;
+  --clay-green-text:#168A55;
   --clay-yellow:#F5B82E;
   --clay-yellow-soft:#FEF1D1;
+  --clay-yellow-text:#9A6500;
   --clay-red:#EE5864;
   --clay-red-dark:#C63B47;
   --clay-red-soft:#FDE2E4;
@@ -39,12 +41,22 @@
   -webkit-font-smoothing:antialiased;word-break:normal;overflow-wrap:break-word;
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 62%, rgba(25,35,52,0.13) 100%);z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -226,12 +238,12 @@
       .a-h1{font-size:74px;font-weight:900;line-height:1.14;letter-spacing:-0.04em}
       .a-steps{display:flex;align-items:center;gap:14px;margin-top:34px}
       .a-step{padding:12px 22px;border-radius:999px;font-size:21px;font-weight:800;will-change:transform,opacity}
-      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:30px;display:flex;align-items:center;gap:26px;will-change:transform,opacity}
+      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:30px;display:flex;align-items:center;gap:26px;transform-style:preserve-3d;will-change:transform,opacity}
       .a-avatar{width:248px;height:260px;flex:none}
       .a-actor-copy strong{display:block;font-size:30px;font-weight:900;letter-spacing:-0.025em}
       .a-actor-copy p{margin-top:12px;font-size:22px;font-weight:600;color:var(--ink-secondary);line-height:1.45}
       .a-dash-wrap{position:absolute;left:896px;top:186px;width:912px;height:702px;perspective:1500px}
-      .a-dash{width:100%;height:100%;overflow:hidden;will-change:transform,opacity}
+      .a-dash{width:100%;height:100%;overflow:visible;transform-style:preserve-3d;will-change:transform,opacity}
       .a-dash-body{padding:28px 34px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:26px;height:calc(100% - 52px)}
       .a-panel{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
       .a-ptitle{font-size:22px;font-weight:850;color:var(--ink-secondary)}
@@ -246,14 +258,20 @@
       .a-toast{position:absolute;right:24px;bottom:24px;z-index:20;will-change:transform,opacity}
     </style>
 <div id="root" data-composition-id="act" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
-<div class="bg-studio" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="act-mblur"><feGaussianBlur id="act-mblur-fe" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<div id="act-bg" class="bg-studio" aria-hidden="true">
   <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
+  <div id="act-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="act-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="act-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
+  <canvas id="act-c3d" class="clay-3d-layer" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
-<div id="act-graphics" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
-  <div id="act-world" class="scene-layer">
+<div id="act-graphics" class="clip scene-layer scene-3d-stage" data-start="0" data-duration="5" data-track-index="0" data-track-kind="graphics">
+  <div id="act-world" class="scene-layer scene-3d-world">
       <div id="act-actor" class="clay-card-strong a-actor-card">
         <div id="act-worker" class="a-avatar"><img class="clay-art" src="assets/art/park-7.svg" alt="Park Juim tracking progress" draggable="false"></div>
         <div class="a-actor-copy">
@@ -282,7 +300,7 @@
               <div class="a-ring-box">
                 <div class="a-ring-wrap">
                   <svg width="230" height="230" viewBox="0 0 230 230">
-                    <circle cx="115" cy="115" r="90" fill="none" stroke="#E5E8EE" stroke-width="22"/>
+                    <circle cx="115" cy="115" r="90" fill="none" stroke="var(--surface-sub)" stroke-width="22"/>
                     <circle id="act-ring" cx="115" cy="115" r="90" fill="none" stroke="#3B86F7" stroke-width="22" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5" transform="rotate(-90 115 115)"/>
                   </svg>
                   <div id="act-pct" class="a-ring-num num" data-layout-allow-occlusion>0%</div>
@@ -291,11 +309,11 @@
               </div>
             </div>
           </div>
-          <div id="act-toast" class="clay-pill clay-pill-green a-toast">✓ First block project launched!</div>
+          <div id="act-toast" class="clay-pill clay-pill-green a-toast z-front">✓ First block project launched!</div>
         </div>
       </div></div>
 </div>
-<div id="act-text" class="clip scene-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
+<div id="act-text" class="clip scene-layer scene-text-layer" data-start="0" data-duration="5" data-track-index="1" data-track-kind="graphics">
   
       <div id="act-topbar" class="topbar" data-layout-ignore>
   <div class="chapter-pill"><span class="chapter-num num">05</span><span>Act</span></div>
@@ -321,27 +339,46 @@
   <div id="act-caption" class="caption-pill"><span class="caption-dot" aria-hidden="true"></span><p id="act-sub" data-var-text="act-sub">Residents pick a first step and move it forward together</p></div>
 </div>
 </div>
+<div class="bg-vignette" aria-hidden="true"></div>
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
+  const _c3d = document.getElementById('act-c3d');
+  const _c3dState = { t: 0 };
+  if (_c3d && window.Clay3D) {
+    window.Clay3D.render(_c3d, 'act', 0, 'day');
+    tl.to(_c3dState, { t: 5, duration: 5, ease: 'none', onUpdate: () => window.Clay3D.render(_c3d, 'act', _c3dState.t, 'day') }, 0);
+  }
 
       
   tl.fromTo('#act-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#act-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#act-prog',{scaleX:0.6667},{scaleX:0.8333,duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#act-prog',{scaleX:0.6667},{scaleX:0.8333,duration:0.65,ease:'power3.inOut'},0.05);
   tl.fromTo('#act-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
-      tl.fromTo(['#act-s1','#act-s2','#act-s3'],{y:22,scale:0.88,opacity:0},{y:0,scale:1,opacity:1,duration:0.45,stagger:0.14,ease:'back.out(1.6)'},0.32);
-      tl.fromTo('#act-actor',{y:34,opacity:0},{y:0,opacity:1,duration:0.58,ease:'power3.out'},0.4);
-      tl.fromTo('#act-dash',{x:80,rotationY:-14,rotationX:4,scale:0.92,opacity:0},{x:0,rotationY:-5,rotationX:1.5,scale:1,opacity:1,duration:0.78,ease:'power3.out'},0.16);
+      
+  tl.fromTo(['#act-s1','#act-s2','#act-s3'],{rotationX:-52,z:-70,y:18,scale:0.9,opacity:0,filter:'blur(5px)',transformPerspective:1300},{rotationX:0,z:0,y:0,scale:1,opacity:1,filter:'blur(0px)',duration:0.48,stagger:0.14,ease:'back.out(1.45)'},0.32);
+      
+  (function(){
+    
+    tl.fromTo('#act-actor',{x:-65,y:28,z:-150,rotationX:8,rotationY:18,scale:0.92,opacity:0,transformPerspective:1450},{x:0,y:0,z:0,rotationX:1.5,rotationY:4.5,scale:1,opacity:1,duration:0.64,ease:'back.out(1.3)'},0.34);
+  })();
+      
+  tl.fromTo('#act-worker',{scaleX:1.09,scaleY:0.88,y:28,opacity:0,transformOrigin:'50% 100%'},{scaleX:0.93,scaleY:1.09,y:-14,opacity:1,duration:0.32,ease:'power3.out'},0.45);
+  tl.to('#act-worker',{scaleX:1.04,scaleY:0.96,y:2,duration:0.18,ease:'power2.inOut'},0.77);
+  tl.to('#act-worker',{scaleX:1,scaleY:1,y:0,duration:0.24,ease:'back.out(1.6)'},0.95);
+      tl.fromTo('#act-dash',{x:90,z:-190,rotationY:-26,rotationX:11,scale:0.9,opacity:0,transformPerspective:1500},{x:0,z:18,rotationY:-7.5,rotationX:2.5,scale:1,opacity:1,duration:0.78,ease:'power3.inOut'},0.14);
+      tl.to('#act-dash',{rotationY:-4.2,rotationX:0.8,duration:1.1,ease:'sine.inOut'},0.95);
       tl.fromTo(['#act-b1','#act-b2','#act-b3','#act-b4'],{scaleY:0},{scaleY:1,duration:0.62,stagger:0.12,ease:'back.out(1.25)'},0.62);
-      tl.fromTo('#act-ring',{strokeDashoffset:565.5},{strokeDashoffset:565.5*(1-0.92),duration:1.35,ease:'power3.out'},0.72);
+      tl.fromTo('#act-ring',{strokeDashoffset:565.5},{strokeDashoffset:565.5*(1-0.92),duration:1.35,ease:'power3.inOut'},0.72);
       const rp = { v: 0 };
       tl.to(rp,{v:92,duration:1.35,ease:'power3.out',onUpdate:()=>{const el=document.getElementById('act-pct');if(el)el.textContent=Math.round(rp.v)+'%';}},0.72);
-      tl.fromTo('#act-toast',{y:36,scale:0.8,opacity:0},{y:0,scale:1,opacity:1,duration:0.52,ease:'back.out(1.8)'},2.15);
-      tl.to('#act-dash',{rotationY:-2,y:-6,duration:1.3,ease:'sine.inOut',repeat:1,yoyo:true},2.2);
-      tl.to('#act-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.fromTo('#act-toast',{y:-42,rotationX:45,scale:0.84,opacity:0,transformPerspective:1200},{y:0,rotationX:0,scale:1,opacity:1,duration:0.72,ease:'bounce.out'},2.15);
+      
+  tl.to('#act-world',{scale:1.07,rotationY:-6.5,rotationX:2.8,z:68,transformOrigin:'72% 54%',transformPerspective:1450,duration:0.10,ease:'power4.out'},2.12);
+  tl.to('#act-world',{scale:1,rotationY:0,rotationX:0,z:0,duration:0.34,ease:'power3.inOut'},3.64);
+      tl.to('#act-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     
   window.__timelines['act'] = tl;
 })();</script>

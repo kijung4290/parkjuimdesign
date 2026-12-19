@@ -45,6 +45,9 @@
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 62%, rgba(25,35,52,0.13) 100%);z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -242,9 +245,14 @@
   .pip-alt-note{padding:10px 22px;border-radius:999px;font-size:18px;font-weight:800;color:var(--ink-secondary)}
 </style>
 <div id="root" data-composition-id="pip-demo" data-width="1920" data-height="1080" data-duration="5" data-fps="30">
-<div class="bg-studio" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pip-demo-mblur"><feGaussianBlur id="pip-demo-mblur-fe" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<div id="pip-demo-bg" class="bg-studio" aria-hidden="true">
   <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
+  <div id="pip-demo-grid" class="bg-grid" data-layout-allow-overflow></div>
   <div id="pip-demo-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
   <div id="pip-demo-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
 </div>
@@ -317,6 +325,7 @@
 </div>
 
 </div>
+<div class="bg-vignette" aria-hidden="true"></div>
 </div>
 <script>(function(){
   const tl = gsap.timeline({ paused: true });
@@ -324,7 +333,7 @@
   
   tl.fromTo('#pip-demo-orb-a',{scale:1,x:0,y:0},{scale:1.12,x:28,y:18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
   tl.fromTo('#pip-demo-orb-b',{scale:1,x:0,y:0},{scale:1.1,x:-24,y:-18,duration:2.4,ease:'sine.inOut',repeat:1,yoyo:true},0);
-  tl.fromTo('#pip-demo-prog',{scaleX:0.0000},{scaleX:1.0000,duration:0.65,ease:'power3.out'},0.05);
+  tl.fromTo('#pip-demo-prog',{scaleX:0.0000},{scaleX:1.0000,duration:0.65,ease:'power3.inOut'},0.05);
   tl.fromTo('#pip-demo-caption',{y:22,opacity:0,scale:0.96},{y:0,opacity:1,scale:1,duration:0.48,ease:'back.out(1.4)'},0.22);
   tl.fromTo('#pip-demo-stage',{y:30,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.05);
   tl.fromTo('#pip-alt',{scale:0.84,opacity:0},{scale:1,opacity:1,duration:0.55,ease:'back.out(1.5)'},0.22);

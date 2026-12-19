@@ -20,8 +20,10 @@
   --clay-green:#2CC27E;
   --clay-green-dark:#178453;
   --clay-green-soft:#1E3A2F;
+  --clay-green-text:#5EE8A8;
   --clay-yellow:#EAB338;
   --clay-yellow-soft:#413720;
+  --clay-yellow-text:#FFD470;
   --clay-red:#E85D68;
   --clay-red-dark:#A83540;
   --clay-red-soft:#44262B;
@@ -39,12 +41,22 @@
   -webkit-font-smoothing:antialiased;word-break:normal;overflow-wrap:break-word;
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
-.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scene-3d-stage{perspective:1480px;perspective-origin:50% 48%;z-index:10}
+.scene-text-layer{z-index:20}
+.scene-3d-world{transform-style:preserve-3d;will-change:transform,opacity}
+.clay-3d-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:2}
+.z-stage{transform-style:preserve-3d}
+.z-pop{transform:translateZ(42px)}
+.z-front{transform:translateZ(82px)}
+.bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 16% 12%, rgba(255,184,108,0.16) 0%, transparent 48%), radial-gradient(circle at 82% 84%, rgba(74,144,248,0.22) 0%, transparent 54%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(234,179,56,0.18) 0%, rgba(234,179,56,0) 70%);}
 .bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(74,144,248,0.26) 0%, rgba(74,144,248,0) 70%);}
+/* #22 비네팅: 가장자리 미세 그라데이션으로 중앙 시선 집중 */
+.bg-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 54%, rgba(4,7,14,0.46) 100%);z-index:45}
+.tw-cursor{display:inline-block;width:4px;height:0.95em;background:var(--clay-blue);vertical-align:-0.12em;margin-left:4px;border-radius:2px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);

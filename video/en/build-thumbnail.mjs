@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { baseCss, artImg } from './clay-motion.mjs';
+import { baseCss, artImg, audioMixMarkup } from './clay-motion.mjs';
 
 const seconds = 2;
 const sequence = ['people', 'listen', 'gather', 'connect', 'act', 'together'];
@@ -157,6 +157,53 @@ for (const [i, id] of sequence.entries()) {
 }
 const host = `<div id="scene-thumbnail" class="clip" data-composition-id="thumbnail" data-composition-src="compositions/thumbnail.html" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" data-no-timeline></div>`;
 html = html.replace('<div id="scene-people"', host + '\n<div id="scene-people"');
+const masterChain = JSON.stringify({
+  version: 1,
+  nodes: [{ type: 'truepeak', id: 'm1', label: 'Delivery Ceiling', params: { ceiling: -1.5, release: 80 } }],
+}).replace(/"/g, '&quot;');
+html = html.replace('data-fps="30">', `data-fps="30" data-fx-chain="${masterChain}">`);
+const audioMarkup = audioMixMarkup({
+  duration: seconds + 30,
+  duckPoints: [
+    { t: 0, v: 0.36 }, { t: 1.9, v: 0.36 },
+    { t: 2.35, v: 0.18 }, { t: 6.4, v: 0.18 }, { t: 6.85, v: 0.34 },
+    { t: 7.3, v: 0.16 }, { t: 11.4, v: 0.16 }, { t: 11.85, v: 0.34 },
+    { t: 12.4, v: 0.15 }, { t: 16.4, v: 0.15 }, { t: 16.85, v: 0.34 },
+    { t: 17.35, v: 0.18 }, { t: 21.4, v: 0.18 }, { t: 21.85, v: 0.34 },
+    { t: 22.35, v: 0.16 }, { t: 26.4, v: 0.16 }, { t: 26.9, v: 0.38 },
+    { t: 30.8, v: 0.32 }, { t: 32, v: 0.02 },
+  ],
+  sfxCues: [
+    { t: 2.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.44 },
+    { t: 2.45, dur: 0.16, file: 'sfx-pop-lo.mp3', vol: 0.45 },
+    { t: 2.62, dur: 0.16, file: 'sfx-pop-mid.mp3', vol: 0.45 },
+    { t: 3.25, dur: 0.16, file: 'sfx-pop-hi.mp3', vol: 0.48 },
+    { t: 7.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.42 },
+    { t: 7.52, dur: 0.16, file: 'sfx-pop-lo.mp3', vol: 0.44 },
+    { t: 8.04, dur: 0.16, file: 'sfx-pop-mid.mp3', vol: 0.44 },
+    { t: 8.70, dur: 0.06, file: 'sfx-type.mp3', vol: 0.36 },
+    { t: 9.05, dur: 0.06, file: 'sfx-type.mp3', vol: 0.36 },
+    { t: 9.40, dur: 0.06, file: 'sfx-type.mp3', vol: 0.36 },
+    { t: 9.72, dur: 0.65, file: 'sfx-chime.mp3', vol: 0.48 },
+    { t: 12.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.42 },
+    { t: 13.12, dur: 0.09, file: 'sfx-click.mp3', vol: 0.56, track: 2 },
+    { t: 13.20, dur: 0.16, file: 'sfx-pop-lo.mp3', vol: 0.42, track: 3 },
+    { t: 14.02, dur: 0.09, file: 'sfx-click.mp3', vol: 0.56, track: 2 },
+    { t: 14.10, dur: 0.16, file: 'sfx-pop-mid.mp3', vol: 0.44, track: 3 },
+    { t: 14.92, dur: 0.09, file: 'sfx-click.mp3', vol: 0.56, track: 2 },
+    { t: 15.00, dur: 0.16, file: 'sfx-pop-hi.mp3', vol: 0.48, track: 3 },
+    { t: 17.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.44, track: 2 },
+    { t: 17.72, dur: 0.16, file: 'sfx-pop-lo.mp3', vol: 0.44, track: 2 },
+    { t: 17.88, dur: 0.16, file: 'sfx-pop-mid.mp3', vol: 0.44, track: 3 },
+    { t: 18.04, dur: 0.16, file: 'sfx-pop-hi.mp3', vol: 0.46, track: 2 },
+    { t: 22.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.44, track: 2 },
+    { t: 24.12, dur: 0.24, file: 'sfx-punch.mp3', vol: 0.62, track: 2 },
+    { t: 24.22, dur: 0.65, file: 'sfx-chime.mp3', vol: 0.50, track: 3 },
+    { t: 27.02, dur: 0.32, file: 'sfx-whoosh.mp3', vol: 0.44 },
+    { t: 27.92, dur: 0.65, file: 'sfx-chime.mp3', vol: 0.54 },
+  ],
+});
+html = html.replace('</div><script>', '\n' + audioMarkup + '\n</div><script>');
 writeFileSync('index.html', html);
 
 writeFileSync(

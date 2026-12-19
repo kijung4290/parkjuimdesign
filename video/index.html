@@ -374,6 +374,40 @@
         inset -2px -3px 5px var(--clay-blue-dark);
     }
 
+    .vtheme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      box-shadow:
+        inset 2px 3px 6px var(--inner-shade),
+        inset -2px -2px 5px var(--inner-light);
+    }
+
+    .vtheme-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .vtheme-btn.is-active {
+      background: var(--clay-blue);
+      color: #FFFFFF;
+      box-shadow:
+        2px 3px 8px rgba(49, 130, 246, 0.28),
+        inset 1.5px 2px 4px rgba(255, 255, 255, 0.32),
+        inset -2px -3px 5px var(--clay-blue-dark);
+    }
+
     #theme {
       padding: 11px;
       border-radius: 50%;
@@ -1100,6 +1134,53 @@
         </div>
       </section>
 
+      <!-- 섹션 2-3: 24가지 모션그래픽 핵심 기법 & AI 프롬프트 팩 -->
+      <section id="motion24Section" class="clay-surface panel" aria-labelledby="motion24Heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="motion24Heading" data-i18n="m24Heading">모션그래픽 핵심 기법 24선 · AI 프롬프트 팩</h2>
+            <p class="panel-lead" data-i18n="m24Lead">리니어 이징 금지부터 디즈니 12원칙, 스태거+블러, 패럴랙스, 돌리 줌, 매치 컷, 스톱모션 프레임 드랍, 피치 변주 미키마우징 효과음과 BGM 더킹까지 5개 챕터·24가지 기법을 clay-motion.mjs와 예제 영상에 모두 구현했습니다.</p>
+          </div>
+          <div class="meta-badges">
+            <span class="badge badge-blue num">5 Chapters · 24 FX</span>
+            <span class="badge badge-green" data-i18n="m24BadgeAudio">BGM 더킹 · 미키마우징 SFX 포함</span>
+          </div>
+        </div>
+
+        <div class="style-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <article class="clay-sunken style-card">
+            <span class="style-index num">01–04</span>
+            <h3 data-i18n="m24C1Title">모션 기초 &amp; 사운드</h3>
+            <p data-i18n="m24C1Desc">키프레임 · 이징 · 피치 변주 미키마우징 SFX · BGM 오디오 더킹(data-automation)</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">05–11</span>
+            <h3 data-i18n="m24C2Title">속도 곡선 (Easing)</h3>
+            <p data-i18n="m24C2Desc">리니어 금지 · 이즈 아웃 · 이즈 인 · 이즈 인 아웃(S자 기본) · 스프링 · 바운스 · 스피드 램프</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">12–15</span>
+            <h3 data-i18n="m24C3Title">애니메이션 기법</h3>
+            <p data-i18n="m24C3Desc">디즈니 12원칙(스쿼시&amp;스트레치) · 스태거+가우시안 블러 · 켄 번스 · 3단 패럴랙스</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">16–20</span>
+            <h3 data-i18n="m24C4Title">카메라 무빙 &amp; 컷</h3>
+            <p data-i18n="m24C4Desc">슬로 드리프트 · 0.1초 하드 컷 펀치 인 · 돌리 줌(버티고) · 원형 매치 컷 · 타입라이터</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">21–24</span>
+            <h3 data-i18n="m24C5Title">시네마틱 질감 FX</h3>
+            <p data-i18n="m24C5Desc">속도 연동 모션 블러(SVG) · 은은한 비네팅 · 수공예 점토 스톱모션 · 의도적 프레임 드랍</p>
+          </article>
+        </div>
+
+        <div class="cmd-block" style="margin-top: 16px;">
+          <pre tabindex="0"><code id="m24PromptCmd">$parkjuim-design 클레이 모션그래픽: 리니어 금지, 이즈 인 아웃, 스태거+블러, 디즈니 12원칙, 3단 패럴랙스, 하드 컷 펀치 인, 밤 모드 돌리 줌, 스톱모션 프레임 드랍, 미키마우징 SFX + BGM 더킹 적용</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="m24PromptCmd" data-i18n="copyBtn">복사</button>
+        </div>
+      </section>
+
       <!-- 섹션 3: 클레이 모션그래픽 핵심 설계 원칙 -->
       <section aria-labelledby="rulesHeading">
         <div class="panel-head" style="margin-bottom: 16px;">
@@ -1226,16 +1307,22 @@
 
         // 예제 섹션
         exampleHeading: '복지관 지역조직화 클레이 예제 영상',
-        exampleLead: '스플릿 벤토, 실시간 채팅 피드, 구동 커서 체크리스트, 네트워크 허브, 3D 대시보드, 밤 모드 피날레까지 6가지 트렌디 구성을 32초에 담았습니다.',
-        badgeDuration: '32초 · 무음',
+        exampleLead: '실시간 3D 클레이 오브젝트(토러스·큐브·구체·3D 점선 궤적) + CSS 3D 원근 카메라 오빗과 24가지 모션 기법(디즈니 12원칙·스태거+블러·패럴랙스·스피드 램프·3D 하드 컷·3D 돌리 줌·매치 컷·타입라이터·모션 블러·비네팅·스톱모션), BGM 더킹·미키마우징 효과음을 32초에 담았습니다.',
+        badgeDuration: '32초 · BGM·SFX 포함',
         badgeCurrentLang: '한국어 버전',
-        videoAria: '복지관 지역조직화 클레이 모션그래픽 예제 영상 (한국어, 32초, 무음)',
+        vthemeLightBtn: '☀️ 밝은 버전',
+        vthemeDarkBtn: '🌙 어두운 버전',
+        vthemeGroupAria: '영상 테마 선택',
+        downloadMp4Light: '밝은 버전 MP4 다운로드 ↓',
+        downloadMp4Dark: '어두운 버전 MP4 다운로드 ↓',
+        videoAria: '복지관 지역조직화 클레이 모션그래픽 예제 영상 (한국어, 32초, BGM 더킹 및 미키마우징 효과음 포함)',
         downloadMp4: '한국어 MP4 다운로드 ↓',
         downloadThumb: '한국어 썸네일 PNG ↓',
         downloadZip: '편집용 템플릿 (ko.zip) ↓',
-        storyboardLabel: '전체 6장면 스토리보드 (낮 모드 5장면 + 밤 모드 피날레)',
+        storyboardLabel: '전체 6장면 스토리보드 (밝은 버전 · 낮 5장면 + 밤 피날레)',
+        storyboardLabelDark: '전체 6장면 스토리보드 (어두운 버전 · 전 장면 나이트 클레이)',
         storyboardAlt: '시작·경청·모임·연결·실천·함께 6개 장면 클레이 모션그래픽 스토리보드',
-        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, <code>npm run render</code>를 바로 실행할 수 있습니다.',
+        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), 오디오 9종(<code>assets/audio/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build:light</code>(밝은 버전) 또는 <code>npm run build:dark</code>(어두운 버전)로 즉시 전환해 렌더링할 수 있습니다.',
 
         // 직접 촬영 PiP 섹션
         pipHeading: '직접 촬영 영상 · 클레이 PiP (화면 속 화면)',
@@ -1265,6 +1352,22 @@
         thumbBadge1: 'YouTube CTR 최적화',
         thumbStageLabel: '유튜브 썸네일 프리뷰 (영상 첫 0–2초 표지와 100% 동일 · 우하단 재생시간 배지 회피 설계)',
         thumbAlt: '다크 클레이 스튜디오 배경에 노란 하이라이트 슬랩과 대형 박주임 캐릭터를 배치한 유튜브용 클레이 썸네일',
+
+        // 24가지 모션그래픽 기법 섹션
+        m24Heading: '모션그래픽 핵심 기법 24선 · AI 프롬프트 팩',
+        m24Lead: '실시간 3D 클레이 오브젝트(clay-3d.js)·CSS 3D 원근 카메라 오빗과 함께 리니어 이징 금지, 디즈니 12원칙, 스태거+블러, 패럴랙스, 3D 돌리 줌, 매치 컷, 스톱모션 프레임 드랍, 피치 변주 미키마우징 효과음, BGM 더킹까지 5개 챕터·24가지 기법을 모두 구현했습니다.',
+        m24BadgeAudio: 'BGM 더킹 · 미키마우징 SFX 포함',
+        m24C1Title: '모션 기초 & 사운드',
+        m24C1Desc: '키프레임 · 이징 · 피치 변주 미키마우징 SFX · BGM 오디오 더킹(data-automation)',
+        m24C2Title: '속도 곡선 (Easing)',
+        m24C2Desc: '리니어 금지 · 이즈 아웃 · 이즈 인 · 이즈 인 아웃(S자 기본) · 스프링 · 바운스 · 스피드 램프',
+        m24C3Title: '애니메이션 기법',
+        m24C3Desc: '디즈니 12원칙(스쿼시&스트레치) · 스태거+가우시안 블러 · 켄 번스 · 3단 패럴랙스',
+        m24C4Title: '카메라 무빙 & 컷',
+        m24C4Desc: '슬로 드리프트 · 0.1초 하드 컷 펀치 인 · 돌리 줌(버티고) · 원형 매치 컷 · 타입라이터',
+        m24C5Title: '시네마틱 질감 FX',
+        m24C5Desc: '속도 연동 모션 블러(SVG) · 은은한 비네팅 · 수공예 점토 스톱모션 · 의도적 프레임 드랍',
+        m24Prompt: '$parkjuim-design 클레이 모션그래픽: 실시간 3D 클레이 오브젝트(clay-3d.js) + CSS 3D 원근 카메라·카드 플립, 리니어 금지, 이즈 인 아웃, 스태거+블러, 디즈니 12원칙, 3단 패럴랙스, 3D 하드 컷 펀치 인, 밤 모드 3D 돌리 줌, 스톱모션 프레임 드랍, 미키마우징 SFX + BGM 더킹 적용',
 
         // 구성 원칙
         rulesHeading: '클레이 모션그래픽 구성 원칙',
@@ -1328,16 +1431,22 @@
 
         // Example section
         exampleHeading: 'Community Organizing Clay Example Video',
-        exampleLead: 'Six modern motion layouts in 32 seconds — split bento KPIs, live chat feed, cursor-clicked checklist, ecosystem hub, 3D dashboard, and a Night Clay finale.',
-        badgeDuration: '32s · Silent',
+        exampleLead: 'Real-time 3D clay primitives (torus, chamfered cube, spheres, 3D dotted bounce arcs) + CSS 3D perspective camera orbit combined with all 24 motion-graphics techniques, BGM ducking, and pitch-varied Mickey Mousing SFX in 32 seconds.',
+        badgeDuration: '32s · BGM & SFX',
         badgeCurrentLang: 'English Edition',
-        videoAria: 'Community Organizing Clay Motion Graphics example video (English, 32 seconds, silent)',
+        vthemeLightBtn: '☀️ Light Mode',
+        vthemeDarkBtn: '🌙 Dark Mode',
+        vthemeGroupAria: 'Choose video theme',
+        downloadMp4Light: 'Download Light MP4 ↓',
+        downloadMp4Dark: 'Download Dark MP4 ↓',
+        videoAria: 'Community Organizing Clay Motion Graphics example video (English, 32 seconds, with BGM ducking and Mickey Mousing SFX)',
         downloadMp4: 'Download English MP4 ↓',
         downloadThumb: 'English Thumbnail PNG ↓',
         downloadZip: 'Editable Template (en.zip) ↓',
-        storyboardLabel: 'All 6 Scenes Storyboard (5 Day Clay Beats + Night Clay Finale)',
+        storyboardLabel: 'All 6 Scenes Storyboard (Light Edition · 5 Day Clay + Night Finale)',
+        storyboardLabelDark: 'All 6 Scenes Storyboard (Dark Edition · Full Night Clay Studio)',
         storyboardAlt: 'Six-scene Clay Motion Graphics storyboard covering Start, Listen, Gather, Connect, Act, and Together',
-        zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, 38 clay SVGs in <code>assets/art/</code>, Pretendard Variable, and <code>package.json</code> at the root. Run <code>npm run build</code>, <code>npm run check</code>, <code>npm run dev</code>, or <code>npm run render</code>.',
+        zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 38 clay SVGs in <code>assets/art/</code>, 9 studio audio files in <code>assets/audio/</code>, Pretendard Variable, and <code>package.json</code>. Switch themes anytime with <code>npm run build:light</code> or <code>npm run build:dark</code>.',
 
         // Self-filmed PiP section
         pipHeading: 'Self-Filmed Footage · Clay PiP (Picture-in-Picture)',
@@ -1367,6 +1476,22 @@
         thumbBadge1: 'YouTube CTR Ready',
         thumbStageLabel: 'YouTube Thumbnail Preview (matches 0–2s opening card · bottom-right duration badge safe)',
         thumbAlt: 'High-contrast YouTube Clay thumbnail with tilted Clay Yellow title slab and oversized 3D Park Juim character',
+
+        // 24 motion techniques section
+        m24Heading: '24 Motion Graphics Techniques · AI Prompt Pack',
+        m24Lead: 'Built on top of real-time 3D clay objects (clay-3d.js) and a CSS 3D perspective camera stage — all 24 techniques from non-linear easing and Disney 12 principles to 3D dolly zoom, match cut, stop-motion frame drop, Mickey Mousing SFX, and BGM ducking are live in clay-motion.mjs.',
+        m24BadgeAudio: 'BGM Ducking · Mickey Mousing SFX',
+        m24C1Title: 'Foundations & Sound',
+        m24C1Desc: 'Keyframes · Easing · Pitch-varied Mickey Mousing SFX · Automated BGM Ducking',
+        m24C2Title: 'Timing & Easing',
+        m24C2Desc: 'No-Linear Rule · Ease Out · Ease In · Ease In-Out (S-curve) · Spring · Bounce · Speed Ramp',
+        m24C3Title: 'Animation Craft',
+        m24C3Desc: 'Disney 12 Principles (Squash & Stretch) · Stagger+Gaussian Blur · Ken Burns · 3-Layer Parallax',
+        m24C4Title: 'Camera & Cuts',
+        m24C4Desc: 'Slow Drift · 0.1s Hard-Cut Punch-In · Dolly Zoom (Vertigo) · Circular Match Cut · Typewriter',
+        m24C5Title: 'Cinematic Texture FX',
+        m24C5Desc: 'Velocity Motion Blur (SVG) · Studio Vignette · Tactile Clay Stop Motion · Frame Drop',
+        m24Prompt: '$parkjuim-design Clay Motion Graphics: real-time 3D clay objects (clay-3d.js) + CSS 3D camera orbit & card flip, no linear easing, ease in-out, stagger+blur, Disney 12 principles, 3-layer parallax, 3D hard-cut punch-in, night 3D dolly zoom, stop-motion frame drop, Mickey Mousing SFX + BGM ducking',
 
         // Style principles
         rulesHeading: 'Clay Motion-Graphics Principles',
@@ -1414,11 +1539,39 @@
     const liveStatus = document.getElementById('liveStatus');
 
     let currentLang = 'ko';
+    let currentVideoTheme = 'light';
 
-    // 야간 모드 전환
+    function setVideoTheme(nextTheme, options = {}) {
+      currentVideoTheme = nextTheme === 'dark' ? 'dark' : 'light';
+      const isDark = currentVideoTheme === 'dark';
+      if (options.syncBody !== false) {
+        document.body.classList.toggle('night-mode', isDark);
+        themeButton.setAttribute('aria-pressed', String(isDark));
+      }
+      applyThemeMedia(currentLang);
+    }
+
+    function applyThemeMedia(lang) {
+      const t = i18n[lang];
+      const isDark = currentVideoTheme === 'dark';
+      const still = document.getElementById('scene');
+      if (still) {
+        still.src = lang + '/references/' + (isDark ? 'scene-dark.png' : 'scene.png');
+        still.alt = t.heroSvgAria;
+      }
+      const primaryCmd = document.getElementById('primaryInstallCmd');
+      const secondaryCmd = document.getElementById('secondaryInstallCmd');
+      const themeArg = isDark ? ' dark' : '';
+      if (primaryCmd) primaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + lang + themeArg;
+      if (secondaryCmd) secondaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + (lang === 'ko' ? 'en' : 'ko') + themeArg;
+      renderExampleSection(lang);
+    }
+
+    // 야간 모드 전환 (페이지 테마 + 어두운/밝은 예시 영상 자동 연동)
     themeButton.addEventListener('click', () => {
       const isNight = document.body.classList.toggle('night-mode');
       themeButton.setAttribute('aria-pressed', String(isNight));
+      setVideoTheme(isNight ? 'dark' : 'light', { syncBody: false });
     });
 
     // 접근성 라이브 영역 안내
@@ -1432,25 +1585,33 @@
     // URL 해시에서 초기 언어 판별 (#en -> en, 그 외 기본 ko)
     function getLangFromHash() {
       const hash = location.hash.replace('#', '').trim().toLowerCase();
-      return hash === 'en' ? 'en' : 'ko';
+      return hash.startsWith('en') ? 'en' : 'ko';
     }
 
     // examples===true일 때만 예제 영상 플레이어와 다운로드 링크 렌더링
     function renderExampleSection(lang) {
       const t = i18n[lang];
+      const isDark = currentVideoTheme === 'dark';
 
-        const videoSrc = lang + '/references/example-video.mp4';
-        const posterSrc = lang + '/references/thumbnail.png';
-        const boardSrc = lang + '/references/storyboard.png';
-        const zipHref = lang + '.zip';
+      const videoSrc = lang + '/references/' + (isDark ? 'example-video-dark.mp4' : 'example-video.mp4');
+      const posterSrc = lang + '/references/thumbnail.png';
+      const boardSrc = lang + '/references/' + (isDark ? 'storyboard-dark.png' : 'storyboard.png');
+      const boardLabel = isDark ? t.storyboardLabelDark : t.storyboardLabel;
+      const dlName = isDark ? 'community-organizing-' + lang + '-dark.mp4' : 'community-organizing-' + lang + '.mp4';
+      const dlLabel = isDark ? t.downloadMp4Dark : t.downloadMp4Light;
+      const zipHref = lang + '.zip';
 
-        exampleSection.innerHTML = `
+      exampleSection.innerHTML = `
           <div class="panel-head">
             <div>
               <h2 id="exampleHeading">${t.exampleHeading}</h2>
               <p class="panel-lead">${t.exampleLead}</p>
             </div>
             <div class="meta-badges">
+              <div class="vtheme-switch" role="group" aria-label="${t.vthemeGroupAria}">
+                <button type="button" class="vtheme-btn ${isDark ? '' : 'is-active'}" data-vtheme="light" aria-pressed="${!isDark}">${t.vthemeLightBtn}</button>
+                <button type="button" class="vtheme-btn ${isDark ? 'is-active' : ''}" data-vtheme="dark" aria-pressed="${isDark}">${t.vthemeDarkBtn}</button>
+              </div>
               <span class="badge badge-ink num">1080p · 30fps</span>
               <span class="badge badge-blue num">${t.badgeDuration}</span>
               <span class="badge badge-green">${t.badgeCurrentLang}</span>
@@ -1462,19 +1623,25 @@
             </div>
           </div>
           <div class="action-bar">
-            <a class="btn btn-primary" href="${videoSrc}" download="community-organizing-${lang}.mp4">${t.downloadMp4}</a>
+            <a class="btn btn-primary" href="${videoSrc}" download="${dlName}">${dlLabel}</a>
             <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail.png">${t.downloadThumb}</a>
             <a class="btn btn-secondary" href="${zipHref}" download="${lang}.zip">${t.downloadZip}</a>
           </div>
           <div class="clay-sunken storyboard-strip">
             <div class="storyboard-strip-head">
-              <span>${t.storyboardLabel}</span>
+              <span>${boardLabel}</span>
               <span class="num">01 → 06</span>
             </div>
             <img src="${boardSrc}" alt="${t.storyboardAlt}" loading="lazy" width="1920" height="720">
           </div>
           <p class="clay-sunken helper-note">${t.zipNote}</p>
         `;
+
+      exampleSection.querySelectorAll('[data-vtheme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setVideoTheme(btn.dataset.vtheme, { syncBody: true });
+        });
+      });
     }
 
     function applyLanguage(lang, options = {}) {
@@ -1504,7 +1671,6 @@
         if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
       });
 
-      const still = document.getElementById('scene'); still.src = nextLang + '/references/scene.png'; still.alt = t.heroSvgAria;
       const pipImg = document.getElementById('pipPreview');
       if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
       const thumbImg = document.getElementById('thumbPreview');
@@ -1513,18 +1679,14 @@
       if (thumbDl) { thumbDl.href = nextLang + '/references/thumbnail.png'; thumbDl.download = 'community-organizing-' + nextLang + '-thumbnail.png'; }
       const pipSnippet = document.getElementById('pipSnippetCmd');
       if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
-
-      // 스킬 설치 명령어 순서: 현재 언어 우선 표시
-      const primaryCmd = document.getElementById('primaryInstallCmd');
-      const secondaryCmd = document.getElementById('secondaryInstallCmd');
-      primaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + nextLang;
-      secondaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + (nextLang === 'ko' ? 'en' : 'ko');
+      const m24Prompt = document.getElementById('m24PromptCmd');
+      if (m24Prompt && t.m24Prompt) m24Prompt.textContent = t.m24Prompt;
 
       const scriptsDesc = document.getElementById('scriptsDesc');
       scriptsDesc.textContent = t.scriptsDescWithZip;
 
-      // 선택한 언어의 영상과 다운로드 표시
-      renderExampleSection(nextLang);
+      // 선택한 언어·테마의 스틸·명령어·예제 영상·스토리보드 표시
+      applyThemeMedia(nextLang);
 
       // URL 해시(#ko / #en) 동기화
       if (options.updateHash) {
@@ -1596,7 +1758,12 @@
       });
     });
 
-    // 초기 진입 시 해시 기반 언어 적용
+    // 초기 진입 시 해시 기반 언어·테마 적용 (#ko, #en, #ko-dark, #en-dark)
+    if (location.hash.toLowerCase().includes('dark')) {
+      currentVideoTheme = 'dark';
+      document.body.classList.add('night-mode');
+      themeButton.setAttribute('aria-pressed', 'true');
+    }
     applyLanguage(getLangFromHash(), { updateHash: false, announceChange: false });
   </script>
 </body>

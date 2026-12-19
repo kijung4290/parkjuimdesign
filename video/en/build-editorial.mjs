@@ -1,7 +1,15 @@
 import { writeFileSync } from 'node:fs';
-import { artImg, topbar, captionPill, cursorSvg, ambientScript, writeSceneHtml } from './clay-motion.mjs';
+import {
+  artImg, topbar, captionPill, cursorSvg, ambientScript, writeSceneHtml,
+  disneySquashPop, staggerBlurIn, slowDrift, parallaxDrift, speedRampScale,
+  hardCutPunch3d, dollyZoom3d, typewriterCue, stopMotionStep,
+  card3dEnter, flip3dPop, camera3dOrbit,
+} from './clay-motion.mjs';
 
 const TOTAL = 6;
+const themeArg = process.argv.find((a) => a.startsWith('--theme='))?.split('=')[1] || process.env.CLAY_THEME || 'day';
+const THEME = themeArg === 'dark' || themeArg === 'night' ? 'night' : 'day';
+const ROOT_BG = THEME === 'night' ? '#1B1F27' : '#ECEEF2';
 
 const scenes = [
   // 01. Start — Split Bento Hero + Animated Flow Path + Count-Up KPI
@@ -20,9 +28,9 @@ const scenes = [
       .p-kpi-ico{width:76px;height:76px;flex:none}
       .p-kpi-num{font-size:46px;font-weight:900;line-height:1.1;color:var(--ink-primary)}
       .p-kpi-lbl{font-size:20px;font-weight:700;color:var(--ink-secondary);margin-top:4px}
-      .p-stage{position:absolute;left:940px;top:186px;width:868px;height:706px;padding:34px;overflow:visible;will-change:transform,opacity}
+      .p-stage{position:absolute;left:940px;top:186px;width:868px;height:706px;padding:34px;overflow:visible;transform-style:preserve-3d;will-change:transform,opacity}
       .p-stage-head{display:flex;align-items:center;justify-content:space-between}
-      .p-live{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:var(--clay-green-soft);color:var(--clay-green-dark);font-size:20px;font-weight:800}
+      .p-live{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:var(--clay-green-soft);color:var(--clay-green-text);font-size:20px;font-weight:800}
       .p-live i{width:11px;height:11px;border-radius:50%;background:var(--clay-green);display:block}
       .p-avatar-box{position:absolute;left:38px;top:164px;width:308px;height:396px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity}
       .p-avatar-img{width:236px;height:248px}
@@ -44,16 +52,16 @@ const scenes = [
           <path id="people-arc" d="M 358 346 C 398 272, 444 272, 486 346" stroke="#3B86F7" stroke-width="6" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190"/>
           <circle id="people-dot" cx="486" cy="346" r="9" fill="#3B86F7"/>
         </svg>
-        <div id="people-worker" class="clay-sunken p-avatar-box">
+        <div id="people-worker" class="clay-sunken p-avatar-box z-pop">
           <div class="p-avatar-img">${artImg('park-13', 'Park Juim welcoming neighbors')}</div>
           <span class="p-avatar-tag" data-layout-ignore>Worker · Park Juim</span>
         </div>
-        <div id="people-center" class="clay-card p-center-box">
+        <div id="people-center" class="clay-card p-center-box z-pop">
           <div class="clay-icon-badge p-center-ico">${artImg('home', 'Community Center', '')}</div>
           <div class="p-center-title">Community Center</div>
           <div class="p-center-sub" data-layout-ignore>Reaching every block</div>
         </div>
-        <div id="people-chip" class="clay-pill clay-pill-blue p-float-chip">Show up first →</div>
+        <div id="people-chip" class="clay-pill clay-pill-blue p-float-chip z-front">Show up first →</div>
       </div>`,
     textHtml: `
       ${topbar('people', 1, TOTAL, 'Start')}
@@ -77,21 +85,23 @@ const scenes = [
       ${captionPill('people', 'Community organizing · Stepping out to meet neighbors first')}`,
     motionJs: `
       ${ambientScript('people', 1, TOTAL)}
+      ${camera3dOrbit('#people-world', { ryFrom: -3.2, ryTo: 3.4, rxFrom: 1.8, rxTo: -1.4, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       tl.fromTo('#people-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
       tl.fromTo('#people-l2',{y:'110%'},{y:'0%',duration:0.68,ease:'power4.out'},0.16);
       tl.fromTo('#people-desc',{y:20,opacity:0},{y:0,opacity:1,duration:0.5,ease:'power3.out'},0.32);
-      tl.fromTo(['#people-kpi1','#people-kpi2'],{y:30,scale:0.92,opacity:0},{y:0,scale:1,opacity:1,duration:0.55,stagger:0.12,ease:'back.out(1.45)'},0.42);
+      ${flip3dPop("['#people-kpi1','#people-kpi2']", 0.42, { axis: 'X', angle: -56, z: -90, stagger: 0.14 })}
       const k1={v:0}, k2={v:0};
       tl.to(k1,{v:128,duration:1.35,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('people-c1');if(el)el.textContent=Math.round(k1.v)+'+';}},0.5);
       tl.to(k2,{v:12,duration:1.15,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('people-c2');if(el)el.textContent=String(Math.round(k2.v));}},0.62);
-      tl.fromTo('#people-stage',{x:70,scale:0.95,opacity:0},{x:0,scale:1,opacity:1,duration:0.68,ease:'power3.out'},0.12);
-      tl.fromTo('#people-worker',{y:34,scale:0.9,opacity:0},{y:0,scale:1,opacity:1,duration:0.62,ease:'back.out(1.4)'},0.34);
-      tl.fromTo('#people-center',{y:34,scale:0.9,opacity:0},{y:0,scale:1,opacity:1,duration:0.62,ease:'back.out(1.4)'},0.52);
-      tl.fromTo('#people-arc',{strokeDashoffset:190},{strokeDashoffset:0,duration:0.65,ease:'power2.inOut'},0.92);
+      ${card3dEnter('#people-stage', 0.12, { x: 85, y: 18, z: -170, rx: 8, ry: -20, toRx: 1.5, toRy: -4, duration: 0.68, blurFeId: 'people-mblur-fe' })}
+      ${disneySquashPop('#people-worker', 0.34)}
+      tl.fromTo('#people-center',{y:-48,scale:0.88,opacity:0},{y:0,scale:1,opacity:1,duration:0.78,ease:'bounce.out'},0.52);
+      tl.fromTo('#people-arc',{strokeDashoffset:190},{strokeDashoffset:0,duration:0.65,ease:'power3.inOut'},0.92);
       tl.fromTo('#people-dot',{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.32,ease:'back.out(2)'},1.45);
-      tl.fromTo('#people-chip',{y:24,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.5,ease:'back.out(1.6)'},1.25);
-      tl.to('#people-worker',{y:-8,duration:1.1,ease:'sine.inOut',repeat:1,yoyo:true},2.1);
-      tl.to('#people-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.fromTo('#people-chip',{y:24,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.48,ease:'back.out(1.6)'},1.25);
+      ${parallaxDrift('#people-grid', '#people-stage', '#people-center', { shift: 24, at: 1.35, duration: 3.2 })}
+      ${stopMotionStep('#people-chip', 1.85, { y: -8, rot: -2, duration: 0.72, repeat: 3 })}
+      tl.to('#people-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     `,
   },
 
@@ -105,14 +115,14 @@ const scenes = [
     extraCss: `
       .l-left{position:absolute;left:112px;top:196px;width:690px}
       .l-h1{font-size:74px;font-weight:900;line-height:1.14;letter-spacing:-0.04em}
-      .l-card{position:absolute;left:112px;top:418px;width:676px;height:470px;padding:34px;display:flex;align-items:center;gap:28px;will-change:transform,opacity}
+      .l-card{position:absolute;left:112px;top:418px;width:676px;height:470px;padding:34px;display:flex;align-items:center;gap:28px;transform-style:preserve-3d;will-change:transform,opacity}
       .l-avatar{width:250px;height:262px;flex:none;will-change:transform}
       .l-info{flex:1;display:flex;flex-direction:column;gap:18px}
       .l-badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:var(--clay-blue-soft);color:var(--clay-blue-text);font-size:19px;font-weight:800}
       .l-eq{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:66px;padding:12px 20px;border-radius:18px}
       .l-eq i{display:block;width:13px;height:42px;border-radius:999px;background:var(--clay-blue);transform-origin:bottom center;will-change:transform}
       .l-note{font-size:24px;font-weight:700;color:var(--ink-secondary);line-height:1.4}
-      .l-feed{position:absolute;left:844px;top:186px;width:964px;height:702px;padding:34px;display:flex;flex-direction:column;gap:20px;will-change:transform,opacity}
+      .l-feed{position:absolute;left:844px;top:186px;width:964px;height:702px;padding:34px;display:flex;flex-direction:column;gap:20px;transform-style:preserve-3d;will-change:transform,opacity}
       .l-feed-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:2px solid rgba(140,152,172,0.18)}
       .l-feed-title{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:900}
       .l-feed-title img{width:42px;height:42px}
@@ -123,9 +133,9 @@ const scenes = [
       .l-msg-who{font-size:18px;font-weight:800;color:var(--ink-muted);margin-bottom:4px}
       .l-msg-txt{font-size:26px;font-weight:800;color:var(--ink-primary);letter-spacing:-0.015em}
       .l-tag{padding:8px 16px;border-radius:999px;font-size:18px;font-weight:800;white-space:nowrap}
-      .l-tag-y{background:var(--clay-yellow-soft);color:#9A6500}
+      .l-tag-y{background:var(--clay-yellow-soft);color:var(--clay-yellow-text)}
       .l-tag-b{background:var(--clay-blue-soft);color:var(--clay-blue-text)}
-      .l-tag-g{background:var(--clay-green-soft);color:var(--clay-green-dark)}
+      .l-tag-g{background:var(--clay-green-soft);color:var(--clay-green-text)}
       .l-react{position:absolute;right:34px;bottom:28px;will-change:transform,opacity}
     `,
     graphicsHtml: `
@@ -157,11 +167,11 @@ const scenes = [
           </div>
           <div id="listen-m3" class="clay-card l-msg">
             <div class="clay-icon-badge l-msg-ico">${artImg('heart', 'Care', '')}</div>
-            <div class="l-msg-body"><div class="l-msg-who" data-layout-ignore>Block leader</div><div class="l-msg-txt">“Let’s check on seniors living alone.”</div></div>
+            <div class="l-msg-body"><div class="l-msg-who" data-layout-ignore>Block leader</div><div id="listen-m3-txt" class="l-msg-txt">“Let’s check on seniors living alone.”</div></div>
             <span class="l-tag l-tag-g" data-layout-ignore>Check-in</span>
           </div>
         </div>
-        <div id="listen-react" class="clay-pill clay-pill-green l-react">✓ Voices heard &amp; recorded</div>
+        <div id="listen-react" class="clay-pill clay-pill-green l-react z-front">✓ Voices heard &amp; recorded</div>
       </div>`,
     textHtml: `
       ${topbar('listen', 2, TOTAL, 'Listen')}
@@ -174,20 +184,21 @@ const scenes = [
       ${captionPill('listen', 'What feels hard right now? What could change together?')}`,
     motionJs: `
       ${ambientScript('listen', 2, TOTAL)}
+      ${camera3dOrbit('#listen-world', { ryFrom: 3.0, ryTo: -3.2, rxFrom: 1.6, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#listen-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#listen-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
-      tl.fromTo('#listen-card',{y:36,scale:0.94,opacity:0},{y:0,scale:1,opacity:1,duration:0.65,ease:'back.out(1.35)'},0.22);
-      tl.fromTo('#listen-feed',{x:65,opacity:0},{x:0,opacity:1,duration:0.62,ease:'power3.out'},0.18);
-      tl.fromTo('#listen-m1',{y:30,scale:0.92,opacity:0},{y:0,scale:1,opacity:1,duration:0.52,ease:'back.out(1.45)'},0.55);
-      tl.fromTo('#listen-m2',{y:30,scale:0.92,opacity:0},{y:0,scale:1,opacity:1,duration:0.52,ease:'back.out(1.45)'},1.18);
-      tl.fromTo('#listen-m3',{y:30,scale:0.92,opacity:0},{y:0,scale:1,opacity:1,duration:0.52,ease:'back.out(1.45)'},1.82);
-      tl.fromTo('#listen-react',{scale:0.7,y:18,opacity:0},{scale:1,y:0,opacity:1,duration:0.48,ease:'back.out(1.8)'},2.55);
+      ${card3dEnter('#listen-card', 0.18, { x: -70, y: 24, z: -155, rx: 8, ry: 20, toRx: 1.2, toRy: 4.5, duration: 0.66 })}
+      ${disneySquashPop('#listen-worker', 0.36)}
+      ${card3dEnter('#listen-feed', 0.14, { x: 80, y: 18, z: -170, rx: 8, ry: -20, toRx: 1.2, toRy: -4.2, duration: 0.66, blurFeId: 'listen-mblur-fe' })}
+      ${flip3dPop("['#listen-m1','#listen-m2','#listen-m3']", 0.52, { axis: 'X', angle: -34, z: -70, y: 26, stagger: 0.52, duration: 0.56, blur: 7 })}
+      ${typewriterCue('#listen-m3-txt', '“Let’s check on seniors living alone.”', 1.65, 1.05)}
+      tl.fromTo('#listen-react',{scale:0.7,y:18,opacity:0},{scale:1,y:0,opacity:1,duration:0.48,ease:'back.out(1.8)'},2.72);
       const eqH = [0.65, 0.95, 0.55, 1.0, 0.72, 0.9, 0.58];
       eqH.forEach((h, i) => {
         tl.fromTo('#eq'+(i+1),{scaleY:0.28},{scaleY:h,duration:0.32+i*0.03,ease:'sine.inOut',repeat:7,yoyo:true},0.4+i*0.06);
       });
-      tl.to('#listen-worker',{rotation:4,transformOrigin:'50% 85%',duration:0.55,ease:'sine.inOut',repeat:1,yoyo:true},1.55);
-      tl.to('#listen-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.to('#listen-worker',{rotation:4,transformOrigin:'50% 85%',duration:0.55,ease:'power3.inOut',repeat:1,yoyo:true},1.55);
+      tl.to('#listen-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     `,
   },
 
@@ -201,7 +212,7 @@ const scenes = [
     extraCss: `
       .g-top{position:absolute;left:112px;top:174px;width:960px}
       .g-h1{font-size:72px;font-weight:900;line-height:1.15;letter-spacing:-0.04em}
-      .g-board{position:absolute;left:112px;top:314px;width:916px;height:576px;padding:34px;will-change:transform,opacity}
+      .g-board{position:absolute;left:112px;top:314px;width:916px;height:576px;padding:34px;transform-style:preserve-3d;will-change:transform,opacity}
       .g-bhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
       .g-btitle{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:900}
       .g-btitle img{width:42px;height:42px}
@@ -214,7 +225,7 @@ const scenes = [
       .g-rtxt{font-size:26px;font-weight:800;flex:1;letter-spacing:-0.015em}
       .g-rtag{padding:8px 16px;border-radius:999px;background:var(--clay-blue-soft);color:var(--clay-blue-text);font-size:18px;font-weight:800}
       .g-right{position:absolute;left:1076px;top:200px;width:732px;display:flex;flex-direction:column;gap:24px}
-      .g-team{padding:32px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;will-change:transform,opacity}
+      .g-team{padding:32px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transform-style:preserve-3d;will-change:transform,opacity}
       .g-faces{display:flex;align-items:flex-end;justify-content:center;gap:16px}
       .g-face{width:205px;height:215px;will-change:transform}
       .g-face-mid{width:236px;height:248px;will-change:transform}
@@ -283,31 +294,32 @@ const scenes = [
       ${captionPill('gather', 'Help residents form groups and plan what comes next')}`,
     motionJs: `
       ${ambientScript('gather', 3, TOTAL)}
+      ${camera3dOrbit('#gather-world', { ryFrom: -3.2, ryTo: 3.2, rxFrom: 1.8, rxTo: -1.2, zFrom: -22, zTo: 16, at: 0.02, duration: 4.55 })}
       tl.fromTo('#gather-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
-      tl.fromTo('#gather-board',{y:38,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.14);
-      tl.fromTo(['#gather-r1','#gather-r2','#gather-r3'],{x:-28,opacity:0},{x:0,opacity:1,duration:0.45,stagger:0.1,ease:'power3.out'},0.28);
-      tl.fromTo('#gather-team',{x:55,scale:0.95,opacity:0},{x:0,scale:1,opacity:1,duration:0.62,ease:'back.out(1.3)'},0.22);
-      tl.fromTo(['#gather-m1','#gather-m2'],{y:26,opacity:0},{y:0,opacity:1,duration:0.48,stagger:0.12,ease:'back.out(1.4)'},0.48);
+      ${card3dEnter('#gather-board', 0.14, { x: -65, y: 30, z: -165, rx: 10, ry: 18, toRx: 1.5, toRy: 3.6, duration: 0.66 })}
+      ${staggerBlurIn("['#gather-r1','#gather-r2','#gather-r3']", 0.28, { stagger: 0.11, y: 20, blur: 6, duration: 0.46 })}
+      ${card3dEnter('#gather-team', 0.22, { x: 75, y: 20, z: -165, rx: 8, ry: -20, toRx: 1.2, toRy: -4.2, duration: 0.66 })}
+      ${flip3dPop("['#gather-m1','#gather-m2']", 0.48, { axis: 'Y', angle: -58, z: -85, y: 20, stagger: 0.14, duration: 0.54, blur: 6 })}
       tl.set(['#gather-t1','#gather-t2','#gather-t3'],{scale:0,opacity:0});
       tl.set(['#gather-rip1','#gather-rip2','#gather-rip3'],{scale:0.3,opacity:0});
       tl.set('#gather-bar',{scaleX:0});
-      tl.fromTo('#gather-cursor',{x:420,y:860,opacity:0},{x:192,y:514,opacity:1,duration:0.62,ease:'power3.out'},0.45);
+      tl.fromTo('#gather-cursor',{x:420,y:860,opacity:0},{x:192,y:514,opacity:1,duration:0.62,ease:'power3.inOut'},0.45);
       const pct = { v: 0 };
       const clickRow = (idx, t, cy, nextPct) => {
-        tl.to(['#gather-cursor','#gather-r'+idx],{scale:0.94,duration:0.09,ease:'power2.in'},t);
-        tl.to(['#gather-cursor','#gather-r'+idx],{scale:1,duration:0.22,ease:'back.out(2)'},t+0.09);
+        tl.to(['#gather-cursor','#gather-r'+idx],{scale:0.94,z:-16,duration:0.09,ease:'power2.in'},t);
+        tl.to(['#gather-cursor','#gather-r'+idx],{scale:1,z:18,duration:0.22,ease:'back.out(2)'},t+0.09);
         tl.fromTo('#gather-rip'+idx,{scale:0.3,opacity:0.95},{scale:1.9,opacity:0,duration:0.45,ease:'power2.out'},t+0.06);
         tl.fromTo('#gather-t'+idx,{scale:0,opacity:0},{scale:1,opacity:1,duration:0.34,ease:'back.out(2)'},t+0.08);
-        tl.to('#gather-bar',{scaleX:nextPct/100,duration:0.42,ease:'power3.out'},t+0.1);
+        tl.to('#gather-bar',{scaleX:nextPct/100,duration:0.42,ease:'power3.inOut'},t+0.1);
         tl.to(pct,{v:nextPct,duration:0.4,ease:'power2.out',onUpdate:()=>{const el=document.getElementById('gather-pct');if(el)el.textContent=Math.round(pct.v)+'%';}},t+0.1);
-        if (idx < 3) tl.to('#gather-cursor',{x:192,y:cy+130,duration:0.46,ease:'power2.inOut'},t+0.42);
+        if (idx < 3) tl.to('#gather-cursor',{x:192,y:cy+130,duration:0.46,ease:'power3.inOut'},t+0.42);
       };
       clickRow(1, 1.12, 514, 34);
       clickRow(2, 2.02, 644, 68);
       clickRow(3, 2.92, 774, 100);
-      tl.to('#gather-cursor',{x:340,y:860,opacity:0,duration:0.45,ease:'power2.in'},3.55);
-      tl.to('#gather-f2',{y:-10,duration:0.6,ease:'sine.inOut',repeat:1,yoyo:true},3.1);
-      tl.to('#gather-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.to('#gather-cursor',{x:340,y:860,opacity:0,duration:0.45,ease:'power3.in'},3.55);
+      ${stopMotionStep('#gather-f2', 3.05, { y: -12, rot: 3, duration: 0.65, repeat: 1 })}
+      tl.to('#gather-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     `,
   },
 
@@ -365,7 +377,7 @@ const scenes = [
         <div>
           <h2>Local Shops</h2>
           <p data-layout-ignore>Shared space &amp; goods</p>
-          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-yellow-soft);color:#9A6500">8 shops</span>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-yellow-soft);color:var(--clay-yellow-text)">8 shops</span>
         </div>
       </div>
       <div id="connect-n3" class="clay-card-strong c-node c-n3">
@@ -373,7 +385,7 @@ const scenes = [
         <div>
           <h2>Local Partners</h2>
           <p data-layout-ignore>Schools &amp; civic teams</p>
-          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-green-soft);color:var(--clay-green-dark)">5 partners</span>
+          <span class="c-nbadge" data-layout-ignore style="background:var(--clay-green-soft);color:var(--clay-green-text)">5 partners</span>
         </div>
       </div>
       <div id="connect-sum" class="clay-card c-summary num" data-layout-ignore>
@@ -383,7 +395,7 @@ const scenes = [
         <span>·</span>
         <span>Partners<b>5</b></span>
         <span>·</span>
-        <span style="color:var(--clay-green-dark)">Connected</span>
+        <span style="color:var(--clay-green-text)">Connected</span>
       </div>`,
     textHtml: `
       ${topbar('connect', 4, TOTAL, 'Connect')}
@@ -395,18 +407,21 @@ const scenes = [
       ${captionPill('connect', 'Linking residents, local shops, and partners into one network')}`,
     motionJs: `
       ${ambientScript('connect', 4, TOTAL)}
+      ${camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
+      ${slowDrift('#connect-grid', { scale: 1.05, x: -16, y: -8, duration: 4.7 })}
       tl.fromTo('#connect-l1',{y:'110%'},{y:'0%',duration:0.62,ease:'power4.out'},0.05);
-      tl.fromTo('#connect-hub',{scale:0.65,opacity:0},{scale:1,opacity:1,duration:0.65,ease:'back.out(1.6)'},0.16);
+      ${speedRampScale('#connect-hub', 0.14)}
       tl.fromTo('#connect-ring',{scale:0.85,opacity:0.9},{scale:1.28,opacity:0,duration:1.35,ease:'power2.out',repeat:2},0.6);
-      tl.fromTo('#conn-p1',{strokeDashoffset:280},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.58);
-      tl.fromTo('#conn-p2',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.72);
-      tl.fromTo('#conn-p3',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power2.inOut'},0.86);
-      tl.fromTo('#connect-n1',{x:140,scale:0.86,opacity:0},{x:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.72);
-      tl.fromTo('#connect-n2',{x:-140,y:60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},0.86);
-      tl.fromTo('#connect-n3',{x:-140,y:-60,scale:0.86,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.6,ease:'back.out(1.45)'},1.0);
-      tl.fromTo('#connect-sum',{y:26,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.5,ease:'back.out(1.4)'},1.45);
-      tl.to('#connect-hub',{y:-10,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
-      tl.to('#connect-world',{scale:0.95,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.fromTo('#conn-p1',{strokeDashoffset:280},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.58);
+      tl.fromTo('#conn-p2',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.72);
+      tl.fromTo('#conn-p3',{strokeDashoffset:320},{strokeDashoffset:0,duration:0.55,ease:'power3.inOut'},0.86);
+      tl.fromTo('#connect-n1',{x:150,z:-150,rotationY:26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,z:24,rotationY:7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},0.72);
+      tl.fromTo('#connect-n2',{x:-150,y:56,z:-150,rotationY:-26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,y:0,z:24,rotationY:-7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},0.86);
+      tl.fromTo('#connect-n3',{x:-150,y:-56,z:-150,rotationY:-26,scale:0.86,opacity:0,filter:'blur(6px)',transformPerspective:1400},{x:0,y:0,z:24,rotationY:-7.5,scale:1,opacity:1,filter:'blur(0px)',duration:0.64,ease:'back.out(1.45)'},1.0);
+      tl.fromTo('#connect-sum',{y:26,z:-60,rotationX:-32,opacity:0,scale:0.94,transformPerspective:1300},{y:0,z:32,rotationX:0,opacity:1,scale:1,duration:0.54,ease:'back.out(1.4)'},1.45);
+      tl.to('#connect-hub',{y:-10,z:42,duration:1.05,ease:'sine.inOut',repeat:1,yoyo:true},2.0);
+      tl.to('#connect-hub',{scale:1.22,z:220,rotationY:22,opacity:0,duration:0.28,ease:'power3.in'},4.70);
+      tl.to(['#connect-n1','#connect-n2','#connect-n3','#connect-sum'],{opacity:0,z:-80,scale:0.92,duration:0.24,ease:'power3.in'},4.72);
     `,
   },
 
@@ -422,12 +437,12 @@ const scenes = [
       .a-h1{font-size:74px;font-weight:900;line-height:1.14;letter-spacing:-0.04em}
       .a-steps{display:flex;align-items:center;gap:14px;margin-top:34px}
       .a-step{padding:12px 22px;border-radius:999px;font-size:21px;font-weight:800;will-change:transform,opacity}
-      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:30px;display:flex;align-items:center;gap:26px;will-change:transform,opacity}
+      .a-actor-card{position:absolute;left:112px;top:526px;width:720px;height:356px;padding:30px;display:flex;align-items:center;gap:26px;transform-style:preserve-3d;will-change:transform,opacity}
       .a-avatar{width:248px;height:260px;flex:none}
       .a-actor-copy strong{display:block;font-size:30px;font-weight:900;letter-spacing:-0.025em}
       .a-actor-copy p{margin-top:12px;font-size:22px;font-weight:600;color:var(--ink-secondary);line-height:1.45}
       .a-dash-wrap{position:absolute;left:896px;top:186px;width:912px;height:702px;perspective:1500px}
-      .a-dash{width:100%;height:100%;overflow:hidden;will-change:transform,opacity}
+      .a-dash{width:100%;height:100%;overflow:visible;transform-style:preserve-3d;will-change:transform,opacity}
       .a-dash-body{padding:28px 34px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:26px;height:calc(100% - 52px)}
       .a-panel{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
       .a-ptitle{font-size:22px;font-weight:850;color:var(--ink-secondary)}
@@ -470,7 +485,7 @@ const scenes = [
               <div class="a-ring-box">
                 <div class="a-ring-wrap">
                   <svg width="230" height="230" viewBox="0 0 230 230">
-                    <circle cx="115" cy="115" r="90" fill="none" stroke="#E5E8EE" stroke-width="22"/>
+                    <circle cx="115" cy="115" r="90" fill="none" stroke="var(--surface-sub)" stroke-width="22"/>
                     <circle id="act-ring" cx="115" cy="115" r="90" fill="none" stroke="#3B86F7" stroke-width="22" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5" transform="rotate(-90 115 115)"/>
                   </svg>
                   <div id="act-pct" class="a-ring-num num" data-layout-allow-occlusion>0%</div>
@@ -479,7 +494,7 @@ const scenes = [
               </div>
             </div>
           </div>
-          <div id="act-toast" class="clay-pill clay-pill-green a-toast">✓ First block project launched!</div>
+          <div id="act-toast" class="clay-pill clay-pill-green a-toast z-front">✓ First block project launched!</div>
         </div>
       </div>`,
     textHtml: `
@@ -502,16 +517,18 @@ const scenes = [
       ${ambientScript('act', 5, TOTAL)}
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
-      tl.fromTo(['#act-s1','#act-s2','#act-s3'],{y:22,scale:0.88,opacity:0},{y:0,scale:1,opacity:1,duration:0.45,stagger:0.14,ease:'back.out(1.6)'},0.32);
-      tl.fromTo('#act-actor',{y:34,opacity:0},{y:0,opacity:1,duration:0.58,ease:'power3.out'},0.4);
-      tl.fromTo('#act-dash',{x:80,rotationY:-14,rotationX:4,scale:0.92,opacity:0},{x:0,rotationY:-5,rotationX:1.5,scale:1,opacity:1,duration:0.78,ease:'power3.out'},0.16);
+      ${flip3dPop("['#act-s1','#act-s2','#act-s3']", 0.32, { axis: 'X', angle: -52, z: -70, y: 18, stagger: 0.14, duration: 0.48, blur: 5 })}
+      ${card3dEnter('#act-actor', 0.34, { x: -65, y: 28, z: -150, rx: 8, ry: 18, toRx: 1.5, toRy: 4.5, duration: 0.64 })}
+      ${disneySquashPop('#act-worker', 0.45)}
+      tl.fromTo('#act-dash',{x:90,z:-190,rotationY:-26,rotationX:11,scale:0.9,opacity:0,transformPerspective:1500},{x:0,z:18,rotationY:-7.5,rotationX:2.5,scale:1,opacity:1,duration:0.78,ease:'power3.inOut'},0.14);
+      tl.to('#act-dash',{rotationY:-4.2,rotationX:0.8,duration:1.1,ease:'sine.inOut'},0.95);
       tl.fromTo(['#act-b1','#act-b2','#act-b3','#act-b4'],{scaleY:0},{scaleY:1,duration:0.62,stagger:0.12,ease:'back.out(1.25)'},0.62);
-      tl.fromTo('#act-ring',{strokeDashoffset:565.5},{strokeDashoffset:565.5*(1-0.92),duration:1.35,ease:'power3.out'},0.72);
+      tl.fromTo('#act-ring',{strokeDashoffset:565.5},{strokeDashoffset:565.5*(1-0.92),duration:1.35,ease:'power3.inOut'},0.72);
       const rp = { v: 0 };
       tl.to(rp,{v:92,duration:1.35,ease:'power3.out',onUpdate:()=>{const el=document.getElementById('act-pct');if(el)el.textContent=Math.round(rp.v)+'%';}},0.72);
-      tl.fromTo('#act-toast',{y:36,scale:0.8,opacity:0},{y:0,scale:1,opacity:1,duration:0.52,ease:'back.out(1.8)'},2.15);
-      tl.to('#act-dash',{rotationY:-2,y:-6,duration:1.3,ease:'sine.inOut',repeat:1,yoyo:true},2.2);
-      tl.to('#act-world',{x:-55,opacity:0,duration:0.26,ease:'power2.in'},4.72);
+      tl.fromTo('#act-toast',{y:-42,rotationX:45,scale:0.84,opacity:0,transformPerspective:1200},{y:0,rotationX:0,scale:1,opacity:1,duration:0.72,ease:'bounce.out'},2.15);
+      ${hardCutPunch3d('#act-world', 2.12, { scale: 1.07, ry: -6.5, rx: 2.8, z: 68, origin: '72% 54%', hold: 1.52 })}
+      tl.to('#act-world',{x:-55,rotationY:12,opacity:0,duration:0.26,ease:'power3.in'},4.72);
     `,
   },
 
@@ -526,13 +543,13 @@ const scenes = [
     extraCss: `
       .t-head{position:absolute;left:160px;right:160px;top:158px;text-align:center}
       .t-h1{font-size:74px;font-weight:900;line-height:1.15;letter-spacing:-0.04em}
-      .t-stage{position:absolute;left:320px;top:418px;width:1280px;height:462px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:36px;overflow:visible;will-change:transform,opacity}
-      .t-heart{position:absolute;left:50%;top:-52px;width:116px;height:116px;margin-left:-58px;will-change:transform,opacity}
-      .t-trio{display:flex;align-items:flex-end;justify-content:center;gap:28px}
-      .t-p1,.t-p3{width:280px;height:294px;will-change:transform,opacity}
-      .t-p2{width:348px;height:366px;margin-bottom:-8px;will-change:transform,opacity}
-      .t-pill-l{position:absolute;left:-76px;top:156px;will-change:transform,opacity}
-      .t-pill-r{position:absolute;right:-76px;top:156px;will-change:transform,opacity}
+      .t-stage{position:absolute;left:320px;top:418px;width:1280px;height:462px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:36px;overflow:visible;transform-style:preserve-3d;will-change:transform,opacity}
+      .t-heart{position:absolute;left:50%;top:-52px;width:116px;height:116px;margin-left:-58px;transform:translateZ(106px);will-change:transform,opacity}
+      .t-trio{display:flex;align-items:flex-end;justify-content:center;gap:28px;transform-style:preserve-3d}
+      .t-p1,.t-p3{width:280px;height:294px;transform:translateZ(34px);will-change:transform,opacity}
+      .t-p2{width:348px;height:366px;margin-bottom:-8px;transform:translateZ(76px);will-change:transform,opacity}
+      .t-pill-l{position:absolute;left:-76px;top:156px;transform:translateZ(88px);will-change:transform,opacity}
+      .t-pill-r{position:absolute;right:-76px;top:156px;transform:translateZ(88px);will-change:transform,opacity}
       .t-glow{position:absolute;left:50%;top:120px;width:540px;height:280px;margin-left:-270px;border-radius:50%;background:radial-gradient(circle,rgba(74,144,248,0.32),transparent 70%);pointer-events:none}
     `,
     graphicsHtml: `
@@ -558,15 +575,18 @@ const scenes = [
       ${captionPill('together', 'Community organizing · Neighbors supporting one another')}`,
     motionJs: `
       ${ambientScript('together', 6, TOTAL)}
+      ${camera3dOrbit('#together-world', { ryFrom: -4.2, ryTo: 4.2, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 24, at: 0.02, duration: 4.85 })}
+      ${dollyZoom3d('#together-bg', '#together-stage', 0.18, 4.4)}
       tl.fromTo('#together-l1',{y:'110%'},{y:'0%',duration:0.64,ease:'power4.out'},0.06);
       tl.fromTo('#together-l2',{y:'110%'},{y:'0%',duration:0.7,ease:'power4.out'},0.18);
-      tl.fromTo('#together-stage',{y:46,scale:0.93,opacity:0},{y:0,scale:1,opacity:1,duration:0.68,ease:'power3.out'},0.2);
-      tl.fromTo('#together-p2',{y:54,scale:0.84,opacity:0},{y:0,scale:1,opacity:1,duration:0.64,ease:'back.out(1.5)'},0.42);
-      tl.fromTo(['#together-p1','#together-p3'],{y:48,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,stagger:0.12,ease:'back.out(1.5)'},0.56);
+      tl.fromTo('#together-stage',{y:46,opacity:0},{y:0,opacity:1,duration:0.68,ease:'power3.out'},0.2);
+      ${disneySquashPop('#together-p2', 0.42)}
+      ${disneySquashPop('#together-p1', 0.56)}
+      ${disneySquashPop('#together-p3', 0.68)}
       tl.fromTo('#together-heart',{scale:0,y:24,opacity:0},{scale:1,y:0,opacity:1,duration:0.56,ease:'back.out(2)'},0.92);
-      tl.fromTo('#together-pl',{x:-44,opacity:0,scale:0.88},{x:0,opacity:1,scale:1,duration:0.5,ease:'back.out(1.5)'},1.15);
-      tl.fromTo('#together-pr',{x:44,opacity:0,scale:0.88},{x:0,opacity:1,scale:1,duration:0.5,ease:'back.out(1.5)'},1.28);
-      tl.to('#together-heart',{scale:1.14,y:-8,duration:0.55,ease:'sine.inOut',repeat:3,yoyo:true},1.65);
+      tl.fromTo('#together-pl',{x:-44,opacity:0,scale:0.88,filter:'blur(6px)'},{x:0,opacity:1,scale:1,filter:'blur(0px)',duration:0.5,ease:'back.out(1.5)'},1.15);
+      tl.fromTo('#together-pr',{x:44,opacity:0,scale:0.88,filter:'blur(6px)'},{x:0,opacity:1,scale:1,filter:'blur(0px)',duration:0.5,ease:'back.out(1.5)'},1.28);
+      ${stopMotionStep('#together-heart', 1.65, { y: -12, rot: -4, duration: 0.72, repeat: 3 })}
     `,
   },
 ];
@@ -581,7 +601,7 @@ for (const s of scenes) {
       lang: 'en',
       title: s.title,
       duration: 5,
-      theme: s.theme || 'day',
+      theme: THEME === 'night' ? 'night' : (s.theme || 'day'),
       extraCss: s.extraCss,
       graphicsHtml: s.graphicsHtml,
       textHtml: s.textHtml,
@@ -599,7 +619,7 @@ const hosts = scenes
 
 writeFileSync(
   'index.html',
-  `<!doctype html><html lang="en" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#ECEEF2}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#ECEEF2}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
+  `<!doctype html><html lang="en" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
 );
 
 writeFileSync(
@@ -619,7 +639,7 @@ writeFileSync(
   scenes.map((s, i) => `${i * 5}–${i * 5 + 5} s\n${s.title}\n${s.sub}`).join('\n\n')
 );
 
-console.log('Built six Clay Motion Graphics scenes (EN).');
+console.log(`Built six Clay Motion Graphics scenes (EN · ${THEME}).`);
 
 // Generate matching static Clay thumbnail and prepend at 0–2 seconds.
 await import('./build-thumbnail.mjs');

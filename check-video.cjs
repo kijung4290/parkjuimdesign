@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url')
 const assert=require('node:assert/strict')
 const work=fs.mkdtempSync(path.join(os.tmpdir(),'video-test-'))
 const script=path.resolve(process.argv[2]||'skills/parkjuim-design','scripts/install-assets.js')
-const install=(name,lang)=>execFileSync(process.execPath,[script,'video',path.join(work,name),lang],{stdio:'pipe'})
+const install=(name,...args)=>execFileSync(process.execPath,[script,'video',path.join(work,name),...args],{stdio:'pipe'})
 const langs=['ko','en']
 assert.throws(()=>install('bad','../assets'))
 for(const lang of langs){
@@ -27,6 +27,13 @@ for(const lang of langs){
  execFileSync(process.execPath,['build-pip.mjs'],{cwd})
  assert(scene('pip-demo').includes('pip-shell pip-card')&&scene('pip-demo').includes('pip-circle'))
  assert(fs.existsSync(path.join(cwd,'assets/footage/README.md')))
+ assert(fs.existsSync(path.join(cwd,'MOTION_24.md')))
+ assert(fs.existsSync(path.join(cwd,'assets/clay-3d.js')))
+ assert(fs.existsSync(path.join(cwd,'assets/audio/bgm-clay.mp3')))
+ assert(html.includes('assets/clay-3d.js'))
+ assert(html.includes('id="bgm-bed"')&&html.includes('data-automation=')&&html.includes('hf-audio-group'))
+ assert(scene('people').includes('bg-vignette')&&scene('people').includes('-mblur')&&scene('people').includes('scene-3d-stage')&&scene('people').includes('people-c3d'))
+ assert(scene('together').includes('#together-bg'))
  const scriptText=fs.readFileSync(path.join(cwd,'SCRIPT.md'),'utf8')
  for(const name of ['people','listen','gather','connect','act','together']){
   const footer=scene(name).match(/<p[^>]*id="[^"]*-sub"[^>]*>([^<]*)<\/p>/)[1]
@@ -34,6 +41,12 @@ for(const lang of langs){
  }
  const files=JSON.parse(fs.readFileSync('video/manifest.json','utf8'))
  for(const f of files)assert(fs.existsSync(path.join(cwd,f)),f)
+ // 어두운 버전(Night Clay) 설치 및 빌드 검증
+ const darkCwd=path.join(work,lang+'-dark')
+ install(lang+'-dark',lang,'dark')
+ const darkHtml=fs.readFileSync(path.join(darkCwd,'index.html'),'utf8')
+ assert(darkHtml.includes('data-clay-theme="night"')&&darkHtml.includes('#1B1F27'))
+ assert(fs.readFileSync(path.join(darkCwd,'compositions/people.html'),'utf8').includes('--bg-canvas:#1B1F27'))
  assert.throws(()=>install(lang,lang==='ko'?'en':'ko'))
 }
 ;(async()=>{
@@ -56,11 +69,18 @@ for(const lang of langs){
    await v.evaluate(async e=>{e.muted=true;await e.play()})
    await p.waitForFunction(()=>document.querySelector('#exampleVideo').currentTime>.1)
    await v.evaluate(e=>e.pause())
+   // 어두운 버전 전환 및 재생 검증
+   await p.locator('[data-vtheme="dark"]').click()
+   await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video-dark.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
+   assert.deepEqual(await v.evaluate(e=>[e.videoWidth,e.videoHeight,e.duration]),[1920,1080,32])
+   await p.locator('[data-vtheme="light"]').click()
+   await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
    assert.equal(await p.locator('a[href="'+lang+'.zip"][download]').count(),1)
    assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
    assert.equal(await p.locator('.storyboard-strip img').count(),3)
    assert.equal(await p.locator('#pipPreview').count(),1)
    assert.equal(await p.locator('#thumbPreview').count(),1)
+   assert.equal(await p.locator('#motion24Section').count(),1)
    assert.equal(await p.locator('#walkthroughVideo').count(),0)
    for(const width of [1440,375,320]){
     await p.setViewportSize({width,height:1050})
