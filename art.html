@@ -326,52 +326,41 @@
       letter-spacing: -0.03em;
     }
 
-    .kit-links {
+    .pj-nav-dock {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 18px;
-      padding: 6px;
-      border-radius: 18px;
+      margin: 14px 0 6px;
+      padding: 8px 10px;
+      border-radius: 20px;
       background: var(--surface-sub);
       box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
       max-width: 100%;
     }
-
-    .kit-links a {
+    .pj-nav-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 13px;
-      border-radius: 13px;
-      color: var(--ink-secondary);
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-right: 10px;
+      border-right: 1.5px solid var(--inner-shade);
     }
-
-    .kit-links a:hover {
-      color: var(--ink-primary);
-      background: var(--surface-card);
-      box-shadow: 3px 5px 10px var(--shadow-drop);
-      transform: translateY(-1px);
-      text-decoration: none;
+    .pj-nav-group:last-of-type { border-right: 0; padding-right: 0; }
+    .pj-nav-lbl { font-size: 11px; font-weight: 850; color: var(--ink-muted); padding: 0 6px 0 4px; white-space: nowrap; }
+    .pj-nav-dock a {
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 12px;
+      color: var(--ink-secondary); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
-
-    .kit-links a[aria-current="page"],
-    .kit-links a.is-active {
-      background: var(--clay-blue);
-      color: #FFFFFF;
+    .pj-nav-dock a:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 3px 5px 10px var(--shadow-drop); transform: translateY(-1px); }
+    .pj-nav-dock a[aria-current="page"], .pj-nav-dock a.is-active {
+      background: var(--clay-blue); color: #FFFFFF;
       box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-dark);
     }
-
-    .kit-links a[download] {
-      background: var(--clay-blue-soft);
-      color: var(--clay-blue-text);
-    }
+    .pj-nav-dock a.pj-nav-dl { margin-left: auto; background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-nav-dock a.pj-nav-dl { margin-left: 0; } }
+    @media (max-width: 760px) { .pj-nav-dock { gap: 6px; padding: 6px 8px; } .pj-nav-dock a { font-size: 12px; padding: 6px 9px; } }
 
     /* 히어로 우측 박주임 캐릭터 트리오 */
     .friends {
@@ -808,24 +797,37 @@
       </button>
     </header>
 
+    <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴">
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl">업무·UI</span>
+        <a href="index.html">웹앱 UI</a>
+        <a href="docs_set/index.html">문서</a>
+        <a href="docs_set/charts.html">도표</a>
+        <a href="docs_set/ppt/gallery.html">PPT 39</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl">자산·3D</span>
+        <a href="art.html" aria-current="page" class="is-active">캐릭터·아이콘</a>
+        <a href="3d.html">3D 레퍼런스</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl">홍보물</span>
+        <a href="cardnews.html">카드뉴스</a>
+        <a href="poster.html">홍보포스터</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl">모션</span>
+        <a href="video/index.html">영상 키트</a>
+      </div>
+      <a class="pj-nav-dl" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+    </nav>
+
     <!-- 히어로: 자산실 소개 및 대표 캐릭터 미리보기 -->
     <section class="hero">
       <div>
         <small>PARK JUIM &nbsp; / &nbsp; CLAY ASSETS</small>
         <h1>박주임 자산실<span>.</span></h1>
         <p>박주임 캐릭터 14종과 업무 아이콘 24종을 SVG·PNG로 바로 내려받아 사용해 보세요.</p>
-        <nav class="kit-links" aria-label="박주임 디자인 전체 메뉴">
-          <a href="index.html">웹앱 UI</a>
-          <a href="docs_set/index.html">문서 서식</a>
-          <a href="docs_set/charts.html">도표 17종</a>
-          <a href="docs_set/ppt/gallery.html">PPT 39종</a>
-          <a href="art.html" aria-current="page" class="is-active">캐릭터·아이콘</a>
-          <a href="3d.html">3D 레퍼런스</a>
-          <a href="cardnews.html">카드뉴스</a>
-          <a href="poster.html">홍보포스터</a>
-          <a href="video/index.html">영상</a>
-          <a href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
-        </nav>
       </div>
       <div class="friends" aria-hidden="true">
         <img class="park" src="avatars/park-7.svg" alt="" />

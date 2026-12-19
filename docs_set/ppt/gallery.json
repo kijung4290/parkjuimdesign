@@ -1,9 +1,17 @@
 {
-  "title": "박주임 디자인 · 발표 레이아웃 39종",
-  "nav": "박주임 PPT · 레이아웃 39종",
-  "links": [{"href": "index.html", "text": "기본 8장"}, {"href": "layouts.html", "text": "선택형 15장"}],
+  "title": "박주임 디자인 · 통합 발표 서식 39종",
+  "nav": "박주임 PPT · 통합 39종",
+  "badge": "기본 8장 · 선택형 15장 통합",
+  "extra_downloads": [{"href": "plots.pptx", "text": "도표 11종 PPTX ↓"}],
+  "groups": [
+    {"label": "전체 39종", "start": 0, "end": 38, "all": true},
+    {"label": "표지·도입 (5)", "start": 0, "end": 4},
+    {"label": "지표·차트·표 (11)", "start": 5, "end": 15},
+    {"label": "비교·구조·일정 (14)", "start": 16, "end": 29},
+    {"label": "사진·인물·마무리 (9)", "start": 30, "end": 38}
+  ],
   "brand": "박주임 디자인   /   발표 서식",
-  "footer": "서식 예시  ·  가상 데이터     /     deck.py 레이아웃 39종",
+  "footer": "서식 예시  ·  가상 데이터     /     통합 발표 레이아웃 39종",
   "slides": [
     {"layout": "cover", "label": "표지  ·  cover", "title": "이웃과 함께하는", "highlight": "한 끼", "subtitle": "공동 식사 모임 운영 결과", "meta": "2026년 3월부터 6월까지  ·  총 8회"},
     {"layout": "cover-photo", "label": "사진 표지  ·  cover-photo", "title": "골목에서 만난", "highlight": "이웃의 밥상", "subtitle": "공동 식사 모임 사진 기록 공유회", "meta": "2026년 11월  ·  예시 행사 정보"},

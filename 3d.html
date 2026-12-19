@@ -156,25 +156,35 @@
     .pj-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding: 6px;
+      padding: 8px 10px;
       border-radius: 18px;
       background: var(--surface-sub);
       box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
     }
+    .pj-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-right: 10px;
+      border-right: 1.5px solid var(--inner-shade);
+    }
+    .pj-nav-group:last-of-type { border-right: 0; padding-right: 0; }
+    .pj-nav-lbl { font-size: 11px; font-weight: 850; color: var(--ink-muted); padding: 0 6px 0 4px; white-space: nowrap; }
     .pj-tab {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 13px;
-      border-radius: 13px;
-      font-size: 13.5px;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--ink-secondary);
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
     .pj-tab:hover {
       color: var(--ink-primary);
@@ -192,6 +202,7 @@
       background: var(--clay-blue-soft);
       color: var(--clay-blue-text);
     }
+    @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-tab-dl { margin-left: 0; } }
 
     .brand {
       display: inline-flex;
@@ -752,16 +763,27 @@
         </div>
       </div>
       <nav class="pj-tabs" aria-label="박주임 디자인 전체 메뉴">
-        <a class="pj-tab" href="index.html">웹앱 UI</a>
-        <a class="pj-tab" href="docs_set/index.html">문서 서식</a>
-        <a class="pj-tab" href="docs_set/charts.html">도표 17종</a>
-        <a class="pj-tab" href="docs_set/ppt/gallery.html">PPT 39종</a>
-        <a class="pj-tab" href="art.html">캐릭터·아이콘</a>
-        <a class="pj-tab is-active" href="3d.html" aria-current="page">3D 레퍼런스</a>
-        <a class="pj-tab" href="cardnews.html">카드뉴스</a>
-        <a class="pj-tab" href="poster.html">홍보포스터</a>
-        <a class="pj-tab" href="video/index.html">영상</a>
-        <a class="pj-tab pj-tab-dl" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+        <div class="pj-nav-group">
+          <span class="pj-nav-lbl">업무·UI</span>
+          <a class="pj-tab" href="index.html">웹앱 UI</a>
+          <a class="pj-tab" href="docs_set/index.html">문서</a>
+          <a class="pj-tab" href="docs_set/charts.html">도표</a>
+          <a class="pj-tab" href="docs_set/ppt/gallery.html">PPT 39</a>
+        </div>
+        <div class="pj-nav-group">
+          <span class="pj-nav-lbl">자산·3D</span>
+          <a class="pj-tab" href="art.html">캐릭터·아이콘</a>
+          <a class="pj-tab is-active" href="3d.html" aria-current="page">3D 레퍼런스</a>
+        </div>
+        <div class="pj-nav-group">
+          <span class="pj-nav-lbl">홍보물</span>
+          <a class="pj-tab" href="cardnews.html">카드뉴스</a>
+          <a class="pj-tab" href="poster.html">홍보포스터</a>
+        </div>
+        <div class="pj-nav-group">
+          <span class="pj-nav-lbl">모션</span>
+          <a class="pj-tab" href="video/index.html">영상 키트</a>
+        </div>
       </nav>
     </header>
 

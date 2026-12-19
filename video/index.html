@@ -456,52 +456,41 @@
       margin-top: 18px;
     }
 
-    .kit-links {
+    .pj-nav-dock {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 20px;
-      padding: 6px;
-      border-radius: 18px;
+      margin: 14px 0 4px;
+      padding: 8px 10px;
+      border-radius: 20px;
       background: var(--surface-sub);
       box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
       max-width: 100%;
     }
-
-    .kit-links a {
+    .pj-nav-group {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 12px;
-      border-radius: 13px;
-      color: var(--ink-secondary);
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-right: 10px;
+      border-right: 1.5px solid var(--inner-shade);
     }
-
-    .kit-links a:hover {
-      color: var(--ink-primary);
-      background: var(--surface-card);
-      box-shadow: 3px 5px 10px var(--shadow-drop);
-      transform: translateY(-1px);
-      text-decoration: none;
+    .pj-nav-group:last-of-type { border-right: 0; padding-right: 0; }
+    .pj-nav-lbl { font-size: 11px; font-weight: 850; color: var(--ink-muted); padding: 0 6px 0 4px; white-space: nowrap; }
+    .pj-nav-dock a {
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 12px;
+      color: var(--ink-secondary); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
-
-    .kit-links a[aria-current="page"],
-    .kit-links a.is-active {
-      background: var(--clay-blue);
-      color: #FFFFFF;
+    .pj-nav-dock a:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 3px 5px 10px var(--shadow-drop); transform: translateY(-1px); }
+    .pj-nav-dock a[aria-current="page"], .pj-nav-dock a.is-active {
+      background: var(--clay-blue); color: #FFFFFF;
       box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-dark);
     }
-
-    .kit-links a[download] {
-      background: var(--clay-blue-soft);
-      color: var(--clay-blue-text);
-    }
+    .pj-nav-dock a.pj-nav-dl { margin-left: auto; background: var(--clay-blue-soft); color: var(--clay-blue-text); }
+    @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-nav-dock a.pj-nav-dl { margin-left: 0; } }
+    @media (max-width: 760px) { .pj-nav-dock { gap: 6px; padding: 6px 8px; } .pj-nav-dock a { font-size: 12px; padding: 6px 9px; } }
 
     /* 영상 무대 프레임 */
     .paper-frame {
@@ -1024,6 +1013,31 @@
       </div>
     </header>
 
+    <nav class="pj-nav-dock" data-i18n-aria="navAria" aria-label="박주임 디자인 전체 메뉴">
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl" data-i18n="grpWork">업무·UI</span>
+        <a href="../index.html" data-i18n="navHome">웹앱 UI</a>
+        <a href="../docs_set/index.html" data-i18n="navDocs">문서</a>
+        <a href="../docs_set/charts.html" data-i18n="navCharts">도표</a>
+        <a href="../docs_set/ppt/gallery.html" data-i18n="navPpt">PPT 39</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl" data-i18n="grpAsset">자산·3D</span>
+        <a href="../art.html" data-i18n="navArt">캐릭터·아이콘</a>
+        <a href="../3d.html" data-i18n="nav3d">3D 레퍼런스</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl" data-i18n="grpPromo">홍보물</span>
+        <a href="../cardnews.html" data-i18n="navCard">카드뉴스</a>
+        <a href="../poster.html" data-i18n="navPoster">홍보포스터</a>
+      </div>
+      <div class="pj-nav-group">
+        <span class="pj-nav-lbl" data-i18n="grpVideo">모션</span>
+        <a href="index.html" aria-current="page" class="is-active" data-i18n="navVideo">영상 키트</a>
+      </div>
+      <a class="pj-nav-dl" href="../parkjuim-design.zip" download data-i18n="navSkill">스킬 ZIP ↓</a>
+    </nav>
+
     <!-- 히어로: 클레이 모션그래픽 소개 및 대표 장면 미리보기 -->
     <section class="hero" aria-labelledby="heroHeading">
       <div>
@@ -1038,18 +1052,6 @@
           <span class="badge badge-green" data-i18n="badgeTopic">키네틱 벤토 · 밤 모드 피날레</span>
           <span class="badge badge-yellow" data-i18n="badgeLang">한국어 · English</span>
         </div>
-        <nav class="kit-links" data-i18n-aria="navAria" aria-label="박주임 디자인 메뉴">
-          <a href="../index.html" data-i18n="navHome">웹앱 UI</a>
-          <a href="../docs_set/index.html" data-i18n="navDocs">문서 서식</a>
-          <a href="../docs_set/charts.html" data-i18n="navCharts">도표 17종</a>
-          <a href="../docs_set/ppt/gallery.html" data-i18n="navPpt">PPT 39종</a>
-          <a href="../art.html" data-i18n="navArt">캐릭터·아이콘</a>
-          <a href="../3d.html" data-i18n="nav3d">3D 레퍼런스</a>
-          <a href="../cardnews.html" data-i18n="navCard">카드뉴스</a>
-          <a href="../poster.html" data-i18n="navPoster">홍보포스터</a>
-          <a href="index.html" aria-current="page" class="is-active" data-i18n="navVideo">영상</a>
-          <a href="../parkjuim-design.zip" download data-i18n="navSkill">스킬 ZIP ↓</a>
-        </nav>
       </div>
 
       <div class="clay-surface hero-stage">
@@ -1329,15 +1331,19 @@
         badgeTopic: '키네틱 벤토 · 밤 모드 피날레',
         badgeLang: '한국어 · English',
         navAria: '박주임 디자인 메뉴',
+        grpWork: '업무·UI',
+        grpAsset: '자산·3D',
+        grpPromo: '홍보물',
+        grpVideo: '모션',
         navHome: '웹앱 UI',
-        navDocs: '문서 서식',
-        navCharts: '도표 17종',
-        navPpt: 'PPT 39종',
+        navDocs: '문서',
+        navCharts: '도표',
+        navPpt: 'PPT 39',
         navArt: '캐릭터·아이콘',
         nav3d: '3D 레퍼런스',
         navCard: '카드뉴스',
         navPoster: '홍보포스터',
-        navVideo: '영상',
+        navVideo: '영상 키트',
         navSkill: '스킬 ZIP ↓',
         heroSvgAria: '무광 점토 스튜디오 바탕에 3D 대시보드와 박주임 점토 캐릭터가 어우러진 클레이 모션그래픽 대표 장면',
         stageCaptionLeft: '클레이 모션그래픽 · 3D 대시보드 & 벤토 프리뷰',
@@ -1457,15 +1463,19 @@
         badgeTopic: 'Kinetic Bento · Night Finale',
         badgeLang: '한국어 · English',
         navAria: 'Parkjuim Design navigation',
+        grpWork: 'Work & UI',
+        grpAsset: 'Assets & 3D',
+        grpPromo: 'Promo',
+        grpVideo: 'Motion',
         navHome: 'Web UI',
-        navDocs: 'Documents',
-        navCharts: 'Charts 17',
+        navDocs: 'Docs',
+        navCharts: 'Charts',
         navPpt: 'Slides 39',
         navArt: 'Characters & Icons',
         nav3d: '3D Kit',
         navCard: 'Card News',
         navPoster: 'Posters',
-        navVideo: 'Video',
+        navVideo: 'Video Kit',
         navSkill: 'Skill ZIP ↓',
         heroSvgAria: 'Preview of Park Juim Clay Motion Graphics featuring a 3D tilted clay dashboard and Park Juim character',
         stageCaptionLeft: 'Clay Motion Graphics · 3D Dashboard & Bento Preview',

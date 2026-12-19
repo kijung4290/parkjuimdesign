@@ -1381,6 +1381,22 @@ def body(s):
 DECK_CSS='''.svg svg{display:block}
 .pic img{display:block}
 .hb{box-shadow:4px 6px 12px #1923341f,inset 2px 3px 5px #ffffff90,inset -3px -4px 8px #34446426}
+.pj-nav-dock{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px;padding:8px 10px;border-radius:20px;background:#e5e8ee;box-shadow:inset 3px 4px 8px rgba(140,152,172,.26),inset -2px -2px 5px rgba(255,255,255,.82);max-width:100%}
+.pj-nav-group{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;padding-right:10px;border-right:1.5px solid rgba(140,152,172,.28)}
+.pj-nav-group:last-of-type{border-right:0;padding-right:0}
+.pj-nav-lbl{font-size:11px;font-weight:850;color:#8b95a1;letter-spacing:-0.01em;padding:0 6px 0 4px;white-space:nowrap}
+.pj-nav-dock a{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:12px;background:transparent;box-shadow:none;color:#4e5968;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease,transform .12s ease,box-shadow .15s ease}
+.pj-nav-dock a:hover{color:#191f28;background:#f8f9fb;box-shadow:3px 5px 10px rgba(25,35,52,.13);transform:translateY(-1px)}
+.pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:#3b86f7;color:#fff;box-shadow:3px 5px 12px rgba(59,134,247,.34),inset 2px 2px 4px rgba(255,255,255,.36),inset -2px -3px 5px #2568cf}
+.pj-nav-dock a.pj-nav-dl{margin-left:auto;background:#dce9fe;color:#2266cc}
+.pj-ppt-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#dce9fe;color:#2266cc;font-size:12.5px;font-weight:800;white-space:nowrap}
+.pj-ppt-cats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px}
+.pj-ppt-cats button{padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;background:#f8f9fb;color:#4e5968;box-shadow:2px 4px 8px rgba(25,35,52,.12),inset 2px 2px 4px rgba(255,255,255,.8)}
+.pj-ppt-cats button:hover{color:#191f28;transform:translateY(-1px)}
+.pj-ppt-cats button.is-active{background:#3b86f7;color:#fff;box-shadow:3px 5px 12px rgba(59,134,247,.34),inset 2px 2px 4px rgba(255,255,255,.36)}
+@media(max-width:900px){.pj-nav-group{border-right:0;padding-right:0}.pj-nav-dock a.pj-nav-dl{margin-left:0}}
+@media(max-width:760px){.pj-nav-dock{gap:6px;padding:6px 8px}.pj-nav-dock a{font-size:12px;padding:6px 9px}.pj-ppt-cats button{font-size:12px;padding:6px 10px}}
+@media print{.pj-nav-dock,.pj-ppt-cats{display:none!important}}
 '''
 DECK_JS="""  }else if(kind==='draw'){
    for(const path of node.querySelectorAll('polyline')){
@@ -1435,7 +1451,44 @@ def build(spec,out,stem):
  if example:nav=''.join(f'<a href="{escape(l["href"])}">{escape(l["text"])}</a>' for l in spec.get('links',[]))
  else:nav=''
  nav+=f'<strong>{escape(spec.get("nav",title))}</strong>'
+ if spec.get('badge'):nav+=f'<span class="pj-ppt-badge">{escape(spec["badge"])}</span>'
  viewer=c.extended_viewer(title,nav,f'{stem}.pptx',DECK_CSS,DECK_JS,standalone=not example)
+ if example:
+  site_nav=(
+   '<!--pj-site-nav--><nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴">'
+   '<span class="pj-nav-group"><span class="pj-nav-lbl">업무·UI</span>'
+   '<a href="../../index.html">웹앱 UI</a><a href="../index.html">문서</a><a href="../charts.html">도표</a>'
+   '<a href="gallery.html" aria-current="page" class="is-active">PPT 39</a></span>'
+   '<span class="pj-nav-group"><span class="pj-nav-lbl">자산·3D</span>'
+   '<a href="../../art.html">캐릭터·아이콘</a><a href="../../3d.html">3D 레퍼런스</a></span>'
+   '<span class="pj-nav-group"><span class="pj-nav-lbl">홍보물</span>'
+   '<a href="../../cardnews.html">카드뉴스</a><a href="../../poster.html">홍보포스터</a></span>'
+   '<span class="pj-nav-group"><span class="pj-nav-lbl">모션</span>'
+   '<a href="../../video/index.html">영상 키트</a></span>'
+   '<a class="pj-nav-dl" href="../../parkjuim-design.zip" download>스킬 ZIP ↓</a>'
+   '</nav><!--/pj-site-nav-->\n'
+  )
+  viewer=viewer.replace('<body><main>',f'<body><main>\n{site_nav}',1)
+  viewer=viewer.replace('<a id="back" href="../index.html">← 문서 서식</a>','',1)
+ if spec.get('extra_downloads'):
+  extra_dl=''.join(f'<a href="{escape(d["href"])}" download>{escape(d["text"])}</a>' for d in spec['extra_downloads'])
+  viewer=viewer.replace('<button onclick="print()">인쇄 · PDF</button>',extra_dl+'<button onclick="print()">인쇄 · PDF</button>',1)
+ if spec.get('groups'):
+  btns=''.join(
+   f'<button type="button" data-start="{g["start"]}" data-end="{g["end"]}"{" data-all=\"1\"" if g.get("all") else ""}>{escape(g["label"])}</button>'
+   for g in spec['groups']
+  )
+  viewer=viewer.replace('<div id="stage">',f'<div class="pj-ppt-cats" role="group" aria-label="레이아웃 분류">{btns}</div>\n<div id="stage">',1)
+  cat_js=(
+   "\nconst catBtns=[...document.querySelectorAll('.pj-ppt-cats button')];"
+   "function syncCats(){"
+   "const matched=catBtns.find(b=>!b.dataset.all&&current>=+b.dataset.start&&current<=+b.dataset.end)||catBtns[0];"
+   "catBtns.forEach(b=>b.classList.toggle('is-active',b===matched));"
+   "}"
+   "catBtns.forEach(b=>b.onclick=()=>show(+b.dataset.start));"
+   "const _origShow=show;show=function(i){_origShow(i);syncCats()};syncCats();"
+  )
+  viewer=viewer.replace('show(0);fit();playAccents()','show(0);fit();playAccents()'+cat_js,1)
  if not example:
   font=next((p for p in (c.HERE/'assets'/'PretendardVariable.woff2',c.HERE.parent/'assets'/'PretendardVariable.woff2') if p.is_file()),None)
   if font:c.asset(font)

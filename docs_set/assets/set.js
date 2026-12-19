@@ -1,5 +1,5 @@
 ﻿const links = [
- ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['patterns.html','문단과 각주'],['guide.html','디자인 가이드'],['ppt/index.html','PPT 발표 서식'],['ppt/layouts.html','PPT 선택형 15종'],['ppt/gallery.html','PPT 레이아웃 39종']
+ ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],['charts.html','차트와 도표'],['patterns.html','문단과 각주'],['guide.html','디자인 가이드'],['ppt/gallery.html','PPT 통합 39종']
 ];
 const nav=document.createElement('nav');
 nav.innerHTML='<strong>박주임 문서 서식</strong>'+links.map(([url,name],i)=>

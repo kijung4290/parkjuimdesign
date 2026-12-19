@@ -4,7 +4,7 @@
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-[PPT 발표 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/index.html) · [PPTX 다운로드](docs_set/ppt/parkjuim.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+[PPT 통합 39종](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/gallery.html) · [통합 PPTX 다운로드](docs_set/ppt/gallery.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
 
 ## 영상
 
@@ -16,8 +16,7 @@
 
 - [실무 도구 43~57번](index.html#tools)은 검색, 일정, 입력, 파일 선택, 서명, 칸반보드, 채팅을 브라우저 안에서 시연한다. 개인 자료를 넣지 않고 가상 데이터로 확인한다.
 - [문단과 각주](docs_set/patterns.html)는 자동 목차, 사진과 캡션, 인용, 비교표와 부록을 담은 A4 3쪽 예시다.
-- [발표 레이아웃 39종](docs_set/ppt/gallery.html)([PPTX](docs_set/ppt/gallery.pptx)·[JSON 명세](docs_set/ppt/gallery.json))은 `deck.py`로 JSON 명세 한 개에서 편집 가능한 PPTX와 웹 미리보기를 함께 생성한다. `preview.py`로 PowerPoint 슬라이드 이미지와 글자 넘침을 점검한다.
-- [선택형 PPT 15종](docs_set/ppt/layouts.html)과 [발표용 도표 11종](docs_set/ppt/plots.pptx)을 기존 8장 예제와 함께 이용한다. 필요한 슬라이드를 원본 서식 유지로 복사한다.
+- [발표 서식 통합 39종](docs_set/ppt/gallery.html)([통합 PPTX](docs_set/ppt/gallery.pptx)·[도표 11종 PPTX](docs_set/ppt/plots.pptx)·[JSON 명세](docs_set/ppt/gallery.json))은 기존 기본 8장·선택형 15장을 모두 포함한 단일 PPT 허브로, `deck.py`로 JSON 명세 한 개에서 편집 가능한 PPTX와 웹 미리보기를 함께 생성하고 `preview.py`로 PowerPoint 슬라이드 이미지와 글자 넘침을 점검한다.
 - [자료에 맞는 표현 선택](skills/parkjuim-design/references/selection.md)은 문단, 도표, 슬라이드를 고르는 스킬의 기준이다.
 - [클레이 홍보포스터 키트 6종](poster.html)은 `dist/clay-poster.js`로 캐릭터 없이 깔끔한 에디토리얼 타이포그래피·점토 카드·3D 아이콘/도형만으로 행사·모집·특강·캠페인·공지·밤모드 포스터를 실시간 편집하고 A4/A3 인쇄(`1240×1754`)·SNS(`1080×1440`) 고화질 PNG 및 PDF 인쇄를 지원한다. `node scripts/install-assets.js poster DIR`로 설치한다.
 - [클레이 카드뉴스 키트 8종](cardnews.html)은 `dist/clay-cardnews.js`로 캐릭터 없이 깔끔한 인스타그램(4:5 · 1080×1350)과 정사각형(1:1 · 1080×1080) 8장 카드뉴스(표지·공감·핵심수치·3단계·전후비교·체크리스트·일정안내·밤모드 마무리)를 브라우저에서 실시간 편집하고 고화질 PNG로 1클릭 일괄 저장한다. `node scripts/install-assets.js cardnews DIR`로 설치한다.
