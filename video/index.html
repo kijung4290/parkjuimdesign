@@ -1045,9 +1045,58 @@
           </article>
         </div>
 
+        <div class="clay-sunken storyboard-strip" style="margin-top: 16px;">
+          <div class="storyboard-strip-head">
+            <span data-i18n="footagePathLabel">직접 촬영 영상 저장 위치 표준 (assets/footage/)</span>
+            <span class="num">assets/footage/</span>
+          </div>
+          <div class="npm-grid" style="margin-top: 6px;">
+            <div class="npm-card">
+              <code>assets/footage/presenter.mp4</code>
+              <span data-i18n="footagePresenter">발표자 직접 촬영(웹캠·카메라) — 우하단 16:9 카드·원형 버블·좌측 분할용</span>
+            </div>
+            <div class="npm-card">
+              <code>assets/footage/screen.mp4</code>
+              <span data-i18n="footageScreen">웹앱·구글 시트·PPT 화면 녹화 — 메인 점토 브라우저 창 내부 배치</span>
+            </div>
+            <div class="npm-card">
+              <code>assets/footage/broll-01.mp4</code>
+              <span data-i18n="footageBroll">현장 스케치·보조 촬영본 — 풀스크린 배경 + 클레이 자막·챕터 오버레이</span>
+            </div>
+            <div class="npm-card">
+              <code>assets/footage/narration.mp3</code>
+              <span data-i18n="footageAudio">별도 녹음 음성(선택) — 표지 2초 이후 루트 타임라인에 연결</span>
+            </div>
+          </div>
+        </div>
+
         <div class="cmd-block" style="margin-top: 16px;">
-          <pre tabindex="0"><code id="pipSnippetCmd">pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })</code></pre>
+          <pre tabindex="0"><code id="pipSnippetCmd">pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })</code></pre>
           <button type="button" class="cmd-copy" data-copy-target="pipSnippetCmd" data-i18n="copyBtn">복사</button>
+        </div>
+      </section>
+
+      <!-- 섹션 2-2: 유튜브 고클릭률 클레이 썸네일 디자인 -->
+      <section id="thumbSection" class="clay-surface panel" aria-labelledby="thumbHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 트렌디 클레이 썸네일</h2>
+            <p class="panel-lead" data-i18n="thumbLead">모바일 유튜브 피드(320px)에서도 1초 만에 읽히도록 고대비 다크 클레이 스튜디오, 틸트 옐로 하이라이트 슬랩, 대형 박주임 3D 캐릭터, 우하단 타임스탬프 세이프 존을 적용했습니다.</p>
+          </div>
+          <div class="meta-badges">
+            <span class="badge badge-yellow" data-i18n="thumbBadge1">YouTube CTR 최적화</span>
+            <span class="badge badge-blue num">1920 × 1080 PNG</span>
+          </div>
+        </div>
+        <div class="clay-sunken storyboard-strip" style="margin-top: 0;">
+          <div class="storyboard-strip-head">
+            <span data-i18n="thumbStageLabel">유튜브 썸네일 프리뷰 (영상 첫 0–2초 표지와 100% 동일 · 우하단 재생시간 배지 회피 설계)</span>
+            <span class="num">build-thumbnail.mjs</span>
+          </div>
+          <img id="thumbPreview" src="ko/references/thumbnail.png" alt="유튜브 트렌디 클레이 썸네일 미리보기" loading="lazy" width="1920" height="1080">
+        </div>
+        <div class="action-bar">
+          <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="downloadThumb">한국어 썸네일 PNG ↓</a>
         </div>
       </section>
 
@@ -1203,7 +1252,19 @@
         pipMode3Desc: '직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·하단 자막 알약·보조 클레이 카드만 얹을 수 있습니다.',
         pipMode4Title: '자막 충돌 자동 방지',
         pipMode4Desc: '우하단 PiP 배치 시 pipCaptionPill()이 하단 자막을 좌측 안전 영역에 정렬해 촬영자 화면을 가리지 않습니다.',
-        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+        footagePathLabel: '직접 촬영 영상 저장 위치 표준 (assets/footage/)',
+        footagePresenter: '발표자 직접 촬영(웹캠·카메라) — 우하단 16:9 카드·원형 버블·좌측 분할용',
+        footageScreen: '웹앱·구글 시트·PPT 화면 녹화 — 메인 점토 브라우저 창 내부 배치',
+        footageBroll: '현장 스케치·보조 촬영본 — 풀스크린 배경 + 클레이 자막·챕터 오버레이',
+        footageAudio: '별도 녹음 음성(선택) — 표지 2초 이후 루트 타임라인에 연결',
+        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: '직접 촬영 · 박주임', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+
+        // 유튜브 썸네일 섹션
+        thumbHeading: '유튜브 트렌디 클레이 썸네일',
+        thumbLead: '모바일 유튜브 피드(320px)에서도 1초 만에 읽히도록 고대비 다크 클레이 스튜디오, 틸트 옐로 하이라이트 슬랩, 대형 박주임 3D 캐릭터, 우하단 타임스탬프 세이프 존을 적용했습니다.',
+        thumbBadge1: 'YouTube CTR 최적화',
+        thumbStageLabel: '유튜브 썸네일 프리뷰 (영상 첫 0–2초 표지와 100% 동일 · 우하단 재생시간 배지 회피 설계)',
+        thumbAlt: '다크 클레이 스튜디오 배경에 노란 하이라이트 슬랩과 대형 박주임 캐릭터를 배치한 유튜브용 클레이 썸네일',
 
         // 구성 원칙
         rulesHeading: '클레이 모션그래픽 구성 원칙',
@@ -1293,7 +1354,19 @@
         pipMode3Desc: 'Put self-filmed studio or field footage center stage and layer Clay chapter pills, captions, and bento callouts on top.',
         pipMode4Title: 'Collision-Safe Captions',
         pipMode4Desc: 'Use pipCaptionPill() with corner PiP so lower-third subtitles stay left-aligned and never overlap your face.',
-        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/my-recording.mp4', label: 'Self-Filmed · Park Juim', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+        footagePathLabel: 'Standard Drop-In Directory for Self-Filmed Clips (assets/footage/)',
+        footagePresenter: 'Self-filmed host / webcam clip — bottom-right 16:9 card, circle bubble, or left split',
+        footageScreen: 'App / Sheets / slide screen capture — framed inside the main Clay browser window',
+        footageBroll: 'Field / b-roll footage — full-screen canvas with Clay chapter & caption overlays',
+        footageAudio: 'Optional voiceover recording — attached on the root timeline after the 2s cover',
+        pipCode: "pipFrame({ id: 'pip-host', src: 'assets/footage/presenter.mp4', label: 'Self-Filmed · Park Juim', shape: 'card', corner: 'bottom-right', hasAudio: true })",
+
+        // YouTube thumbnail section
+        thumbHeading: 'Trending YouTube Clay Thumbnail',
+        thumbLead: 'Engineered for instant mobile YouTube legibility with a high-contrast dark clay studio backdrop, tilted Clay Yellow highlight slab, oversized 3D Park Juim hero, and a clear bottom-right timestamp safe zone.',
+        thumbBadge1: 'YouTube CTR Ready',
+        thumbStageLabel: 'YouTube Thumbnail Preview (matches 0–2s opening card · bottom-right duration badge safe)',
+        thumbAlt: 'High-contrast YouTube Clay thumbnail with tilted Clay Yellow title slab and oversized 3D Park Juim character',
 
         // Style principles
         rulesHeading: 'Clay Motion-Graphics Principles',
@@ -1434,6 +1507,10 @@
       const still = document.getElementById('scene'); still.src = nextLang + '/references/scene.png'; still.alt = t.heroSvgAria;
       const pipImg = document.getElementById('pipPreview');
       if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
+      const thumbImg = document.getElementById('thumbPreview');
+      if (thumbImg) { thumbImg.src = nextLang + '/references/thumbnail.png'; thumbImg.alt = t.thumbAlt; }
+      const thumbDl = document.getElementById('thumbSectionDownload');
+      if (thumbDl) { thumbDl.href = nextLang + '/references/thumbnail.png'; thumbDl.download = 'community-organizing-' + nextLang + '-thumbnail.png'; }
       const pipSnippet = document.getElementById('pipSnippetCmd');
       if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
 

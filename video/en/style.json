@@ -91,6 +91,13 @@
   },
   "pip": {
     "guide": "PIP_GUIDE.md",
+    "footageDirectory": "assets/footage",
+    "standardFiles": {
+      "presenter": "assets/footage/presenter.mp4",
+      "screen": "assets/footage/screen.mp4",
+      "broll": "assets/footage/broll-01.mp4",
+      "narration": "assets/footage/narration.mp3"
+    },
     "demoComposition": "compositions/pip-demo.html",
     "helper": "clay-motion.mjs -> pipFrame(), pipCaptionPill(), pipEnterMotion()",
     "presets": ["card (16:9 corner)", "circle (1:1 webcam bubble)", "split (presenter + content)", "full-frame + clay overlays"]

@@ -31,6 +31,8 @@ Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
 - **Top chrome**: chapter pill + `tabular-nums` progress bar
 - **Bottom caption pill**: 700 weight, 30 px on dark clay pill `#191F28` (inverts to `#F8F9FB` on night scenes)
 
-## Layout & Product Walkthroughs
+## YouTube Thumbnail & Product Walkthroughs
 
-Vary layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a high-contrast Night Clay finale. For software tutorials, frame authentic UI captures inside `.clay-card-strong` + `.browser-top`. See `PRODUCT_SCREENS.md`.
+The thumbnail uses a high-contrast Dark Clay Studio backdrop (`#141A26` with Clay Blue & Gold rim lighting), oversized 2-line display typography (`138–146 px`) with a tilted Clay Yellow (`#F5B82E`) highlight slab, a 548 px 3D Park Juim hero (`park-12`), and a clear bottom-right timestamp safe zone so YouTube's duration badge never overlaps copy.
+
+Vary body layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a Night Clay finale. For software tutorials and self-filmed PiP clips, see `PRODUCT_SCREENS.md` and `PIP_GUIDE.md` (`assets/footage/`).

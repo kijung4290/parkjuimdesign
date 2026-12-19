@@ -1,5 +1,5 @@
 // Generates the Clay Picture-in-Picture (PiP) demo composition for self-filmed footage.
-// Drop your recording at assets/my-recording.mp4 and pass src to pipFrame() to swap in real video.
+// Drop your recording at assets/footage/presenter.mp4 and pass src to pipFrame() to swap in real video.
 import { writeFileSync } from 'node:fs';
 import { artImg, topbar, pipFrame, pipCaptionPill, pipEnterMotion, ambientScript, writeSceneHtml } from './clay-motion.mjs';
 
@@ -57,7 +57,7 @@ const graphicsHtml = `
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
         <div style="font-size:20px;font-weight:900;color:var(--ink-secondary);margin-bottom:4px">How to plug in your footage</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Add MP4 footage</b><span>Place at assets/my-recording.mp4</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Add MP4 footage</b><span>Place at assets/footage/presenter.mp4</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Call pipFrame()</b><span>Pick shape &amp; corner preset</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>Safe Captions</b><span>Caption pill auto-clears PiP</span></div></div>
       </div>

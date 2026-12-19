@@ -1,5 +1,5 @@
 // 직접 촬영 영상용 클레이 PiP(화면 속 화면) 데모 장면을 생성한다.
-// 실제 촬영 파일이 있으면 pipFrame의 src에 'assets/my-recording.mp4'만 넣으면 바로 교체된다.
+// 실제 촬영 파일이 있으면 pipFrame의 src에 'assets/footage/presenter.mp4'만 넣으면 바로 교체된다.
 import { writeFileSync } from 'node:fs';
 import { artImg, topbar, pipFrame, pipCaptionPill, pipEnterMotion, ambientScript, writeSceneHtml } from './clay-motion.mjs';
 
@@ -57,7 +57,7 @@ const graphicsHtml = `
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
         <div style="font-size:21px;font-weight:900;color:var(--ink-secondary);margin-bottom:4px">촬영 영상 넣는 방법</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>촬영본 복사</b><span>assets/my-recording.mp4 배치</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>촬영본 복사</b><span>assets/footage/presenter.mp4 배치</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>pipFrame 연결</b><span>src·shape·corner 옵션 지정</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>자막 충돌 방지</b><span>우하단 PiP 시 자막은 좌측 정렬</span></div></div>
       </div>

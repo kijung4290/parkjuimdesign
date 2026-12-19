@@ -161,6 +161,66 @@
   position:absolute;width:54px;height:54px;border-radius:50%;pointer-events:none;z-index:35;
   border:4px solid var(--clay-blue);background:rgba(59,134,247,0.16);will-change:transform,opacity;
 }
+/* PiP (Picture-in-Picture) 직접 촬영 영상용 무광 점토 프레임 */
+.pip-shell{
+  position:absolute;z-index:30;padding:12px;
+  background:var(--surface-strong);
+  box-shadow:
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+  will-change:transform,opacity;
+}
+.pip-card{
+  width:468px;height:276px;
+  border-radius:30px 32px 28px 31px / 31px 28px 32px 30px;
+}
+.pip-circle{
+  width:296px;height:296px;border-radius:50%;padding:12px;
+}
+.pip-split-box{
+  position:relative;width:100%;height:100%;padding:14px;
+  border-radius:34px 36px 32px 35px / 35px 32px 36px 34px;
+}
+.pip-speaking{
+  box-shadow:
+    0 0 0 5px rgba(59,134,247,0.34),
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+}
+.pip-viewport{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  background:#1B1F27;border-radius:20px;
+}
+.pip-circle .pip-viewport{border-radius:50%}
+.pip-split-box .pip-viewport{border-radius:24px}
+.pip-media{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+.pip-tag{
+  position:absolute;left:22px;bottom:-18px;z-index:5;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 18px;border-radius:999px;
+  background:#191F28;color:#FFFFFF;
+  font-size:20px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;
+  box-shadow:6px 10px 22px rgba(15,23,42,0.34),inset 2px 2px 4px rgba(255,255,255,0.16);
+}
+.pip-circle .pip-tag{left:50%;transform:translateX(-50%)}
+.pip-rec-dot{
+  width:10px;height:10px;border-radius:50%;flex:none;
+  background:var(--clay-green);box-shadow:0 0 0 4px rgba(34,181,115,0.3);
+}
+.pip-cam-badge{
+  position:absolute;right:14px;top:14px;z-index:4;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(25,31,40,0.68);color:#F8FAFC;
+  font-size:14px;font-weight:800;letter-spacing:0.04em;
+}
+.caption-wrap-pip{
+  position:absolute;left:112px;right:620px;bottom:56px;
+  display:flex;justify-content:flex-start;pointer-events:none;
+}
 
       .c-head{position:absolute;left:160px;right:160px;top:154px;text-align:center}
       .c-h1{font-size:72px;font-weight:900;line-height:1.18;letter-spacing:-0.045em}

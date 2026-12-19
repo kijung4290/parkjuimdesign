@@ -1,6 +1,6 @@
 0–2 s
 Thumbnail — Community Organizing
-Meet neighbors and build lasting relationships
+Meet neighbors and build lasting care
 
 2–7 s
 Change starts with people

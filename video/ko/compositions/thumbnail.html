@@ -2,37 +2,37 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>복지관 지역조직화 썸네일</title>
+<title>복지관 지역조직화 유튜브 썸네일</title>
 </head>
 <body>
 <template>
 <style>@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 #root{
-  --bg-canvas:#ECEEF2;
-  --surface-card:#F8F9FB;
-  --surface-strong:#FFFFFF;
-  --surface-sub:#E5E8EE;
-  --clay-blue:#3B86F7;
-  --clay-blue-dark:#2568CF;
-  --clay-blue-soft:#DCE9FE;
-  --clay-blue-text:#2266CC;
-  --clay-green:#22B573;
-  --clay-green-dark:#168A55;
-  --clay-green-soft:#D7F5E7;
-  --clay-yellow:#F5B82E;
-  --clay-yellow-soft:#FEF1D1;
-  --clay-red:#EE5864;
-  --clay-red-dark:#C63B47;
-  --clay-red-soft:#FDE2E4;
-  --ink-primary:#191F28;
-  --ink-secondary:#4E5968;
-  --ink-muted:#8B95A1;
-  --shadow-drop:rgba(25,35,52,0.14);
-  --shadow-deep:rgba(25,35,52,0.22);
-  --inner-light:rgba(255,255,255,0.88);
-  --inner-shade:rgba(140,152,172,0.28);
-  --grid-dot:rgba(25,35,52,0.065);
+  --bg-canvas:#1B1F27;
+  --surface-card:#262B36;
+  --surface-strong:#2E3544;
+  --surface-sub:#1F242E;
+  --clay-blue:#4A90F8;
+  --clay-blue-dark:#2862BA;
+  --clay-blue-soft:#243754;
+  --clay-blue-text:#84B6FF;
+  --clay-green:#2CC27E;
+  --clay-green-dark:#178453;
+  --clay-green-soft:#1E3A2F;
+  --clay-yellow:#EAB338;
+  --clay-yellow-soft:#413720;
+  --clay-red:#E85D68;
+  --clay-red-dark:#A83540;
+  --clay-red-soft:#44262B;
+  --ink-primary:#F2F4F8;
+  --ink-secondary:#B4BDCB;
+  --ink-muted:#7C8594;
+  --shadow-drop:rgba(5,8,14,0.52);
+  --shadow-deep:rgba(5,8,14,0.70);
+  --inner-light:rgba(255,224,185,0.14);
+  --inner-shade:rgba(8,10,16,0.56);
+  --grid-dot:rgba(242,244,248,0.055);
   position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
   background:var(--bg-canvas);color:var(--ink-primary);
   font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -40,11 +40,11 @@
 }
 .scene-layer{position:absolute;inset:0;width:1920px;height:1080px}
 .bg-studio{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 12% 10%, rgba(255,244,224,0.85) 0%, transparent 48%), radial-gradient(circle at 88% 92%, rgba(59,134,247,0.14) 0%, transparent 52%);}
+.bg-studio-light{position:absolute;inset:0;background:radial-gradient(circle at 16% 12%, rgba(255,184,108,0.16) 0%, transparent 48%), radial-gradient(circle at 82% 84%, rgba(74,144,248,0.22) 0%, transparent 54%);}
 .bg-grid{position:absolute;inset:0;background-image:radial-gradient(circle, var(--grid-dot) 1.6px, transparent 1.6px);background-size:38px 38px;}
 .bg-orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity}
-.bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(255,236,204,0.55) 0%, rgba(255,236,204,0) 70%);}
-.bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(59,134,247,0.18) 0%, rgba(59,134,247,0) 70%);}
+.bg-orb-a{width:560px;height:560px;left:-120px;top:-110px;background:radial-gradient(circle, rgba(234,179,56,0.18) 0%, rgba(234,179,56,0) 70%);}
+.bg-orb-b{width:640px;height:640px;right:-150px;bottom:-160px;background:radial-gradient(circle, rgba(74,144,248,0.26) 0%, rgba(74,144,248,0) 70%);}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .clay-card{
   background:var(--surface-card);
@@ -80,7 +80,7 @@
   background:var(--clay-blue-soft);color:var(--clay-blue-text);
   box-shadow:5px 8px 16px var(--shadow-drop),inset 2px 3px 6px var(--inner-light),inset -3px -4px 7px var(--inner-shade);
 }
-.clay-pill-dark{background:#191F28;color:#FFFFFF;box-shadow:8px 14px 30px rgba(15,23,42,0.34),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -5px 10px rgba(0,0,0,0.45);}
+.clay-pill-dark{background:#2E3646;color:#F8FAFC;box-shadow:8px 14px 30px rgba(0,0,0,0.52),inset 2px 3px 6px rgba(255,224,185,0.16),inset -3px -5px 10px rgba(0,0,0,0.55);}
 .topbar{
   position:absolute;left:112px;right:112px;top:64px;height:62px;
   display:flex;align-items:center;justify-content:space-between;
@@ -114,7 +114,7 @@
 }
 .k-mask{display:block;overflow:hidden;padding-bottom:6px;margin-bottom:-6px}
 .k-line{display:block;will-change:transform,opacity}
-.hl-blue{color:var(--clay-blue)}
+.hl-blue{color:#6AA9FF}
 .hl-green{color:var(--clay-green)}
 .hl-yellow{color:var(--clay-yellow)}
 .caption-wrap{
@@ -125,7 +125,7 @@
   display:inline-flex;align-items:center;gap:14px;
   padding:17px 38px;border-radius:999px;
   font-size:31px;font-weight:700;line-height:1.28;letter-spacing:-0.02em;
-  background:#191F28;color:#FFFFFF;box-shadow:10px 16px 34px rgba(15,23,42,0.34),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -5px 10px rgba(0,0,0,0.48);
+  background:#F8F9FB;color:#191F28;box-shadow:10px 16px 36px rgba(0,0,0,0.52),inset 3px 4px 8px rgba(255,255,255,0.9),inset -4px -5px 10px rgba(140,152,172,0.3);
   will-change:transform,opacity;
 }
 .caption-dot{
@@ -133,7 +133,7 @@
   background:var(--clay-blue);
   box-shadow:0 0 0 4px rgba(59,134,247,0.28);
 }
-.clay-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(25,35,52,0.18))}
+.clay-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.52))}
 .clay-icon-badge{
   display:grid;place-items:center;border-radius:22px 24px 21px 23px;
   background:var(--surface-strong);
@@ -161,72 +161,188 @@
   position:absolute;width:54px;height:54px;border-radius:50%;pointer-events:none;z-index:35;
   border:4px solid var(--clay-blue);background:rgba(59,134,247,0.16);will-change:transform,opacity;
 }
+/* PiP (Picture-in-Picture) 직접 촬영 영상용 무광 점토 프레임 */
+.pip-shell{
+  position:absolute;z-index:30;padding:12px;
+  background:var(--surface-strong);
+  box-shadow:
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+  will-change:transform,opacity;
+}
+.pip-card{
+  width:468px;height:276px;
+  border-radius:30px 32px 28px 31px / 31px 28px 32px 30px;
+}
+.pip-circle{
+  width:296px;height:296px;border-radius:50%;padding:12px;
+}
+.pip-split-box{
+  position:relative;width:100%;height:100%;padding:14px;
+  border-radius:34px 36px 32px 35px / 35px 32px 36px 34px;
+}
+.pip-speaking{
+  box-shadow:
+    0 0 0 5px rgba(59,134,247,0.34),
+    16px 24px 48px var(--shadow-deep),
+    inset 4px 5px 10px var(--inner-light),
+    inset -5px -7px 14px var(--inner-shade);
+}
+.pip-viewport{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  background:#1B1F27;border-radius:20px;
+}
+.pip-circle .pip-viewport{border-radius:50%}
+.pip-split-box .pip-viewport{border-radius:24px}
+.pip-media{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+.pip-tag{
+  position:absolute;left:22px;bottom:-18px;z-index:5;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 18px;border-radius:999px;
+  background:#191F28;color:#FFFFFF;
+  font-size:20px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;
+  box-shadow:6px 10px 22px rgba(15,23,42,0.34),inset 2px 2px 4px rgba(255,255,255,0.16);
+}
+.pip-circle .pip-tag{left:50%;transform:translateX(-50%)}
+.pip-rec-dot{
+  width:10px;height:10px;border-radius:50%;flex:none;
+  background:var(--clay-green);box-shadow:0 0 0 4px rgba(34,181,115,0.3);
+}
+.pip-cam-badge{
+  position:absolute;right:14px;top:14px;z-index:4;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(25,31,40,0.68);color:#F8FAFC;
+  font-size:14px;font-weight:800;letter-spacing:0.04em;
+}
+.caption-wrap-pip{
+  position:absolute;left:112px;right:620px;bottom:56px;
+  display:flex;justify-content:flex-start;pointer-events:none;
+}
 
-.th-left{position:absolute;left:120px;top:164px;width:820px}
-.th-kicker{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 12px;border-radius:999px;background:var(--surface-strong);box-shadow:6px 10px 22px var(--shadow-drop),inset 3px 3px 6px var(--inner-light),inset -3px -4px 8px var(--inner-shade);font-size:26px;font-weight:800;color:var(--clay-blue-text)}
-.th-kicker-tag{padding:7px 18px;border-radius:999px;background:var(--clay-blue);color:#FFFFFF;font-size:24px;font-weight:900;box-shadow:inset 2px 2px 4px rgba(255,255,255,0.35),inset -2px -3px 5px var(--clay-blue-dark)}
-.th-title{margin-top:34px;font-weight:900;letter-spacing:-0.05em;line-height:1.12}
-.th-title span{display:block;font-size:138px}
-.th-sub{margin-top:32px;font-size:38px;font-weight:700;color:var(--ink-secondary);letter-spacing:-0.025em;line-height:1.4}
-.th-cta{margin-top:46px;display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:999px;font-size:30px;font-weight:800}
-.th-cta-check{width:34px;height:34px;border-radius:50%;background:var(--clay-green);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900}
-.th-stage{position:absolute;left:968px;top:174px;width:834px;height:668px;perspective:1400px}
-.th-window{width:100%;height:560px;overflow:hidden;transform:rotateY(-6deg) rotateX(2deg)}
-.th-win-body{padding:26px 28px;display:flex;flex-direction:column;gap:20px}
-.th-win-hero{padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,#DCE9FE,#EEF5FF);display:flex;align-items:center;justify-content:space-between}
-.th-win-hero strong{display:block;font-size:30px;font-weight:900;color:var(--ink-primary);letter-spacing:-0.03em}
-.th-win-hero span{display:block;font-size:19px;font-weight:700;color:var(--clay-blue-text);margin-top:4px}
-.th-win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.th-tile{padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-.th-tile-ico{width:68px;height:68px}
-.th-tile b{font-size:21px;font-weight:850}
-.th-tile span{font-size:16px;font-weight:700;color:var(--ink-secondary)}
-.th-park{position:absolute;left:-126px;bottom:-30px;width:308px;height:324px;z-index:5}
-.th-win-bar{padding:16px 28px 16px 148px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:800;color:var(--ink-secondary)}
-.th-win-bar b{color:var(--clay-blue-text);margin-left:6px}
-.th-badge-top{position:absolute;right:-16px;top:-24px;z-index:6;font-size:22px;padding:12px 24px}
+#root{
+  background:
+    radial-gradient(circle at 18% 16%, rgba(59,134,247,0.36) 0%, transparent 48%),
+    radial-gradient(circle at 78% 58%, rgba(245,184,46,0.28) 0%, transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(34,181,115,0.18) 0%, transparent 40%),
+    #141A26;
+}
+.yt-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle, rgba(255,255,255,0.065) 1.8px, transparent 1.8px);
+  background-size:36px 36px;
+}
+.yt-left{position:absolute;left:96px;top:116px;width:960px;z-index:4}
+.yt-kicker{
+  display:inline-flex;align-items:center;gap:16px;
+  padding:10px 28px 10px 12px;border-radius:999px;
+  background:rgba(38,47,66,0.92);color:#F2F6FF;
+  font-size:30px;font-weight:800;letter-spacing:-0.02em;
+  box-shadow:10px 16px 34px rgba(0,0,0,0.42),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -4px 8px rgba(0,0,0,0.45);
+}
+.yt-kicker-tag{
+  padding:8px 22px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;font-size:28px;font-weight:900;
+  box-shadow:inset 2px 3px 5px rgba(255,255,255,0.38),inset -2px -3px 6px var(--clay-blue-dark);
+}
+.yt-title{margin-top:34px;font-weight:900;letter-spacing:-0.055em;line-height:1.05}
+.yt-line1{
+  display:block;font-size:172px;color:#FFFFFF;
+  text-shadow:0 14px 36px rgba(5,10,22,0.55);
+}
+.yt-slab{
+  display:inline-block;margin-top:20px;padding:12px 38px 20px;
+  border-radius:34px 38px 32px 36px;
+  background:linear-gradient(180deg,#FFD054 0%,#F5B82E 100%);
+  color:#141A26;font-size:154px;line-height:1.08;
+  transform:rotate(-1.8deg);transform-origin:left center;
+  box-shadow:
+    16px 24px 48px rgba(0,0,0,0.48),
+    inset 4px 6px 10px rgba(255,255,255,0.68),
+    inset -5px -8px 14px rgba(176,112,0,0.42);
+}
+.yt-sub{
+  margin-top:46px;font-size:44px;font-weight:800;color:#DCE6F5;
+  letter-spacing:-0.025em;line-height:1.35;
+}
+.yt-cta-row{margin-top:34px;display:flex;align-items:center;gap:18px}
+.yt-pill{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:15px 30px;border-radius:999px;font-size:30px;font-weight:900;
+}
+.yt-pill-green{
+  background:var(--clay-green);color:#FFFFFF;
+  box-shadow:8px 14px 28px rgba(34,181,115,0.34),inset 3px 4px 7px rgba(255,255,255,0.36),inset -3px -5px 8px #147E4E;
+}
+.yt-pill-glass{
+  background:rgba(46,56,76,0.9);color:#E8F0FF;
+  box-shadow:8px 14px 28px rgba(0,0,0,0.4),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+/* 우측 유튜브 하이 임팩트 클레이 무대 (우하단 타임스탬프 세이프 존 확보) */
+.yt-right{position:absolute;left:1020px;top:70px;width:840px;height:940px;z-index:3}
+.yt-halo{
+  position:absolute;left:120px;top:170px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,208,84,0.38) 0%, rgba(59,134,247,0.22) 48%, transparent 72%);
+}
+.yt-stat-card{
+  position:absolute;right:54px;top:64px;width:430px;padding:28px 30px;
+  background:#F8F9FB;color:#191F28;
+  border-radius:34px 38px 32px 36px;
+  transform:rotate(5deg);
+  box-shadow:
+    20px 28px 54px rgba(0,0,0,0.48),
+    inset 4px 6px 12px rgba(255,255,255,0.92),
+    inset -6px -8px 16px rgba(140,152,172,0.34);
+}
+.yt-stat-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.yt-stat-item{flex:1;padding:18px 16px;border-radius:22px;background:#E5E8EE;text-align:center;box-shadow:inset 3px 4px 8px rgba(140,152,172,0.3),inset -3px -3px 6px rgba(255,255,255,0.85)}
+.yt-stat-item b{display:block;font-size:48px;font-weight:900;line-height:1.1}
+.yt-stat-item span{display:block;font-size:22px;font-weight:800;color:#4E5968;margin-top:6px}
+.yt-float-heart{
+  position:absolute;left:56px;top:116px;width:128px;height:128px;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
+}
+.yt-float-chat{
+  position:absolute;right:34px;top:372px;width:120px;height:120px;
+  transform:rotate(10deg);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
+}
+.yt-park{
+  position:absolute;left:88px;bottom:64px;width:548px;height:576px;z-index:5;
+  filter:drop-shadow(0 28px 46px rgba(0,0,0,0.58));
+}
 </style>
 <div id="root" data-composition-id="thumbnail" data-width="1920" data-height="1080" data-duration="2" data-fps="30" data-no-timeline>
-<div class="bg-studio" aria-hidden="true">
-  <div class="bg-studio-light"></div>
-  <div class="bg-grid"></div>
-  <div id="thumb-orb-a" class="bg-orb bg-orb-a" data-layout-allow-overflow></div>
-  <div id="thumb-orb-b" class="bg-orb bg-orb-b" data-layout-allow-overflow></div>
-</div>
+<div class="yt-grid" aria-hidden="true"></div>
 <div id="thumbnail-art" class="clip scene-layer" data-start="0" data-duration="2" data-track-index="0" data-track-kind="graphics" data-hold>
-  <div class="th-stage">
-    <div class="clay-pill clay-pill-green th-badge-top" data-layout-ignore>● 주민이 주인공!</div>
-    <div class="clay-card-strong th-window" data-layout-ignore>
-      <div class="browser-top">
-        <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-        <div class="browser-url">community.parkjuim.kr</div>
-      </div>
-      <div class="th-win-body">
-        <div class="th-win-hero">
-          <div><span>PARK JUIM · CLAY MOTION</span><strong>우리 동네 연결 지도</strong></div>
-          <div style="width:94px;height:98px"><img class="clay-art" src="assets/art/park-2.svg" alt="박주임" draggable="false"></div>
-        </div>
-        <div class="th-win-grid">
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico"><img class="" src="assets/art/chat.svg" alt="경청" draggable="false"></div><b>경청</b><span>이야기 듣기</span></div>
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico"><img class="" src="assets/art/people.svg" alt="연결" draggable="false"></div><b>연결</b><span>이웃·자원</span></div>
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico"><img class="" src="assets/art/heart.svg" alt="실천" draggable="false"></div><b>실천</b><span>함께 돌봄</span></div>
-        </div>
-        <div class="clay-sunken th-win-bar num">
-          <span>참여 이웃<b>128+</b></span>
-          <span>협력 가게<b>8곳</b></span>
-          <span>실천 달성<b style="color:var(--clay-green-dark)">92%</b></span>
-        </div>
+  <div class="yt-right" data-layout-ignore>
+    <div class="yt-halo" aria-hidden="true"></div>
+    <div class="yt-stat-card">
+      <div class="yt-stat-row">
+        <div class="yt-stat-item"><b class="num" style="color:#2266CC">128+</b><span>연결 이웃</span></div>
+        <div class="yt-stat-item"><b class="num" style="color:#168A55">92%</b><span>실천 달성</span></div>
       </div>
     </div>
-    <div class="th-park"><img class="clay-art" src="assets/art/park-12.svg" alt="엄지 척 박주임" draggable="false"></div>
+    <div class="yt-float-heart"><img class="" src="assets/art/heart.svg" alt="돌봄 하트" draggable="false"></div>
+    <div class="yt-float-chat"><img class="" src="assets/art/chat.svg" alt="대화" draggable="false"></div>
+    <div class="yt-park"><img class="clay-art" src="assets/art/park-12.svg" alt="엄지 척 박주임" draggable="false"></div>
   </div>
 </div>
 <div id="thumbnail-copy" class="clip scene-layer" data-start="0" data-duration="2" data-track-index="1" data-track-kind="graphics" data-hold>
-  <div class="th-left">
-    <div class="th-kicker" data-layout-ignore><span class="th-kicker-tag">박주임 디자인</span><span>주민과 함께 만드는 마을</span></div>
-    <h1 id="thumbnail-title" class="th-title"><span>복지관</span><span class="hl-blue">지역조직화</span></h1>
-    <p class="th-sub">사람을 만나고, 관계를 잇는 일</p>
-    <div class="clay-pill-dark th-cta"><span class="th-cta-check">✓</span><span>클레이 모션그래픽</span></div>
+  <div class="yt-left">
+    <div class="yt-kicker" data-layout-ignore><span class="yt-kicker-tag">박주임 디자인</span><span>32초 핵심 정리</span></div>
+    <h1 id="thumbnail-title" class="yt-title">
+      <span class="yt-line1">복지관</span>
+      <span class="yt-slab">지역조직화</span>
+    </h1>
+    <p class="yt-sub">사람을 만나고, 관계를 잇는 일</p>
+    <div class="yt-cta-row" data-layout-ignore>
+      <span class="yt-pill yt-pill-green">✓ 클레이 모션</span>
+      <span class="yt-pill yt-pill-glass num">1080p · PiP 지원</span>
+    </div>
   </div>
 </div>
 </div>

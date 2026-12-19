@@ -1,33 +1,101 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { BASE_CSS, artImg, studioBg } from './clay-motion.mjs';
+import { baseCss, artImg } from './clay-motion.mjs';
 
 const seconds = 2;
 const sequence = ['people', 'listen', 'gather', 'connect', 'act', 'together'];
 
-const thumbCss = `${BASE_CSS}
-.th-left{position:absolute;left:120px;top:164px;width:820px}
-.th-kicker{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 12px;border-radius:999px;background:var(--surface-strong);box-shadow:6px 10px 22px var(--shadow-drop),inset 3px 3px 6px var(--inner-light),inset -3px -4px 8px var(--inner-shade);font-size:23px;font-weight:800;color:var(--clay-blue-text)}
-.th-kicker-tag{padding:7px 18px;border-radius:999px;background:var(--clay-blue);color:#FFFFFF;font-size:22px;font-weight:900;box-shadow:inset 2px 2px 4px rgba(255,255,255,0.35),inset -2px -3px 5px var(--clay-blue-dark)}
-.th-title{margin-top:34px;font-weight:900;letter-spacing:-0.045em;line-height:1.08}
-.th-title span{display:block;font-size:128px}
-.th-sub{margin-top:32px;font-size:35px;font-weight:700;color:var(--ink-secondary);letter-spacing:-0.015em;line-height:1.4}
-.th-cta{margin-top:46px;display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:999px;font-size:28px;font-weight:800}
-.th-cta-check{width:34px;height:34px;border-radius:50%;background:var(--clay-green);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900}
-.th-stage{position:absolute;left:968px;top:174px;width:834px;height:668px;perspective:1400px}
-.th-window{width:100%;height:560px;overflow:hidden;transform:rotateY(-6deg) rotateX(2deg)}
-.th-win-body{padding:26px 28px;display:flex;flex-direction:column;gap:20px}
-.th-win-hero{padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,#DCE9FE,#EEF5FF);display:flex;align-items:center;justify-content:space-between}
-.th-win-hero strong{display:block;font-size:28px;font-weight:900;color:var(--ink-primary);letter-spacing:-0.025em}
-.th-win-hero span{display:block;font-size:18px;font-weight:700;color:var(--clay-blue-text);margin-top:4px}
-.th-win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.th-tile{padding:20px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-.th-tile-ico{width:68px;height:68px}
-.th-tile b{font-size:20px;font-weight:850}
-.th-tile span{font-size:15px;font-weight:700;color:var(--ink-secondary)}
-.th-park{position:absolute;left:-126px;bottom:-30px;width:308px;height:324px;z-index:5}
-.th-win-bar{padding:16px 28px 16px 148px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:800;color:var(--ink-secondary)}
-.th-win-bar b{color:var(--clay-blue-text);margin-left:6px}
-.th-badge-top{position:absolute;right:-16px;top:-24px;z-index:6;font-size:21px;padding:12px 24px}
+const thumbCss = `${baseCss('night', 'en')}
+#root{
+  background:
+    radial-gradient(circle at 18% 16%, rgba(59,134,247,0.36) 0%, transparent 48%),
+    radial-gradient(circle at 78% 58%, rgba(245,184,46,0.28) 0%, transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(34,181,115,0.18) 0%, transparent 40%),
+    #141A26;
+}
+.yt-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle, rgba(255,255,255,0.065) 1.8px, transparent 1.8px);
+  background-size:36px 36px;
+}
+.yt-left{position:absolute;left:96px;top:116px;width:960px;z-index:4}
+.yt-kicker{
+  display:inline-flex;align-items:center;gap:16px;
+  padding:10px 28px 10px 12px;border-radius:999px;
+  background:rgba(38,47,66,0.92);color:#F2F6FF;
+  font-size:28px;font-weight:800;letter-spacing:-0.015em;
+  box-shadow:10px 16px 34px rgba(0,0,0,0.42),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -4px 8px rgba(0,0,0,0.45);
+}
+.yt-kicker-tag{
+  padding:8px 22px;border-radius:999px;
+  background:var(--clay-blue);color:#FFFFFF;font-size:26px;font-weight:900;
+  box-shadow:inset 2px 3px 5px rgba(255,255,255,0.38),inset -2px -3px 6px var(--clay-blue-dark);
+}
+.yt-title{margin-top:36px;font-weight:900;letter-spacing:-0.045em;line-height:1.05}
+.yt-line1{
+  display:block;font-size:146px;color:#FFFFFF;
+  text-shadow:0 14px 36px rgba(5,10,22,0.55);
+}
+.yt-slab{
+  display:inline-block;margin-top:20px;padding:12px 38px 20px;
+  border-radius:34px 38px 32px 36px;
+  background:linear-gradient(180deg,#FFD054 0%,#F5B82E 100%);
+  color:#141A26;font-size:138px;line-height:1.08;
+  transform:rotate(-1.8deg);transform-origin:left center;
+  box-shadow:
+    16px 24px 48px rgba(0,0,0,0.48),
+    inset 4px 6px 10px rgba(255,255,255,0.68),
+    inset -5px -8px 14px rgba(176,112,0,0.42);
+}
+.yt-sub{
+  margin-top:46px;font-size:40px;font-weight:800;color:#DCE6F5;
+  letter-spacing:-0.015em;line-height:1.35;
+}
+.yt-cta-row{margin-top:34px;display:flex;align-items:center;gap:18px}
+.yt-pill{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:15px 28px;border-radius:999px;font-size:28px;font-weight:900;
+}
+.yt-pill-green{
+  background:var(--clay-green);color:#FFFFFF;
+  box-shadow:8px 14px 28px rgba(34,181,115,0.34),inset 3px 4px 7px rgba(255,255,255,0.36),inset -3px -5px 8px #147E4E;
+}
+.yt-pill-glass{
+  background:rgba(46,56,76,0.9);color:#E8F0FF;
+  box-shadow:8px 14px 28px rgba(0,0,0,0.4),inset 2px 3px 6px rgba(255,255,255,0.16);
+}
+.yt-right{position:absolute;left:1020px;top:70px;width:840px;height:940px;z-index:3}
+.yt-halo{
+  position:absolute;left:120px;top:170px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,208,84,0.38) 0%, rgba(59,134,247,0.22) 48%, transparent 72%);
+}
+.yt-stat-card{
+  position:absolute;right:54px;top:64px;width:430px;padding:28px 30px;
+  background:#F8F9FB;color:#191F28;
+  border-radius:34px 38px 32px 36px;
+  transform:rotate(5deg);
+  box-shadow:
+    20px 28px 54px rgba(0,0,0,0.48),
+    inset 4px 6px 12px rgba(255,255,255,0.92),
+    inset -6px -8px 16px rgba(140,152,172,0.34);
+}
+.yt-stat-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.yt-stat-item{flex:1;padding:18px 14px;border-radius:22px;background:#E5E8EE;text-align:center;box-shadow:inset 3px 4px 8px rgba(140,152,172,0.3),inset -3px -3px 6px rgba(255,255,255,0.85)}
+.yt-stat-item b{display:block;font-size:46px;font-weight:900;line-height:1.1}
+.yt-stat-item span{display:block;font-size:20px;font-weight:800;color:#4E5968;margin-top:6px}
+.yt-float-heart{
+  position:absolute;left:56px;top:116px;width:128px;height:128px;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
+}
+.yt-float-chat{
+  position:absolute;right:34px;top:372px;width:120px;height:120px;
+  transform:rotate(10deg);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
+}
+.yt-park{
+  position:absolute;left:88px;bottom:64px;width:548px;height:576px;z-index:5;
+  filter:drop-shadow(0 28px 46px rgba(0,0,0,0.58));
+}
 `;
 
 writeFileSync(
@@ -36,47 +104,39 @@ writeFileSync(
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Community Organizing Thumbnail</title>
+<title>Community Organizing YouTube Thumbnail</title>
 </head>
 <body>
 <template>
 <style>${thumbCss}</style>
 <div id="root" data-composition-id="thumbnail" data-width="1920" data-height="1080" data-duration="${seconds}" data-fps="30" data-no-timeline>
-${studioBg('thumb')}
+<div class="yt-grid" aria-hidden="true"></div>
 <div id="thumbnail-art" class="clip scene-layer" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-hold>
-  <div class="th-stage">
-    <div class="clay-pill clay-pill-green th-badge-top" data-layout-ignore>● Residents lead!</div>
-    <div class="clay-card-strong th-window" data-layout-ignore>
-      <div class="browser-top">
-        <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-        <div class="browser-url">community.parkjuim.kr</div>
-      </div>
-      <div class="th-win-body">
-        <div class="th-win-hero">
-          <div><span>PARK JUIM · CLAY MOTION</span><strong>Neighborhood Care Map</strong></div>
-          <div style="width:94px;height:98px">${artImg('park-2', 'Park Juim')}</div>
-        </div>
-        <div class="th-win-grid">
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico">${artImg('chat', 'Listen', '')}</div><b>Listen</b><span>Local voices</span></div>
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico">${artImg('people', 'Connect', '')}</div><b>Connect</b><span>People &amp; hubs</span></div>
-          <div class="clay-card th-tile"><div class="clay-icon-badge th-tile-ico">${artImg('heart', 'Care', '')}</div><b>Act</b><span>Shared care</span></div>
-        </div>
-        <div class="clay-sunken th-win-bar num">
-          <span>Neighbors<b>128+</b></span>
-          <span>Local Shops<b>8</b></span>
-          <span>Goal<b style="color:var(--clay-green-dark)">92%</b></span>
-        </div>
+  <div class="yt-right" data-layout-ignore>
+    <div class="yt-halo" aria-hidden="true"></div>
+    <div class="yt-stat-card">
+      <div class="yt-stat-row">
+        <div class="yt-stat-item"><b class="num" style="color:#2266CC">128+</b><span>Neighbors</span></div>
+        <div class="yt-stat-item"><b class="num" style="color:#168A55">92%</b><span>Goal Met</span></div>
       </div>
     </div>
-    <div class="th-park">${artImg('park-12', 'Park Juim thumbs up')}</div>
+    <div class="yt-float-heart">${artImg('heart', 'Care Heart', '')}</div>
+    <div class="yt-float-chat">${artImg('chat', 'Chat', '')}</div>
+    <div class="yt-park">${artImg('park-12', 'Park Juim thumbs up')}</div>
   </div>
 </div>
 <div id="thumbnail-copy" class="clip scene-layer" data-start="0" data-duration="${seconds}" data-track-index="1" data-track-kind="graphics" data-hold>
-  <div class="th-left">
-    <div class="th-kicker" data-layout-ignore><span class="th-kicker-tag">Park Juim Design</span><span>Shaped by residents</span></div>
-    <h1 id="thumbnail-title" class="th-title"><span>Community</span><span class="hl-blue">Organizing</span></h1>
-    <p class="th-sub">Meet neighbors and build lasting relationships</p>
-    <div class="clay-pill-dark th-cta"><span class="th-cta-check">✓</span><span>Clay Motion Graphics</span></div>
+  <div class="yt-left">
+    <div class="yt-kicker" data-layout-ignore><span class="yt-kicker-tag">Park Juim Design</span><span>32s Visual Guide</span></div>
+    <h1 id="thumbnail-title" class="yt-title">
+      <span class="yt-line1">Community</span>
+      <span class="yt-slab">Organizing</span>
+    </h1>
+    <p class="yt-sub">Meet neighbors and build lasting care</p>
+    <div class="yt-cta-row" data-layout-ignore>
+      <span class="yt-pill yt-pill-green">✓ Clay Motion</span>
+      <span class="yt-pill yt-pill-glass num">1080p · PiP Ready</span>
+    </div>
   </div>
 </div>
 </div>
@@ -117,7 +177,7 @@ writeFileSync(
 const text = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 writeFileSync(
   'SCRIPT.md',
-  `0–${seconds} s\nThumbnail — Community Organizing\nMeet neighbors and build lasting relationships\n\n` +
+  `0–${seconds} s\nThumbnail — Community Organizing\nMeet neighbors and build lasting care\n\n` +
     sequence
       .map((id, i) => {
         const scene = readFileSync('compositions/' + id + '.html', 'utf8');
@@ -128,4 +188,4 @@ writeFileSync(
       .join('\n\n')
 );
 
-console.log('Added matching Clay thumbnail at 0–2 seconds; full video is 32 seconds (EN).');
+console.log('Added high-CTR YouTube Clay thumbnail at 0–2 seconds; full video is 32 seconds (EN).');
