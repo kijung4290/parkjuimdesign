@@ -4,7 +4,7 @@
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-[PPT 통합 39종](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/gallery.html) · [통합 PPTX 다운로드](docs_set/ppt/gallery.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+[PPT 통합 39종](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/gallery.html) · [통합 PPTX 다운로드](docs_set/ppt/gallery.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [사업계획서](docs_set/plan.html) · [회의록](docs_set/minutes.html) · [주민 안내문](docs_set/invite.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
 
 ## 영상
 
