@@ -17,7 +17,7 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.
 
 ## PPT 발표 자료
-16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. 기본 8장은 index.html, 선택형 15장은 layouts.html에 있다. references/ppt.md를 읽고 요청한 분량과 실제 자료에 맞춰 수정한다.
+16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. 기본 8장은 index.html, 선택형 15장은 layouts.html, JSON 명세로 만드는 39종 레이아웃은 gallery.html과 deck.py에 있다. references/ppt.md와 references/ppt-layouts.md를 읽고 요청한 분량과 실제 자료에 맞춰 작성한다.
 
 ## A4 문서
 

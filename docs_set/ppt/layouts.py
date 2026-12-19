@@ -1,217 +1,20 @@
 """선택형 발표 서식 15장. python-pptx 1.0 이상으로 py layouts.py를 실행한다.
 같은 폴더의 layouts.html과 layouts.pptx, 사진 자리 PNG와 qr.png를 만든다.
-build.py의 공통 함수를 가져오며 기존 8장(index.html, parkjuim.pptx)은 다시 쓰지 않는다."""
+clay.py의 공통 함수를 쓰며 기존 8장(index.html, parkjuim.pptx)은 다시 쓰지 않는다."""
 import sys
 sys.dont_write_bytecode=True
-import math
+import os
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageOps
+os.chdir(Path(__file__).resolve().parent)
 from pptx.util import Pt
-from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.chart import XL_CHART_TYPE,XL_LABEL_POSITION
 from pptx.chart.data import CategoryChartData
-from pptx.oxml import parse_xml
-from pptx.oxml.ns import nsdecls,qn
-from pptx.oxml.xmlchemy import OxmlElement
-import build as b
-from build import px,rgb,fill,clay,put,text,box,cue,start,person,blue,green,gold,ink,sub,accent,paper
+import clay as b
+from clay import (px,rgb,fill,clay,put,text,box,cue,start,person,blue,green,gold,ink,sub,accent,paper,
+                  photo,chip,back,arrow,trapezoid,triangle,circle,shade,ring,qr_png)
 
 URL='https://kijung4290.github.io/parkjuimdesign/'
 b.footer='서식 예시  ·  예시 데이터     /     선택형 레이아웃 15종'
-
-# ── 사진 자리 ── PowerPoint에서 그림을 우클릭해 ‘그림 바꾸기’로 교체한다.
-def placeholder(w,h,fx=.5,fy=.5):
- name=f'photo-{w}x{h}.png'
- W,H=w*2,h*2
- img=ImageOps.colorize(Image.linear_gradient('L').resize((W,H)),'#E4E9F1','#C6D0DF')
- d=ImageDraw.Draw(img)
- s=min(W,H)*.26
- cx,cy=W*fx,H*fy
- d.rounded_rectangle((cx-s*.6,cy-s*.45,cx+s*.6,cy+s*.45),s*.12,'#F8F9FB')
- d.ellipse((cx+s*.15,cy-s*.27,cx+s*.35,cy-s*.07),'#F5B82E')
- d.polygon([(cx-s*.5,cy+s*.35),(cx-s*.15,cy-s*.12),(cx+s*.2,cy+s*.35)],'#80B3FD')
- d.polygon([(cx-s*.05,cy+s*.35),(cx+s*.22,cy+s*.02),(cx+s*.5,cy+s*.35)],'#3B86F7')
- img.resize((w,h),Image.LANCZOS).save(name)
- return name
-slots=0
-def photo(x,y,w,h,r=32,fx=.5,fy=.5):
- global slots
- slots+=1
- file=placeholder(w,h,fx,fy)
- pic=b.slide.shapes.add_picture(file,*map(px,(x,y,w,h)))
- pic.name=f'사진 자리 {slots}'
- pic._element.nvPicPr.cNvPr.set('descr','교체할 사진 자리')
- if r:
-  geom=pic._element.spPr.find(qn('a:prstGeom'))
-  geom.set('prst','roundRect')
-  gd=OxmlElement('a:gd')
-  gd.set('name','adj');gd.set('fmla',f'val {round(min(.5,r/min(w,h))*100000)}')
-  geom.find(qn('a:avLst')).append(gd)
-  clay(pic)
- put(x,y,w,h,f'<img src="{file}" alt="교체할 사진 자리">',f'border-radius:{r}px','photo')
-def chip(x,y,w,s):
- box(x,y,w,44,'FFFFFF',22)
- text(x,y,w,44,s,18,ink,True,'center')
-def back(n):
- # 방금 만든 n개를 맨 뒤로 보낸다. PPTX와 웹의 겹침 순서를 함께 바꾼다.
- tree=b.slide.shapes._spTree
- for k,el in enumerate([s._element for s in list(b.slide.shapes)[-n:]]):
-  tree.remove(el);tree.insert(2+k,el)
- page=b.pages[-1]
- page[0:0]=[page.pop() for _ in range(n)][::-1]
-
-# ── 도형 ── 웹은 같은 꼭짓점의 clip-path로 그린다.
-def alpha(shape,a):
- node=OxmlElement('a:alpha');node.set('val',str(round(a*100000)))
- shape._element.spPr.find(qn('a:solidFill'))[0].append(node)
-def form(kind,x,y,w,h,c,poly,adj=None):
- shape=b.slide.shapes.add_shape(kind,*map(px,(x,y,w,h)))
- if adj is not None:shape.adjustments[0]=adj
- shape.line.fill.background()
- fill(shape,c)
- clay(shape)
- put(x,y,w,h,f'<i style="background:#{c};clip-path:polygon({poly})"></i>','','form')
-def arrow(x,y,w,h,c):
- k=w-h/2
- form(MSO_SHAPE.RIGHT_ARROW,x,y,w,h,c,f'0 25%,{k}px 25%,{k}px 0,100% 50%,{k}px 100%,{k}px 75%,0 75%')
-def trapezoid(x,y,w,h,inset,c):
- form(MSO_SHAPE.TRAPEZOID,x,y,w,h,c,f'0 100%,{inset:.1f}px 0,{w-inset:.1f}px 0,100% 100%',inset/min(w,h))
-def triangle(x,y,w,h,c):
- form(MSO_SHAPE.ISOSCELES_TRIANGLE,x,y,w,h,c,'50% 0,100% 100%,0 100%')
-def circle(x,y,d,c,a):
- shape=b.slide.shapes.add_shape(MSO_SHAPE.OVAL,*map(px,(x,y,d,d)))
- shape.line.fill.background()
- fill(shape,c)
- alpha(shape,a)
- put(x,y,d,d,'',f'background:#{c}{round(a*255):02x};border-radius:50%')
-def shade(x,y,w,h):
- # 사진 위 왼쪽을 어둡게 덮어 흰 글자를 읽기 쉽게 한다.
- stops=[(0,.94),(52,.78),(100,.55)]
- shape=b.slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,*map(px,(x,y,w,h)))
- shape.line.fill.background()
- gs=''.join(f'<a:gs pos="{p*1000}"><a:srgbClr val="202A40"><a:alpha val="{round(a*100000)}"/></a:srgbClr></a:gs>' for p,a in stops)
- grad=parse_xml(f'<a:gradFill {nsdecls("a")} rotWithShape="1"><a:gsLst>{gs}</a:gsLst><a:lin ang="0" scaled="0"/></a:gradFill>')
- shape._element.spPr.find(qn('a:prstGeom')).addnext(grad)
- css=','.join(f'#202a40{round(a*255):02x} {p}%' for p,a in stops)
- put(x,y,w,h,'',f'background:linear-gradient(90deg,{css})')
-def ring(cx,cy,r,c,head):
- # 고리와 화살촉을 한 그룹으로 묶어 고리 중심을 기준으로 함께 회전한다.
- group=b.slide.shapes.add_group_shape()
- shape=group.shapes.add_shape(MSO_SHAPE.OVAL,*map(px,(cx-r,cy-r,2*r,2*r)))
- shape.fill.background()
- shape.line.color.rgb=rgb(c)
- shape.line.width=px(12)
- inner=f'<div style="left:-6px;top:-6px;width:{2*r+12}px;height:{2*r+12}px;border:12px solid #{c};border-radius:50%"></div>'
- for deg in (45,135,225,315):
-  x=cx+r*math.sin(math.radians(deg))-15
-  y=cy-r*math.cos(math.radians(deg))-13
-  tip=group.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,*map(px,(x,y,30,26)))
-  tip.line.fill.background()
-  fill(tip,head)
-  tip.rotation=deg+90
-  inner+=(f'<div style="left:{x-cx+r:.1f}px;top:{y-cy+r:.1f}px;width:30px;height:26px;background:#{head};'
-          f'clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate({deg+90}deg)"></div>')
- put(cx-r,cy-r,2*r,2*r,inner,'','group')
-
-# ── QR ── 버전 4, 오류 정정 M, 바이트 모드. 공개 주소 하나만 담으므로 외부 패키지 없이 만든다.
-def qr_matrix(data):
- data=data.encode()
- assert len(data)<=62,'버전 4-M 용량 초과'
- size,blocks,ecc=33,2,18
- bits=[]
- def add(v,n):bits.extend((v>>i)&1 for i in range(n-1,-1,-1))
- add(4,4);add(len(data),8)
- for c in data:add(c,8)
- cap=64*8
- add(0,min(4,cap-len(bits)));add(0,-len(bits)%8)
- for i in range((cap-len(bits))//8):add((0xEC,0x11)[i%2],8)
- words=[int(''.join(map(str,bits[i:i+8])),2) for i in range(0,cap,8)]
- def mul(x,y):
-  z=0
-  for i in range(7,-1,-1):
-   z=(z<<1)^((z>>7)*0x11D)
-   z^=((y>>i)&1)*x
-  return z
- div=[0]*(ecc-1)+[1];root=1
- for _ in range(ecc):
-  for j in range(ecc):
-   div[j]=mul(div[j],root)
-   if j+1<ecc:div[j]^=div[j+1]
-  root=mul(root,2)
- def rs(block):
-  r=[0]*ecc
-  for w in block:
-   f=w^r.pop(0);r.append(0)
-   for j,d in enumerate(div):r[j]^=mul(d,f)
-  return r
- parts=[words[i*32:i*32+32] for i in range(blocks)]
- codes=[w for col in zip(*parts) for w in col]+[w for col in zip(*map(rs,parts)) for w in col]
- m=[[0]*size for _ in range(size)];fixed=[[0]*size for _ in range(size)]
- def mark(x,y,v):m[y][x]=int(v);fixed[y][x]=1
- for i in range(size):mark(6,i,i%2==0);mark(i,6,i%2==0)
- for cx,cy in ((3,3),(size-4,3),(3,size-4)):
-  for dy in range(-4,5):
-   for dx in range(-4,5):
-    if 0<=cx+dx<size and 0<=cy+dy<size:mark(cx+dx,cy+dy,max(abs(dx),abs(dy)) not in (2,4))
- for dy in range(-2,3):
-  for dx in range(-2,3):mark(26+dx,26+dy,max(abs(dx),abs(dy))!=1)
- def form_bits(mask):
-  r=mask
-  for _ in range(10):r=(r<<1)^((r>>9)*0x537)
-  v=(mask<<10|r)^0x5412
-  bit=lambda i:(v>>i)&1
-  for i in range(6):mark(8,i,bit(i))
-  mark(8,7,bit(6));mark(8,8,bit(7));mark(7,8,bit(8))
-  for i in range(9,15):mark(14-i,8,bit(i))
-  for i in range(8):mark(size-1-i,8,bit(i))
-  for i in range(8,15):mark(8,size-15+i,bit(i))
-  mark(8,size-8,1)
- form_bits(0)
- stream=[(w>>(7-k))&1 for w in codes for k in range(8)];i=0
- for right in range(size-1,0,-2):
-  if right<=6:right-=1
-  for vert in range(size):
-   for j in range(2):
-    x=right-j
-    y=size-1-vert if (right+1)&2==0 else vert
-    if not fixed[y][x] and i<len(stream):m[y][x]=stream[i];i+=1
- masks=[lambda x,y:(x+y)%2==0,lambda x,y:y%2==0,lambda x,y:x%3==0,lambda x,y:(x+y)%3==0,
-        lambda x,y:(x//3+y//2)%2==0,lambda x,y:x*y%2+x*y%3==0,lambda x,y:(x*y%2+x*y%3)%2==0,
-        lambda x,y:((x+y)%2+x*y%3)%2==0]
- def flip(k):
-  for y in range(size):
-   for x in range(size):
-    if not fixed[y][x] and masks[k](x,y):m[y][x]^=1
- def penalty():
-  score=0
-  for line in [row[:] for row in m]+[list(col) for col in zip(*m)]:
-   run=1
-   for a,c in zip(line,line[1:]+[None]):
-    if a==c:run+=1
-    else:
-     if run>=5:score+=run-2
-     run=1
-   s=''.join(map(str,line))
-   score+=40*sum(s.count(p) for p in ('10111010000','00001011101'))
-  score+=3*sum(m[y][x]==m[y][x+1]==m[y+1][x]==m[y+1][x+1] for y in range(size-1) for x in range(size-1))
-  dark=sum(map(sum,m))
-  return score+10*(abs(dark*20-size*size*10)//(size*size))
- scores=[]
- for k in range(8):
-  flip(k);form_bits(k);scores.append(penalty());flip(k)
- best=scores.index(min(scores))
- flip(best);form_bits(best)
- return m
-def qr_png(file,data,scale=16,quiet=4):
- m=qr_matrix(data)
- n=len(m)+quiet*2
- img=Image.new('RGB',(n*scale,n*scale),'white')
- d=ImageDraw.Draw(img)
- for y,row in enumerate(m):
-  for x,v in enumerate(row):
-   if v:d.rectangle(((x+quiet)*scale,(y+quiet)*scale,(x+quiet+1)*scale-1,(y+quiet+1)*scale-1),'#191F28')
- img.save(file)
- return file
 
 # ── 연구결과 차트 ── PPTX는 편집 가능한 묶은 세로 막대, 웹은 같은 값의 막대로 그린다.
 def scores(labels,series,colors,top=5):
@@ -504,38 +307,8 @@ box(512,540,692,56,'DCE9FE',28)
 text(512,540,692,56,URL.split('//')[1].rstrip('/'),26,accent,True,'center')
 cue('focus',1300,1)
 
-# 뷰어는 viewer.tpl을 그대로 쓰고 제목, 내려받을 파일, 새 효과만 끼워 넣는다.
-viewer=Path('viewer.tpl').read_text('utf-8-sig')
-for old,new in [
- ('<title>박주임 디자인 · 16:9 발표 서식</title>','<title>박주임 디자인 · 선택형 발표 서식 15장</title>'),
- ('<strong>박주임 PPT · 16:9</strong>','<a href="index.html">기본 8장</a><strong>박주임 PPT · 선택형 15장</strong>'),
- ('href="parkjuim.pptx"','href="layouts.pptx"'),
- ('</style>','''.photo{overflow:hidden;box-shadow:6px 9px 18px #1923341f}
-.photo img,.qr img{display:block;width:100%;height:100%;object-fit:cover}
-.group>div,.form>i{position:absolute}
-.form>i{inset:0}
-.form{filter:drop-shadow(5px 8px 8px #19233426)}
-.cat{font-weight:600}
-</style>'''),
- ("  }else if(kind==='ring'){","""  }else if(kind==='slide'){
-   play(node,[{transform:'none'},{transform:'translateX(20px)',offset:.43},{transform:'none'}],delay)
-  }else if(kind==='spin'){
-   play(node,[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],delay,1200)
-  }else if(kind==='count'){
-   const full=node.textContent,m=full.match(/[0-9]+(\\.[0-9]+)?/),end=Number(m[0]),digits=(m[1]||'.').length-1
-   node.style.transformOrigin='left center'
-   const anim=play(node,pop(5,1.1),delay,1100)
-   const tick=()=>{
-    if(!accents.includes(anim))return
-    const t=Math.min(1,Math.max(0,(anim.currentTime-delay)/750))
-    node.textContent=t<1?full.replace(m[0],(end*(1-(1-t)**3)).toFixed(digits)):full
-    if(t<1)requestAnimationFrame(tick)
-   }
-   tick()
-   cleanup.push(()=>{node.textContent=full})
-  }else if(kind==='ring'){""")]:
- assert viewer.count(old)==1,old
- viewer=viewer.replace(old,new)
+# 뷰어는 viewer.tpl에 제목, 내려받을 파일, 선택형 서식의 효과만 끼워 넣는다.
+viewer=b.extended_viewer('박주임 디자인 · 선택형 발표 서식 15장','<a href="index.html">기본 8장</a><strong>박주임 PPT · 선택형 15장</strong>','layouts.pptx')
 effects=['fade','push','zoom','split','fade','wipe','push','diamond','cover','wipe','split','diamond','cover','zoom','fade']
 b.finish(effects,'layouts.pptx','layouts.html',viewer)
 print(f'{len(b.pages)}장: layouts.html, layouts.pptx')

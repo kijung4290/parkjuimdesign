@@ -2,3 +2,5 @@ node_modules/
 download.html
 test.png
 clay-kit/
+__pycache__/
+*.pyc

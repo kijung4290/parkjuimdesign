@@ -20,10 +20,13 @@ if(mode==='video'){
  }
 }else if(mode==='ppt'){
  for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
- for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js)$/.test(name))){
+ for(const dirName of ['avatars','icons']){
+  for(const f of fs.readdirSync(src(dirName)).filter(name=>/\.png$/.test(name)))copy(dirName+'/'+f,'art/'+f)
+ }
+ for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js|json)$/.test(name))){
   const source='docs_set/ppt/'+f
   if(f.endsWith('.html')||f.endsWith('.tpl')){
-   files.set(f,read(source).replace('../assets/','assets/').replace(/<a id="back".*?<\/a>/,''))
+   files.set(f,read(source).replace('../assets/','assets/').replace(/\.\.\/\.\.\/(?:avatars|icons)\//g,'art/').replace(/<a id="back".*?<\/a>/,''))
   }else copy(source,f)
  }
 }else if(mode==='doc'){
