@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><title>screencast</title></head>
+<body><template><style>@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:block}
+#root{position:absolute;inset:0;overflow:hidden;background:#FFFFFF;font-family:Pretendard,sans-serif;color:#000}
+#demo-bar{position:absolute;left:0;top:0;width:1920px;height:88px;background:#F3F3F3;border-bottom:1px solid #E2E2E2}
+#demo-bar .dot{position:absolute;top:37px;width:14px;height:14px;border-radius:50%;background:#CFCFCF}
+#demo-bar .url{position:absolute;left:160px;top:20px;width:960px;height:48px;border-radius:24px;background:#FFFFFF;border:1px solid #E2E2E2}
+#demo-bar .url span{position:absolute;left:28px;top:11px;font-size:22px;font-weight:400;color:#666}
+#demo-viewport{position:absolute;left:0;top:89px;width:1920px;height:991px;overflow:hidden;background:#FFFFFF}
+.view{position:absolute;left:0;top:0;width:1920px;height:1500px}
+.hd b{position:absolute;left:160px;top:52px;font-size:30px;font-weight:600}
+.nav{position:absolute;top:52px;font-size:28px;font-weight:400;color:#444}
+.h1{position:absolute;left:160px;margin:0;font-weight:200;color:#000}
+.lead{position:absolute;left:160px;margin:0;font-size:30px;font-weight:300;color:#555}
+.card{position:absolute;top:640px;width:480px;height:440px;border:1px solid #E6E6E6;border-radius:6px;background:#FFFFFF}
+.thumb{position:absolute;left:0;top:0;width:478px;height:300px;background:#F4F4F4;border-radius:6px 6px 0 0}
+.thumb i{display:block;height:14px;margin:0 0 22px 40px;background:#DDDDDD;border-radius:7px}
+.thumb i:first-child{margin-top:96px}
+.nm{position:absolute;left:28px;top:326px;margin:0;font-size:30px;font-weight:400}
+.nt{position:absolute;left:28px;top:374px;margin:0;font-size:28px;font-weight:300;color:#767676}
+#demo-detail{opacity:0}
+.back{position:absolute;left:160px;top:166px;font-size:28px;font-weight:400;color:#555}
+.hero{position:absolute;left:160px;top:370px;width:1600px;height:400px;background:#F4F4F4;border-radius:6px}
+.line{position:absolute;left:160px;margin:0;font-size:30px;font-weight:300;color:#333}
+#demo-url-detail{opacity:0}
+#demo-cursor{position:absolute;left:0;top:0;width:34px;height:48px}
+</style>
+<div id="root" data-composition-id="demo" data-width="1920" data-height="1080" data-duration="45" data-fps="30" data-layout-allow-overflow data-layout-allow-overlap>
+ <div id="demo-screen" class="clip" data-start="0" data-duration="45" data-track-index="0" data-track-kind="graphics">
+  <div id="demo-bar"><span class="dot" style="left:32px"></span><span class="dot" style="left:58px"></span><span class="dot" style="left:84px"></span>
+   <div class="url" data-layout-ignore><span id="demo-url-list">parkjuim.example/portfolio</span><span id="demo-url-detail">parkjuim.example/portfolio/project-2</span></div></div>
+  <div id="demo-viewport">
+   <div id="demo-list" class="view"><div class="hd"><b>박주임</b><span id="demo-list-nav-0" class="nav" style="left:1340px">소개</span><span id="demo-list-nav-1" class="nav" style="left:1500px">프로젝트</span><span id="demo-list-nav-2" class="nav" style="left:1680px">연락</span></div>
+    <h2 class="h1" style="top:250px;font-size:88px">단순하게, 오래 쓰는 도구</h2>
+    <p class="lead" style="top:392px">복지 현장의 반복 업무를 줄이는 작은 웹앱을 만듭니다.</p><div id="demo-card-0" class="card" style="left:160px"><div class="thumb"><i style="width:62%"></i><i style="width:84%"></i><i style="width:46%"></i></div><p class="nm">주간 업무 대시보드</p><p class="nt">웹앱 · 2026</p></div><div id="demo-card-1" class="card" style="left:720px"><div class="thumb"><i style="width:62%"></i><i style="width:84%"></i><i style="width:46%"></i></div><p class="nm">문서 취합 도우미</p><p class="nt">Apps Script · 2026</p></div><div id="demo-card-2" class="card" style="left:1280px"><div class="thumb"><i style="width:62%"></i><i style="width:84%"></i><i style="width:46%"></i></div><p class="nm">클레이 디자인 키트</p><p class="nt">디자인 시스템 · 2026</p></div></div>
+   <div id="demo-detail" class="view"><div class="hd"><b>박주임</b><span id="demo-detail-nav-0" class="nav" style="left:1340px">소개</span><span id="demo-detail-nav-1" class="nav" style="left:1500px">프로젝트</span><span id="demo-detail-nav-2" class="nav" style="left:1680px">연락</span></div>
+    <span id="demo-back" class="back">← 목록으로</span>
+    <h2 class="h1" style="top:226px;font-size:72px">문서 취합 도우미</h2>
+    <div class="hero"></div><p class="line" style="top:830px">흩어진 제출 서류를 한곳에 모읍니다.</p><p class="line" style="top:894px">제출 현황을 표로 바로 확인합니다.</p><p class="line" style="top:958px">마감 하루 전 미제출자에게 알림을 보냅니다.</p></div>
+  </div>
+  <svg id="demo-cursor" viewBox="0 0 34 48" aria-hidden="true"><path d="M2 2 L2 38 L11 29.5 L17.5 44 L23.5 41.4 L17.2 27.2 L29 27.2 Z" fill="#000" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+ </div>
+</div>
+<script>
+(function(){
+ const tl=gsap.timeline({paused:true});
+ const q=s=>'#demo-'+s;
+ const move=(x,y,at,dur)=>tl.to(q('cursor'),{x,y,duration:dur,ease:'power2.inOut'},at);
+ const click=(el,at)=>tl.fromTo(el,{opacity:1},{opacity:.45,duration:.08,ease:'none',yoyo:true,repeat:1},at);
+ const hover=(el,on,at)=>tl.to(el,{borderColor:on?'#000000':'#E6E6E6',duration:.15,ease:'power1.out'},at);
+ tl.set(q('cursor'),{x:1180,y:760},0);
+ move(1540,155,1.5,1.8);
+ click(q('list-nav-1'),3.6);
+ tl.to(q('list'),{y:-380,duration:.8,ease:'power2.inOut'},3.9);
+ move(400,520,6,2);
+ hover(q('card-0'),1,7.8);
+ move(960,520,10,1.5);
+ hover(q('card-0'),0,10.2);hover(q('card-1'),1,11.3);
+ move(1520,520,12.5,1.5);
+ hover(q('card-1'),0,12.7);hover(q('card-2'),1,13.8);
+ move(980,540,15,1.5);
+ hover(q('card-2'),0,15.2);hover(q('card-1'),1,16.3);
+ click(q('card-1'),17.5);
+ tl.set([q('list'),q('url-list')],{opacity:0},17.8);
+ tl.set([q('detail'),q('url-detail')],{opacity:1},17.8);
+ tl.set(q('card-1'),{borderColor:'#E6E6E6'},17.8);
+ move(720,620,19,2);
+ move(1180,640,22,3);
+ tl.to(q('detail'),{y:-260,duration:.8,ease:'power2.inOut'},26.5);
+ move(820,700,28,2.5);
+ tl.to(q('detail'),{y:0,duration:.8,ease:'power2.inOut'},32);
+ move(250,272,33,2);
+ click(q('back'),35.8);
+ tl.set([q('detail'),q('url-detail')],{opacity:0},36.1);
+ tl.set([q('list'),q('url-list')],{opacity:1},36.1);
+ move(1180,760,38,4.5);
+ window.__timelines['demo']=tl;
+})();
+</script></template></body></html>

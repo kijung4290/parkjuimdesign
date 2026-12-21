@@ -1,0 +1,19 @@
+[
+  "AGENTS.md",
+  "README.md",
+  "STYLE.md",
+  "build.mjs",
+  "tts.mjs",
+  "export-thumbnail.mjs",
+  "package.json",
+  "hyperframes.json",
+  "script.ko.json",
+  "script.en.json",
+  "assets/gsap.min.js",
+  "assets/fonts/Pretendard-OFL.txt",
+  "assets/fonts/PretendardVariable.woff2",
+  "references/example-video.mp4",
+  "references/example-video-en.mp4",
+  "references/thumbnail.png",
+  "references/thumbnail-en.png"
+]

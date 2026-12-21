@@ -7,19 +7,28 @@ const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'
 const src=file=>path.join(root,file)
 const read=file=>fs.readFileSync(src(file),'utf8')
 const fail=message=>{throw Error(message)}
-if(!target||!['assets','web','doc','ppt','video','cardnews','poster'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, cardnews DIR, poster DIR, or video DIR ko|en [light|white|dark]')
+if(!target||!['assets','web','doc','ppt','video','cardnews','poster'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, cardnews DIR, poster DIR, or video DIR ko|en [light|white|dark], video DIR minimal [ko|en]')
 const files=new Map()
 function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
-let videoTheme='day'
-if(mode==='video'){
+let videoTheme='day',minimalLang=''
+const safeVideoPath=file=>{if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.split('/').some(s=>!s||s.startsWith('.')))fail('잘못된 영상 파일 경로')}
+if(mode==='video'&&ids[0]==='minimal'){
+ // 흰 배경·얇은 글씨·스크린캐스트 템플릿. 클레이 템플릿과 파일을 섞지 않는다.
+ minimalLang=ids[1]||'ko'
+ if(ids.length>2||!['ko','en'].includes(minimalLang))fail('미니멀 영상 언어는 ko 또는 en으로 지정하세요.')
+ for(const file of JSON.parse(read('video/minimal/manifest.json'))){
+  safeVideoPath(file)
+  copy('video/minimal/'+file,file)
+ }
+}else if(mode==='video'){
  const [lang,themeArg='light']=ids
  if(ids.length<1||ids.length>2||!['ko','en'].includes(lang))fail('영상 언어는 ko 또는 en으로 지정하세요.')
  if(!['light','white','dark','day','night'].includes(themeArg))fail('영상 테마는 light, white 또는 dark로 지정하세요.')
  videoTheme=(themeArg==='dark'||themeArg==='night')?'night':themeArg==='white'?'white':'day'
  const manifest=JSON.parse(read('video/manifest.json'))
  for(const file of manifest){
-  if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.split('/').some(s=>!s||s.startsWith('.')))fail('잘못된 영상 파일 경로')
+  safeVideoPath(file)
   copy('video/'+lang+'/'+file,file)
  }
 }else if(mode==='cardnews'){
@@ -175,7 +184,9 @@ for(const [file,data] of files){
  fs.mkdirSync(path.dirname(out),{recursive:true})
  if(!fs.existsSync(out))fs.writeFileSync(out,data,{flag:'wx'})
 }
-if(mode==='video'&&videoTheme!=='day'){
+if(minimalLang){
+ execFileSync(process.execPath,['build.mjs','--lang='+minimalLang],{cwd:dir,stdio:'pipe'})
+}else if(mode==='video'&&videoTheme!=='day'){
  execFileSync(process.execPath,['build-editorial.mjs','--theme='+videoTheme],{cwd:dir,stdio:'pipe'})
 }
 console.log(mode,files.size,dir)

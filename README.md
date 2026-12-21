@@ -8,9 +8,11 @@
 
 ## 영상
 
-[클레이 모션그래픽 한국어](video/index.html#ko) · [English](video/index.html#en) · [편집용 프로젝트 사용법](video/README.md)
+[클레이 모션그래픽 한국어](video/index.html#ko) · [English](video/index.html#en) · [미니멀 영상(흰 배경·스크린캐스트)](video/index.html#minimalSection) · [편집용 프로젝트 사용법](video/README.md)
 
 웹앱 키트와 같은 무광 점토 질감, 3D 점토 박주임 캐릭터 14종·아이콘 24종, 음성·대본 모음에 맞춰 입 모양·눈 깜빡임·동작을 바꾸는 **토킹 박주임 PiP(`talkingParkPip`)**, **[유튜브 상황별 자막 8종](video/index.html#youtubeCaptions)**과 기존 클레이 6종, 고정·모션 효과 7종, 24가지 모션그래픽 기법(`MOTION_24.md`: 디즈니 12원칙·스태거+블러·패럴랙스·하드 컷·돌리 줌·매치 컷·타입라이터·모션 블러·비네팅·스톱모션 프레임 드랍), 피치 변주 미키마우징 효과음과 BGM 오디오 더킹, 직접 촬영 영상용 클레이 PiP(`assets/footage/`)와 유튜브 고클릭률 썸네일이 담긴 32초 예제를 확인하고 언어별 MP4·썸네일·편집용 ZIP을 내려받을 수 있다. 두 언어 모두 1920×1080, 초당 30프레임이다. 처음 2초는 표지이고 이어지는 여섯 장면은 5초씩이다.
+
+**미니멀 영상 템플릿**은 순백색 배경 정중앙에 Pretendard Thin·ExtraLight 단어 1~2개만 띄운 정지 제목 카드와 줌·자막·화살표 없이 커서 이동과 클릭만 보이는 스크린캐스트로 구성한다(생활코딩 오리엔테이션 스타일). `script.json` 하나로 장면을 만들고, `assets/screencast.mp4`와 `assets/voice/*.mp3`를 넣으면 장면 길이가 녹화·음성에 맞춰진다. [안내](video/minimal/README.md) · [스타일 기준과 AI 프롬프트](video/minimal/STYLE.md)
 
 ## 새로 추가한 서식
 

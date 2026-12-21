@@ -690,6 +690,27 @@
     }
 
     /* 4종 스타일 특징 그리드 */
+    .minimal-stage {
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .minimal-player {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .minimal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
     .style-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1426,6 +1447,52 @@
       <!-- 섹션 1: 예제 영상 재생·다운로드 및 6장면 스토리보드 -->
       <section id="exampleSection" class="clay-surface panel" aria-labelledby="exampleHeading"></section>
 
+      <!-- 섹션 1-2: 미니멀 템플릿 (흰 배경 · 얇은 글씨 · 스크린캐스트) -->
+      <section id="minimalSection" class="clay-surface panel" aria-labelledby="minimalHeading">
+        <div class="panel-head"><div>
+          <h2 id="minimalHeading" data-i18n="minHeading">미니멀 템플릿 · 흰 배경과 스크린캐스트</h2>
+          <p class="panel-lead" data-i18n="minLead">클레이와 별도인 두 번째 영상 템플릿입니다. 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄운 정지 화면과 효과 없는 화면 녹화로, 내레이션에 집중하는 강의·자기소개 영상을 만듭니다.</p>
+        </div><span class="badge badge-blue num">1920 × 1080 · 30fps · 1:45</span></div>
+        <div class="clay-sunken minimal-stage">
+          <video id="minimalVideo" class="minimal-player" src="minimal/references/example-video.mp4" poster="minimal/references/thumbnail.png" controls playsinline preload="metadata" width="1920" height="1080" data-i18n-aria="minVideoAria" aria-label="미니멀 템플릿 예제 영상"></video>
+        </div>
+        <div class="style-grid">
+          <article class="clay-sunken style-card">
+            <span class="style-index num">01</span>
+            <h3 data-i18n="minR1T">순백색 배경</h3>
+            <p data-i18n="minR1D">질감·패턴·그림자 없는 #FFFFFF 단색. 흰색·회색·검은색만 씁니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">02</span>
+            <h3 data-i18n="minR2T">가운데 단어 하나</h3>
+            <p data-i18n="minR2D">Pretendard Thin·ExtraLight 검은 글씨로 핵심 단어 1~2개만 정중앙에 둡니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">03</span>
+            <h3 data-i18n="minR3T">정지된 설명 구간</h3>
+            <p data-i18n="minR3D">전환·애니메이션 없이 화면을 고정하고 내레이션만 흐릅니다. 장면은 바로 넘깁니다.</p>
+          </article>
+          <article class="clay-sunken style-card">
+            <span class="style-index num">04</span>
+            <h3 data-i18n="minR4T">커서만 움직이는 시연</h3>
+            <p data-i18n="minR4D">화면 녹화 원본 그대로. 줌인·자막 바·화살표 없이 마우스 이동과 클릭으로 시선을 이끕니다.</p>
+          </article>
+        </div>
+        <div class="cmd-block" style="margin-top: 16px;">
+          <pre tabindex="0"><code id="minimalInstallCmd">node scripts/install-assets.js video my-intro minimal</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="minimalInstallCmd" data-i18n="copyBtn">복사</button>
+        </div>
+        <div class="cmd-block" style="margin-top: 10px;">
+          <pre tabindex="0"><code id="minimalPromptCmd">$parkjuim-design 미니멀 영상: 순백색 배경 가운데 Pretendard ExtraLight 단어(INTRO · WORK · THANK YOU)만 띄운 정지 화면과, 줌·자막·화살표 없이 커서만 움직이는 포트폴리오 화면 녹화로 1분 45초 자기소개 영상을 만들어 줘. 내레이션은 한국어.</code></pre>
+          <button type="button" class="cmd-copy" data-copy-target="minimalPromptCmd" data-i18n="copyBtn">복사</button>
+        </div>
+        <div class="minimal-actions">
+          <a class="btn btn-primary" href="minimal.zip" download="parkjuim-minimal-video.zip" data-i18n="minZip">편집본 ZIP ↓</a>
+          <a class="btn btn-secondary" href="minimal/STYLE.md" data-i18n="minStyleLink">스타일 기준 · AI 프롬프트</a>
+          <a class="btn btn-secondary" href="minimal/README.md" data-i18n="minGuideLink">사용법</a>
+        </div>
+      </section>
+
 
       <!-- 섹션 2: 직접 촬영 영상 · 클레이 PiP(화면 속 화면) 디자인 -->
       <section id="pipSection" class="clay-surface panel" aria-labelledby="pipHeading">
@@ -1916,6 +1983,24 @@
         capFx5: '마스크 슬라이드',
         capFx6: '도장 스탬프',
 
+        // 미니멀 템플릿 섹션
+        minHeading: '미니멀 템플릿 · 흰 배경과 스크린캐스트',
+        minLead: '클레이와 별도인 두 번째 영상 템플릿입니다. 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄운 정지 화면과 효과 없는 화면 녹화로, 내레이션에 집중하는 강의·자기소개 영상을 만듭니다.',
+        minVideoAria: '미니멀 템플릿 예제 영상',
+        minR1T: '순백색 배경',
+        minR1D: '질감·패턴·그림자 없는 #FFFFFF 단색. 흰색·회색·검은색만 씁니다.',
+        minR2T: '가운데 단어 하나',
+        minR2D: 'Pretendard Thin·ExtraLight 검은 글씨로 핵심 단어 1~2개만 정중앙에 둡니다.',
+        minR3T: '정지된 설명 구간',
+        minR3D: '전환·애니메이션 없이 화면을 고정하고 내레이션만 흐릅니다. 장면은 바로 넘깁니다.',
+        minR4T: '커서만 움직이는 시연',
+        minR4D: '화면 녹화 원본 그대로. 줌인·자막 바·화살표 없이 마우스 이동과 클릭으로 시선을 이끕니다.',
+        minInstall: 'node scripts/install-assets.js video my-intro minimal',
+        minPrompt: '$parkjuim-design 미니멀 영상: 순백색 배경 가운데 Pretendard ExtraLight 단어(INTRO · WORK · THANK YOU)만 띄운 정지 화면과, 줌·자막·화살표 없이 커서만 움직이는 포트폴리오 화면 녹화로 1분 45초 자기소개 영상을 만들어 줘. 내레이션은 한국어.',
+        minZip: '편집본 ZIP ↓',
+        minStyleLink: '스타일 기준 · AI 프롬프트',
+        minGuideLink: '사용법',
+
         // 유튜브 썸네일 섹션
         thumbHeading: '유튜브 썸네일',
         thumbLead: '밝은 표지는 흰 배경과 노란 지도 중에서 고르세요. 어두운 표지는 창문을 잇는 불빛으로 이웃의 연결을 표현했습니다.',
@@ -2094,6 +2179,24 @@
         capFx4: 'Typewriter',
         capFx5: 'Mask Slide',
         capFx6: 'Bounce Stamp',
+
+        // Minimal template section
+        minHeading: 'Minimal template · white page & screencast',
+        minLead: 'A second video template, separate from Clay. Static white frames with one thin Pretendard word in the center, plus a plain screen recording, for lectures and self-introductions that let the voiceover lead.',
+        minVideoAria: 'Minimal template example video',
+        minR1T: 'Pure white background',
+        minR1D: 'Solid #FFFFFF with no texture, pattern or shadow. White, gray and black only.',
+        minR2T: 'One word, centered',
+        minR2D: 'One or two key words in black Pretendard Thin or ExtraLight, dead center.',
+        minR3T: 'Static talking frames',
+        minR3D: 'No transitions or animation; only the voiceover changes. Scenes hard-cut.',
+        minR4T: 'Cursor-only demo',
+        minR4D: 'The raw screen recording. No zoom, caption bars or arrows; cursor moves and clicks guide the eye.',
+        minInstall: 'node scripts/install-assets.js video my-intro minimal en',
+        minPrompt: '$parkjuim-design minimal video: a 1:45 self-introduction with static white frames showing one centered Pretendard ExtraLight word (INTRO · WORK · THANK YOU) and a portfolio screen recording where only the cursor moves, with no zoom, captions or arrows. English voiceover.',
+        minZip: 'Project ZIP ↓',
+        minStyleLink: 'Style rules · AI prompts',
+        minGuideLink: 'Guide',
 
         // YouTube thumbnail section
         thumbHeading: 'YouTube thumbnails',
@@ -2314,6 +2417,15 @@
         link.href = img.src;
         link.download = 'community-organizing-' + nextLang + '-' + filename;
       }
+      const minimalVideo = document.getElementById('minimalVideo');
+      const minimalSuffix = nextLang === 'en' ? '-en' : '';
+      const minimalSrc = 'minimal/references/example-video' + minimalSuffix + '.mp4';
+      if (minimalVideo.getAttribute('src') !== minimalSrc) {
+        minimalVideo.src = minimalSrc;
+        minimalVideo.poster = 'minimal/references/thumbnail' + minimalSuffix + '.png';
+      }
+      document.getElementById('minimalInstallCmd').textContent = t.minInstall;
+      document.getElementById('minimalPromptCmd').textContent = t.minPrompt;
       const pipSnippet = document.getElementById('pipSnippetCmd');
       if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
       const m24Prompt = document.getElementById('m24PromptCmd');
@@ -2359,7 +2471,7 @@
 
     // 브라우저 해시 변경(#ko <-> #en) 감지
     window.addEventListener('hashchange', () => {
-      if (location.hash === '#youtubeCaptions' || location.hash === '#talkCaptionStudio') return;
+      if (location.hash === '#youtubeCaptions' || location.hash === '#talkCaptionStudio' || location.hash === '#minimalSection') return;
       const hashLang = getLangFromHash();
       if (hashLang !== currentLang) {
         applyLanguage(hashLang, { updateHash: false, announceChange: false });

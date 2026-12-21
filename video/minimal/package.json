@@ -1,0 +1,13 @@
+{
+  "name": "parkjuim-minimal-video-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "tts": "node tts.mjs",
+    "dev": "npx --yes hyperframes preview",
+    "check": "npx --yes hyperframes check",
+    "render": "npm run thumbnail && npx --yes hyperframes render --quality delivery --workers 1 -o renders/video.mp4",
+    "thumbnail": "npx --yes hyperframes snapshot --at 1 --no-end --output thumbnail-export && node export-thumbnail.mjs"
+  }
+}

@@ -34,6 +34,14 @@ for lang in ('ko','en'):
         for name in entries:
             assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
             archive.write(video/lang/name,name)
+# 미니멀(흰 배경·스크린캐스트) 템플릿은 별도 목록과 ZIP으로 관리한다.
+minimal=video/'minimal'
+minimal_manifest=minimal/'manifest.json'
+minimal_entries=json.loads(minimal_manifest.read_text('utf-8-sig'))
+with ZipFile(video/'minimal.zip','w',ZIP_DEFLATED) as archive:
+    for name in minimal_entries:
+        assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
+        archive.write(minimal/name,name)
 # 웹과 언어별 ZIP에는 원본을 유지하고, 통합 스킬의 예제 영상만 경량화한다.
 def build_skill(work):
     output=work/'parkjuim-design.zip'
@@ -56,6 +64,9 @@ def write_assets(dest,work):
                                 '-movflags','+faststart',str(preview)],check=True)
                 source=preview
             dest.write(source,skill.name+'/assets/video/'+lang+'/'+name)
+    dest.write(minimal_manifest,skill.name+'/assets/video/minimal/manifest.json')
+    for name in minimal_entries:
+        dest.write(minimal/name,skill.name+'/assets/video/minimal/'+name)
     for folder in [skill,Path('dist'),Path('avatars'),Path('icons'),Path('docs_set')]:
         for p in sorted(folder.rglob('*')):
             if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx','.json'}:

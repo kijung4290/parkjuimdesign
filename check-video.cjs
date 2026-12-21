@@ -58,6 +58,35 @@ for(const lang of langs){
  assert(fs.readFileSync(path.join(darkCwd,'compositions/people.html'),'utf8').includes('--bg-canvas:#1B1F27'))
  assert.throws(()=>install(lang,lang==='ko'?'en':'ko'))
 }
+// 미니멀 템플릿: 클레이 파일 없이 설치되고, 대본·녹화·언어에 맞춰 장면을 다시 만든다.
+for(const lang of langs){
+ const cwd=path.join(work,'minimal-'+lang)
+ execFileSync(process.execPath,[script,'video',cwd,'minimal',...(lang==='en'?['en']:[])],{stdio:'pipe'})
+ const html=fs.readFileSync(path.join(cwd,'index.html'),'utf8')
+ assert(html.includes('lang="'+lang+'"')&&html.includes('data-duration="105"')&&!html.includes('https://'))
+ assert.equal((html.match(/data-composition-src=/g)||[]).length,4)
+ assert(!fs.existsSync(path.join(cwd,'clay-motion.mjs'))&&!fs.existsSync(path.join(cwd,'assets/art')))
+ const scene=name=>fs.readFileSync(path.join(cwd,'compositions',name+'.html'),'utf8')
+ assert(scene('intro').includes('>INTRO</h1>')&&scene('intro').includes('background:#FFFFFF')&&scene('intro').includes('font-weight:200'))
+ assert(scene('thanks').includes('>THANK YOU</h1>')&&scene('intro').includes('data-no-timeline'))
+ assert(scene('demo').includes('id="demo-cursor"')&&scene('demo').includes("window.__timelines['demo']"))
+ assert(!/scale|zoom|filter|box-shadow/.test(scene('demo')),'미니멀 시연에는 줌·그림자 효과가 없어야 한다')
+ assert(fs.readFileSync(path.join(cwd,'SCRIPT.md'),'utf8').includes(lang==='ko'?'00:45 ~ 01:30':'Total: 105s'))
+ assert.equal(JSON.parse(fs.readFileSync(path.join(cwd,'script.json'),'utf8')).lang,lang)
+ // 장면 추가·단어 변경과 화면 녹화 교체
+ const sj=JSON.parse(fs.readFileSync(path.join(cwd,'script.json'),'utf8'))
+ sj.scenes.splice(1,0,{id:'why',type:'title',word:'A & <B>',duration:5,narration:'x | y'})
+ fs.writeFileSync(path.join(cwd,'script.json'),JSON.stringify(sj))
+ fs.copyFileSync(path.join(cwd,'references/example-video.mp4'),path.join(cwd,'assets/screencast.mp4'))
+ execFileSync(process.execPath,['build.mjs'],{cwd,stdio:'pipe'})
+ const html2=fs.readFileSync(path.join(cwd,'index.html'),'utf8')
+ assert.equal((html2.match(/data-composition-src=/g)||[]).length,5)
+ assert(scene('why').includes('>A &amp; &lt;B&gt;</h1>'))
+ assert(scene('demo').includes('src="assets/screencast.mp4"')&&scene('demo').includes(' muted ')&&!scene('demo').includes('demo-cursor'))
+ assert(html2.includes('data-duration="170"'),'녹화 길이(105초)에 맞춰 시연 장면이 늘어나야 한다')
+ assert.throws(()=>execFileSync(process.execPath,['build.mjs','--lang='+(lang==='ko'?'en':'ko')],{cwd,stdio:'pipe'}))
+}
+assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'minimal-bad'),'minimal','jp'],{stdio:'pipe'}))
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome'})
  const errors=[]
@@ -126,9 +155,19 @@ for(const lang of langs){
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
     if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],lang+width+'.png')})
    }
+   // 미니멀 템플릿 섹션: 언어별 예제 영상·명령 교체
+   const mv=p.locator('#minimalVideo')
+   const suffix=lang==='en'?'-en':''
+   assert.equal(await mv.getAttribute('src'),'minimal/references/example-video'+suffix+'.mp4')
+   assert((await mv.getAttribute('poster')).endsWith('thumbnail'+suffix+'.png'))
+   await mv.evaluate(e=>{e.preload='auto';e.load()})
+   await p.waitForFunction(()=>document.querySelector('#minimalVideo').readyState>=1)
+   assert.deepEqual(await mv.evaluate(e=>[e.videoWidth,e.videoHeight,Math.round(e.duration)]),[1920,1080,105])
+   assert((await p.locator('#minimalInstallCmd').textContent()).endsWith(lang==='en'?'minimal en':'minimal'))
+   assert.equal(await p.locator('#minimalSection a[href="minimal.zip"][download]').count(),1)
    await p.locator('#theme').click()
   }
   assert.deepEqual(errors,[])
-  console.log('한·영 영상 설치, 자막 14종과 효과 7종, 빌드, 재생, 스토리보드, 내려받기, 화면 너비 통과')
+  console.log('한·영 영상 설치, 자막 14종과 효과 7종, 빌드, 재생, 스토리보드, 내려받기, 화면 너비, 미니멀 템플릿 통과')
  }finally{await b.close()}
 })()

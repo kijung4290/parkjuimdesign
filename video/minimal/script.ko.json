@@ -1,0 +1,55 @@
+{
+  "lang": "ko",
+  "title": "박주임 미니멀 소개 영상",
+  "voicePad": 0.4,
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title",
+      "word": "INTRO",
+      "duration": 15,
+      "narration": "안녕하세요. 박주임입니다. 오늘은 제가 어떤 일을 하는지 간단히 소개해 드리려 합니다."
+    },
+    {
+      "id": "work",
+      "type": "title",
+      "word": "WORK",
+      "duration": 30,
+      "narration": "저는 주로 복지관 업무를 돕는 웹앱과 문서 도구를 만들고 있으며, 누구나 쉽게 쓸 수 있는 단순함을 중요하게 생각합니다."
+    },
+    {
+      "id": "demo",
+      "type": "screencast",
+      "duration": 45,
+      "narration": "지금 보시는 화면은 제가 최근에 진행한 프로젝트입니다. 마우스 커서를 따라 보시면, 프로젝트 목록에서 하나를 골라 자세한 내용을 확인할 수 있습니다."
+    },
+    {
+      "id": "thanks",
+      "type": "title",
+      "word": "THANK YOU",
+      "duration": 15,
+      "narration": "함께 이야기 나누고 싶으시다면 언제든 편하게 연락해 주세요. 감사합니다."
+    }
+  ],
+  "demo": {
+    "url": "parkjuim.example/portfolio",
+    "brand": "박주임",
+    "nav": ["소개", "프로젝트", "연락"],
+    "heading": "단순하게, 오래 쓰는 도구",
+    "lead": "복지 현장의 반복 업무를 줄이는 작은 웹앱을 만듭니다.",
+    "projects": [
+      { "name": "주간 업무 대시보드", "note": "웹앱 · 2026" },
+      { "name": "문서 취합 도우미", "note": "Apps Script · 2026" },
+      { "name": "클레이 디자인 키트", "note": "디자인 시스템 · 2026" }
+    ],
+    "detail": {
+      "title": "문서 취합 도우미",
+      "lines": [
+        "흩어진 제출 서류를 한곳에 모읍니다.",
+        "제출 현황을 표로 바로 확인합니다.",
+        "마감 하루 전 미제출자에게 알림을 보냅니다."
+      ],
+      "back": "← 목록으로"
+    }
+  }
+}

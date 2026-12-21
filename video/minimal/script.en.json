@@ -1,0 +1,55 @@
+{
+  "lang": "en",
+  "title": "Parkjuim Minimal Intro",
+  "voicePad": 0.4,
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title",
+      "word": "INTRO",
+      "duration": 15,
+      "narration": "Hello, I'm Parkjuim. Today I'd like to briefly introduce what I do."
+    },
+    {
+      "id": "work",
+      "type": "title",
+      "word": "WORK",
+      "duration": 30,
+      "narration": "I mainly build web apps and document tools for social welfare centers, and I value simplicity that anyone can use."
+    },
+    {
+      "id": "demo",
+      "type": "screencast",
+      "duration": 45,
+      "narration": "What you're seeing now is a recent project of mine. If you follow the mouse cursor, you can pick a project from the list and see its details."
+    },
+    {
+      "id": "thanks",
+      "type": "title",
+      "word": "THANK YOU",
+      "duration": 15,
+      "narration": "If you'd like to talk, feel free to reach out anytime. Thank you."
+    }
+  ],
+  "demo": {
+    "url": "parkjuim.example/portfolio",
+    "brand": "Parkjuim",
+    "nav": ["About", "Projects", "Contact"],
+    "heading": "Simple tools, built to last",
+    "lead": "I make small web apps that cut repetitive work in social services.",
+    "projects": [
+      { "name": "Weekly Work Dashboard", "note": "Web app · 2026" },
+      { "name": "Document Collector", "note": "Apps Script · 2026" },
+      { "name": "Clay Design Kit", "note": "Design system · 2026" }
+    ],
+    "detail": {
+      "title": "Document Collector",
+      "lines": [
+        "Gathers scattered submissions in one place.",
+        "Shows submission status as a table.",
+        "Reminds late submitters a day before the deadline."
+      ],
+      "back": "← Back to list"
+    }
+  }
+}
