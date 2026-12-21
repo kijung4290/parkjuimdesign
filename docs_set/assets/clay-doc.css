@@ -1,7 +1,4 @@
 [data-chart] svg{overflow:visible}
-nav a[aria-current],nav button{box-shadow:var(--pj-up);border-radius:14px 16px 13px 15px}
-nav button{background:#2568cf;box-shadow:3px 5px 10px #2762bd42,inset 2px 2px 4px #fff5,inset -2px -3px 5px #17499c}
-nav .kit-back{color:var(--strong)}
 /* 인쇄 본문은 화면용 입체 효과를 사용하지 않는다. */
 .page{--ink:#172534;--body:#202831;--strong:#203d59;--muted:#485562;--section:22px;--rule:#929da7;--radius:0;counter-reset:part;padding-top:52px}
 .page:before{display:none}
@@ -31,28 +28,15 @@ nav .kit-back{color:var(--strong)}
 .onepage .facts{margin-top:8px}
 .onepage .facts td{overflow-wrap:anywhere}
 .onepage .lead strong{color:var(--strong)}
-.onepage .blank{overflow-wrap:anywhere}
 .form-page .source {margin-top:20px;font-size:13px;border-top:1px solid #9fa8b1;padding-top:10px}
 .page .facts {margin-top:20px;table-layout:fixed;font-size:14px}
 .facts th{width:17%}
 .form-page .facts td{text-align:left}
-.page .approval{margin:0 0 18px auto;width:296px;table-layout:fixed;border:1px solid #5d6975;font-size:12px}
-.page .approval th,.page .approval td{padding:3px 4px;text-align:center}
-.page .approval th:first-child{width:34px;letter-spacing:.2em}
-.page .approval td{height:43px}
-.plan h1{text-align:left;font-size:28px;max-width:330px}
-.plan .approval{float:right}
-.plan .eyebrow{text-align:left;margin-top:32px}
-.plan .facts{clear:both}
-.minutes h1{letter-spacing:.08em}
 .minutes .facts td{height:42px}
 .minutes .source{text-align:right;margin-top:38px;padding-block:24px;font-size:15px}
 .minutes td{padding-block:13px}
-.invite h1{font:700 32px/1.4 Batang,serif;margin:26px 0}
-.invite .lead{background:white;border:0;padding:0;font-size:17px;line-height:1.8}
 .invite table{font-size:16px}
 .invite td{padding:12px}
 .invite td:first-child{width:27%;text-align:center;background:#f1f3f5;font-weight:700}
 .invite .source{text-align:center;font-size:15px}
 .invite .signature{text-align:center;font-size:21px;letter-spacing:.19em;margin-top:32px;font-weight:800}
-@media print{.page .blank{background:none;border:0;color:inherit}}

@@ -11,6 +11,13 @@ const {pathToFileURL}=require('url'),path=require('path')
   for(const key of ['index','project','plan','onepage','minutes','invite','results','meeting','charts','patterns','guide']){
    await p.goto(pathToFileURL(path.resolve('docs_set',key+'.html')).href)
    await p.evaluate(()=>document.fonts.ready)
+   if(['index','project','plan','onepage','minutes','invite','results','meeting'].includes(key)){
+    const ok=await p.evaluate(()=>document.querySelector('.page header').innerText.includes('작성 예시')&&
+     !document.querySelector('[contenteditable],.blank,.edit-note,.fillable')&&
+     !/\[[^0-9\]]/.test(document.querySelector('main').innerText)&&
+     document.querySelector('#doc-list a').getAttribute('href')==='onepage.html')
+    if(!ok)throw Error(key+' 작성 예시 또는 원페이지 기획서 메뉴 확인 필요')
+   }
    const {root}=await session.send('DOM.getDocument')
    const {nodeId}=await session.send('DOM.querySelector',{nodeId:root.nodeId,selector:'.page header span'})
    const {fonts}=await session.send('CSS.getPlatformFontsForNode',{nodeId})

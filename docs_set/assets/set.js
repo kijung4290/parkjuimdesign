@@ -1,68 +1,47 @@
-﻿const links = [
- ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],
- ['plan.html','사업계획서'],['onepage.html','원페이지 기획서'],['minutes.html','회의록'],['invite.html','주민 안내문'],
+const links = [
+ ['onepage.html','원페이지 기획서'],['plan.html','사업계획서'],['project.html','사업 소개서'],['results.html','결과 보고서'],
+ ['meeting.html','회의 자료'],['minutes.html','회의록'],['invite.html','주민 안내문'],['index.html','슈퍼비전 요청서'],
  ['charts.html','차트와 도표'],['patterns.html','문단과 각주'],['guide.html','디자인 가이드'],['ppt/templates.html','PPT 템플릿 10종']
 ];
-const nav=document.createElement('nav');
-nav.innerHTML='<strong>박주임 문서 서식</strong>'+links.map(([url,name],i)=>
- '<a href="'+url+'" '+((location.pathname.endsWith('/'+url)||(!i&&location.pathname.endsWith('/')))?'aria-current="page"':'')+'>'+String(i+1).padStart(2,'0')+'　'+name+'</a>').join('')+
- '<button type="button">인쇄 · PDF 저장</button><small>현재 문서만 인쇄합니다.<br>A4 세로 · 배율 100% · 머리글/바닥글 끄기</small>';
-if (!document.body.hasAttribute('data-standalone')) {
- const back=document.createElement('a')
- back.href='../index.html'
- back.className='kit-back'
- back.textContent='← 웹앱 디자인'
- nav.prepend(back)
- const pdf=document.createElement('a')
- pdf.href='preview.pdf'
- pdf.textContent='전체 서식 PDF ↗'
- nav.append(pdf)
- const plots=document.createElement('a')
- plots.href='ppt/plots.pptx'
- plots.download='plots.pptx'
- plots.textContent='PPT 도표 11종 ↓'
- nav.append(plots)
-} else nav.querySelectorAll('a').forEach(a=>a.remove())
-document.body.prepend(nav);
-const forms=links.slice(4,8);
-for(const [url] of forms) nav.querySelector('a[href="'+url+'"]')?.classList.add('fillable');
-const form=document.querySelector('.form-page');
-if(form){
- const note=document.createElement('div');
- note.className='edit-note';
- note.innerHTML='<strong>대괄호를 눌러 작성하세요</strong><span>새로고침하면 입력 내용이 사라집니다. 작성 후 PDF로 저장하세요.</span><output aria-live="polite"></output>';
- nav.querySelector('button').before(note);
- const fields=[];
- const walker=document.createTreeWalker(form,NodeFilter.SHOW_TEXT);
- const nodes=[];
- while(walker.nextNode()) nodes.push(walker.currentNode);
- for(const node of nodes){
-  if(!node.data.includes('['))continue;
-  node.replaceWith(...node.data.split(/(\[[^\]]+\])/g).map(part=>{
-   if(!part.startsWith('['))return part;
-   const el=document.createElement('span');
-   el.className='blank';
-   el.contentEditable='plaintext-only';
-   el.dataset.hint=part;
-   el.setAttribute('role','textbox');
-   el.setAttribute('aria-label',part.slice(1,-1));
-   el.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el.blur()}};
-   fields.push(el);
-   return el;
-  }));
- }
- function update(){
-  const left=fields.filter(el=>!el.textContent.trim()).length;
-  const over=form.querySelector('footer').previousElementSibling.getBoundingClientRect().bottom>form.querySelector('footer').getBoundingClientRect().top-15;
-  note.querySelector('output').textContent=over?'본문이 깁니다. 내용을 줄여 주세요.':'남은 빈칸 '+left+'개';
-  note.classList.toggle('over',over);
- }
- form.addEventListener('input',update);
- form.addEventListener('focusout',e=>{if(e.target.classList.contains('blank')&&!e.target.textContent.trim())e.target.textContent=''});
- document.fonts.ready.then(update);
- window.addEventListener('resize',update);
+const standalone=document.body.hasAttribute('data-standalone')
+const currentFile=location.pathname.split('/').pop()||'index.html'
+const nav=document.createElement('nav')
+nav.className='doc-nav'
+nav.setAttribute('aria-label','문서 서식')
+const shortcuts=document.querySelector('.quick-doc')
+const count=document.querySelectorAll('main .page').length
+const groups=['기획과 보고','회의와 소통','참고 자료']
+const paths={
+ book:'M4 4h6l2 2h8v14h-8l-2-2H4z M12 6v14',
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1',
+ back:'M20 12H4m7-7-7 7 7 7',
+ arrow:'M7 17 17 7M7 7h10v10',
+ menu:'M3 6h18M3 12h18M3 18h18'
 }
-nav.querySelector('button').onclick=()=>window.print();
+const icon=key=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
+const items=links.map(([url,label],i)=>{
+ const group=i%4===0?'<h2>'+groups[i/4]+'</h2>':''
+ return group+'<a href="'+url+'"'+(currentFile===url?' aria-current="page"':'')+'>'+label+(i===11?icon('arrow'):'')+'</a>'
+}).join('')
+nav.innerHTML=(standalone?'':'<a class="doc-back" href="../index.html">'+icon('back')+'웹앱 디자인</a>')+
+ '<div class="doc-brand"><span>'+icon('book')+'</span>박주임 문서 서식</div>'+
+ (standalone?'':'<button class="doc-toggle" aria-controls="doc-list" aria-expanded="false">'+icon('menu')+'서식 목록</button><div id="doc-list">'+items+'</div>')+
+ '<div class="doc-actions"><button class="doc-print">'+icon('print')+'인쇄 · PDF 저장</button><small>A4 세로 · '+count+'쪽 · 배율 100%</small></div>'+
+ (standalone?'':'<div class="doc-extra"><a href="preview.pdf">전체 서식 PDF '+icon('arrow')+'</a><a href="ppt/plots.pptx" download>PPT 도표 11종 ↓</a></div>')
+document.body.prepend(nav)
+nav.querySelector('.doc-print').onclick=()=>window.print()
+if(shortcuts){
+ if(!standalone)nav.append(shortcuts.querySelector('a'))
+ shortcuts.remove()
+}
+const toggle=nav.querySelector('.doc-toggle')
+if(toggle){
+ const close=()=>toggle.setAttribute('aria-expanded','false')
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}})
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))close()})
+}
+
 const pages=[...document.querySelectorAll('.page')];
 pages.forEach((p,i)=>{
  const f=document.createElement('footer');
@@ -87,5 +66,3 @@ document.fonts.ready.then(()=>{
   }
  })
 })
-
-

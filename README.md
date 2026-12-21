@@ -47,7 +47,7 @@ node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 
 - ppt는 16:9 발표 자료, web은 새 웹 페이지, assets는 기존 프로젝트용 파일, doc은 독립적인 문서와 로컬 글꼴을 만든다. 대상 파일이 있으면 다른 내용으로 덮어쓰지 않는다.
 - [컴포넌트 번호](skills/parkjuim-design/references/components.md)와 [사용법](skills/parkjuim-design/references/web.md)을 참조한다.
-- [문서 작성 가이드](docs_set/README.md)에 따라 서식의 대괄호와 가상 수치를 실제 자료로 바꾼다. 문서용 CSS와 웹앱용 CSS는 분리돼 있다.
+- [문서 작성 가이드](docs_set/README.md)에 따라 작성 예시의 문구와 가상 수치를 실제 자료로 바꾼다. 문서용 CSS와 웹앱용 CSS는 분리돼 있다.
 - 공개 갤러리의 웹앱 예제는 Pretendard CDN을 사용한다. 문서와 스킬로 생성한 웹 페이지는 로컬 폰트를 사용한다.
 
 ## [웹앱 화면 예시](https://kijung4290.github.io/parkjuimdesign/#apps)
