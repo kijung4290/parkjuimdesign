@@ -21,7 +21,8 @@
       "id": "demo",
       "type": "screencast",
       "duration": 45,
-      "narration": "What you're seeing now is a recent project of mine. If you follow the mouse cursor, you can pick a project from the list and see its details."
+      "narration": "What you're seeing now are my recent projects. Clicking Projects at the top takes you down to the list. I'll move across the cards one by one, then open the Document Collector. It gathers scattered submissions in one place, shows their status as a table, and sends reminders before the deadline. Going back to the list, you can browse the other projects too.",
+      "minDuration": 30
     },
     {
       "id": "thanks",
@@ -34,13 +35,26 @@
   "demo": {
     "url": "parkjuim.example/portfolio",
     "brand": "Parkjuim",
-    "nav": ["About", "Projects", "Contact"],
+    "nav": [
+      "About",
+      "Projects",
+      "Contact"
+    ],
     "heading": "Simple tools, built to last",
     "lead": "I make small web apps that cut repetitive work in social services.",
     "projects": [
-      { "name": "Weekly Work Dashboard", "note": "Web app · 2026" },
-      { "name": "Document Collector", "note": "Apps Script · 2026" },
-      { "name": "Clay Design Kit", "note": "Design system · 2026" }
+      {
+        "name": "Weekly Work Dashboard",
+        "note": "Web app · 2026"
+      },
+      {
+        "name": "Document Collector",
+        "note": "Apps Script · 2026"
+      },
+      {
+        "name": "Clay Design Kit",
+        "note": "Design system · 2026"
+      }
     ],
     "detail": {
       "title": "Document Collector",

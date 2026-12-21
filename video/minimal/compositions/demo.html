@@ -25,8 +25,8 @@
 #demo-url-detail{opacity:0}
 #demo-cursor{position:absolute;left:0;top:0;width:34px;height:48px}
 </style>
-<div id="root" data-composition-id="demo" data-width="1920" data-height="1080" data-duration="45" data-fps="30" data-layout-allow-overflow data-layout-allow-overlap>
- <div id="demo-screen" class="clip" data-start="0" data-duration="45" data-track-index="0" data-track-kind="graphics">
+<div id="root" data-composition-id="demo" data-width="1920" data-height="1080" data-duration="30" data-fps="30" data-layout-allow-overflow data-layout-allow-overlap>
+ <div id="demo-screen" class="clip" data-start="0" data-duration="30" data-track-index="0" data-track-kind="graphics">
   <div id="demo-bar"><span class="dot" style="left:32px"></span><span class="dot" style="left:58px"></span><span class="dot" style="left:84px"></span>
    <div class="url" data-layout-ignore><span id="demo-url-list">parkjuim.example/portfolio</span><span id="demo-url-detail">parkjuim.example/portfolio/project-2</span></div></div>
   <div id="demo-viewport">
@@ -49,31 +49,31 @@
  const click=(el,at)=>tl.fromTo(el,{opacity:1},{opacity:.45,duration:.08,ease:'none',yoyo:true,repeat:1},at);
  const hover=(el,on,at)=>tl.to(el,{borderColor:on?'#000000':'#E6E6E6',duration:.15,ease:'power1.out'},at);
  tl.set(q('cursor'),{x:1180,y:760},0);
- move(1540,155,1.5,1.8);
- click(q('list-nav-1'),3.6);
- tl.to(q('list'),{y:-380,duration:.8,ease:'power2.inOut'},3.9);
- move(400,520,6,2);
- hover(q('card-0'),1,7.8);
- move(960,520,10,1.5);
- hover(q('card-0'),0,10.2);hover(q('card-1'),1,11.3);
- move(1520,520,12.5,1.5);
- hover(q('card-1'),0,12.7);hover(q('card-2'),1,13.8);
- move(980,540,15,1.5);
- hover(q('card-2'),0,15.2);hover(q('card-1'),1,16.3);
- click(q('card-1'),17.5);
- tl.set([q('list'),q('url-list')],{opacity:0},17.8);
- tl.set([q('detail'),q('url-detail')],{opacity:1},17.8);
- tl.set(q('card-1'),{borderColor:'#E6E6E6'},17.8);
- move(720,620,19,2);
- move(1180,640,22,3);
- tl.to(q('detail'),{y:-260,duration:.8,ease:'power2.inOut'},26.5);
- move(820,700,28,2.5);
- tl.to(q('detail'),{y:0,duration:.8,ease:'power2.inOut'},32);
- move(250,272,33,2);
- click(q('back'),35.8);
- tl.set([q('detail'),q('url-detail')],{opacity:0},36.1);
- tl.set([q('list'),q('url-list')],{opacity:1},36.1);
- move(1180,760,38,4.5);
+ move(1540,155,1,1.2);
+ click(q('list-nav-1'),2.4);
+ tl.to(q('list'),{y:-380,duration:.8,ease:'power2.inOut'},2.6);
+ move(400,520,4,1.33);
+ hover(q('card-0'),1,5.2);
+ move(960,520,6.67,1);
+ hover(q('card-0'),0,6.8);hover(q('card-1'),1,7.53);
+ move(1520,520,8.33,1);
+ hover(q('card-1'),0,8.47);hover(q('card-2'),1,9.2);
+ move(980,540,10,1);
+ hover(q('card-2'),0,10.13);hover(q('card-1'),1,10.87);
+ click(q('card-1'),11.67);
+ tl.set([q('list'),q('url-list')],{opacity:0},11.87);
+ tl.set([q('detail'),q('url-detail')],{opacity:1},11.87);
+ tl.set(q('card-1'),{borderColor:'#E6E6E6'},11.87);
+ move(720,620,12.67,1.33);
+ move(1180,640,14.67,2);
+ tl.to(q('detail'),{y:-260,duration:.8,ease:'power2.inOut'},17.67);
+ move(820,700,18.67,1.67);
+ tl.to(q('detail'),{y:0,duration:.8,ease:'power2.inOut'},21.33);
+ move(250,272,22,1.33);
+ click(q('back'),23.87);
+ tl.set([q('detail'),q('url-detail')],{opacity:0},24.07);
+ tl.set([q('list'),q('url-list')],{opacity:1},24.07);
+ move(1180,760,25.33,3);
  window.__timelines['demo']=tl;
 })();
 </script></template></body></html>

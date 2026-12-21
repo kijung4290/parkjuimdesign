@@ -2,7 +2,8 @@
 // 키는 ELEVENLABS_API_KEY 환경 변수로만 받는다. 파일·저장소에 키를 넣지 않는다.
 // node tts.mjs           → 음성이 없는 장면만 생성
 // node tts.mjs --force   → 모든 장면 다시 생성
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const key = process.env.ELEVENLABS_API_KEY;
 if (!key) throw Error('ELEVENLABS_API_KEY 환경 변수를 설정하세요.');
@@ -30,6 +31,13 @@ for (const [i, s] of script.scenes.entries()) {
   });
   if (!res.ok) throw Error(s.id + ' 음성 생성 실패: ' + res.status + ' ' + (await res.text()).slice(0, 200));
   writeFileSync(out, Buffer.from(await res.arrayBuffer()));
+  // 음성마다 크기가 달라(영어 음성은 약 9dB 작음) -16 LUFS로 맞춘다. FFmpeg가 없으면 원본을 둔다.
+  try {
+    execFileSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', out, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', out + '.tmp.mp3']);
+    renameSync(out + '.tmp.mp3', out);
+  } catch {
+    console.warn('FFmpeg가 없어 음량을 맞추지 않았습니다:', out);
+  }
   console.log('saved', out);
 }
 console.log('npm run build로 장면 길이를 음성에 맞추세요.');

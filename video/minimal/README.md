@@ -45,7 +45,9 @@ npm run render  # renders/video.mp4, renders/thumbnail.png
 - 직접 녹음: `assets/voice/<장면id>.mp3`(`intro.mp3`, `work.mp3`, `demo.mp3`, `thanks.mp3`)로 저장합니다.
 - ElevenLabs: `ELEVENLABS_API_KEY` 환경 변수를 설정하고 `npm run tts`를 실행합니다. 한국어 기본 음성은 Anna Kim, 영어는 Rachel이며 `ELEVENLABS_VOICE_ID`로 바꿀 수 있습니다. 키는 파일에 저장하지 않습니다. 실명·연락처·상담 내용은 대본에 넣지 않습니다.
 
-음성 파일을 넣은 뒤 `npm run build`를 실행하면 각 장면이 `앞 여백 0.4초 + 음성 + 뒤 여백 0.8초` 길이로 바뀝니다(`voicePad`로 조정). 예제 영상은 음성이 없는 무음판입니다.
+음성 파일을 넣은 뒤 `npm run build`를 실행하면 각 장면이 `앞 여백 0.4초 + 음성 + 뒤 여백 0.8초` 길이로 바뀝니다(`voicePad`로 조정). 시연 장면은 `minDuration`(기본 30초)보다 짧아지지 않아 커서 동작이 너무 빨라지지 않습니다. `npm run tts`는 음성을 만든 뒤 FFmpeg로 음량을 -16 LUFS에 맞춥니다.
+
+예제 영상에는 ElevenLabs 내레이션이 들어 있습니다(한국어 Anna Kim 56초, 영어 Rachel 50초). 새로 설치한 프로젝트에는 음성 파일이 없어서 대본의 `duration`대로 1분 45초로 시작합니다.
 
 ## 언어 바꾸기
 

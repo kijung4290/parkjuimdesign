@@ -83,7 +83,8 @@ for(const lang of langs){
  assert.equal((html2.match(/data-composition-src=/g)||[]).length,5)
  assert(scene('why').includes('>A &amp; &lt;B&gt;</h1>'))
  assert(scene('demo').includes('src="assets/screencast.mp4"')&&scene('demo').includes(' muted ')&&!scene('demo').includes('demo-cursor'))
- assert(html2.includes('data-duration="170"'),'녹화 길이(105초)에 맞춰 시연 장면이 늘어나야 한다')
+ const recDur=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',path.join(cwd,'assets/screencast.mp4')],{encoding:'utf8'}))
+ assert.equal(Number(html2.match(/id="demo"[^>]*data-duration="([\d.]+)"/)[1]),Math.round(recDur*100)/100,'녹화 길이에 맞춰 시연 장면 길이가 바뀌어야 한다')
  assert.throws(()=>execFileSync(process.execPath,['build.mjs','--lang='+(lang==='ko'?'en':'ko')],{cwd,stdio:'pipe'}))
 }
 assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'minimal-bad'),'minimal','jp'],{stdio:'pipe'}))
@@ -162,7 +163,7 @@ assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'
    assert((await mv.getAttribute('poster')).endsWith('thumbnail'+suffix+'.png'))
    await mv.evaluate(e=>{e.preload='auto';e.load()})
    await p.waitForFunction(()=>document.querySelector('#minimalVideo').readyState>=1)
-   assert.deepEqual(await mv.evaluate(e=>[e.videoWidth,e.videoHeight,Math.round(e.duration)]),[1920,1080,105])
+   assert.deepEqual(await mv.evaluate(e=>[e.videoWidth,e.videoHeight,Math.round(e.duration)]),[1920,1080,lang==='en'?50:56])
    assert((await p.locator('#minimalInstallCmd').textContent()).endsWith(lang==='en'?'minimal en':'minimal'))
    assert.equal(await p.locator('#minimalSection a[href="minimal.zip"][download]').count(),1)
    await p.locator('#theme').click()
