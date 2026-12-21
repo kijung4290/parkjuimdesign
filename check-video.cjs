@@ -78,13 +78,22 @@ for(const lang of langs){
    await p.locator('[data-vtheme="dark"]').click()
    await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video-dark.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
    assert.deepEqual(await v.evaluate(e=>[e.videoWidth,e.videoHeight,e.duration]),[1920,1080,32])
+   assert((await v.getAttribute('poster')).endsWith('/thumbnail-dark.png'))
    await p.locator('[data-vtheme="light"]').click()
+   assert((await v.getAttribute('poster')).endsWith('/thumbnail.png'))
    await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
    assert.equal(await p.locator('a[href="'+lang+'.zip"][download]').count(),1)
    assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
-   assert.equal(await p.locator('.storyboard-strip img').count(),3)
+   assert.equal(await p.locator('.storyboard-strip img').count(),4)
    assert.equal(await p.locator('#pipPreview').count(),1)
-   assert.equal(await p.locator('#thumbPreview').count(),1)
+   for(const suffix of ['','-dark']){
+    const id=suffix?'Dark':''
+    const expected=lang+'/references/thumbnail'+suffix+'.png'
+    const img=p.locator('#thumbPreview'+id)
+    assert.equal(await img.getAttribute('src'),expected)
+    assert.deepEqual(await img.evaluate(async el=>{el.loading='eager';await el.decode();return [el.naturalWidth,el.naturalHeight]}),[1920,1080])
+    assert((await p.locator('#thumbSectionDownload'+id).getAttribute('href')).endsWith(expected))
+   }
    assert.equal(await p.locator('#motion24Section').count(),1)
    assert.equal(await p.locator('#walkthroughVideo').count(),0)
    // 실제 장면 선택, 효과 추천, 사용자 대사 보존과 복사 코드까지 함께 확인한다.

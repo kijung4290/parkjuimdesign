@@ -10,7 +10,7 @@ writeFileSync(
       height: 1080,
       openingSeconds: 2,
       composition: 'compositions/thumbnail.html',
-      style: 'Park Juim Clay Motion Graphics — soft matte clay studio canvas (#ECEEF2), Clay Kit blue accents, 3D clay characters & icons, bold Pretendard Variable typography',
+      style: 'Character-free neighborhood cover with two-line Pretendard headline',
     },
     null,
     2

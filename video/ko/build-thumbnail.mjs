@@ -1,150 +1,39 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { baseCss, artImg, audioMixMarkup } from './clay-motion.mjs';
+﻿import { readFileSync, writeFileSync } from 'node:fs';
+import { FONT_FACE, audioMixMarkup } from './clay-motion.mjs';
 
 const seconds = 2;
 const sequence = ['people', 'listen', 'gather', 'connect', 'act', 'together'];
+const night = readFileSync('index.html','utf8').includes('data-clay-theme="night"');
+const label = '복지관 지역조직화';
+const [first,second] = night ? ['이웃은 어떻게','연결될까?'] : ['우리 동네를','바꾸는 힘'];
 
-const thumbCss = `${baseCss('night', 'ko')}
-#root{
-  background:
-    radial-gradient(circle at 18% 16%, rgba(59,134,247,0.36) 0%, transparent 48%),
-    radial-gradient(circle at 78% 58%, rgba(245,184,46,0.28) 0%, transparent 46%),
-    radial-gradient(circle at 86% 18%, rgba(34,181,115,0.18) 0%, transparent 40%),
-    #141A26;
-}
-.yt-grid{
-  position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(circle, rgba(255,255,255,0.065) 1.8px, transparent 1.8px);
-  background-size:36px 36px;
-}
-.yt-left{position:absolute;left:96px;top:116px;width:960px;z-index:4}
-.yt-kicker{
-  display:inline-flex;align-items:center;gap:16px;
-  padding:10px 28px 10px 12px;border-radius:999px;
-  background:rgba(38,47,66,0.92);color:#F2F6FF;
-  font-size:30px;font-weight:800;letter-spacing:-0.02em;
-  box-shadow:10px 16px 34px rgba(0,0,0,0.42),inset 2px 3px 6px rgba(255,255,255,0.16),inset -3px -4px 8px rgba(0,0,0,0.45);
-}
-.yt-kicker-tag{
-  padding:8px 22px;border-radius:999px;
-  background:var(--clay-blue);color:#FFFFFF;font-size:28px;font-weight:900;
-  box-shadow:inset 2px 3px 5px rgba(255,255,255,0.38),inset -2px -3px 6px var(--clay-blue-dark);
-}
-.yt-title{margin-top:34px;font-weight:900;letter-spacing:-0.055em;line-height:1.05}
-.yt-line1{
-  display:block;font-size:172px;color:#FFFFFF;
-  text-shadow:0 14px 36px rgba(5,10,22,0.55);
-}
-.yt-slab{
-  display:inline-block;margin-top:20px;padding:12px 38px 20px;
-  border-radius:34px 38px 32px 36px;
-  background:linear-gradient(180deg,#FFD054 0%,#F5B82E 100%);
-  color:#141A26;font-size:154px;line-height:1.08;
-  transform:rotate(-1.8deg);transform-origin:left center;
-  box-shadow:
-    16px 24px 48px rgba(0,0,0,0.48),
-    inset 4px 6px 10px rgba(255,255,255,0.68),
-    inset -5px -8px 14px rgba(176,112,0,0.42);
-}
-.yt-sub{
-  margin-top:46px;font-size:44px;font-weight:800;color:#DCE6F5;
-  letter-spacing:-0.025em;line-height:1.35;
-}
-.yt-cta-row{margin-top:34px;display:flex;align-items:center;gap:18px}
-.yt-pill{
-  display:inline-flex;align-items:center;gap:12px;
-  padding:15px 30px;border-radius:999px;font-size:30px;font-weight:900;
-}
-.yt-pill-green{
-  background:var(--clay-green);color:#FFFFFF;
-  box-shadow:8px 14px 28px rgba(34,181,115,0.34),inset 3px 4px 7px rgba(255,255,255,0.36),inset -3px -5px 8px #147E4E;
-}
-.yt-pill-glass{
-  background:rgba(46,56,76,0.9);color:#E8F0FF;
-  box-shadow:8px 14px 28px rgba(0,0,0,0.4),inset 2px 3px 6px rgba(255,255,255,0.16);
-}
-/* 우측 유튜브 하이 임팩트 클레이 무대 (우하단 타임스탬프 세이프 존 확보) */
-.yt-right{position:absolute;left:1020px;top:70px;width:840px;height:940px;z-index:3}
-.yt-halo{
-  position:absolute;left:120px;top:170px;width:620px;height:620px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,208,84,0.38) 0%, rgba(59,134,247,0.22) 48%, transparent 72%);
-}
-.yt-stat-card{
-  position:absolute;right:54px;top:64px;width:430px;padding:28px 30px;
-  background:#F8F9FB;color:#191F28;
-  border-radius:34px 38px 32px 36px;
-  transform:rotate(5deg);
-  box-shadow:
-    20px 28px 54px rgba(0,0,0,0.48),
-    inset 4px 6px 12px rgba(255,255,255,0.92),
-    inset -6px -8px 16px rgba(140,152,172,0.34);
-}
-.yt-stat-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.yt-stat-item{flex:1;padding:18px 16px;border-radius:22px;background:#E5E8EE;text-align:center;box-shadow:inset 3px 4px 8px rgba(140,152,172,0.3),inset -3px -3px 6px rgba(255,255,255,0.85)}
-.yt-stat-item b{display:block;font-size:48px;font-weight:900;line-height:1.1}
-.yt-stat-item span{display:block;font-size:22px;font-weight:800;color:#4E5968;margin-top:6px}
-.yt-float-heart{
-  position:absolute;left:56px;top:116px;width:128px;height:128px;
-  transform:rotate(-12deg);
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
-}
-.yt-float-chat{
-  position:absolute;right:34px;top:372px;width:120px;height:120px;
-  transform:rotate(10deg);
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.42));
-}
-.yt-park{
-  position:absolute;left:88px;bottom:64px;width:548px;height:576px;z-index:5;
-  filter:drop-shadow(0 28px 46px rgba(0,0,0,0.58));
-}
+// 두 장면을 한 자산으로 보관하고 선택한 쪽만 표시한다.
+const thumbCss = `${FONT_FACE}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${night?'#080f32':'#ffda56'};font-family:Pretendard,sans-serif}
+#thumbnail-art,#thumbnail-copy{position:absolute;inset:0}
+#thumbnail-art{left:auto;right:-2px;width:1076px;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 12%)}
+#thumbnail-art img{position:absolute;width:2160px;height:1080px;left:${night?'-1082px':'-2px'};top:0}
+#thumbnail-copy{padding:0 0 0 100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:${night?'linear-gradient(90deg,#060c2d 0%,#09123a 37%,transparent 52%)':'linear-gradient(100deg,#ffec91 0%,#ffdb5c 36%,transparent 52%)'}}
+.topic{display:flex;gap:22px;align-items:center;font-weight:830;font-size:62px;color:${night?'#c6dcff':'#17284b'};letter-spacing:-.035em}
+.topic::before{content:'';display:block;width:62px;height:12px;border-radius:6px;background:${night?'#ffbf37':'#eb432a'}}
+#thumbnail-title{margin:44px 0 34px -8px;font-size:${night?151:177}px;font-weight:900;letter-spacing:-.064em;line-height:1.07;white-space:nowrap;color:${night?'#fff':'#0b1b43'}}
+#thumbnail-title span{display:block}
+#thumbnail-title strong{font-weight:900;display:inline-block;margin-top:22px;${night?'color:#ffda51;text-shadow:0 6px 30px #ffab2438':'background:#102455;color:#fff;padding:5px 32px 24px 23px;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 12px 0 #081636'}}
 `;
-
-writeFileSync(
-  'compositions/thumbnail.html',
-  `<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<title>복지관 지역조직화 유튜브 썸네일</title>
-</head>
-<body>
-<template>
-<style>${thumbCss}</style>
+writeFileSync('compositions/thumbnail.html',`<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><title>${label}</title></head>
+<body><template><style>${thumbCss}</style>
 <div id="root" data-composition-id="thumbnail" data-width="1920" data-height="1080" data-duration="${seconds}" data-fps="30" data-no-timeline>
-<div class="yt-grid" aria-hidden="true"></div>
-<div id="thumbnail-art" class="clip scene-layer" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-hold>
-  <div class="yt-right" data-layout-ignore>
-    <div class="yt-halo" aria-hidden="true"></div>
-    <div class="yt-stat-card">
-      <div class="yt-stat-row">
-        <div class="yt-stat-item"><b class="num" style="color:#2266CC">128+</b><span>연결 이웃</span></div>
-        <div class="yt-stat-item"><b class="num" style="color:#168A55">92%</b><span>실천 달성</span></div>
-      </div>
-    </div>
-    <div class="yt-float-heart">${artImg('heart', '돌봄 하트', '')}</div>
-    <div class="yt-float-chat">${artImg('chat', '대화', '')}</div>
-    <div class="yt-park">${artImg('park-12', '엄지 척 박주임')}</div>
-  </div>
-</div>
-<div id="thumbnail-copy" class="clip scene-layer" data-start="0" data-duration="${seconds}" data-track-index="1" data-track-kind="graphics" data-hold>
-  <div class="yt-left">
-    <div class="yt-kicker" data-layout-ignore><span class="yt-kicker-tag">박주임 디자인</span><span>32초 핵심 정리</span></div>
-    <h1 id="thumbnail-title" class="yt-title">
-      <span class="yt-line1">복지관</span>
-      <span class="yt-slab">지역조직화</span>
-    </h1>
-    <p class="yt-sub">사람을 만나고, 관계를 잇는 일</p>
-    <div class="yt-cta-row" data-layout-ignore>
-      <span class="yt-pill yt-pill-green">✓ 클레이 모션</span>
-      <span class="yt-pill yt-pill-glass num">1080p · PiP 지원</span>
-    </div>
-  </div>
-</div>
-</div>
-</template>
-</body>
-</html>`
-);
+ <div id="thumbnail-art" class="clip" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-hold>
+  <img src="assets/neighborhood.webp" alt="" data-layout-ignore>
+ </div>
+ <div id="thumbnail-copy" class="clip" data-start="0" data-duration="${seconds}" data-track-index="1" data-track-kind="graphics" data-hold>
+  <div class="topic">${label}</div>
+  <h1 id="thumbnail-title"><span>${first}</span><strong>${second}</strong></h1>
+ </div>
+</div></template></body></html>`);
+
+
 
 let html = readFileSync('index.html', 'utf8');
 html = html.replace(/<div id="scene-thumbnail"[^>]*><\/div>\s*/g, '');
@@ -226,7 +115,7 @@ writeFileSync(
 const text = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 writeFileSync(
   'SCRIPT.md',
-  `0–${seconds}초\n썸네일: 복지관 지역조직화\n사람을 만나고, 관계를 잇는 일\n\n` +
+  `0–${seconds}초\n${label}\n${first} ${second}\n\n` +
     sequence
       .map((id, i) => {
         const scene = readFileSync('compositions/' + id + '.html', 'utf8');
@@ -237,4 +126,4 @@ writeFileSync(
       .join('\n\n')
 );
 
-console.log('Added high-CTR YouTube Clay thumbnail at 0–2 seconds; full video is 32 seconds (KO).');
+console.log('표지 생성 완료', night ? 'night' : 'day');

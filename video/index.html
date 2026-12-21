@@ -513,6 +513,11 @@
       object-fit: cover;
     }
 
+    .thumb-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+    .thumb-grid .storyboard-strip { margin-top:0 }
+    .thumb-grid .btn { margin-top:14px; width:100%; justify-content:center }
+    @media (max-width:760px) { .thumb-grid { grid-template-columns:1fr } }
+
     .storyboard-strip {
       margin-top: 20px;
       padding: 14px;
@@ -1626,27 +1631,22 @@
         </div>
       </section>
 
-      <!-- 섹션 2-2: 유튜브 고클릭률 클레이 썸네일 디자인 -->
       <section id="thumbSection" class="clay-surface panel" aria-labelledby="thumbHeading">
-        <div class="panel-head">
-          <div>
-            <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 트렌디 클레이 썸네일</h2>
-            <p class="panel-lead" data-i18n="thumbLead">모바일 유튜브 피드(320px)에서도 1초 만에 읽히도록 고대비 다크 클레이 스튜디오, 틸트 옐로 하이라이트 슬랩, 대형 박주임 3D 캐릭터, 우하단 타임스탬프 세이프 존을 적용했습니다.</p>
+        <div class="panel-head"><div>
+          <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 썸네일</h2>
+          <p class="panel-lead" data-i18n="thumbLead">같은 주제를 두 가지 분위기로 담았습니다. 밝은 영상은 햇살 아래 펼친 동네 지도로, 어두운 영상은 창문을 잇는 불빛으로 시작합니다.</p>
+        </div><span class="badge badge-blue num">1920 × 1080 PNG</span></div>
+        <div class="thumb-grid">
+          <div class="clay-sunken storyboard-strip">
+            <div class="storyboard-strip-head"><span data-i18n="thumbLight">밝은 썸네일</span></div>
+            <img id="thumbPreview" src="ko/references/thumbnail.png" alt="빨간 하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="thumbDayDownload">밝은 썸네일 PNG ↓</a>
           </div>
-          <div class="meta-badges">
-            <span class="badge badge-yellow" data-i18n="thumbBadge1">YouTube CTR 최적화</span>
-            <span class="badge badge-blue num">1920 × 1080 PNG</span>
+          <div class="clay-sunken storyboard-strip">
+            <div class="storyboard-strip-head"><span data-i18n="thumbDark">어두운 썸네일</span></div>
+            <img id="thumbPreviewDark" src="ko/references/thumbnail-dark.png" alt="창문을 잇는 하트 모양 불빛과 ‘이웃은 어떻게 연결될까?’ 제목" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownloadDark" class="btn btn-primary" href="ko/references/thumbnail-dark.png" download="community-organizing-ko-thumbnail-dark.png" data-i18n="thumbNightDownload">어두운 썸네일 PNG ↓</a>
           </div>
-        </div>
-        <div class="clay-sunken storyboard-strip" style="margin-top: 0;">
-          <div class="storyboard-strip-head">
-            <span data-i18n="thumbStageLabel">유튜브 썸네일 프리뷰 (영상 첫 0–2초 표지와 100% 동일 · 우하단 재생시간 배지 회피 설계)</span>
-            <span class="num">build-thumbnail.mjs</span>
-          </div>
-          <img id="thumbPreview" src="ko/references/thumbnail.png" alt="유튜브 트렌디 클레이 썸네일 미리보기" loading="lazy" width="1920" height="1080">
-        </div>
-        <div class="action-bar">
-          <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="downloadThumb">한국어 썸네일 PNG ↓</a>
         </div>
       </section>
 
@@ -1912,11 +1912,14 @@
         capFx6: '도장 스탬프',
 
         // 유튜브 썸네일 섹션
-        thumbHeading: '유튜브 트렌디 클레이 썸네일',
-        thumbLead: '모바일 유튜브 피드(320px)에서도 1초 만에 읽히도록 고대비 다크 클레이 스튜디오, 틸트 옐로 하이라이트 슬랩, 대형 박주임 3D 캐릭터, 우하단 타임스탬프 세이프 존을 적용했습니다.',
-        thumbBadge1: 'YouTube CTR 최적화',
-        thumbStageLabel: '유튜브 썸네일 프리뷰 (영상 첫 0–2초 표지와 100% 동일 · 우하단 재생시간 배지 회피 설계)',
-        thumbAlt: '다크 클레이 스튜디오 배경에 노란 하이라이트 슬랩과 대형 박주임 캐릭터를 배치한 유튜브용 클레이 썸네일',
+        thumbHeading: '유튜브 썸네일',
+        thumbLead: '같은 주제를 두 가지 분위기로 담았습니다. 밝은 영상은 햇살 아래 펼친 동네 지도로, 어두운 영상은 창문을 잇는 불빛으로 시작합니다.',
+        thumbLight: '밝은 썸네일',
+        thumbDark: '어두운 썸네일',
+        thumbAlt: '빨간 하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목',
+        thumbDarkAlt: '창문을 잇는 하트 모양 불빛과 ‘이웃은 어떻게 연결될까?’ 제목',
+        thumbDayDownload: '밝은 썸네일 PNG ↓',
+        thumbNightDownload: '어두운 썸네일 PNG ↓',
 
         // 24가지 모션그래픽 기법 섹션
         m24Heading: '모션그래픽 핵심 기법 24선 · AI 프롬프트 팩',
@@ -2085,11 +2088,14 @@
         capFx6: 'Bounce Stamp',
 
         // YouTube thumbnail section
-        thumbHeading: 'Trending YouTube Clay Thumbnail',
-        thumbLead: 'Engineered for instant mobile YouTube legibility with a high-contrast dark clay studio backdrop, tilted Clay Yellow highlight slab, oversized 3D Park Juim hero, and a clear bottom-right timestamp safe zone.',
-        thumbBadge1: 'YouTube CTR Ready',
-        thumbStageLabel: 'YouTube Thumbnail Preview (matches 0–2s opening card · bottom-right duration badge safe)',
-        thumbAlt: 'High-contrast YouTube Clay thumbnail with tilted Clay Yellow title slab and oversized 3D Park Juim character',
+        thumbHeading: 'YouTube thumbnails',
+        thumbLead: 'Two takes on community organizing. The light version opens on a sunlit map. The dark version follows a glowing thread from home to home.',
+        thumbLight: 'Light cover',
+        thumbDark: 'Dark cover',
+        thumbAlt: 'Three houses under a heart-shaped pin with the title “Small steps. Big change.”',
+        thumbDarkAlt: 'A glowing heart connects three houses beneath “What brings us together?”',
+        thumbDayDownload: 'Download light PNG ↓',
+        thumbNightDownload: 'Download dark PNG ↓',
 
         // 24 motion techniques section
         m24Heading: '24 Motion Graphics Techniques · AI Prompt Pack',
@@ -2208,7 +2214,7 @@
       const isDark = currentVideoTheme === 'dark';
 
       const videoSrc = lang + '/references/' + (isDark ? 'example-video-dark.mp4' : 'example-video.mp4');
-      const posterSrc = lang + '/references/thumbnail.png';
+      const posterSrc = lang + '/references/thumbnail' + (isDark ? '-dark' : '') + '.png';
       const boardSrc = lang + '/references/' + (isDark ? 'storyboard-dark.png' : 'storyboard.png');
       const boardLabel = isDark ? t.storyboardLabelDark : t.storyboardLabel;
       const dlName = isDark ? 'community-organizing-' + lang + '-dark.mp4' : 'community-organizing-' + lang + '.mp4';
@@ -2238,7 +2244,7 @@
           </div>
           <div class="action-bar">
             <a class="btn btn-primary" href="${videoSrc}" download="${dlName}">${dlLabel}</a>
-            <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail.png">${t.downloadThumb}</a>
+            <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail${isDark ? '-dark' : ''}.png">${isDark ? t.thumbNightDownload : t.thumbDayDownload}</a>
             <a class="btn btn-secondary" href="${zipHref}" download="${lang}.zip">${t.downloadZip}</a>
           </div>
           <div class="clay-sunken storyboard-strip">
@@ -2288,10 +2294,16 @@
 
       const pipImg = document.getElementById('pipPreview');
       if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
-      const thumbImg = document.getElementById('thumbPreview');
-      if (thumbImg) { thumbImg.src = nextLang + '/references/thumbnail.png'; thumbImg.alt = t.thumbAlt; }
-      const thumbDl = document.getElementById('thumbSectionDownload');
-      if (thumbDl) { thumbDl.href = nextLang + '/references/thumbnail.png'; thumbDl.download = 'community-organizing-' + nextLang + '-thumbnail.png'; }
+      for (const dark of [false, true]) {
+        const id = dark ? 'Dark' : '';
+        const filename = 'thumbnail' + (dark ? '-dark' : '') + '.png';
+        const img = document.getElementById('thumbPreview' + id);
+        const link = document.getElementById('thumbSectionDownload' + id);
+        img.src = nextLang + '/references/' + filename;
+        img.alt = dark ? t.thumbDarkAlt : t.thumbAlt;
+        link.href = img.src;
+        link.download = 'community-organizing-' + nextLang + '-' + filename;
+      }
       const pipSnippet = document.getElementById('pipSnippetCmd');
       if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
       const m24Prompt = document.getElementById('m24PromptCmd');

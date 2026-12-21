@@ -1,5 +1,9 @@
 # Park Juim Clay Motion Graphics
 
+The light cover uses a red pin over a sunny neighborhood map. The dark cover uses a glowing heart connecting windows at night. Keep both covers free of characters and statistics.
+
+Light example `references/thumbnail.png` · Dark example `references/thumbnail-dark.png`
+
 A 32-second Community Organizing video starter combining Park Juim Clay Kit tactile surfaces, 3D clay characters & icons, and modern kinetic bento motion graphics. It opens with a 2-second static cover followed by six 5-second scenes (five Day Clay beats + one Night Clay finale).
 
 [Eight YouTube styles and six classic captions](PIP_GUIDE.md)

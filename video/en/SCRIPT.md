@@ -1,6 +1,6 @@
 0–2 s
-Thumbnail — Community Organizing
-Meet neighbors and build lasting care
+Community Organizing
+Small steps. Big change.
 
 2–7 s
 Change starts with people

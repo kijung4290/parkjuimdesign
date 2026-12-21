@@ -51,7 +51,9 @@
     "appearances": 1,
     "exportPng": true,
     "sameVisualAsOpening": true,
-    "titleMaxLines": 2
+    "titleMaxLines": 2,
+    "characters": false,
+    "nightTitlePx": 151
   },
   "typography": {
     "fontVariable": "assets/fonts/PretendardVariable.woff2",
@@ -59,7 +61,7 @@
     "bodyWeight": 600,
     "bodyTitlePx": [72, 80],
     "captionPillPx": 31,
-    "thumbnailTitlePx": 138
+    "thumbnailTitlePx": 177
   },
   "artLibrary": {
     "engine": "clay-motion.mjs",
@@ -83,6 +85,7 @@
   },
   "references": {
     "thumbnail": "references/thumbnail.png",
+    "thumbnailDark": "references/thumbnail-dark.png",
     "scene": "references/scene.png",
     "storyboard": "references/storyboard.png",
     "pip": "references/pip-example.png",

@@ -26,13 +26,13 @@
 ## Typography (Pretendard Variable)
 
 Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
-- **Thumbnail headline**: 900 weight, 128 px, up to 2 lines (accent line in `#3B86F7`)
+- **Thumbnail headline**: 900 weight, 149 px by day, 143 px at night, up to 2 lines
 - **Scene kinetic headline**: 900 weight, 70–80 px, masked slide-up reveal
 - **Top chrome**: chapter pill + `tabular-nums` progress bar
 - **Captions** use one of eight scene styles. See PIP_GUIDE.md for dialogue, interview, Shorts and five more options, plus the six classic Clay styles.
 
 ## YouTube Thumbnail & Product Walkthroughs
 
-The thumbnail uses a high-contrast Dark Clay Studio backdrop (`#141A26` with Clay Blue & Gold rim lighting), oversized 2-line display typography (`138–146 px`) with a tilted Clay Yellow (`#F5B82E`) highlight slab, a 548 px 3D Park Juim hero (`park-12`), and a clear bottom-right timestamp safe zone so YouTube's duration badge never overlaps copy.
+The light cover uses a red pin over a sunny neighborhood map. The dark cover uses a glowing heart connecting windows at night. Keep both covers free of characters and statistics.
 
 Vary body layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a Night Clay finale. For software tutorials and self-filmed PiP clips, see `PRODUCT_SCREENS.md` and `PIP_GUIDE.md` (`assets/footage/`).
