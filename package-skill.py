@@ -7,7 +7,7 @@ skill=Path('skills/parkjuim-design')
 if len(sys.argv)>1:
     import pymupdf as pdf
     merged=pdf.open()
-    for name in ['index','project','plan','minutes','invite','results','meeting','charts','patterns','guide']:
+    for name in ['index','project','plan','onepage','minutes','invite','results','meeting','charts','patterns','guide']:
         with pdf.open(Path(sys.argv[1])/(name+'.pdf')) as doc:
             assert len(doc)>0
             if name not in ('charts','patterns'):assert len(doc)==(3 if name=='index' else 1)

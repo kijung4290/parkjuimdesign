@@ -28,6 +28,10 @@ nav .kit-back{color:var(--strong)}
 .page.compact :is(td,th){padding-block:6px}
 .page.compact figure h3{font-size:16px}
 .form-page {--section:24px}
+.onepage .facts{margin-top:8px}
+.onepage .facts td{overflow-wrap:anywhere}
+.onepage .lead strong{color:var(--strong)}
+.onepage .blank{overflow-wrap:anywhere}
 .form-page .source {margin-top:20px;font-size:13px;border-top:1px solid #9fa8b1;padding-top:10px}
 .page .facts {margin-top:20px;table-layout:fixed;font-size:14px}
 .facts th{width:17%}

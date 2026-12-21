@@ -1,6 +1,6 @@
 ﻿const links = [
  ['index.html','슈퍼비전 요청서'],['project.html','사업 소개서'],['results.html','결과 보고서'],['meeting.html','회의 자료'],
- ['plan.html','사업계획서'],['minutes.html','회의록'],['invite.html','주민 안내문'],
+ ['plan.html','사업계획서'],['onepage.html','원페이지 기획서'],['minutes.html','회의록'],['invite.html','주민 안내문'],
  ['charts.html','차트와 도표'],['patterns.html','문단과 각주'],['guide.html','디자인 가이드'],['ppt/templates.html','PPT 템플릿 10종']
 ];
 const nav=document.createElement('nav');
@@ -24,7 +24,7 @@ if (!document.body.hasAttribute('data-standalone')) {
  nav.append(plots)
 } else nav.querySelectorAll('a').forEach(a=>a.remove())
 document.body.prepend(nav);
-const forms=links.slice(4,7);
+const forms=links.slice(4,8);
 for(const [url] of forms) nav.querySelector('a[href="'+url+'"]')?.classList.add('fillable');
 const form=document.querySelector('.form-page');
 if(form){

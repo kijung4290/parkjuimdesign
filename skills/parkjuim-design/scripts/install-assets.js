@@ -101,7 +101,7 @@ document.fonts.ready.then(()=>{
  }
 }else if(mode==='doc'){
  const key=ids[0]
- if(ids.length!==1||!['index','project','plan','minutes','invite','meeting','results','guide','charts','patterns'].includes(key))fail('Choose a document template')
+ if(ids.length!==1||!['index','project','plan','onepage','minutes','invite','meeting','results','guide','charts','patterns'].includes(key))fail('Choose a document template')
  for(const f of fs.readdirSync(src(docAssets)))copy(docAssets+f,'assets/'+f)
  files.set('index.html',read('docs_set/'+key+'.html').replace('<body ','<body data-standalone '))
 }else{

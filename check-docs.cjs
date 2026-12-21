@@ -8,7 +8,7 @@ const {pathToFileURL}=require('url'),path=require('path')
   await session.send('DOM.enable')
   await session.send('CSS.enable')
   p.on('pageerror',e=>{console.error(e);process.exitCode=1})
-  for(const key of ['index','project','plan','minutes','invite','results','meeting','charts','patterns','guide']){
+  for(const key of ['index','project','plan','onepage','minutes','invite','results','meeting','charts','patterns','guide']){
    await p.goto(pathToFileURL(path.resolve('docs_set',key+'.html')).href)
    await p.evaluate(()=>document.fonts.ready)
    const {root}=await session.send('DOM.getDocument')
