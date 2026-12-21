@@ -1,5 +1,9 @@
 # 박주임 발표 서식
 
+## 효과 재생과 저장
+
+templates.html에서 전환 재생은 장 전환 후 요소 효과를 보여 준다. 강조 재생은 현재 장의 요소 동작만 다시 보여 준다. 사용자가 강조 재생을 원하면 animation을 auto 또는 요청한 동작으로 두고 animate를 끄지 않는다. 웹에서 R 키로 다시 재생할 수 있다. PowerPoint 슬라이드 쇼에서는 장에 진입할 때 강조가 시작된다. 웹 재생 버튼은 PPTX에 들어가지 않는다. 동작 줄이기 환경에서는 자동 재생을 생략하고 직접 누른 재생 버튼만 작동한다.
+
 ## 요청을 명세로 옮기기
 
 “주민 간담회 안건을 안건 회의 템플릿으로 만들고 페이드와 떠오르기를 넣어 줘”라고 하면 demo-navy.json을 바탕으로 `"template":"안건 회의", "transition":"fade", "animation":"lift"`를 지정한다.
@@ -77,5 +81,5 @@
 - 좌표계는 1280×720이다. text, box, chart, table로 원본 폰트와 점토 스타일을 유지한다. 차트는 예시 축 범위와 데이터 개수에 맞춰져 있으므로 데이터가 달라지면 웹 표시와 PPTX 축 및 범례를 함께 조정한다.
 - 브라우저 글꼴은 로컬 Pretendard다. PPTX는 설치된 Pretendard를 사용한다. 실제 장수, 슬라이드 밖으로 넘치는 요소, 차트의 근거와 단위, PPTX 내 편집 가능 여부를 확인한다.
 
-- build.py의 effects 목록으로 장별 전환을 지정한다. fade, push, split, wipe, diamond, cover, zoom, none 중 고른다. 목록은 순환하며 PPTX와 웹 기본값에 함께 반영된다. 웹에서 고른 효과는 다운로드 파일에 저장되지 않는다.
+- build.py의 effects 목록으로 장별 전환을 지정한다. fade, push, split, wipe, diamond, cover, zoom, none 중 고른다. 목록은 순환하며 PPTX와 웹 기본값에 함께 반영된다. 기본 8장 예시의 웹 설정은 미리보기 전용이다. 상황별 템플릿 10종은 ‘효과 적용 PPTX’로 선택한 전환과 요소 효과를 저장한다.
 - 장 전환과 별도로 build.py에서 대상 생성 직후 cue(kind, delay, count)를 호출한다. delay는 밀리초, count는 직전에 생성한 PPT 개체 수다. 카드 묶음은 lift, 핵심 숫자는 number, 문구는 focus, 표는 budget, 차트는 graph 또는 ring으로 지정한다. 웹에서 여러 요소를 사용하는 차트는 parts로 실제 웹 요소 수를 전달한다. 웹 전용 도넛 조각 분리와 밑줄은 PPTX에서 차트 전체 이동 및 텍스트 확대에 대응한다. 차트나 표를 이미지로 변환하지 않는다.

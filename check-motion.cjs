@@ -1,0 +1,68 @@
+// 브라우저 재생과 실제 다운로드 파일의 효과를 함께 확인한다.
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const {chromium}=require('playwright')
+const {unzipSync,strFromU8}=require('./docs_set/ppt/fflate.js')
+const url=process.argv[2]||pathToFileURL(path.resolve('docs_set/ppt/templates.html')).href
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+  const page=await browser.newPage()
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('dialog',async d=>{errors.push(d.message());await d.dismiss()})
+  await page.goto(url)
+  const download=async selector=>{
+   const [file]=await Promise.all([page.waitForEvent('download',{timeout:8000}),page.click(selector)])
+   return fs.readFileSync(await file.path())
+  }
+  await page.locator('.pick').nth(6).click()
+  await page.selectOption('#fx',{label:'밀어내기'})
+  await page.selectOption('#anim',{label:'회전'})
+  assert.match(await page.locator('output').innerText(),/사업 성과보고.*밀어내기.*회전/)
+  const check=(bytes,fx,anim)=>{
+   const files=unzipSync(bytes)
+   assert(!files['motion.json'])
+   const slides=Object.keys(files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))
+   assert(slides.length>=4)
+   for(const name of slides){
+    const xml=strFromU8(files[name])
+    assert(fx?xml.includes('<p:'+fx):!xml.includes('<p:transition'),name+' 전환')
+    assert(anim?xml.includes('<p:'+anim):!xml.includes('<p:timing'),name+' 요소')
+   }
+  }
+  check(await download('#save'),'push','animRot')
+  await page.click('#preview')
+  assert.equal(await page.inputValue('#effect'),'push')
+  assert.equal(await page.inputValue('#animation'),'spin')
+  await page.click('#replay')
+  await page.waitForFunction(()=>document.querySelector('.outgoing'))
+  await page.click('#highlight')
+  await page.waitForFunction(()=>document.getAnimations().some(a=>a.effect.getKeyframes().some(k=>k.transform==='rotate(360deg)')))
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.click('#next')
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
+  await page.click('#highlight')
+  assert(await page.evaluate(()=>document.getAnimations().length)>0)
+  await page.selectOption('#animation','lift')
+  await page.selectOption('#effect','wipe')
+  check(await download('a.primary'),'wipe','animMotion')
+  await page.click('#details')
+  assert(await page.isDisabled('#highlight'))
+  await page.selectOption('#effect','none')
+  check(await download('a.primary'),null,null)
+  await page.click('a[href^="templates.html"]')
+  assert.equal(await page.innerText('#selected'),'사업 성과보고')
+  assert.equal(await page.getAttribute('#highlight','aria-disabled'),'true')
+  await page.selectOption('#anim',{label:'강조 확대'})
+  const spec=JSON.parse(await download('.links a[href="demo-ocean.json"]'))
+  assert.equal(spec.animation,'focus')
+  assert.equal(spec.transition,'none')
+  await page.click('#highlight')
+  assert.equal(await page.inputValue('#animation'),'focus')
+  await page.waitForFunction(()=>document.getAnimations().length>0)
+  assert.deepEqual(errors,[])
+  console.log('목록, 전환·강조 재생, 동작 줄이기, PPTX·JSON 효과 저장 확인 완료')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

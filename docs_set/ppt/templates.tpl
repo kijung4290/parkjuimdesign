@@ -31,12 +31,15 @@ label{display:flex;gap:8px;align-items:center;font-weight:700}
 input,select,#copy{padding:9px 12px;border-radius:10px;background:#edf1f6;min-width:0}
 input{cursor:text;width:100%}label:first-child{flex:1;min-width:200px;white-space:nowrap}
 #copy{background:#185fc0;color:white;font-weight:700}
+#actions{margin-top:12px;gap:10px}
+#actions a{background:#e6eefb;padding:7px 12px;border-radius:10px}
+#actions a[aria-disabled=true]{color:#687889;background:#edf1f6;cursor:default}
 output{display:block;margin-top:10px;overflow-wrap:anywhere}
 @media(max-width:840px){main{grid-template-columns:1fr}aside{position:static}.controls{gap:10px}label:first-child{flex-basis:100%}body{font-size:14px}}
 </style>
 <nav><a id="back" href="../index.html">← 문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
 <h1>상황별 발표 템플릿 10종</h1>
-<p>발표 목적에 맞는 구성을 선택하세요. 예시 PPTX는 기본 효과로 제공하며, 선택한 효과와 내용은 요청문에 반영됩니다.</p>
+<p>발표 목적에 맞는 구성을 선택하세요. 선택한 효과는 미리보기와 예시 PPTX에 적용됩니다. 입력한 내용은 요청문에만 들어갑니다.</p>
 <aside>
 <div class="controls">
 <label>내용<input id="topic" placeholder="예) 동네 도서관 이용 안내"></label>
@@ -45,14 +48,46 @@ output{display:block;margin-top:10px;overflow-wrap:anywhere}
 <button id="copy">요청문 복사</button>
 </div>
 <output aria-live="polite"></output>
+<nav id="actions" style="margin-bottom:0" aria-label="선택한 템플릿 효과">
+<b id="selected"></b><a id="preview">전환 재생</a><a id="highlight">강조 재생</a><a id="save" href="demo-clay.pptx" download>효과 적용 PPTX ↓</a>
+</nav>
 </aside>
 <main><!--cards--></main>
+<!--scripts-->
 <script>
 const resize=new ResizeObserver(entries=>entries.forEach(e=>e.target.style.setProperty('--scale',e.contentRect.width/1280)))
 document.querySelectorAll('.frame').forEach(el=>resize.observe(el))
 const $=s=>document.querySelector(s)
+const params=new URLSearchParams(location.search)
+const buttons=[...document.querySelectorAll('.pick')]
+const stemOf=button=>button.nextElementSibling.querySelector('a').getAttribute('href').split('.')[0]
+const chosen=buttons.find(button=>stemOf(button)===params.get('template'))
+if(chosen){
+ buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===chosen)))
+}
+const idOf=(select,ids)=>{
+ const index=ids.indexOf(params.get(select.id==='fx'?'transition':'animation'))
+ if(index>=0)select.selectedIndex=index
+ return ()=>ids[select.selectedIndex]
+}
+const fx=idOf($('#fx'),<!--fxKeys-->)
+const anim=idOf($('#anim'),<!--animKeys-->)
+function settings(){return new URLSearchParams({transition:fx(),animation:anim()})}
 function update(){
- $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 내용을 바탕으로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정을 적용해 줘.'
+ const button=$('.pick[aria-pressed=true]')
+ const stem=stemOf(button)
+ $('#selected').textContent=button.dataset.name
+ $('#save').href=stem+'.pptx'
+ for(const link of document.querySelectorAll('.links a:first-child')){
+  link.href=link.getAttribute('href').split('?')[0]+'?'+settings()+'&play=preview'
+ }
+ for(const [id,key,play] of [['preview',fx(),'transition'],['highlight',anim(),'highlight']]){
+  const link=$('#'+id)
+  link.setAttribute('aria-disabled',String(key==='none'))
+  if(key==='none')link.removeAttribute('href')
+  else link.href=stem+'.html?'+settings()+'&play='+play
+ }
+ $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 주제로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정으로 해 줘.'
  $('#copy').textContent='요청문 복사'
 }
 document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{
@@ -62,6 +97,7 @@ document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{
  if(matchMedia('(max-width:840px)').matches)$('aside').scrollIntoView()
 })
 $('aside').oninput=update
+bindDownloads(settings)
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('output').textContent);$('#copy').textContent='복사 완료'}
  catch{getSelection().selectAllChildren($('output'));$('#copy').textContent='직접 복사하세요'}

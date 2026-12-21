@@ -31,12 +31,15 @@ label{display:flex;gap:8px;align-items:center;font-weight:700}
 input,select,#copy{padding:9px 12px;border-radius:10px;background:#edf1f6;min-width:0}
 input{cursor:text;width:100%}label:first-child{flex:1;min-width:200px;white-space:nowrap}
 #copy{background:#185fc0;color:white;font-weight:700}
+#actions{margin-top:12px;gap:10px}
+#actions a{background:#e6eefb;padding:7px 12px;border-radius:10px}
+#actions a[aria-disabled=true]{color:#687889;background:#edf1f6;cursor:default}
 output{display:block;margin-top:10px;overflow-wrap:anywhere}
 @media(max-width:840px){main{grid-template-columns:1fr}aside{position:static}.controls{gap:10px}label:first-child{flex-basis:100%}body{font-size:14px}}
 </style>
 <nav><a id="back" href="../index.html">← 문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
 <h1>상황별 발표 템플릿 10종</h1>
-<p>발표 목적에 맞는 구성을 선택하세요. 예시 PPTX는 기본 효과로 제공하며, 선택한 효과와 내용은 요청문에 반영됩니다.</p>
+<p>발표 목적에 맞는 구성을 선택하세요. 선택한 효과는 미리보기와 예시 PPTX에 적용됩니다. 입력한 내용은 요청문에만 들어갑니다.</p>
 <aside>
 <div class="controls">
 <label>내용<input id="topic" placeholder="예) 동네 도서관 이용 안내"></label>
@@ -45,83 +48,115 @@ output{display:block;margin-top:10px;overflow-wrap:anywhere}
 <button id="copy">요청문 복사</button>
 </div>
 <output aria-live="polite"></output>
+<nav id="actions" style="margin-bottom:0" aria-label="선택한 템플릿 효과">
+<b id="selected"></b><a id="preview">전환 재생</a><a id="highlight">강조 재생</a><a id="save" href="demo-clay.pptx" download>효과 적용 PPTX ↓</a>
+</nav>
 </aside>
 <main><article style="--accent:#2266CC">
    <button class="pick" aria-pressed="true" data-name="기관 소개">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#ECEEF2"><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#2266CC;font-weight:800;text-align:left;line-height:36px">01    기관 소개</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">기관 소개   /   가상 사례</div><div class="tile" style="left:780px;top:135px;width:407px;height:407px;background:#DCE9FE;border-radius:203px"></div><div data-cue="float" data-delay="50" class="pic" style="left:840px;top:190px;width:288px;height:288px;"><img src="../../icons/home.png" alt="home" width="288" height="288"></div><div class="tile" style="left:737px;top:184px;width:55px;height:55px;background:#F5B82E;border-radius:28px"></div><div class="tile" style="left:1134px;top:466px;width:76px;height:76px;background:#22B573;border-radius:38px"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#191F28;font-weight:800;text-align:left;line-height:93px">처음 만나는</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#2266CC;font-weight:800;text-align:left;line-height:126px">이웃복지관</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#191F28;font-weight:800;text-align:left;line-height:57px">새로 이사 온 주민을 위한 이용 안내</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>01　기관 소개</strong><small>기관 역할 → 서비스 → 이용 절차 → 문의</small>
    </button>
-   <div class="links"><a href="demo-clay.html">5장 미리보기 ↗</a><a href="demo-clay.json" download>구성 JSON ↓</a><a href="demo-clay.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-clay.html">5장 미리보기 ↗</a><a href="demo-clay.json" download>구성 JSON ↓</a><a href="demo-clay.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#183D6A">
    <button class="pick" aria-pressed="false" data-name="안건 회의">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#F7F9FC"><div class="" style="left:0px;top:0px;width:38px;height:720px;background:#183D6A;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#183D6A;font-weight:800;text-align:left;line-height:36px">01    안건 회의</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">안건 회의   /   가상 사례</div><div class="" style="left:756px;top:96px;width:524px;height:528px;background:#183D6A;border-radius:0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:847px;top:190px;width:288px;height:288px;"><img src="../../icons/chat.png" alt="chat" width="288" height="288"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#112846;font-weight:800;text-align:left;line-height:93px">운영위원회</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#183D6A;font-weight:800;text-align:left;line-height:126px">공간 배정</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#112846;font-weight:800;text-align:left;line-height:57px">수요일 오후 강당 사용 안건</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>02　안건 회의</strong><small>논의 사항 → 대안 비교 → 결정 기록 → 후속 조치</small>
    </button>
-   <div class="links"><a href="demo-navy.html">5장 미리보기 ↗</a><a href="demo-navy.json" download>구성 JSON ↓</a><a href="demo-navy.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-navy.html">5장 미리보기 ↗</a><a href="demo-navy.json" download>구성 JSON ↓</a><a href="demo-navy.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#176046">
    <button class="pick" aria-pressed="false" data-name="사업 제안">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#EDF4EA"><div class="" style="left:74px;top:23px;width:38px;height:8px;background:#176046;border-radius:4px"></div><div class="" style="left:120px;top:23px;width:38px;height:8px;background:#CDE7D4;border-radius:4px"></div><div class="" style="left:166px;top:23px;width:38px;height:8px;background:#CDE7D4;border-radius:4px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#176046;font-weight:800;text-align:left;line-height:36px">01    사업 제안</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">사업 제안   /   가상 사례</div><div class="" style="left:56px;top:96px;width:470px;height:524px;background:#CDE7D4;border-radius:230px"></div><div data-cue="float" data-delay="50" class="pic" style="left:147px;top:190px;width:288px;height:288px;"><img src="../../icons/goal.png" alt="goal" width="288" height="288"></div><div class="txt" style="left:560px;top:157px;width:680px;height:93px;font-size:72px;color:#173C32;font-weight:800;text-align:left;line-height:93px">주민이 제안하는</div><div data-cue="focus" data-delay="450" class="txt" style="left:556px;top:246px;width:680px;height:126px;font-size:108px;color:#176046;font-weight:800;text-align:left;line-height:126px">동네 정원</div><div class="txt" style="left:562px;top:405px;width:664px;height:57px;font-size:34px;color:#173C32;font-weight:800;text-align:left;line-height:57px">유휴 공간 활용 시범사업</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>03　사업 제안</strong><small>필요성 → 실행 계획 → 예산 → 승인 요청</small>
    </button>
-   <div class="links"><a href="demo-forest.html">5장 미리보기 ↗</a><a href="demo-forest.json" download>구성 JSON ↓</a><a href="demo-forest.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-forest.html">5장 미리보기 ↗</a><a href="demo-forest.json" download>구성 JSON ↓</a><a href="demo-forest.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#B6322B">
    <button class="pick" aria-pressed="false" data-name="행사 안내">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#FFF2EB"><div class="" style="left:0px;top:0px;width:1280px;height:18px;background:#B6322B;border-radius:0px"></div><div class="" style="left:0px;top:702px;width:1280px;height:18px;background:#B6322B;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#B6322B;font-weight:800;text-align:left;line-height:36px">01    행사 안내</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">행사 안내   /   가상 사례</div><div class="" style="left:785px;top:142px;width:430px;height:430px;background:#B6322B;border-radius:0px"></div><div class="" style="left:755px;top:112px;width:430px;height:430px;background:#FFD1BD;border-radius:0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:840px;top:190px;width:288px;height:288px;"><img src="../../icons/calendar.png" alt="calendar" width="288" height="288"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#47231F;font-weight:800;text-align:left;line-height:93px">온 가족이 함께하는</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#B6322B;font-weight:800;text-align:left;line-height:126px">토요 장터</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#47231F;font-weight:800;text-align:left;line-height:57px">5월 9일 토요일  ·  복지관 앞마당</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   04</div></div></div>
     <strong>04　행사 안내</strong><small>일시와 장소 → 시간표 → 참가 신청 → 준비물</small>
    </button>
-   <div class="links"><a href="demo-coral.html">4장 미리보기 ↗</a><a href="demo-coral.json" download>구성 JSON ↓</a><a href="demo-coral.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-coral.html">4장 미리보기 ↗</a><a href="demo-coral.json" download>구성 JSON ↓</a><a href="demo-coral.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#292929">
    <button class="pick" aria-pressed="false" data-name="조사 결과">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#FAF9F5"><div class="" style="left:74px;top:32px;width:1130px;height:2px;background:#292929;border-radius:0px"></div><div class="" style="left:74px;top:688px;width:1130px;height:2px;background:#292929;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#292929;font-weight:800;text-align:left;line-height:36px">01    조사 결과</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">조사 결과   /   가상 사례</div><div class="" style="left:533px;top:106px;width:2px;height:500px;background:#292929;border-radius:0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:147px;top:190px;width:288px;height:288px;"><img src="../../icons/search.png" alt="search" width="288" height="288"></div><div class="txt" style="left:560px;top:157px;width:680px;height:93px;font-size:72px;color:#151515;font-weight:800;text-align:left;line-height:93px">주민 100명에게 물은</div><div data-cue="focus" data-delay="450" class="txt" style="left:556px;top:246px;width:680px;height:126px;font-size:108px;color:#292929;font-weight:800;text-align:left;line-height:126px">희망 운영 시간</div><div class="txt" style="left:562px;top:405px;width:664px;height:57px;font-size:34px;color:#151515;font-weight:800;text-align:left;line-height:57px">봄 학기 수업 시간대 수요 조사</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>05　조사 결과</strong><small>조사 설계 → 응답 분포 → 해석 한계 → 개선안</small>
    </button>
-   <div class="links"><a href="demo-mono.html">5장 미리보기 ↗</a><a href="demo-mono.json" download>구성 JSON ↓</a><a href="demo-mono.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-mono.html">5장 미리보기 ↗</a><a href="demo-mono.json" download>구성 JSON ↓</a><a href="demo-mono.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#643CA7">
    <button class="pick" aria-pressed="false" data-name="참여 워크숍">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#F5F1FF"><div class="" style="left:1230px;top:48px;width:16px;height:16px;background:#E2D6FF;border-radius:8px"></div><div class="" style="left:1230px;top:74px;width:16px;height:16px;background:#643CA7;border-radius:8px"></div><div class="" style="left:1230px;top:100px;width:16px;height:16px;background:#E2D6FF;border-radius:8px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#643CA7;font-weight:800;text-align:left;line-height:36px">01    참여 워크숍</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">참여 워크숍   /   가상 사례</div><div class="" style="left:740px;top:100px;width:450px;height:450px;background:#E2D6FF;border-radius:225px"></div><div class="" style="left:1104px;top:423px;width:124px;height:124px;background:#8857CF;border-radius:62px"></div><div data-cue="float" data-delay="50" class="pic" style="left:840px;top:190px;width:288px;height:288px;"><img src="../../icons/idea.png" alt="idea" width="288" height="288"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#33254C;font-weight:800;text-align:left;line-height:93px">우리 동네</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#643CA7;font-weight:800;text-align:left;line-height:126px">산책길 워크숍</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#33254C;font-weight:800;text-align:left;line-height:57px">주민 소그룹 활동  ·  60분</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>06　참여 워크숍</strong><small>토론 질문 → 조별 역할 → 시간 배분 → 실행 약속</small>
    </button>
-   <div class="links"><a href="demo-iris.html">5장 미리보기 ↗</a><a href="demo-iris.json" download>구성 JSON ↓</a><a href="demo-iris.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-iris.html">5장 미리보기 ↗</a><a href="demo-iris.json" download>구성 JSON ↓</a><a href="demo-iris.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#00657D">
    <button class="pick" aria-pressed="false" data-name="사업 성과보고">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#ECF8FA"><div class="" style="left:0px;top:690px;width:1280px;height:10px;background:#C4EBF2;border-radius:0px"></div><div class="" style="left:0px;top:700px;width:1280px;height:10px;background:#05869D;border-radius:0px"></div><div class="" style="left:0px;top:710px;width:1280px;height:10px;background:#00657D;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#00657D;font-weight:800;text-align:left;line-height:36px">01    사업 성과보고</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">사업 성과보고   /   가상 사례</div><div class="" style="left:48px;top:133px;width:480px;height:64px;background:#C4EBF2;border-radius:32px"></div><div class="" style="left:48px;top:207px;width:460px;height:64px;background:#C4EBF2;border-radius:32px"></div><div class="" style="left:48px;top:281px;width:440px;height:64px;background:#C4EBF2;border-radius:32px"></div><div class="" style="left:48px;top:355px;width:420px;height:64px;background:#C4EBF2;border-radius:32px"></div><div class="" style="left:48px;top:429px;width:400px;height:64px;background:#C4EBF2;border-radius:32px"></div><div class="" style="left:48px;top:503px;width:380px;height:64px;background:#C4EBF2;border-radius:32px"></div><div data-cue="float" data-delay="50" class="pic" style="left:147px;top:190px;width:288px;height:288px;"><img src="../../icons/chart.png" alt="chart" width="288" height="288"></div><div class="txt" style="left:560px;top:157px;width:680px;height:93px;font-size:72px;color:#093747;font-weight:800;text-align:left;line-height:93px">상반기 운영 결과</div><div data-cue="focus" data-delay="450" class="txt" style="left:556px;top:246px;width:680px;height:126px;font-size:108px;color:#00657D;font-weight:800;text-align:left;line-height:126px">공동 식사 모임</div><div class="txt" style="left:562px;top:405px;width:664px;height:57px;font-size:34px;color:#093747;font-weight:800;text-align:left;line-height:57px">3월부터 6월까지  ·  총 8회</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   06</div></div></div>
     <strong>07　사업 성과보고</strong><small>목표와 실적 → 월별 추이 → 전후 변화 → 개선 과제</small>
    </button>
-   <div class="links"><a href="demo-ocean.html">6장 미리보기 ↗</a><a href="demo-ocean.json" download>구성 JSON ↓</a><a href="demo-ocean.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-ocean.html">6장 미리보기 ↗</a><a href="demo-ocean.json" download>구성 JSON ↓</a><a href="demo-ocean.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#825200">
    <button class="pick" aria-pressed="false" data-name="실습 교육">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#FFFCED"><div class="" style="left:0px;top:0px;width:44px;height:720px;background:#FFE78F;border-radius:0px"></div><div class="" style="left:15px;top:24px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:84px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:144px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:204px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:264px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:324px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:384px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:444px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:504px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:564px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:624px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="" style="left:15px;top:684px;width:14px;height:14px;background:#FFFFFF;border-radius:7px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#825200;font-weight:800;text-align:left;line-height:36px">01    실습 교육</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">실습 교육   /   가상 사례</div><div class="" style="left:735px;top:108px;width:470px;height:470px;background:#FFE78F;border-radius:0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:840px;top:190px;width:288px;height:288px;"><img src="../../icons/book.png" alt="book" width="288" height="288"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#352F1A;font-weight:800;text-align:left;line-height:93px">스마트폰으로</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#825200;font-weight:800;text-align:left;line-height:126px">사진 정리하기</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#352F1A;font-weight:800;text-align:left;line-height:57px">기초반  ·  개인 실습 20분</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>08　실습 교육</strong><small>학습 목표 → 시연 → 개인 실습 → 이해도 확인</small>
    </button>
-   <div class="links"><a href="demo-lemon.html">5장 미리보기 ↗</a><a href="demo-lemon.json" download>구성 JSON ↓</a><a href="demo-lemon.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-lemon.html">5장 미리보기 ↗</a><a href="demo-lemon.json" download>구성 JSON ↓</a><a href="demo-lemon.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#952751">
    <button class="pick" aria-pressed="false" data-name="후원 제안">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#FFF6F8"><div class="" style="left:28px;top:32px;width:3px;height:656px;background:#F9D3DD;border-radius:0px"></div><div class="" style="left:1249px;top:32px;width:3px;height:656px;background:#F9D3DD;border-radius:0px"></div><div class="" style="left:28px;top:28px;width:1224px;height:3px;background:#F9D3DD;border-radius:0px"></div><div class="" style="left:28px;top:689px;width:1224px;height:3px;background:#F9D3DD;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#952751;font-weight:800;text-align:left;line-height:36px">01    후원 제안</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">후원 제안   /   가상 사례</div><div class="" style="left:55.0px;top:110.0px;width:474px;height:474px;background:#F9D3DD;border-radius:237.0px"></div><div class="" style="left:73.0px;top:128.0px;width:438px;height:438px;background:#FFFFFF;border-radius:219.0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:147px;top:190px;width:288px;height:288px;"><img src="../../icons/gift.png" alt="gift" width="288" height="288"></div><div class="txt" style="left:560px;top:157px;width:680px;height:93px;font-size:72px;color:#522134;font-weight:800;text-align:left;line-height:93px">아이들의 첫 독서 모임</div><div data-cue="focus" data-delay="450" class="txt" style="left:556px;top:246px;width:680px;height:126px;font-size:108px;color:#952751;font-weight:800;text-align:left;line-height:126px">책 한 권의 힘</div><div class="txt" style="left:562px;top:405px;width:664px;height:57px;font-size:34px;color:#522134;font-weight:800;text-align:left;line-height:57px">지역 서점과 함께하는 도서 후원 제안</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>09　후원 제안</strong><small>지원 필요 → 후원금 사용처 → 참여 방법 → 결과 공유</small>
    </button>
-   <div class="links"><a href="demo-rose.html">5장 미리보기 ↗</a><a href="demo-rose.json" download>구성 JSON ↓</a><a href="demo-rose.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-rose.html">5장 미리보기 ↗</a><a href="demo-rose.json" download>구성 JSON ↓</a><a href="demo-rose.pptx" download>효과 적용 PPTX ↓</a></div>
   </article>
 <article style="--accent:#8B3F20">
    <button class="pick" aria-pressed="false" data-name="연간 결산">
     <div class="frame" aria-hidden="true"><div class="slide" style="background:#F5EEE5"><div class="" style="left:0px;top:0px;width:1280px;height:12px;background:#8B3F20;border-radius:0px"></div><div class="" style="left:0px;top:12px;width:270px;height:14px;background:#B95C32;border-radius:0px"></div><div class="txt" style="left:74px;top:48px;width:800px;height:36px;font-size:21px;color:#8B3F20;font-weight:800;text-align:left;line-height:36px">01    연간 결산</div><div class="txt" style="left:74px;top:645px;width:900px;height:32px;font-size:17px;color:#4E5968;font-weight:500;text-align:left;line-height:32px">연간 결산   /   가상 사례</div><div class="" style="left:720px;top:100px;width:484px;height:500px;background:#EACCB3;border-radius:0px"></div><div class="" style="left:720px;top:100px;width:35px;height:500px;background:#8B3F20;border-radius:0px"></div><div data-cue="float" data-delay="50" class="pic" style="left:840px;top:190px;width:288px;height:288px;"><img src="../../icons/folder.png" alt="folder" width="288" height="288"></div><div class="txt" style="left:74px;top:157px;width:680px;height:93px;font-size:72px;color:#402D23;font-weight:800;text-align:left;line-height:93px">한 해를 돌아보는</div><div data-cue="focus" data-delay="450" class="txt" style="left:70px;top:246px;width:680px;height:126px;font-size:108px;color:#8B3F20;font-weight:800;text-align:left;line-height:126px">마을 도서관</div><div class="txt" style="left:76px;top:405px;width:664px;height:57px;font-size:34px;color:#402D23;font-weight:800;text-align:left;line-height:57px">연간 운영 실적과 수지 결산</div><div class="txt" style="left:1080px;top:645px;width:124px;height:32px;line-height:32px;font-size:18px;font-weight:800;text-align:right;color:#4E5968">01   /   05</div></div></div>
     <strong>10　연간 결산</strong><small>주요 활동 → 연간 실적 → 수지 결산 → 차년도 계획</small>
    </button>
-   <div class="links"><a href="demo-brick.html">5장 미리보기 ↗</a><a href="demo-brick.json" download>구성 JSON ↓</a><a href="demo-brick.pptx" download>예시 PPTX ↓</a></div>
+   <div class="links"><a href="demo-brick.html">5장 미리보기 ↗</a><a href="demo-brick.json" download>구성 JSON ↓</a><a href="demo-brick.pptx" download>효과 적용 PPTX ↓</a></div>
   </article></main>
+<script src="fflate.js"></script><script src="motion-download.js"></script>
 <script>
 const resize=new ResizeObserver(entries=>entries.forEach(e=>e.target.style.setProperty('--scale',e.contentRect.width/1280)))
 document.querySelectorAll('.frame').forEach(el=>resize.observe(el))
 const $=s=>document.querySelector(s)
+const params=new URLSearchParams(location.search)
+const buttons=[...document.querySelectorAll('.pick')]
+const stemOf=button=>button.nextElementSibling.querySelector('a').getAttribute('href').split('.')[0]
+const chosen=buttons.find(button=>stemOf(button)===params.get('template'))
+if(chosen){
+ buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===chosen)))
+}
+const idOf=(select,ids)=>{
+ const index=ids.indexOf(params.get(select.id==='fx'?'transition':'animation'))
+ if(index>=0)select.selectedIndex=index
+ return ()=>ids[select.selectedIndex]
+}
+const fx=idOf($('#fx'),["fade", "push", "split", "wipe", "diamond", "cover", "zoom", "none"])
+const anim=idOf($('#anim'),["auto", "lift", "slide", "focus", "spin", "none"])
+function settings(){return new URLSearchParams({transition:fx(),animation:anim()})}
 function update(){
- $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 내용을 바탕으로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정을 적용해 줘.'
+ const button=$('.pick[aria-pressed=true]')
+ const stem=stemOf(button)
+ $('#selected').textContent=button.dataset.name
+ $('#save').href=stem+'.pptx'
+ for(const link of document.querySelectorAll('.links a:first-child')){
+  link.href=link.getAttribute('href').split('?')[0]+'?'+settings()+'&play=preview'
+ }
+ for(const [id,key,play] of [['preview',fx(),'transition'],['highlight',anim(),'highlight']]){
+  const link=$('#'+id)
+  link.setAttribute('aria-disabled',String(key==='none'))
+  if(key==='none')link.removeAttribute('href')
+  else link.href=stem+'.html?'+settings()+'&play='+play
+ }
+ $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 주제로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정으로 해 줘.'
  $('#copy').textContent='요청문 복사'
 }
 document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{
@@ -131,6 +166,7 @@ document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{
  if(matchMedia('(max-width:840px)').matches)$('aside').scrollIntoView()
 })
 $('aside').oninput=update
+bindDownloads(settings)
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('output').textContent);$('#copy').textContent='복사 완료'}
  catch{getSelection().selectAllChildren($('output'));$('#copy').textContent='직접 복사하세요'}

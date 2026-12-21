@@ -140,7 +140,8 @@ def add_timing(s,actions):
  for event in ['Prev','Next']:
   cond=child(child(seq,event.lower()+'CondLst'),'cond',evt='on'+event,delay=0)
   child(child(cond,'tgtEl'),'sldTgt')
- s._element.insert_element_before(timing,'p:extLst')
+ if s is not None:s._element.insert_element_before(timing,'p:extLst')
+ return timing
 
 def put(x,y,w,h,body,style='',cls=''):
  pages[-1].append(f'<div class="{cls}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style}">{body}</div>')

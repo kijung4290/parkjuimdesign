@@ -45,10 +45,10 @@ tr:first-child{background:#202a40;color:white;font-weight:800}tr:last-child{back
 @media print{section{opacity:1!important;transform:none!important;clip-path:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}main,#stage{width:1280px;aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0}#slides{transform:none!important}section{display:block;break-after:page}section:last-child{break-after:auto}}
 </style></head>
 <body><main>
-<header><nav><a id="back" href="../index.html">← 문서 서식</a><strong>박주임 PPT · 16:9</strong></nav><nav><button onclick="print()">인쇄 · PDF</button><a class="primary" href="parkjuim.pptx" download>PPTX 다운로드</a></nav></header>
+<header><nav><a id="back" href="../index.html">← 문서 서식</a><strong>박주임 PPT · 16:9</strong></nav><nav><button onclick="print()">인쇄 · PDF</button><a class="primary" href="parkjuim.pptx" download>원본 PPTX 다운로드</a></nav></header>
 <div id="stage"><div id="slides"><!--slides--></div></div>
 <footer><select id="page" aria-label="슬라이드 선택"></select>
-<nav id="motion"><label>웹 전환<select id="effect">
+<nav id="motion"><label>전환<select id="effect">
 <option value="auto">슬라이드별 기본</option>
 <option value="fade">페이드</option>
 <option value="push">밀어내기</option>
@@ -59,21 +59,33 @@ tr:first-child{background:#202a40;color:white;font-weight:800}tr:last-child{back
 <option value="zoom">확대</option>
 <option value="none">효과 없음</option>
 </select></label><button id="replay">전환 다시 보기</button>
-<button id="details" aria-pressed="true">요소 효과 켜짐</button><button id="highlight" title="현재 슬라이드 강조 재생 (R)">강조 재생</button></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
+<label>요소<select id="animation">
+<option value="auto">자동</option><option value="lift">떠오르기</option>
+<option value="slide">옆으로 이동</option><option value="focus">강조 확대</option>
+<option value="spin">회전</option><option value="none">없음</option>
+</select></label>
+<button id="details" aria-pressed="true">요소 효과 켜짐</button><button id="highlight" title="현재 슬라이드 강조 재생 (R)">강조 재생</button><span id="motionNote" hidden>기기에서 동작 줄이기 사용 중 · 직접 재생할 수 있습니다.</span></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
 </main><script>
 const $=s=>document.querySelector(s),all=[...document.querySelectorAll('section')],stage=$('#stage')
 const pick=$('#page'),effect=$('#effect')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const labels=Object.fromEntries([...effect.options].map(o=>[o.value,o.text]))
-let playing=[],accents=[],cleanup=[],enabled=true
+const animation=$('#animation'),params=new URLSearchParams(location.search)
+for(const [select,key] of [[effect,'transition'],[animation,'animation']]){
+ if([...select.options].some(o=>o.value===params.get(key)))select.value=params.get(key)
+}
+let playing=[],accents=[],cleanup=[],enabled=animation.value!=='none',previous='auto'
+function settings(){
+ return new URLSearchParams({transition:effect.value,animation:enabled?animation.value:'none'})
+}
 function clearAccents(){
  for(const a of accents)a.cancel()
  for(const reset of cleanup)reset()
  accents=[];cleanup=[]
 }
-function playAccents(){
+function playAccents(manual=false){
  clearAccents()
- if(!enabled||reduced.matches||matchMedia('print').matches)return
+ if(!enabled||(!manual&&reduced.matches)||matchMedia('print').matches)return
  const slide=all[current]
  function play(node,frames,delay,duration=880){
   const animation=node.animate(frames,{duration,delay,easing:'cubic-bezier(.3,.1,.24,1)',fill:'backwards'})
@@ -87,7 +99,12 @@ function playAccents(){
  ]
  let bar=0
  for(const node of slide.querySelectorAll('[data-cue]')){
-  const delay=Number(node.dataset.delay),kind=node.dataset.cue
+  const delay=Number(node.dataset.delay),kind=animation.value==='auto'?node.dataset.cue:animation.value
+  if(animation.value!=='auto'||(kind==='focus'&&node.children.length)){
+   const middle={lift:'translateY(-16px)',slide:'translateX(20px)',focus:'scale(1.06)',spin:'rotate(180deg)'}[kind]
+   play(node,[{transform:'none'},{transform:middle},{transform:kind==='spin'?'rotate(360deg)':'none'}],delay,kind==='spin'?1200:880)
+   continue
+  }
   if(kind==='graph'){
    if(node.classList.contains('bar')){
     node.style.transformOrigin='bottom'
@@ -133,13 +150,24 @@ function playAccents(){
  }
 }
 function updateControls(){
- $('#details').textContent=enabled&&!reduced.matches?'요소 효과 켜짐':'요소 효과 꺼짐'
- $('#details').setAttribute('aria-pressed',String(enabled&&!reduced.matches))
- $('#details').disabled=reduced.matches
- $('#highlight').disabled=!enabled||reduced.matches
+ $('#details').textContent=enabled?'요소 효과 켜짐':'요소 효과 꺼짐'
+ $('#details').setAttribute('aria-pressed',String(enabled))
+ $('#highlight').disabled=!enabled
+ $('#motionNote').hidden=!reduced.matches
+ const back=document.querySelector('a[href^="templates.html"]')
+ if(back)back.href='templates.html?'+settings()+'&template='+location.pathname.split('/').pop().split('.')[0]
 }
-$('#details').onclick=()=>{enabled=!enabled;updateControls();playAccents()}
-$('#highlight').onclick=()=>{stopMotion();playAccents()}
+animation.onchange=()=>{
+ enabled=animation.value!=='none'
+ if(enabled)previous=animation.value
+ stopMotion();updateControls();playAccents()
+}
+$('#details').onclick=()=>{
+ if(enabled)previous=animation.value
+ animation.value=enabled?'none':previous
+ animation.onchange()
+}
+$('#highlight').onclick=()=>{stopMotion();playAccents(true)}
 updateControls()
 function stopMotion(){
  clearAccents()
@@ -147,14 +175,14 @@ function stopMotion(){
  playing=[]
  for(const slide of all)slide.classList.remove('outgoing')
 }
-function transition(from,to){
+function transition(from,to,manual=false){
  stopMotion()
  const enter=all[to],leave=all[from]
  const fx=effect.value==='auto'?enter.dataset.fx:effect.value
- $('#replay').disabled=fx==='none'||reduced.matches
+ $('#replay').disabled=fx==='none'
  $('#replay').title=reduced.matches?'기기의 동작 줄이기 설정이 켜져 있습니다':labels[fx]
- if(from===to||reduced.matches||matchMedia('print').matches)return
- if(fx==='none')return playAccents()
+ if((!manual&&(from===to||reduced.matches))||matchMedia('print').matches)return
+ if(fx==='none')return playAccents(manual)
  const direction=from<to?1:-1
  const moves={
   fade:{opacity:[0,1]},
@@ -166,15 +194,15 @@ function transition(from,to){
   zoom:{transform:['scale(.74)','scale(1)'],opacity:[0,1]}
  }
  const timing={duration:520,easing:'cubic-bezier(.25,.7,.25,1)',fill:'both'}
- leave.classList.add('outgoing')
- if(fx==='push')playing.push(leave.animate({transform:['translateX(0%)','translateX('+(-direction*100)+'%)']},timing))
+ if(from!==to)leave.classList.add('outgoing')
+ if(fx==='push'&&from!==to)playing.push(leave.animate({transform:['translateX(0%)','translateX('+(-direction*100)+'%)']},timing))
  const incoming=enter.animate(moves[fx],timing)
  playing.push(incoming)
- incoming.onfinish=()=>{if(playing.includes(incoming)){stopMotion();playAccents()}}
+ incoming.onfinish=()=>{if(playing.includes(incoming)){stopMotion();playAccents(manual)}}
 }
-function replay(){transition(current===0?all.length-1:current-1,current)}
-effect.onchange=replay
-$('#replay').onclick=replay
+function replay(manual=true){transition(current===0?all.length-1:current-1,current,manual)}
+effect.onchange=()=>{updateControls();replay(false)}
+$('#replay').onclick=()=>replay(true)
 reduced.onchange=()=>{updateControls();transition(current,current)}
 addEventListener('beforeprint',stopMotion)
 let current=0
@@ -210,4 +238,7 @@ document.addEventListener('keydown',e=>{
 new ResizeObserver(fit).observe(stage)
 document.addEventListener('fullscreenchange',fit)
 show(0);fit();playAccents()
+if(params.get('play')==='preview')replay(false)
+if(params.get('play')==='transition')replay(true)
+if(params.get('play')==='highlight'&&enabled)$('#highlight').click()
 </script></body></html>

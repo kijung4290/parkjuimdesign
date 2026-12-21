@@ -93,7 +93,7 @@ document.fonts.ready.then(()=>{
  for(const dirName of ['icons']){
   for(const f of fs.readdirSync(src(dirName)).filter(name=>/\.png$/.test(name)))copy(dirName+'/'+f,'art/'+f)
  }
- for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js|json)$/.test(name))){
+ for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js|json|txt)$/.test(name))){
   const source='docs_set/ppt/'+f
   if(f.endsWith('.html')||f.endsWith('.tpl')){
    files.set(f,read(source).replace(/<!--pj-site-nav-->[\s\S]*?<!--\/pj-site-nav-->/g,'').replace('../assets/','assets/').replace(/\.\.\/\.\.\/(?:avatars|icons)\//g,'art/').replace(/<a id="back".*?<\/a>/,''))
