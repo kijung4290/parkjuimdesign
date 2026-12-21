@@ -1,6 +1,6 @@
 # 박주임 영상 키트 레퍼런스 · 토킹 캐릭터 PiP 14종 & 자막 디자인·이펙트 키트
 
-썸네일과 영상 첫 2초 표지는 캐릭터 없이 제작한다. 밝은 버전은 references/thumbnail.png, 어두운 버전은 references/thumbnail-dark.png를 기준으로 한다. 주제에 맞춰 build-thumbnail.mjs의 제목 두 줄과 시각 소재를 함께 교체한다. 우하단은 재생 시간 표시를 위해 비운다.
+썸네일과 영상 첫 2초 표지는 캐릭터 없이 제작한다. 밝은 표지에는 흰색과 노란색을 포함한다. 흰 배경은 references/thumbnail-white.png (설치 옵션 white), 노란 배경은 references/thumbnail.png, 어두운 버전은 references/thumbnail-dark.png를 기준으로 한다. 주제에 맞춰 build-thumbnail.mjs의 제목 두 줄과 시각 소재를 함께 교체한다. 우하단은 재생 시간 표시를 위해 비운다.
 
 영상 제작 시 직접 촬영 영상 대신(또는 함께) **음성·대본에 반응해 입 모양·눈 깜빡임·고개·손동작이 움직이는 박주임 토킹 캐릭터 PiP 14종**과 **유튜브 상황별 8종과 기존 클레이 6종, 고정·모션 효과 7종**를 조합하는 공식 키트 명세다.
 

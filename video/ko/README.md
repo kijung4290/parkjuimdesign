@@ -4,6 +4,8 @@
 
 밝은 표지 예시 `references/thumbnail.png` · 어두운 표지 예시 `references/thumbnail-dark.png`
 
+흰 배경 표지 예시 `references/thumbnail-white.png` · `npm run build:white`로 흰 표지와 밝은 본편을 만든 뒤 `npm run thumbnail`로 PNG를 저장합니다.
+
 박주임 Clay Kit 웹앱 디자인의 무광 점토 질감, 3D 점토 캐릭터·아이콘, 최신 키네틱 벤토 모션그래픽을 결합한 32초 예제입니다. 첫 2초에는 표지 썸네일이 나타나고, 이어지는 6개 장면(낮 모드 5장면 + 밤 모드 피날레 1장면)은 각각 5초입니다.
 
 [장면별 유튜브 자막 8종과 기존 클레이 자막 적용법](PIP_GUIDE.md)

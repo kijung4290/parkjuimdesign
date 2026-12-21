@@ -4,10 +4,11 @@ import { FONT_FACE, audioMixMarkup } from './clay-motion.mjs';
 const seconds = 2;
 const sequence = ['people', 'listen', 'gather', 'connect', 'act', 'together'];
 const night = readFileSync('index.html','utf8').includes('data-clay-theme="night"');
+const white = (process.argv.find(a=>a.startsWith('--theme='))?.split('=')[1] || process.env.CLAY_THEME) === 'white';
 const label = '복지관 지역조직화';
-const [first,second] = night ? ['이웃은 어떻게','연결될까?'] : ['우리 동네를','바꾸는 힘'];
+const [first,second] = white ? ['이웃이 모이면','뭐가 바뀔까?'] : night ? ['이웃은 어떻게','연결될까?'] : ['우리 동네를','바꾸는 힘'];
 
-// 두 장면을 한 자산으로 보관하고 선택한 쪽만 표시한다.
+// 흰 배경에는 별도 모형을 쓰고, 지도와 야경은 한 자산에서 선택한다.
 const thumbCss = `${FONT_FACE}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${night?'#080f32':'#ffda56'};font-family:Pretendard,sans-serif}
 #thumbnail-art,#thumbnail-copy{position:absolute;inset:0}
@@ -19,13 +20,23 @@ const thumbCss = `${FONT_FACE}
 #thumbnail-title{margin:44px 0 34px -8px;font-size:${night?151:177}px;font-weight:900;letter-spacing:-.064em;line-height:1.07;white-space:nowrap;color:${night?'#fff':'#0b1b43'}}
 #thumbnail-title span{display:block}
 #thumbnail-title strong{font-weight:900;display:inline-block;margin-top:22px;${night?'color:#ffda51;text-shadow:0 6px 30px #ffab2438':'background:#102455;color:#fff;padding:5px 32px 24px 23px;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 12px 0 #081636'}}
+${white?`
+#root{background:#fff}
+#thumbnail-copy{background:none}
+#thumbnail-art{width:1040px;right:0;mask-image:none}
+#thumbnail-art img{width:1040px;height:1040px;left:0;top:20px}
+.topic{color:#2855ad}
+.topic::before{background:#ff493e}
+#thumbnail-title{font-size:150px;color:#101c39}
+#thumbnail-title strong{color:#135be3;background:none;padding:0;transform:none;box-shadow:none;margin-top:8px}
+`:''}
 `;
 writeFileSync('compositions/thumbnail.html',`<!doctype html>
 <html lang="ko"><head><meta charset="UTF-8"><title>${label}</title></head>
 <body><template><style>${thumbCss}</style>
 <div id="root" data-composition-id="thumbnail" data-width="1920" data-height="1080" data-duration="${seconds}" data-fps="30" data-no-timeline>
  <div id="thumbnail-art" class="clip" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-hold>
-  <img src="assets/neighborhood.webp" alt="" data-layout-ignore>
+  <img src="assets/neighborhood${white?'-white':''}.webp" alt="" data-layout-ignore>
  </div>
  <div id="thumbnail-copy" class="clip" data-start="0" data-duration="${seconds}" data-track-index="1" data-track-kind="graphics" data-hold>
   <div class="topic">${label}</div>
@@ -126,4 +137,4 @@ writeFileSync(
       .join('\n\n')
 );
 
-console.log('표지 생성 완료', night ? 'night' : 'day');
+console.log('표지 생성 완료', white ? 'white' : night ? 'night' : 'day');

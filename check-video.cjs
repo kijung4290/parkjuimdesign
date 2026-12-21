@@ -47,6 +47,10 @@ for(const lang of langs){
  const files=JSON.parse(fs.readFileSync('video/manifest.json','utf8'))
  for(const f of files)assert(fs.existsSync(path.join(cwd,f)),f)
  // 어두운 버전(Night Clay) 설치 및 빌드 검증
+ const whiteCwd=path.join(work,lang+'-white')
+ install(lang+'-white',lang,'white')
+ const white=fs.readFileSync(path.join(whiteCwd,'compositions/thumbnail.html'),'utf8')
+ assert(white.includes('assets/neighborhood-white.webp')&&white.includes('background:#fff')&&!white.includes('park-'))
  const darkCwd=path.join(work,lang+'-dark')
  install(lang+'-dark',lang,'dark')
  const darkHtml=fs.readFileSync(path.join(darkCwd,'index.html'),'utf8')
@@ -84,10 +88,10 @@ for(const lang of langs){
    await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
    assert.equal(await p.locator('a[href="'+lang+'.zip"][download]').count(),1)
    assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
-   assert.equal(await p.locator('.storyboard-strip img').count(),4)
+   assert.equal(await p.locator('.storyboard-strip img').count(),5)
    assert.equal(await p.locator('#pipPreview').count(),1)
-   for(const suffix of ['','-dark']){
-    const id=suffix?'Dark':''
+   for(const suffix of ['','-white','-dark']){
+    const id=suffix==='-white'?'White':suffix?'Dark':''
     const expected=lang+'/references/thumbnail'+suffix+'.png'
     const img=p.locator('#thumbPreview'+id)
     assert.equal(await img.getAttribute('src'),expected)

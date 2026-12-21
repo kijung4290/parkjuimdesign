@@ -4,6 +4,8 @@ The light cover uses a red pin over a sunny neighborhood map. The dark cover use
 
 Light example `references/thumbnail.png` · Dark example `references/thumbnail-dark.png`
 
+White cover example `references/thumbnail-white.png`. Run `npm run build:white` for a white cover with the daytime body and `npm run thumbnail` to export the PNG.
+
 A 32-second Community Organizing video starter combining Park Juim Clay Kit tactile surfaces, 3D clay characters & icons, and modern kinetic bento motion graphics. It opens with a 2-second static cover followed by six 5-second scenes (five Day Clay beats + one Night Clay finale).
 
 [Eight YouTube styles and six classic captions](PIP_GUIDE.md)

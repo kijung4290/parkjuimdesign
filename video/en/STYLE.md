@@ -33,6 +33,8 @@ Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
 
 ## YouTube Thumbnail & Product Walkthroughs
 
+Use `npm run build:white` for the white cover with navy and blue type and `assets/neighborhood-white.webp`.
+
 The light cover uses a red pin over a sunny neighborhood map. The dark cover uses a glowing heart connecting windows at night. Keep both covers free of characters and statistics.
 
 Vary body layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a Night Clay finale. For software tutorials and self-filmed PiP clips, see `PRODUCT_SCREENS.md` and `PIP_GUIDE.md` (`assets/footage/`).

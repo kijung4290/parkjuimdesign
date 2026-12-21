@@ -85,6 +85,7 @@
   },
   "references": {
     "thumbnail": "references/thumbnail.png",
+    "thumbnailWhite": "references/thumbnail-white.png",
     "thumbnailDark": "references/thumbnail-dark.png",
     "scene": "references/scene.png",
     "storyboard": "references/storyboard.png",

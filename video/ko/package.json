@@ -9,6 +9,7 @@
     "publish": "npx --yes hyperframes publish",
     "build": "node build-editorial.mjs",
     "build:light": "node build-editorial.mjs --theme=day",
+    "build:white": "node build-editorial.mjs --theme=white",
     "build:dark": "node build-editorial.mjs --theme=night",
     "thumbnail": "npx --yes hyperframes snapshot --at 0 --no-end --output thumbnail-export && node export-thumbnail.mjs"
   }

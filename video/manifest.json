@@ -11,6 +11,7 @@
   "SCRIPT.md",
   "STYLE.md",
   "assets/neighborhood.webp",
+  "assets/neighborhood-white.webp",
   "assets/art/approve.svg",
   "assets/art/bell.svg",
   "assets/art/book.svg",
@@ -92,6 +93,7 @@
   "references/storyboard-dark.png",
   "references/storyboard.png",
   "references/thumbnail.png",
+  "references/thumbnail-white.png",
   "references/thumbnail-dark.png",
   "style.json"
 ]

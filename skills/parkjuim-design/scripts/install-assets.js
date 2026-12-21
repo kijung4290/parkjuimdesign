@@ -7,7 +7,7 @@ const root=fs.existsSync(path.join(local,'dist'))?local:path.resolve(__dirname,'
 const src=file=>path.join(root,file)
 const read=file=>fs.readFileSync(src(file),'utf8')
 const fail=message=>{throw Error(message)}
-if(!target||!['assets','web','doc','ppt','video','cardnews','poster'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, cardnews DIR, poster DIR, or video DIR ko|en [light|dark]')
+if(!target||!['assets','web','doc','ppt','video','cardnews','poster'].includes(mode))fail('Use web DIR 01 03, assets DIR, doc DIR results, ppt DIR, cardnews DIR, poster DIR, or video DIR ko|en [light|white|dark]')
 const files=new Map()
 function copy(file,to=file){files.set(to,fs.readFileSync(src(file)))}
 const docAssets='docs_set/assets/'
@@ -15,8 +15,8 @@ let videoTheme='day'
 if(mode==='video'){
  const [lang,themeArg='light']=ids
  if(ids.length<1||ids.length>2||!['ko','en'].includes(lang))fail('영상 언어는 ko 또는 en으로 지정하세요.')
- if(!['light','dark','day','night'].includes(themeArg))fail('영상 테마는 light 또는 dark로 지정하세요.')
- videoTheme=(themeArg==='dark'||themeArg==='night')?'night':'day'
+ if(!['light','white','dark','day','night'].includes(themeArg))fail('영상 테마는 light, white 또는 dark로 지정하세요.')
+ videoTheme=(themeArg==='dark'||themeArg==='night')?'night':themeArg==='white'?'white':'day'
  const manifest=JSON.parse(read('video/manifest.json'))
  for(const file of manifest){
   if(!/^[a-zA-Z0-9._/-]+$/.test(file)||file.split('/').some(s=>!s||s.startsWith('.')))fail('잘못된 영상 파일 경로')
@@ -175,7 +175,7 @@ for(const [file,data] of files){
  fs.mkdirSync(path.dirname(out),{recursive:true})
  if(!fs.existsSync(out))fs.writeFileSync(out,data,{flag:'wx'})
 }
-if(mode==='video'&&videoTheme==='night'){
- execFileSync(process.execPath,['build-editorial.mjs','--theme=night'],{cwd:dir,stdio:'pipe'})
+if(mode==='video'&&videoTheme!=='day'){
+ execFileSync(process.execPath,['build-editorial.mjs','--theme='+videoTheme],{cwd:dir,stdio:'pipe'})
 }
 console.log(mode,files.size,dir)

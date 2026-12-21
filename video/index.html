@@ -513,7 +513,7 @@
       object-fit: cover;
     }
 
-    .thumb-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+    .thumb-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
     .thumb-grid .storyboard-strip { margin-top:0 }
     .thumb-grid .btn { margin-top:14px; width:100%; justify-content:center }
     @media (max-width:760px) { .thumb-grid { grid-template-columns:1fr } }
@@ -1634,18 +1634,23 @@
       <section id="thumbSection" class="clay-surface panel" aria-labelledby="thumbHeading">
         <div class="panel-head"><div>
           <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 썸네일</h2>
-          <p class="panel-lead" data-i18n="thumbLead">같은 주제를 두 가지 분위기로 담았습니다. 밝은 영상은 햇살 아래 펼친 동네 지도로, 어두운 영상은 창문을 잇는 불빛으로 시작합니다.</p>
+          <p class="panel-lead" data-i18n="thumbLead">밝은 표지는 흰 배경과 노란 지도 중에서 고르세요. 어두운 표지는 창문을 잇는 불빛으로 이웃의 연결을 표현했습니다.</p>
         </div><span class="badge badge-blue num">1920 × 1080 PNG</span></div>
         <div class="thumb-grid">
           <div class="clay-sunken storyboard-strip">
-            <div class="storyboard-strip-head"><span data-i18n="thumbLight">밝은 썸네일</span></div>
-            <img id="thumbPreview" src="ko/references/thumbnail.png" alt="빨간 하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목" loading="lazy" width="1920" height="1080">
-            <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="thumbDayDownload">밝은 썸네일 PNG ↓</a>
+            <div class="storyboard-strip-head"><span data-i18n="thumbWhite">흰 배경</span></div>
+            <img id="thumbPreviewWhite" src="ko/references/thumbnail-white.png" alt="흰 배경 위 마을과 빨간 하트" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownloadWhite" class="btn btn-primary" href="ko/references/thumbnail-white.png" download="community-organizing-ko-thumbnail-white.png" data-i18n="thumbWhiteDownload">흰 배경 PNG ↓</a>
           </div>
           <div class="clay-sunken storyboard-strip">
-            <div class="storyboard-strip-head"><span data-i18n="thumbDark">어두운 썸네일</span></div>
+            <div class="storyboard-strip-head"><span data-i18n="thumbLight">노란 배경</span></div>
+            <img id="thumbPreview" src="ko/references/thumbnail.png" alt="빨간 하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="thumbDayDownload">노란 배경 PNG ↓</a>
+          </div>
+          <div class="clay-sunken storyboard-strip">
+            <div class="storyboard-strip-head"><span data-i18n="thumbDark">어두운 배경</span></div>
             <img id="thumbPreviewDark" src="ko/references/thumbnail-dark.png" alt="창문을 잇는 하트 모양 불빛과 ‘이웃은 어떻게 연결될까?’ 제목" loading="lazy" width="1920" height="1080">
-            <a id="thumbSectionDownloadDark" class="btn btn-primary" href="ko/references/thumbnail-dark.png" download="community-organizing-ko-thumbnail-dark.png" data-i18n="thumbNightDownload">어두운 썸네일 PNG ↓</a>
+            <a id="thumbSectionDownloadDark" class="btn btn-primary" href="ko/references/thumbnail-dark.png" download="community-organizing-ko-thumbnail-dark.png" data-i18n="thumbNightDownload">어두운 배경 PNG ↓</a>
           </div>
         </div>
       </section>
@@ -1913,13 +1918,16 @@
 
         // 유튜브 썸네일 섹션
         thumbHeading: '유튜브 썸네일',
-        thumbLead: '같은 주제를 두 가지 분위기로 담았습니다. 밝은 영상은 햇살 아래 펼친 동네 지도로, 어두운 영상은 창문을 잇는 불빛으로 시작합니다.',
-        thumbLight: '밝은 썸네일',
-        thumbDark: '어두운 썸네일',
+        thumbLead: '밝은 표지는 흰 배경과 노란 지도 중에서 고르세요. 어두운 표지는 창문을 잇는 불빛으로 이웃의 연결을 표현했습니다.',
+        thumbWhite: '흰 배경',
+        thumbWhiteAlt: '흰 배경에 빨간 하트와 세 채의 집, 이웃이 모이면 뭐가 바뀔까?',
+        thumbWhiteDownload: '흰 배경 PNG ↓',
+        thumbLight: '노란 배경',
+        thumbDark: '어두운 배경',
         thumbAlt: '빨간 하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목',
         thumbDarkAlt: '창문을 잇는 하트 모양 불빛과 ‘이웃은 어떻게 연결될까?’ 제목',
-        thumbDayDownload: '밝은 썸네일 PNG ↓',
-        thumbNightDownload: '어두운 썸네일 PNG ↓',
+        thumbDayDownload: '노란 배경 PNG ↓',
+        thumbNightDownload: '어두운 배경 PNG ↓',
 
         // 24가지 모션그래픽 기법 섹션
         m24Heading: '모션그래픽 핵심 기법 24선 · AI 프롬프트 팩',
@@ -2089,12 +2097,15 @@
 
         // YouTube thumbnail section
         thumbHeading: 'YouTube thumbnails',
-        thumbLead: 'Two takes on community organizing. The light version opens on a sunlit map. The dark version follows a glowing thread from home to home.',
-        thumbLight: 'Light cover',
+        thumbLead: 'Choose a white backdrop or a sunny yellow map for a bright cover. The night cover connects windows with a glowing thread.',
+        thumbWhite: 'White cover',
+        thumbWhiteAlt: 'Neighbors in action. A red heart floats above three houses on white.',
+        thumbWhiteDownload: 'Download white PNG ↓',
+        thumbLight: 'Yellow cover',
         thumbDark: 'Dark cover',
         thumbAlt: 'Three houses under a heart-shaped pin with the title “Small steps. Big change.”',
         thumbDarkAlt: 'A glowing heart connects three houses beneath “What brings us together?”',
-        thumbDayDownload: 'Download light PNG ↓',
+        thumbDayDownload: 'Download yellow PNG ↓',
         thumbNightDownload: 'Download dark PNG ↓',
 
         // 24 motion techniques section
@@ -2294,13 +2305,12 @@
 
       const pipImg = document.getElementById('pipPreview');
       if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
-      for (const dark of [false, true]) {
-        const id = dark ? 'Dark' : '';
-        const filename = 'thumbnail' + (dark ? '-dark' : '') + '.png';
+      for (const id of ['White', '', 'Dark']) {
+        const filename = 'thumbnail' + (id ? '-' + id.toLowerCase() : '') + '.png';
         const img = document.getElementById('thumbPreview' + id);
         const link = document.getElementById('thumbSectionDownload' + id);
         img.src = nextLang + '/references/' + filename;
-        img.alt = dark ? t.thumbDarkAlt : t.thumbAlt;
+        img.alt = t['thumb' + id + 'Alt'];
         link.href = img.src;
         link.download = 'community-organizing-' + nextLang + '-' + filename;
       }
