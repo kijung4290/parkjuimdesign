@@ -90,7 +90,7 @@ document.fonts.ready.then(()=>{
 </script></body></html>`)
 }else if(mode==='ppt'){
  for(const f of ['PretendardVariable.woff2','LICENSE.txt'])copy(docAssets+f,'assets/'+f)
- for(const dirName of ['avatars','icons']){
+ for(const dirName of ['icons']){
   for(const f of fs.readdirSync(src(dirName)).filter(name=>/\.png$/.test(name)))copy(dirName+'/'+f,'art/'+f)
  }
  for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js|json)$/.test(name))){

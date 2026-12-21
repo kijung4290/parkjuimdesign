@@ -35,11 +35,11 @@ output{display:block;margin-top:10px;overflow-wrap:anywhere}
 @media(max-width:840px){main{grid-template-columns:1fr}aside{position:static}.controls{gap:10px}label:first-child{flex-basis:100%}body{font-size:14px}}
 </style>
 <nav><a id="back" href="../index.html">← 문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
-<h1>발표 템플릿 10종</h1>
-<p>표지를 눌러 디자인을 고르고 요청문을 복사하세요. 장수는 내용에 맞춰 정합니다. 예시 파일은 기본 효과로 제작했습니다.</p>
+<h1>상황별 발표 템플릿 10종</h1>
+<p>발표 목적에 맞는 구성을 선택하세요. 예시 PPTX는 기본 효과로 제공하며, 선택한 효과와 내용은 요청문에 반영됩니다.</p>
 <aside>
 <div class="controls">
-<label>내용<input id="topic" placeholder="예) 디지털 배움터 운영 결과"></label>
+<label>내용<input id="topic" placeholder="예) 동네 도서관 이용 안내"></label>
 <label>전환<select id="fx"><!--transitions--></select></label>
 <label>요소<select id="anim"><!--animations--></select></label>
 <button id="copy">요청문 복사</button>
@@ -52,7 +52,7 @@ const resize=new ResizeObserver(entries=>entries.forEach(e=>e.target.style.setPr
 document.querySelectorAll('.frame').forEach(el=>resize.observe(el))
 const $=s=>document.querySelector(s)
 function update(){
- $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 주제로 '+$('[aria-pressed=true]').dataset.name+' 템플릿, 전환 효과 '+$('#fx').value+', 요소 효과 '+$('#anim').value+' 설정으로 PPT를 만들어 줘.'
+ $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 내용을 바탕으로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정을 적용해 줘.'
  $('#copy').textContent='요청문 복사'
 }
 document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{

@@ -10,7 +10,7 @@ from pptx.util import Pt
 from pptx.enum.chart import XL_CHART_TYPE,XL_LABEL_POSITION
 from pptx.chart.data import CategoryChartData
 import clay as b
-from clay import (px,rgb,fill,clay,put,text,box,cue,start,person,blue,green,gold,ink,sub,accent,paper,
+from clay import (px,rgb,fill,clay,put,text,box,cue,start,blue,green,gold,ink,sub,accent,paper,
                   photo,chip,back,arrow,trapezoid,triangle,circle,shade,ring,qr_png)
 
 URL='https://kijung4290.github.io/parkjuimdesign/'
@@ -278,10 +278,8 @@ cue('focus',300,1)
 text(78,430,720,48,'발표 뒤 10분 동안 질문을 받습니다',28,'E3EBFA',False)
 text(78,486,720,44,'[담당 부서]  ·  [문의 방법]',25,'A8CDFF',False)
 cue('lift',700,2)
-person(2,848,154,372)
-cue('float',0,1)
-box(806,140,112,112,gold,56)
-text(806,140,112,112,'?',72,ink,True,'center')
+box(906,194,246,246,gold,123)
+text(906,194,246,246,'?',132,ink,True,'center')
 cue('spin',500,2)
 
 # 15 QR 안내 — qr.png는 URL로 매번 다시 만든다.

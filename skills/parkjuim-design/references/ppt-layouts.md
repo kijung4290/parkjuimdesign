@@ -10,7 +10,6 @@
 - `highlight` 크게 강조할 말 (짧게)
 - `subtitle` 부제
 - `meta` 날짜·기관 등
-- `person` 박주임 그림 번호 1~14 (기본 2), false면 빼고 도형만
 
 ## cover-photo · 사진 표지
 
@@ -56,7 +55,6 @@
 - `text` *첫 줄
 - `highlight` 강조할 둘째 줄
 - `note` 설명 한두 문장
-- `person` 박주임 그림 번호 (기본 4), false면 뺌
 
 ## qna · 질의응답
 
@@ -66,7 +64,6 @@
 - `highlight` 둘째 줄 (기본: 편하게 물어 주세요)
 - `note` 안내 한 줄
 - `contact` 담당·문의 방법
-- `person` 박주임 그림 번호 (기본 2)
 
 ## kpi · 핵심 지표
 
@@ -303,12 +300,11 @@
 
 ## quote · 인터뷰
 
-확인한 원문 인용과 말한 사람. 사진이나 박주임 그림과 함께.
+확인한 원문 인용과 말한 사람. 사진은 선택 사항.
 
 - `quote` *확인한 원문 그대로 (없으면 [원문 확인 필요]처럼 대괄호로 남김)
 - `speaker` 말한 사람 (익명·비식별 가능)
-- `photo` 사진 경로 (없으면 교체용 자리)
-- `person` 사진 대신 쓸 박주임 그림 번호
+- `photo` 사진 경로 (생략 가능)
 - `note_title` 아래 상자 제목
 - `note` 아래 상자 설명 (녹취 날짜·동의 여부 등)
 
@@ -324,7 +320,7 @@
 사진 한 장 옆에 제목·문단·짧은 항목.
 
 - `heading` *제목
-- `photo` 사진 경로 (없으면 교체용 자리)
+- `photo` 사진 경로 (생략 가능)
 - `caption` 사진 위 짧은 설명
 - `title` 오른쪽 작은 제목
 - `text` 문단
@@ -334,10 +330,10 @@
 
 ## people · 사람 소개
 
-함께하는 사람·역할 2~4명. 사진 대신 박주임 그림을 쓸 수 있다.
+함께하는 사람·역할 2~4명. 사진이 없으면 순번을 표시한다.
 
 - `heading` *제목
-- `people` *[{name, role, desc, photo, person}] 2~4명 (photo 또는 person 번호)
+- `people` *[{name, role, desc, photo}] 2~4명 (사진 선택)
 
 ## qr · QR 안내
 
@@ -358,14 +354,10 @@ QR 코드와 여는 방법 1~3단계.
 
 ## text · 본문
 
-설명이 필요한 장. 문단 1~3개와 오른쪽 강조 상자(또는 박주임 그림).
+설명이 필요한 장. 문단 1~3개와 오른쪽 강조 상자.
 
 - `heading` *제목
 - `paragraphs` *문단 1~3개 (글자 배열)
 - `callout` {label, value, note} 오른쪽 강조 상자
-- `person` 오른쪽 박주임 그림 번호 (callout이 없을 때)
 
 아이콘 이름: approve, bell, book, budget, calculator, calendar, camera, chart, chat, clock, document, folder, gift, goal, heart, help, home, idea, list, location, mail, people, person, search
-
-박주임 그림 번호: 1 기본, 2 둥근 안경, 3 윙크, 4 활짝 웃음, 5 집중, 6 깜짝, 7 노트북 업무, 8 발표, 9 고민, 10 서류 확인, 11 돋보기 검색, 12 엄지 척, 13 안내, 14 커피 휴식
-

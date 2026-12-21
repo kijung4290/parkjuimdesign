@@ -37,3 +37,20 @@ with TemporaryDirectory(dir=root/'tmp') as out:
      tag={'lift':'animMotion','slide':'animMotion','focus':'animScale','spin':'animRot'}[kind]
      assert xml.find('.//{*}'+tag) is not None
 print('템플릿 10종, 전환과 요소 효과, 간지 기본값 및 장별 지정 확인 완료')
+
+# 상황마다 발표 흐름이 다르고 모든 배포용 PPTX에서 캐릭터가 빠져야 한다.
+flows=set()
+for key,(name,*_) in themes.THEMES.items():
+ spec=json.loads((ppt/f'demo-{key}.json').read_text(encoding='utf8'))
+ assert spec['template']==name
+ flows.add(tuple(s['layout'] for s in spec['slides']))
+assert len(flows)==10
+avatars={f.read_bytes() for f in (root/'avatars').glob('park-*.png')}
+assert avatars
+for file in ppt.glob('*.pptx'):
+ with ZipFile(file) as z:
+  for n in z.namelist():
+   if n.startswith('ppt/media/'):assert z.read(n) not in avatars,(file,n)
+for file in ppt.glob('*.html'):
+ assert 'park-' not in file.read_text(encoding='utf8'),file
+print('상황별 구성과 캐릭터 제외 확인 완료')

@@ -4,21 +4,24 @@ from pptx.oxml.ns import qn
 
 # 이름, 용도, 바탕, 제목, 강조, 도표, 연한 면, 카드 모서리, 표지 그림 위치
 THEMES = {
- 'clay': ('클레이', '친근한 사업 소개', 'ECEEF2','191F28','2266CC','3B86F7','DCE9FE',28,787),
- 'navy': ('네이비 브리핑', '공식 보고와 이사회', 'F7F9FC','112846','183D6A','305D93','DDE8F6',0,794),
- 'forest': ('포레스트', '마을 활동과 환경 교육', 'EDF4EA','173C32','176046','26856A','CDE7D4',44,94),
- 'coral': ('코랄 포스터', '주민 행사와 모집', 'FFF2EB','47231F','B6322B','E25743','FFD1BD',8,787),
- 'mono': ('모노 에디토리얼', '연구와 정책 제안', 'FAF9F5','151515','292929','454545','E1DED6',0,94),
- 'iris': ('라일락 스튜디오', '창작 수업과 워크숍', 'F5F1FF','33254C','643CA7','8857CF','E2D6FF',60,787),
- 'ocean': ('오션 웨이브', '성과와 통계 분석', 'ECF8FA','093747','00657D','05869D','C4EBF2',16,94),
- 'lemon': ('레몬 노트', '교육과 실습 안내', 'FFFCED','352F1A','825200','BA7A04','FFE78F',4,787),
- 'rose': ('로즈 레터', '후원과 감사 행사', 'FFF6F8','522134','952751','C24973','F9D3DD',36,94),
- 'brick': ('브릭 아카이브', '기록과 연간 회고', 'F5EEE5','402D23','8B3F20','B95C32','EACCB3',0,787),
+ 'clay': ('기관 소개', '기관 역할 → 서비스 → 이용 절차 → 문의', 'ECEEF2','191F28','2266CC','3B86F7','DCE9FE',28,787),
+ 'navy': ('안건 회의', '논의 사항 → 대안 비교 → 결정 기록 → 후속 조치', 'F7F9FC','112846','183D6A','305D93','DDE8F6',0,794),
+ 'forest': ('사업 제안', '필요성 → 실행 계획 → 예산 → 승인 요청', 'EDF4EA','173C32','176046','26856A','CDE7D4',44,94),
+ 'coral': ('행사 안내', '일시와 장소 → 시간표 → 참가 신청 → 준비물', 'FFF2EB','47231F','B6322B','E25743','FFD1BD',8,787),
+ 'mono': ('조사 결과', '조사 설계 → 응답 분포 → 해석 한계 → 개선안', 'FAF9F5','151515','292929','454545','E1DED6',0,94),
+ 'iris': ('참여 워크숍', '토론 질문 → 조별 역할 → 시간 배분 → 실행 약속', 'F5F1FF','33254C','643CA7','8857CF','E2D6FF',60,787),
+ 'ocean': ('사업 성과보고', '목표와 실적 → 월별 추이 → 전후 변화 → 개선 과제', 'ECF8FA','093747','00657D','05869D','C4EBF2',16,94),
+ 'lemon': ('실습 교육', '학습 목표 → 시연 → 개인 실습 → 이해도 확인', 'FFFCED','352F1A','825200','BA7A04','FFE78F',4,787),
+ 'rose': ('후원 제안', '지원 필요 → 후원금 사용처 → 참여 방법 → 결과 공유', 'FFF6F8','522134','952751','C24973','F9D3DD',36,94),
+ 'brick': ('연간 결산', '주요 활동 → 연간 실적 → 수지 결산 → 차년도 계획', 'F5EEE5','402D23','8B3F20','B95C32','EACCB3',0,787),
 }
+COVER_ICONS={'clay': 'home', 'navy': 'chat', 'forest': 'goal', 'coral': 'calendar', 'mono': 'search', 'iris': 'idea', 'ocean': 'chart', 'lemon': 'book', 'rose': 'gift', 'brick': 'folder'}
+LEGACY={'클레이': 'clay', '네이비 브리핑': 'navy', '포레스트': 'forest', '코랄 포스터': 'coral', '모노 에디토리얼': 'mono', '라일락 스튜디오': 'iris', '오션 웨이브': 'ocean', '레몬 노트': 'lemon', '로즈 레터': 'rose', '브릭 아카이브': 'brick'}
 TRANSITIONS={'fade':'페이드','push':'밀어내기','split':'가운데 열기','wipe':'닦아내기','diamond':'다이아몬드','cover':'덮기','zoom':'확대','none':'없음'}
 ANIMATIONS={'auto':'자동','lift':'떠오르기','slide':'옆으로 이동','focus':'강조 확대','spin':'회전','none':'없음'}
 
 def resolve(value, choices):
+ if choices is THEMES and isinstance(value,str):value=LEGACY.get(value,value)
  for key,item in choices.items():
   if value in (key,item[0] if isinstance(item,tuple) else item):return key
  raise ValueError(f'{value!r} 대신 {", ".join(choices)} 중 하나를 선택하세요')

@@ -15,7 +15,7 @@ from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 import clay as c
 import themes
-from clay import (fill,text,box,flat,line,para,fit,measure,mark,cue_since,tag,put,person,picture,photo,chip,back,
+from clay import (fill,text,box,flat,line,para,fit,measure,mark,cue_since,tag,put,picture,photo,chip,back,
                   arrow,trapezoid,funnel_piece,triangle,circle,shade,ring,check,find_art,made,qr_png,
                   blue,green,gold,red,ink,sub,accent,paper,px,rgb)
 
@@ -346,17 +346,16 @@ def source_line(s,y=610):
 
 # ── 레이아웃 ──
 @layout('cover','표지','발표 첫 장. 첫 줄 제목, 크게 강조할 말, 부제와 날짜.',
- {'title':'*첫 줄 제목 (highlight가 없으면 두 줄까지)','highlight':'크게 강조할 말 (짧게)','subtitle':'부제','meta':'날짜·기관 등','person':'박주임 그림 번호 1~14 (기본 2), false면 빼고 도형만'})
+ {'title':'*첫 줄 제목 (highlight가 없으면 두 줄까지)','highlight':'크게 강조할 말 (짧게)','subtitle':'부제','meta':'날짜·기관 등'})
 def cover(s):
  begin(s)
- p=s.get('person',2)
  themes.cover_art(c)
  x=themes.THEMES[c.theme][-1]
  offset=486 if x<500 else 0
- if p:
-  m=mark()
-  person(p,x,114,395)
-  cue_since(m,'float',50)
+ m=mark()
+ icon=themes.COVER_ICONS[c.theme]
+ picture(find_art(icon+'.png'),x+53,190,288,288,icon)
+ cue_since(m,'float',50)
  if c.theme=="clay":
   box(737,184,55,55,gold)
   box(1134,466,76,76,green,38)
@@ -460,25 +459,20 @@ def statement(s):
  cue_since(m,'lift',900)
 
 @layout('closing','마무리 질문','어두운 바탕의 마지막 질문이나 다짐.',
- {'text':'*첫 줄','highlight':'강조할 둘째 줄','note':'설명 한두 문장','person':'박주임 그림 번호 (기본 4), false면 뺌'})
+ {'text':'*첫 줄','highlight':'강조할 둘째 줄','note':'설명 한두 문장'})
 def closing(s):
  begin(s,dark=True)
- p=s.get('person',4)
- W=825 if p else 1128
+ W=1128
  line(74,104,160,90,'“',106,gold)
  line(74,190,W,84,need(s,'text'),60,'FFFFFF',min_size=38)
  if s.get('highlight'):
   m=mark()
   line(74,276,W,84,s['highlight'],60,SKY,min_size=38)
   cue_since(m,'focus',340)
- if s.get('note'):para(77,420,754 if p else 1128,130,s['note'],25,SOFT,False,lh=1.5,max_lines=3)
- if p:
-  m=mark()
-  person(p,848,154,372)
-  cue_since(m,'float',0)
+ if s.get('note'):para(77,420,1128,130,s['note'],25,SOFT,False,lh=1.5,max_lines=3)
 
 @layout('qna','질의응답','어두운 바탕의 질문 받기 장.',
- {'text':'첫 줄 (기본: 궁금한 점을)','highlight':'둘째 줄 (기본: 편하게 물어 주세요)','note':'안내 한 줄','contact':'담당·문의 방법','person':'박주임 그림 번호 (기본 2)'})
+ {'text':'첫 줄 (기본: 궁금한 점을)','highlight':'둘째 줄 (기본: 편하게 물어 주세요)','note':'안내 한 줄','contact':'담당·문의 방법'})
 def qna(s):
  begin(s,dark=True)
  line(74,168,760,112,s.get('text','궁금한 점을'),84,'FFFFFF',min_size=52)
@@ -490,11 +484,8 @@ def qna(s):
  if s.get('contact'):line(78,486,720,44,s['contact'],25,SKY,False)
  cue_since(m,'lift',700)
  m=mark()
- person(s.get('person',2) or 2,848,154,372)
- cue_since(m,'float',0)
- m=mark()
- box(806,140,112,112,gold,56)
- text(806,140,112,112,'?',72,ink,True,'center')
+ box(906,194,246,246,gold,123)
+ text(906,194,246,246,'?',132,ink,True,'center')
  cue_since(m,'spin',500)
 
 @layout('kpi','핵심 지표','대표 숫자 하나를 큰 판에, 보조 숫자 1~3개를 오른쪽에.',
@@ -559,6 +550,7 @@ def icon_badge(name,x,y,i,d=72):
  # 아이콘 이름이 있으면 옅은 원 안에 아이콘, 없으면 번호 원
  if name:
   box(x,y,d,d,TINTS[i%len(TINTS)],d/2)
+  if name not in icon_names():raise SpecError(f'지원하지 않는 아이콘: {name}')
   try:path=find_art(f'{name}.png')
   except FileNotFoundError:raise SpecError(f'아이콘 "{name}"이 없습니다. {", ".join(icon_names())} 중에서 고르세요')
   picture(path,round(x+d*.17,1),round(y+d*.17,1),round(d*.66,1),round(d*.66,1),name)
@@ -1196,17 +1188,16 @@ def venn(s):
   line(720,522,484,44,s['conclusion'],27,accent)
   cue_since(m,'focus',1700)
 
-@layout('quote','인터뷰','확인한 원문 인용과 말한 사람. 사진이나 박주임 그림과 함께.',
- {'quote':'*확인한 원문 그대로 (없으면 [원문 확인 필요]처럼 대괄호로 남김)','speaker':'말한 사람 (익명·비식별 가능)','photo':'사진 경로 (없으면 교체용 자리)','person':'사진 대신 쓸 박주임 그림 번호','note_title':'아래 상자 제목','note':'아래 상자 설명 (녹취 날짜·동의 여부 등)'})
+@layout('quote','인터뷰','확인한 원문 인용과 말한 사람. 사진은 선택 사항.',
+ {'quote':'*확인한 원문 그대로 (없으면 [원문 확인 필요]처럼 대괄호로 남김)','speaker':'말한 사람 (익명·비식별 가능)','photo':'사진 경로 (생략 가능)','note_title':'아래 상자 제목','note':'아래 상자 설명 (녹취 날짜·동의 여부 등)'})
 def quote(s):
  begin(s)
  m=mark()
- if s.get('person'):
-  box(76,112,400,488,TINT,36)
-  person(s['person'],96,150,360)
+ if s.get('photo'):
+  photo(76,112,400,488,36,.5,.42,src=image(s['photo']))
  else:
-  photo(76,112,400,488,36,.5,.42,src=image(s.get('photo')),name='slot-400x488-50-42.png')
-  if not s.get('photo'):chip(111,530,330,'사진 자리  ·  그림 바꾸기로 교체')
+  box(76,112,400,488,TINT,36)
+  text(76,216,400,270,'“',240,accent,True,'center')
  cue_since(m,'float',0)
  line(540,112,120,110,'“',120,gold)
  rows,fs,ok=fit(need(s,'quote'),664,190,46,1.4,True,28,3)
@@ -1242,7 +1233,7 @@ def photo_split(s):
   cue_since(m,'float',i*300)
 
 @layout('photo-text','사진과 설명','사진 한 장 옆에 제목·문단·짧은 항목.',
- {'heading':'*제목','photo':'사진 경로 (없으면 교체용 자리)','caption':'사진 위 짧은 설명','title':'오른쪽 작은 제목','text':'문단','points':'짧은 항목 배열 (4개까지)','side':'right면 사진을 오른쪽에 (기본 left)','focus':'[가로, 세로] 사진 중심'})
+ {'heading':'*제목','photo':'사진 경로 (생략 가능)','caption':'사진 위 짧은 설명','title':'오른쪽 작은 제목','text':'문단','points':'짧은 항목 배열 (4개까지)','side':'right면 사진을 오른쪽에 (기본 left)','focus':'[가로, 세로] 사진 중심'})
 def photo_text(s):
  begin(s,need(s,'heading'))
  right=s.get('side')=='right'
@@ -1270,8 +1261,8 @@ def photo_text(s):
   cue_since(m,'lift',600+i*200)
   y+=48
 
-@layout('people','사람 소개','함께하는 사람·역할 2~4명. 사진 대신 박주임 그림을 쓸 수 있다.',
- {'heading':'*제목','people':'*[{name, role, desc, photo, person}] 2~4명 (photo 또는 person 번호)'})
+@layout('people','사람 소개','함께하는 사람·역할 2~4명. 사진이 없으면 순번을 표시한다.',
+ {'heading':'*제목','people':'*[{name, role, desc, photo}] 2~4명 (사진 선택)'})
 def people(s):
  people=need(s,'people',list,2,4)
  begin(s,need(s,'heading'))
@@ -1288,7 +1279,7 @@ def people(s):
    photo(round(cx-d/2,1),242,d,d,d//2,.5,.4,src=image(pp['photo']))
   else:
    box(round(cx-d/2,1),242,d,d,TINTS[i%len(TINTS)],d/2)
-   person(pp.get('person',[1,3,5,12][i%4]),round(cx-d*.42,1),250,round(d*.84,1))
+   text(round(cx-d/2,1),242,d,d,f'{i+1:02}',46,ink,True,'center')
   line(x+20,398,cw-40,46,need(pp,'name'),30,ink,True,'center',min_size=20)
   if pp.get('role'):line(x+20,444,cw-40,34,pp['role'],22,accent,True,'center',min_size=15)
   if pp.get('desc'):para(x+28,488,cw-56,90,pp['desc'],21,sub,False,'center',lh=1.45,min_size=16,max_lines=3)
@@ -1351,12 +1342,12 @@ def schedule(s):
   if r.get('who'):line(990,y,190,round(rh,1),r['who'],min(22,round(rh*.34)),sub,True,'right',min_size=14)
   cue_since(m,'lift',i*180)
 
-@layout('text','본문','설명이 필요한 장. 문단 1~3개와 오른쪽 강조 상자(또는 박주임 그림).',
- {'heading':'*제목','paragraphs':'*문단 1~3개 (글자 배열)','callout':'{label, value, note} 오른쪽 강조 상자','person':'오른쪽 박주임 그림 번호 (callout이 없을 때)'})
+@layout('text','본문','설명이 필요한 장. 문단 1~3개와 오른쪽 강조 상자.',
+ {'heading':'*제목','paragraphs':'*문단 1~3개 (글자 배열)','callout':'{label, value, note} 오른쪽 강조 상자'})
 def body(s):
  paras=need(s,'paragraphs',list,1,3)
  begin(s,need(s,'heading'))
- side=s.get('callout') or s.get('person')
+ side=s.get('callout')
  W=700 if side else 1128
  y=216
  room=600-216-(len(paras)-1)*22
@@ -1375,11 +1366,6 @@ def body(s):
   line(876,300,300,110,v,84,'FFFFFF',min_size=40)
   if co.get('note'):para(880,430,290,140,co['note'],23,'FFFFFF',False,lh=1.45,max_lines=4)
   cue_since(m,'lift',400)
- elif s.get('person'):
-  m=mark()
-  box(860,236,330,330,TINT,165)
-  person(s['person'],872,226,306)
-  cue_since(m,'float',300)
 
 # ── 웹 미리보기 ── 선택형 서식 효과에 선 그리기(draw)와 막대 늘이기(grow)를 더한다.
 DECK_CSS='''.svg svg{display:block}
@@ -1522,7 +1508,7 @@ def catalog():
   out+=[f'## {name} · {d["title"]}','',d['summary'],'']
   out+=[f'- `{k}` {v}' for k,v in d['fields'].items()]
   out.append('')
- out+=['아이콘 이름: '+', '.join(icon_names()),'','박주임 그림 번호: 1 기본, 2 둥근 안경, 3 윙크, 4 활짝 웃음, 5 집중, 6 깜짝, 7 노트북 업무, 8 발표, 9 고민, 10 서류 확인, 11 돋보기 검색, 12 엄지 척, 13 안내, 14 커피 휴식','']
+ out+=['아이콘 이름: '+', '.join(icon_names()),'','']
  return '\n'.join(out)
 
 def main():

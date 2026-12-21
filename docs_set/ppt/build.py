@@ -8,7 +8,7 @@ from clay import *
 if __name__=='__main__':
  start('01    사업 결과 보고')
  box(780,135,407,407,'DCE9FE',203)
- person(2,787,114,395)
+ picture(find_art('chart.png'),840,190,288,288,'chart')
  cue('float',50,1)
  box(737,184,55,55,gold)
  box(1134,466,76,76,green,38)
@@ -93,8 +93,7 @@ if __name__=='__main__':
  text(74,276,840,84,'서로 연락하고 지내나요?',60,'A8CDFF')
  cue('focus',340,1)
  text(77,428,754,55,'다음 기수에는 출석과 함께 이웃 관계의 변화도 살펴봅니다.',25,'E3EBFA',False)
- person(4,848,154,372)
- cue('float',0,1)
+
  # Standard PowerPoint transitions, in slide order. Use 'none' for a static cut.
  effects = ['fade','push','split','wipe','diamond','cover','zoom','fade']
  finish(effects,'parkjuim.pptx','index.html')

@@ -199,12 +199,6 @@ def clay(shape):
  col=OxmlElement('a:srgbClr');col.set('val','182E54')
  alpha=OxmlElement('a:alpha');alpha.set('val','17000')
  col.append(alpha);shadow.append(col);fx.append(shadow);pr.append(fx)
-def person(i,x,y,w):
- file=f'park-{i}.png'
- path=find_art(file)
- width,height=Image.open(path).size
- slide.shapes.add_picture(str(path),px(x),px(y),px(w))
- put(x,y,w,w*(height/width),f'<img src="{asset(path)}" alt="박주임" width="{w}">')
 def picture(path,x,y,w,h,alt=''):
  pic=slide.shapes.add_picture(str(path),*map(px,(x,y,w,h)))
  if alt:pic._element.nvPicPr.cNvPr.set('descr',alt)

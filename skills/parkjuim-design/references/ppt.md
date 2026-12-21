@@ -2,23 +2,37 @@
 
 ## 요청을 명세로 옮기기
 
-“디지털 교육 결과를 포레스트 템플릿, 페이드 전환, 떠오르기 효과로 만들어 줘”라고 하면 명세 최상위에 `"template":"forest", "transition":"fade", "animation":"lift"`를 넣는다. 아래 한국어 이름도 그대로 쓸 수 있다. 장수는 요청과 내용에 맞춘다. 디자인을 고른 후 표지·본문·차트·표 등 필요한 레이아웃만 조합한다.
+“주민 간담회 안건을 안건 회의 템플릿으로 만들고 페이드와 떠오르기를 넣어 줘”라고 하면 demo-navy.json을 바탕으로 `"template":"안건 회의", "transition":"fade", "animation":"lift"`를 지정한다.
+
+요청한 상황의 JSON을 먼저 읽고 발표 흐름을 따른다. 모든 예시 데이터와 기관명, 일정, 결론을 실제 제공 자료에 맞게 교체한다. 자료가 없으면 확인할 항목을 표시한다. 요청한 장수와 내용에 따라 장을 추가하거나 뺀다. PPT에 박주임 캐릭터를 넣지 않는다. 사용자 사진과 일반 사물 아이콘만 사용한다.
+
+| template | 시작 파일 | 발표 순서 |
+|---|---|---|
+| 기관 소개 | demo-clay.json | 기관 역할 → 서비스 → 이용 절차 → 문의 |
+| 안건 회의 | demo-navy.json | 논의 사항 → 대안 비교 → 결정 기록 → 후속 조치 |
+| 사업 제안 | demo-forest.json | 필요성 → 실행 계획 → 예산 → 승인 요청 |
+| 행사 안내 | demo-coral.json | 일시와 장소 → 시간표 → 참가 신청 → 준비물 |
+| 조사 결과 | demo-mono.json | 조사 설계 → 응답 분포 → 해석 한계 → 개선안 |
+| 참여 워크숍 | demo-iris.json | 토론 질문 → 조별 역할 → 시간 배분 → 실행 약속 |
+| 사업 성과보고 | demo-ocean.json | 목표와 실적 → 월별 추이 → 전후 변화 → 개선 과제 |
+| 실습 교육 | demo-lemon.json | 학습 목표 → 시연 → 개인 실습 → 이해도 확인 |
+| 후원 제안 | demo-rose.json | 지원 필요 → 후원금 사용처 → 참여 방법 → 결과 공유 |
+| 연간 결산 | demo-brick.json | 주요 활동 → 연간 실적 → 수지 결산 → 차년도 계획 |
 
 | 구분 | 선택할 수 있는 값 |
 |---|---|
-| template | 클레이(clay), 네이비 브리핑(navy), 포레스트(forest), 코랄 포스터(coral), 모노 에디토리얼(mono), 라일락 스튜디오(iris), 오션 웨이브(ocean), 레몬 노트(lemon), 로즈 레터(rose), 브릭 아카이브(brick) |
 | transition | 페이드(fade), 밀어내기(push), 가운데 열기(split), 닦아내기(wipe), 다이아몬드(diamond), 덮기(cover), 확대(zoom), 없음(none) |
 | animation | 자동(auto), 떠오르기(lift), 옆으로 이동(slide), 강조 확대(focus), 회전(spin), 없음(none) |
 
-기본은 클레이, 페이드, 자동이다. 전환을 생략한 경우에만 간지는 밀어내기를 쓴다. 자동은 레이아웃별 기존 효과를 유지한다. 요소 효과를 지정하면 각 장의 기존 강조 대상과 순서를 유지하며 동작을 바꾼다. 장별 transition과 animation이 전체 설정보다 우선한다. animate가 false이면 요소 효과가 꺼진다. 여러 전환이나 여러 요소 효과를 요청하면 해당 장에 나눠 지정한다.
+기본은 기관 소개, 페이드, 자동이다. 전환을 생략한 경우에만 간지는 밀어내기를 쓴다. 자동은 레이아웃별 기존 효과를 유지한다. 요소 효과를 지정하면 각 장의 기존 강조 대상과 순서를 유지하며 동작을 바꾼다. 장별 transition과 animation이 전체 설정보다 우선한다. animate가 false이면 요소 효과가 꺼진다. 여러 전환이나 여러 요소 효과를 요청하면 해당 장에 나눠 지정한다.
 
 ## 새 발표 자료: JSON 명세 → deck.py
 
 새 발표는 JSON 명세 한 개로 만든다. 레이아웃 39종이 기존 클레이 색·그림자·Pretendard·쪽번호·전환과 요소 효과를 그대로 쓰고, 글이 칸보다 길면 줄을 나누거나 글자를 줄인다. 편집 가능한 PPTX(차트는 데이터 편집 가능)와 같은 좌표의 웹 미리보기 HTML이 함께 나온다.
 
-1. `node scripts/install-assets.js ppt DIR`로 서식을 설치한다. DIR에 deck.py, clay.py, preview.py, templates.html(템플릿 10종), gallery.html(장별 구성 39종), sample.json(12장 예시 명세), art/(박주임 그림·아이콘)가 생긴다.
+1. `node scripts/install-assets.js ppt DIR`로 서식을 설치한다. DIR에 deck.py, clay.py, preview.py, templates.html(템플릿 10종), gallery.html(장별 구성 39종), sample.json(12장 예시 명세), art/(일반 아이콘)가 생긴다.
 2. 자료를 읽고 장마다 독자가 얻을 답 한 가지를 정한다. 제목(heading)은 주제어가 아니라 결론 문장으로 쓴다(“월별 참여 현황” 대신 “6월 연인원은 3월보다 12명 늘었습니다”).
-3. references/selection.md로 표현을 고르고 references/ppt-layouts.md에서 레이아웃과 칸을 확인해 `발표.json`을 쓴다. sample.json을 복사해 고치는 것이 가장 빠르다.
+3. references/selection.md로 표현을 고르고 references/ppt-layouts.md에서 레이아웃과 칸을 확인해 `발표.json`을 쓴다. 상황별 시작 파일을 복사해 수정한다.
 4. `py deck.py 발표.json`을 실행한다. 명세 옆 `발표/` 폴더에 발표.pptx, 발표.html, assets/가 생긴다. 명세 오류는 몇 번째 장의 어느 칸인지 한국어로 알려 준다.
 5. 출력의 “확인할 점”을 모두 처리한다: 넘침(글을 줄이거나 장을 나눔), 축소(제목·숫자가 크게 줄었으면 글을 줄임), 채울 자리(대괄호), 교체할 사진 자리, 같은 레이아웃 세 장 연속.
 6. `py preview.py 발표/발표.pptx --check`로 PowerPoint 화면을 PNG로 만들고 글자 넘침을 PowerPoint 글꼴로 다시 잰다. `preview/contact.png`를 열어 전체 흐름을, 걸리는 장은 slide-NN.png를 직접 본다. PowerPoint가 없으면 LibreOffice로 그림만 만들고, 둘 다 없으면 발표.html을 브라우저로 연다.
@@ -60,8 +74,8 @@
 - plots.pptx에서 필요한 도표를 복사한다. 레이더, 게이지, 누적 영역, 인구 피라미드, 버블, 전후 비교는 데이터 편집이 가능하다. 피라미드 왼쪽 값은 음수로 넣는다. 히트맵, 워터폴, 간트, 생키, 아이콘은 도형과 숫자를 함께 수정한다. 예시 수치와 본문이 일치하는지 확인한다.
 - 16:9 원본은 표지, 목차, 핵심 지표, 세로 막대, 도넛, 예산표, 절차, 마무리 질문 8장이다. 요청에 필요한 장만 사용하고 수치와 출처를 모두 교체한다. 실제값이 없으면 임의로 채우지 않는다.
 - 설치 폴더의 build.py를 편집하고 python build.py로 parkjuim.pptx와 index.html을 함께 생성한다. python-pptx 1.0 이상이 필요하다. 재생성은 두 파일을 덮어쓰므로 사용자가 수정한 기존 자료는 보존한다. 슬라이드 수가 바뀌면 쪽번호, 배경과 레이아웃도 확인한다.
-- 좌표계는 1280×720이다. text, box, person, chart, table로 원본 폰트와 점토 스타일을 유지한다. 차트는 예시 축 범위와 데이터 개수에 맞춰져 있으므로 데이터가 달라지면 웹 표시와 PPTX 축 및 범례를 함께 조정한다.
+- 좌표계는 1280×720이다. text, box, chart, table로 원본 폰트와 점토 스타일을 유지한다. 차트는 예시 축 범위와 데이터 개수에 맞춰져 있으므로 데이터가 달라지면 웹 표시와 PPTX 축 및 범례를 함께 조정한다.
 - 브라우저 글꼴은 로컬 Pretendard다. PPTX는 설치된 Pretendard를 사용한다. 실제 장수, 슬라이드 밖으로 넘치는 요소, 차트의 근거와 단위, PPTX 내 편집 가능 여부를 확인한다.
 
 - build.py의 effects 목록으로 장별 전환을 지정한다. fade, push, split, wipe, diamond, cover, zoom, none 중 고른다. 목록은 순환하며 PPTX와 웹 기본값에 함께 반영된다. 웹에서 고른 효과는 다운로드 파일에 저장되지 않는다.
-- 장 전환과 별도로 build.py에서 대상 생성 직후 cue(kind, delay, count)를 호출한다. delay는 밀리초, count는 직전에 생성한 PPT 개체 수다. 카드 묶음은 lift, 핵심 숫자는 number, 문구는 focus, 캐릭터는 float, 표는 budget, 차트는 graph 또는 ring으로 지정한다. 웹에서 여러 요소를 사용하는 차트는 parts로 실제 웹 요소 수를 전달한다. 웹 전용 도넛 조각 분리와 밑줄은 PPTX에서 차트 전체 이동 및 텍스트 확대에 대응한다. 차트나 표를 이미지로 변환하지 않는다.
+- 장 전환과 별도로 build.py에서 대상 생성 직후 cue(kind, delay, count)를 호출한다. delay는 밀리초, count는 직전에 생성한 PPT 개체 수다. 카드 묶음은 lift, 핵심 숫자는 number, 문구는 focus, 표는 budget, 차트는 graph 또는 ring으로 지정한다. 웹에서 여러 요소를 사용하는 차트는 parts로 실제 웹 요소 수를 전달한다. 웹 전용 도넛 조각 분리와 밑줄은 PPTX에서 차트 전체 이동 및 텍스트 확대에 대응한다. 차트나 표를 이미지로 변환하지 않는다.
