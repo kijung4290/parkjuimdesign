@@ -64,28 +64,113 @@ tr:first-child{background:#202a40;color:white;font-weight:800}tr:last-child{back
 <option value="slide">옆으로 이동</option><option value="focus">강조 확대</option>
 <option value="spin">회전</option><option value="none">없음</option>
 </select></label>
-<button id="details" aria-pressed="true">요소 효과 켜짐</button><button id="highlight" title="현재 슬라이드 강조 재생 (R)">강조 재생</button><span id="motionNote" hidden>기기에서 동작 줄이기 사용 중 · 직접 재생할 수 있습니다.</span></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
+<label>강조<select id="emphasis"><option value="none">없음</option><option value="smart">맞춤 강조</option><option value="chart">도표 확대</option><option value="draw">도표 펼치기</option><option value="underline">밑줄 긋기</option><option value="marker">형광펜</option><option value="counter">숫자 카운트업</option></select></label>
+<span id="accentNote" role="status"></span><button id="details" aria-pressed="true">요소 효과 켜짐</button><button id="highlight" title="현재 슬라이드 강조 재생 (R)">강조 재생</button><span id="motionNote" hidden>기기에서 동작 줄이기 사용 중 · 직접 재생할 수 있습니다.</span></nav><nav><button id="prev">이전</button><output aria-live="polite"></output><button id="next">다음</button><button id="full">전체 화면</button></nav></footer>
 </main><script>
 const $=s=>document.querySelector(s),all=[...document.querySelectorAll('section')],stage=$('#stage')
 const pick=$('#page'),effect=$('#effect')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const labels=Object.fromEntries([...effect.options].map(o=>[o.value,o.text]))
-const animation=$('#animation'),params=new URLSearchParams(location.search)
-for(const [select,key] of [[effect,'transition'],[animation,'animation']]){
+const emphasis=$('#emphasis'),animation=$('#animation'),params=new URLSearchParams(location.search)
+for(const [select,key] of [[effect,'transition'],[animation,'animation'],[emphasis,'emphasis']]){
  if([...select.options].some(o=>o.value===params.get(key)))select.value=params.get(key)
 }
+let manualMode=params.has('emphasis')
+if(!manualMode)emphasis.value=all[0].dataset.emphasis||'none'
 let playing=[],accents=[],cleanup=[],enabled=animation.value!=='none',previous='auto'
 function settings(){
- return new URLSearchParams({transition:effect.value,animation:enabled?animation.value:'none'})
+ return new URLSearchParams({transition:effect.value,animation:enabled?animation.value:'none',emphasis:emphasis.value})
 }
 function clearAccents(){
  for(const a of accents)a.cancel()
  for(const reset of cleanup)reset()
  accents=[];cleanup=[]
 }
+function findTargets(slide,mode){
+ const targets=new Set()
+ const chart=[...slide.querySelectorAll('.bar,.hb,.plot,.value,.cat,.axis,.ring,.budget')]
+ const text=[...slide.querySelectorAll('.txt')].filter(n=>!n.children.length)
+ const size=n=>parseFloat(n.style.fontSize)
+ const number=/^([+-]?)(\d[\d,]*)(\.\d+)?(\s*(?:%p?|명|회|개|건|원|권|점|시간|분|개월|만 원|만원|가구|팀|배|일|곳|세트)?)$/
+ if(['smart','counter'].includes(mode)){
+  for(const node of text){
+   const m=node.textContent.trim().match(number)
+   if(m&&size(node)>=27&&(m[4]||size(node)>=46)&&!/^0\d/.test(m[0]))targets.add(node)
+  }
+ }
+ if(['smart','chart','draw'].includes(mode))chart.forEach(n=>targets.add(n))
+ const heading=text.filter(n=>size(n)>=32&&/[가-힣a-zA-Z]/.test(n.textContent)&&!number.test(n.textContent)).sort((a,b)=>size(b)-size(a))[0]
+ if(heading&&['smart','underline','marker'].includes(mode))targets.add(heading)
+ return {targets,chart,heading,number}
+}
+function emphasize(slide,mode,play){
+ const {targets,chart,heading,number}=findTargets(slide,mode)
+ const bounds=chart.map(n=>[n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight])
+ const left=Math.min(...bounds.map(b=>b[0])),right=Math.max(...bounds.map(b=>b[0]+b[2]))
+ const top=Math.min(...bounds.map(b=>b[1])),bottom=Math.max(...bounds.map(b=>b[1]+b[3]))
+ for(const node of targets){
+  if(node===heading){
+   const range=document.createRange()
+   range.selectNodeContents(node)
+   const rect=range.getBoundingClientRect(),parent=slide.getBoundingClientRect()
+   const scale=parent.width/1280
+   if(!scale)continue
+   const mark=document.createElement('div')
+   const marker=mode==='marker'
+   const h=parseFloat(node.style.fontSize)*(marker?.4:.08)
+   Object.assign(mark.style,{pointerEvents:'none',left:(rect.left-parent.left)/scale+'px',width:rect.width/scale+'px',
+    top:(rect.bottom-parent.top)/scale-h+'px',height:h+'px',borderRadius:'6px',background:marker?'#ffbc1666':'#ed7041',transformOrigin:'left'})
+   mark.className='accent-line'
+   slide.append(mark)
+   play(mark,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],220,700)
+   cleanup.push(()=>mark.remove())
+  }else if(chart.includes(node)){
+   if(mode==='draw'){
+    const inset=x=>'inset(-12px '+(node.offsetLeft+node.offsetWidth-x)+'px -12px -12px)'
+    play(node,[{clipPath:inset(left-24)},{clipPath:inset(right+24)}],120,700)
+   }else{
+    const origin=node.style.transformOrigin
+    node.style.transformOrigin=((left+right)/2-node.offsetLeft)+'px '+((top+bottom)/2-node.offsetTop)+'px'
+    play(node,[{transform:'scale(1)'},{transform:'scale(1.09)',offset:.45},{transform:'scale(1)'}],120,900)
+    cleanup.push(()=>{node.style.transformOrigin=origin})
+   }
+  }else{
+   const full=node.textContent
+   const [,sign,whole,dec='',unit]=full.trim().match(number)
+   const end=Number(whole.replaceAll(',','')+dec)
+   const digits=Math.max(0,dec.length-1)
+   const anim=play(node,[{opacity:1},{opacity:1}],0,720)
+   const format=new Intl.NumberFormat('en-US',{useGrouping:whole.includes(','),minimumFractionDigits:digits,maximumFractionDigits:digits})
+   const tick=()=>{
+    if(!accents.includes(anim))return
+    const t=Math.min(1,Math.max(0,Number(anim.currentTime)/720))
+    node.textContent=t===1?full:sign+format.format(end*(1-(1-t)**2))+unit
+    if(t<1)requestAnimationFrame(tick)
+   }
+   tick()
+   cleanup.push(()=>{node.textContent=full})
+  }
+ }
+ return targets
+}
+function highlightSlide(){
+ stopMotion()
+ const kind=emphasis.value
+ if(kind!=='none'&&!findTargets(all[current],kind).targets.size){
+  const index=all.findIndex(s=>findTargets(s,kind).targets.size)
+  if(index<0){
+   $('#accentNote').textContent='이 예시에는 해당 강조 대상이 없습니다. 사업 성과보고 예시에서 확인하세요.'
+   return
+  }
+  show(index)
+  stopMotion()
+ }
+ playAccents(true)
+}
+
 function playAccents(manual=false){
  clearAccents()
- if(!enabled||(!manual&&reduced.matches)||matchMedia('print').matches)return
+ if((!enabled&&emphasis.value==="none")||(!manual&&reduced.matches)||matchMedia('print').matches)return
  const slide=all[current]
  function play(node,frames,delay,duration=880){
   const animation=node.animate(frames,{duration,delay,easing:'cubic-bezier(.3,.1,.24,1)',fill:'backwards'})
@@ -97,8 +182,11 @@ function playAccents(manual=false){
   {transform:'translateY(-'+dy+'px) scale('+scale+')',filter:'drop-shadow(0 15px 12px #1b335435)',offset:.43},
   {transform:'none',filter:'none'}
  ]
+ const used=emphasis.value==='none'?new Set():emphasize(slide,emphasis.value,play)
+ if(!enabled)return
  let bar=0
  for(const node of slide.querySelectorAll('[data-cue]')){
+  if(used.has(node))continue
   const delay=Number(node.dataset.delay),kind=animation.value==='auto'?node.dataset.cue:animation.value
   if(animation.value!=='auto'||(kind==='focus'&&node.children.length)){
    const middle={lift:'translateY(-16px)',slide:'translateX(20px)',focus:'scale(1.06)',spin:'rotate(180deg)'}[kind]
@@ -152,7 +240,7 @@ function playAccents(manual=false){
 function updateControls(){
  $('#details').textContent=enabled?'요소 효과 켜짐':'요소 효과 꺼짐'
  $('#details').setAttribute('aria-pressed',String(enabled))
- $('#highlight').disabled=!enabled
+ $('#highlight').disabled=!enabled&&emphasis.value==='none'
  $('#motionNote').hidden=!reduced.matches
  const back=document.querySelector('a[href^="templates.html"]')
  if(back)back.href='templates.html?'+settings()+'&template='+location.pathname.split('/').pop().split('.')[0]
@@ -167,7 +255,14 @@ $('#details').onclick=()=>{
  animation.value=enabled?'none':previous
  animation.onchange()
 }
-$('#highlight').onclick=()=>{stopMotion();playAccents(true)}
+$('#highlight').onclick=highlightSlide
+emphasis.onchange=()=>{
+ manualMode=true
+ $('#accentNote').textContent=''
+ stopMotion()
+ updateControls()
+ if(!reduced.matches)highlightSlide()
+}
 updateControls()
 function stopMotion(){
  clearAccents()
@@ -211,6 +306,9 @@ function show(i){
  const last=current
  current=Math.min(all.length-1,Math.max(0,i))
  all.forEach((s,j)=>s.classList.toggle('active',j===current))
+ $('#accentNote').textContent=''
+ if(!manualMode)emphasis.value=all[current].dataset.emphasis||'none'
+ updateControls()
  transition(last,current)
  pick.value=current
  $('output').value=(current+1)+' / '+all.length
@@ -240,5 +338,11 @@ document.addEventListener('fullscreenchange',fit)
 show(0);fit();playAccents()
 if(params.get('play')==='preview')replay(false)
 if(params.get('play')==='transition')replay(true)
-if(params.get('play')==='highlight'&&enabled)$('#highlight').click()
+if(params.get('play')==='highlight'){
+ if(emphasis.value==='smart'){
+  const best=all.findIndex(s=>findTargets(s,'counter').targets.size||findTargets(s,'chart').targets.size)
+  if(best>=0)show(best)
+ }
+ $('#highlight').click()
+}
 </script></body></html>

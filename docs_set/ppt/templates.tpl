@@ -45,12 +45,13 @@ output{display:block;margin-top:10px;overflow-wrap:anywhere}
 <label>내용<input id="topic" placeholder="예) 동네 도서관 이용 안내"></label>
 <label>전환<select id="fx"><!--transitions--></select></label>
 <label>요소<select id="anim"><!--animations--></select></label>
+<label>강조<select id="emphasis"><!--emOptions--></select></label>
 <button id="copy">요청문 복사</button>
 </div>
 <output aria-live="polite"></output>
 <nav id="actions" style="margin-bottom:0" aria-label="선택한 템플릿 효과">
 <b id="selected"></b><a id="preview">전환 재생</a><a id="highlight">강조 재생</a><a id="save" href="demo-clay.pptx" download>효과 적용 PPTX ↓</a>
-</nav>
+<a id="try" href="demo-ocean.html?emphasis=smart&play=highlight">성과보고로 강조 체험</a></nav>
 </aside>
 <main><!--cards--></main>
 <!--scripts-->
@@ -66,28 +67,30 @@ if(chosen){
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===chosen)))
 }
 const idOf=(select,ids)=>{
- const index=ids.indexOf(params.get(select.id==='fx'?'transition':'animation'))
+ const index=ids.indexOf(params.get(select.id==='fx'?'transition':select.id==='anim'?'animation':'emphasis'))
  if(index>=0)select.selectedIndex=index
  return ()=>ids[select.selectedIndex]
 }
 const fx=idOf($('#fx'),<!--fxKeys-->)
 const anim=idOf($('#anim'),<!--animKeys-->)
-function settings(){return new URLSearchParams({transition:fx(),animation:anim()})}
+const emphasis=idOf($('#emphasis'),<!--emKeys-->)
+function settings(){return new URLSearchParams({transition:fx(),animation:anim(),emphasis:emphasis()})}
 function update(){
  const button=$('.pick[aria-pressed=true]')
  const stem=stemOf(button)
  $('#selected').textContent=button.dataset.name
+ $('#try').href='demo-ocean.html?play=highlight&animation=none&emphasis='+(emphasis()==='none'?'smart':emphasis())
  $('#save').href=stem+'.pptx'
  for(const link of document.querySelectorAll('.links a:first-child')){
   link.href=link.getAttribute('href').split('?')[0]+'?'+settings()+'&play=preview'
  }
- for(const [id,key,play] of [['preview',fx(),'transition'],['highlight',anim(),'highlight']]){
+ for(const [id,key,play] of [['preview',fx(),'transition'],['highlight',emphasis()==='none'?anim():emphasis(),'highlight']]){
   const link=$('#'+id)
   link.setAttribute('aria-disabled',String(key==='none'))
   if(key==='none')link.removeAttribute('href')
   else link.href=stem+'.html?'+settings()+'&play='+play
  }
- $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 주제로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정으로 해 줘.'
+ $('output').textContent=($('#topic').value.trim()||'[발표 내용]')+' 주제로 '+$('[aria-pressed=true]').dataset.name+' 템플릿을 사용해 PPT를 만들어 줘. 전환 효과는 '+$('#fx').value+', 요소 효과는 '+$('#anim').value+' 설정으로 해 줘.'+(emphasis()==='none'?'':' 강조 효과는 '+$('#emphasis').value+'로 해 줘.')
  $('#copy').textContent='요청문 복사'
 }
 document.querySelectorAll('.pick').forEach(button=>button.onclick=()=>{

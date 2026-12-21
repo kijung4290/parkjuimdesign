@@ -17,7 +17,7 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 3D 점토 오브젝트(웹앱·영상·도표·캐릭터·아이콘 12종 레퍼런스 및 28종 키트, 새 3D 모양 확장 규칙)는 `references/3d.md`를 먼저 읽고 `node scripts/install-assets.js web DIR 3d` 또는 `assets DIR 3d`로 `clay-3d-kit.js`를 설치해 적용한다. 카드뉴스(캐릭터 제외, 인스타 4:5·정사각 1:1, 8종 레이아웃, 고화질 PNG 내보내기)는 `references/cardnews.md`를 읽고 `node scripts/install-assets.js cardnews DIR`로 설치한다. 홍보포스터(캐릭터 제외, A4/A3 인쇄·SNS 3:4, 12종 템플릿, PNG·PDF 인쇄)는 `references/poster.md`를 읽고 `node scripts/install-assets.js poster DIR`로 설치한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.
 
 ## PPT 발표 자료
-16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. references/ppt.md에서 요청한 상황에 맞는 demo-*.json을 선택하고 그 발표 순서에 맞춰 내용을 구성한다. PPT에는 박주임 캐릭터를 넣지 않는다. 내용에 맞춰 장수를 정하고 요청의 전환과 요소 효과를 각각 template과 독립된 transition, animation으로 지정한다. 한국어 이름과 예시는 references/ppt.md에 있다. 새 발표는 references/ppt.md의 작업 순서대로 JSON 명세를 쓰고 `py deck.py 명세.json`으로 만든 뒤 `py preview.py 결과.pptx --check`로 PowerPoint 화면을 보고 고친다. 레이아웃 39종의 칸은 references/ppt-layouts.md, 예시는 gallery.html과 sample.json에 있다.
+16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. references/ppt.md에서 요청한 상황에 맞는 demo-*.json을 선택하고 그 발표 순서에 맞춰 내용을 구성한다. PPT에는 박주임 캐릭터를 넣지 않는다. 내용에 맞춰 장수를 정하고 요청의 전환과 요소 효과를 각각 transition, animation으로 지정한다. 도표 확대, 선 긋기, 숫자 카운트업은 references/ppt.md의 emphasis로 지정한다. 한국어 이름과 예시는 references/ppt.md에 있다. 새 발표는 references/ppt.md의 작업 순서대로 JSON 명세를 쓰고 `py deck.py 명세.json`으로 만든 뒤 `py preview.py 결과.pptx --check`로 PowerPoint 화면을 보고 고친다. 레이아웃 39종의 칸은 references/ppt-layouts.md, 예시는 gallery.html과 sample.json에 있다.
 
 ## A4 문서
 

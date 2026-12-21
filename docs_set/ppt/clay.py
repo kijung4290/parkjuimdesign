@@ -35,7 +35,8 @@ cues=[]
 report=[]
 deck=slide=None
 slots=0
-import themes, sys
+import themes, sys, emphasis
+emphases=[]
 theme="clay"
 def new_deck():
  global deck,slide,slots
@@ -43,7 +44,7 @@ def new_deck():
  deck.slide_width,deck.slide_height=px(1280),px(720)
  slide=None
  slots=0
- for items in (pages,backgrounds,counters,cues,report):items.clear()
+ for items in (pages,backgrounds,counters,cues,report,emphases):items.clear()
 new_deck()
 
 # ── 그림 파일 ── 같은 폴더, art 폴더, 저장소의 avatars·icons 순서로 찾는다.
@@ -125,6 +126,32 @@ def add_timing(s,actions):
    else:clock(common,dur=360,autoRev=1,fill='remove',accel=30000,decel=45000)
    child(child(common,'tgtEl'),'spTgt',spid=shape_id)
    return anim,common
+  if kind in ('reveal','final'):
+   effect.set('presetClass','entr')
+   effect.set('presetID','22' if kind=='reveal' else '1')
+   effect.set('presetSubtype','8' if kind=='reveal' else '0')
+   visible=child(behaviors,'set')
+   common=child(visible,'cBhvr')
+   clock(common,dur=1,fill='hold')
+   child(child(common,'tgtEl'),'spTgt',spid=shape_id)
+   child(child(common,'attrNameLst'),'attrName').text='style.visibility'
+   child(child(visible,'to'),'strVal',val='visible')
+   if kind=='reveal':
+    wipe=child(behaviors,'animEffect',transition='in',filter='wipe(right)')
+    common=child(wipe,'cBhvr')
+    clock(common,dur=700,fill='hold')
+    child(child(common,'tgtEl'),'spTgt',spid=shape_id)
+   continue
+  if kind=='frame':
+   effect.set('presetClass','path')
+   effect.set('presetID','0')
+   motion=child(behaviors,'animMotion',origin='layout',path='M -1 0 L -1 0 E',pathEditMode='relative')
+   common=child(motion,'cBhvr')
+   clock(common,dur=60,fill='remove')
+   child(child(common,'tgtEl'),'spTgt',spid=shape_id)
+   names=child(common,'attrNameLst')
+   for name in ['ppt_x','ppt_y']:child(names,'attrName').text=name
+   continue
   if spin:
    _,common=animate('animRot',by=21600000)
    child(child(common,'attrNameLst'),'attrName').text='r'
@@ -135,7 +162,7 @@ def add_timing(s,actions):
    for name in ['ppt_x','ppt_y']:child(names,'attrName').text=name
   if kind not in ('lift','slide','spin'):
    anim,_=animate('animScale')
-   size={'number':110000,'count':110000,'focus':104000,'budget':102000,'ring':108000}.get(kind,105000)
+   size={'magnify':109000,'number':110000,'count':110000,'focus':104000,'budget':102000,'ring':108000}.get(kind,105000)
    child(anim,'by',x=size,y=size)
  for event in ['Prev','Next']:
   cond=child(child(seq,event.lower()+'CondLst'),'cond',evt='on'+event,delay=0)
@@ -666,8 +693,12 @@ def finish(effects,pptx,html,viewer=None):
   node.attrib.update(attributes[effect])
   transition.append(node)
   s._element.insert_element_before(transition,'p:timing','p:extLst')
- for s,actions in zip(deck.slides,cues):add_timing(s,actions)
+ for i,(s,actions) in enumerate(zip(deck.slides,cues)):
+  mode=emphases[i] if emphases else 'none'
+  plan=emphasis.plan(sys.modules[__name__],s,mode)
+  for shape in plan[0]:s.shapes._spTree.insert_element_before(shape,'p:extLst')
+  add_timing(s,emphasis.combine(actions,plan))
  if viewer:viewer=themes.apply(sys.modules[__name__],viewer)
  deck.save(pptx)
- slides=''.join(f'<section data-fx="{effects[i%len(effects)]}" aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
+ slides=''.join(f'<section data-fx="{effects[i%len(effects)]}" data-emphasis="{emphases[i] if emphases else "none"}" aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
  Path(html).write_text((viewer or (HERE/'viewer.tpl').read_text('utf-8-sig')).replace('<!--slides-->',slides),encoding='utf8')

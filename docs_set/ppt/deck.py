@@ -14,7 +14,7 @@ from pptx.chart.data import CategoryChartData
 from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 import clay as c
-import themes
+import themes, emphasis
 from clay import (fill,text,box,flat,line,para,fit,measure,mark,cue_since,tag,put,picture,photo,chip,back,
                   arrow,trapezoid,funnel_piece,triangle,circle,shade,ring,check,find_art,made,qr_png,
                   blue,green,gold,red,ink,sub,accent,paper,px,rgb)
@@ -25,7 +25,7 @@ TONE=[(accent,'FFFFFF'),('147953','FFFFFF'),(gold,ink),('B84550','FFFFFF'),(NAVY
 TINTS=[TINT,'E5F6EF','FDF1D6','FBE9EB','E3E8F7','E1F3F5']
 SERIES=[blue,green,gold,red,NAVY,'A7CAFF']
 TRANSITIONS=tuple(themes.TRANSITIONS)
-COMMON={'layout','label','heading','notes','transition','animate','animation'}
+COMMON={'layout','label','heading','notes','transition','animate','animation','emphasis'}
 
 class SpecError(Exception):pass
 LAYOUTS={}
@@ -1421,6 +1421,7 @@ def build(spec,out,stem):
   except ValueError as e:raise SpecError(str(e)) from None
  c.theme=option(spec.get('template','clay'),themes.THEMES)
  base=option(spec.get('transition','fade'),themes.TRANSITIONS)
+ accent_mode=option(spec.get('emphasis','none'),emphasis.MODES)
  animation=option(spec.get('animation','auto'),themes.ANIMATIONS)
  problems=[]
  for i,s in enumerate(spec['slides']):
@@ -1437,6 +1438,7 @@ def build(spec,out,stem):
   assert len(c.pages)==before+1
   if s.get('notes'):c.notes(str(s['notes']))
   kind=option(s.get('animation',animation),themes.ANIMATIONS)
+  c.emphases.append(option(s.get('emphasis',accent_mode),emphasis.MODES))
   themes.motion(c,kind if s.get('animate',spec.get('animate',True)) else 'none')
   default='push' if name=='section' and 'transition' not in spec else base
   fx=option(s.get('transition',default),themes.TRANSITIONS)

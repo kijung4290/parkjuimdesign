@@ -4,7 +4,7 @@ from base64 import b64encode
 from io import BytesIO
 from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree
-import deck
+import deck, emphasis
 from themes import THEMES, TRANSITIONS, ANIMATIONS
 
 root=deck.c.HERE
@@ -19,11 +19,17 @@ def export_sample(stem,spec):
   tag=etree.tostring(node,encoding='unicode').replace('<effect','<p:'+kind)
   transitions[kind]=f'<p:transition spd="fast" advClick="1">{tag}</p:transition>'
  timing=[]
- for actions in deck.c.cues:
-  variants={'none':''}
-  for kind in ('lift','slide','focus','spin'):
-   node=deck.c.add_timing(None,[(sid,kind,delay) for sid,_,delay in actions])
-   variants[kind]=etree.tostring(node,encoding='unicode') if node is not None else ''
+ for slide,actions in zip(deck.c.deck.slides,deck.c.cues):
+  variants={}
+  for mode in emphasis.MODES:
+   plan=emphasis.plan(deck.c,slide,mode)
+   item={'shapes':''.join(etree.tostring(n,encoding='unicode') for n in plan[0])}
+   if mode!='none' and not plan[1]:continue
+   for kind in ANIMATIONS:
+    base=actions if kind=='auto' else [] if kind=='none' else [(sid,kind,delay) for sid,_,delay in actions]
+    node=deck.c.add_timing(None,emphasis.combine(base,plan))
+    item[kind]=etree.tostring(node,encoding='unicode') if node is not None else ''
+   variants[mode]=item
   timing.append(variants)
  buf=BytesIO()
  with ZipFile(root/f'{stem}.pptx') as source,ZipFile(buf,'w',ZIP_DEFLATED) as target:
@@ -60,6 +66,7 @@ def main():
  page=(root/'templates.tpl').read_text('utf8')
  page=page.replace('<!--scripts-->',SCRIPTS).replace('<!--cards-->','\n'.join(cards)).replace('<!--transitions-->',options(TRANSITIONS)).replace('<!--animations-->',options(ANIMATIONS))
  page=page.replace('<!--fxKeys-->',json.dumps(list(TRANSITIONS))).replace('<!--animKeys-->',json.dumps(list(ANIMATIONS)))
+ page=page.replace('<!--emKeys-->',json.dumps(list(emphasis.MODES))).replace('<!--emOptions-->',options(emphasis.MODES))
  (root/'templates.html').write_text(page,encoding='utf8')
 
 if __name__=='__main__':main()

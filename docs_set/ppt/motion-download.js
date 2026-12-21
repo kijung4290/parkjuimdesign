@@ -16,6 +16,7 @@ function loadSample(stem){
 async function saveSample(link,params){
  const stem=link.getAttribute('href').split('.')[0]
  const transition=params.get('transition'),animation=params.get('animation')
+ const emphasis=params.get('emphasis')||'none'
  const label=link.textContent
  if(link.hasAttribute('aria-busy'))return
  link.setAttribute('aria-busy','true')
@@ -29,13 +30,16 @@ async function saveSample(link,params){
   const spec=data.spec
   if(transition!=='auto')spec.transition=transition
   spec.animation=animation
+  spec.emphasis=emphasis
   const json=link.getAttribute('href').endsWith('.json')
   if(!json){
    data.timing.forEach((variants,i)=>{
     const file='ppt/slides/slide'+(i+1)+'.xml'
     let xml=fflate.strFromU8(files[file])
     if(transition!=='auto')xml=xml.replace(/<p:transition\b[^>]*>[\s\S]*?<\/p:transition>/,data.transitions[transition])
-    if(animation!=='auto')xml=xml.replace(/<p:timing\b[^>]*>[\s\S]*?<\/p:timing>/,variants[animation])
+    const variant=variants[emphasis]||variants.none
+    if(variant.shapes)xml=xml.replace('</p:spTree>',()=>variant.shapes+'</p:spTree>')
+    xml=xml.replace(/<p:timing\b[^>]*>[\s\S]*?<\/p:timing>/,()=>variant[animation])
     files[file]=fflate.strToU8(xml)
    })
   }
@@ -43,7 +47,7 @@ async function saveSample(link,params){
    new Blob([fflate.zipSync(files)],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(blob)
-  a.download=stem+'-'+transition+'-'+animation+(json?'.json':'.pptx')
+  a.download=stem+'-'+transition+'-'+animation+'-'+emphasis+(json?'.json':'.pptx')
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }catch(error){
