@@ -1,6 +1,6 @@
 ---
 name: parkjuim-design
-description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(JSON 명세로 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 클레이 모션그래픽 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·영상·사업 보고 발표를 요청하면 사용한다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
+description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(템플릿 10종과 공통 효과를 조합해 장별 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 클레이 모션그래픽 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·영상·사업 보고 발표를 요청하면 사용한다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
 ---
 
 스킬 폴더 기준으로 필요한 모드만 선택한다. Node.js로 scripts/install-assets.js를 실행한다. 대상은 작업 프로젝트 안의 새 폴더로 지정한다. 다른 내용의 기존 파일은 덮어쓰지 않는다. 전체 갤러리와 SVG 원문을 읽지 않는다.
@@ -17,7 +17,7 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 references/components.md에서 번호를 골라 `node scripts/install-assets.js web DIR 01 35 park-2`처럼 실행한다. 기존 앱에는 `assets DIR 01 35`로 선택한 조각과 공통 파일만 복사한다. 3D 점토 오브젝트(웹앱·영상·도표·캐릭터·아이콘 12종 레퍼런스 및 28종 키트, 새 3D 모양 확장 규칙)는 `references/3d.md`를 먼저 읽고 `node scripts/install-assets.js web DIR 3d` 또는 `assets DIR 3d`로 `clay-3d-kit.js`를 설치해 적용한다. 카드뉴스(캐릭터 제외, 인스타 4:5·정사각 1:1, 8종 레이아웃, 고화질 PNG 내보내기)는 `references/cardnews.md`를 읽고 `node scripts/install-assets.js cardnews DIR`로 설치한다. 홍보포스터(캐릭터 제외, A4/A3 인쇄·SNS 3:4, 12종 템플릿, PNG·PDF 인쇄)는 `references/poster.md`를 읽고 `node scripts/install-assets.js poster DIR`로 설치한다. 사용법은 references/web.md를 따른다. 실제 데이터가 없으면 예시임을 명시한다.
 
 ## PPT 발표 자료
-16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. 발표 서식은 기존 기본 8장과 선택형 15장을 모두 포함한 **통합 레이아웃 39종**(`gallery.html` · `gallery.pptx` · `deck.py`)으로 일원화되어 있다. 새 발표는 references/ppt.md의 작업 순서대로 JSON 명세를 쓰고 `py deck.py 명세.json`으로 만든 뒤 `py preview.py 결과.pptx --check`로 PowerPoint 화면을 보고 고친다. 레이아웃 39종의 칸은 references/ppt-layouts.md, 예시는 gallery.html과 sample.json에 있다.
+16:9 발표에는 `node scripts/install-assets.js ppt DIR`로 새 폴더에 서식을 복사한다. templates.html의 디자인 10종 중 요청한 템플릿을 적용한다. 내용에 맞춰 장수를 정하고 요청의 전환과 요소 효과를 각각 template과 독립된 transition, animation으로 지정한다. 한국어 이름과 예시는 references/ppt.md에 있다. 새 발표는 references/ppt.md의 작업 순서대로 JSON 명세를 쓰고 `py deck.py 명세.json`으로 만든 뒤 `py preview.py 결과.pptx --check`로 PowerPoint 화면을 보고 고친다. 레이아웃 39종의 칸은 references/ppt-layouts.md, 예시는 gallery.html과 sample.json에 있다.
 
 ## A4 문서
 

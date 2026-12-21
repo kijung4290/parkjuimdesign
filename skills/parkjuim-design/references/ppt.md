@@ -1,10 +1,22 @@
 # 박주임 발표 서식
 
+## 요청을 명세로 옮기기
+
+“디지털 교육 결과를 포레스트 템플릿, 페이드 전환, 떠오르기 효과로 만들어 줘”라고 하면 명세 최상위에 `"template":"forest", "transition":"fade", "animation":"lift"`를 넣는다. 아래 한국어 이름도 그대로 쓸 수 있다. 장수는 요청과 내용에 맞춘다. 디자인을 고른 후 표지·본문·차트·표 등 필요한 레이아웃만 조합한다.
+
+| 구분 | 선택할 수 있는 값 |
+|---|---|
+| template | 클레이(clay), 네이비 브리핑(navy), 포레스트(forest), 코랄 포스터(coral), 모노 에디토리얼(mono), 라일락 스튜디오(iris), 오션 웨이브(ocean), 레몬 노트(lemon), 로즈 레터(rose), 브릭 아카이브(brick) |
+| transition | 페이드(fade), 밀어내기(push), 가운데 열기(split), 닦아내기(wipe), 다이아몬드(diamond), 덮기(cover), 확대(zoom), 없음(none) |
+| animation | 자동(auto), 떠오르기(lift), 옆으로 이동(slide), 강조 확대(focus), 회전(spin), 없음(none) |
+
+기본은 클레이, 페이드, 자동이다. 전환을 생략한 경우에만 간지는 밀어내기를 쓴다. 자동은 레이아웃별 기존 효과를 유지한다. 요소 효과를 지정하면 각 장의 기존 강조 대상과 순서를 유지하며 동작을 바꾼다. 장별 transition과 animation이 전체 설정보다 우선한다. animate가 false이면 요소 효과가 꺼진다. 여러 전환이나 여러 요소 효과를 요청하면 해당 장에 나눠 지정한다.
+
 ## 새 발표 자료: JSON 명세 → deck.py
 
 새 발표는 JSON 명세 한 개로 만든다. 레이아웃 39종이 기존 클레이 색·그림자·Pretendard·쪽번호·전환과 요소 효과를 그대로 쓰고, 글이 칸보다 길면 줄을 나누거나 글자를 줄인다. 편집 가능한 PPTX(차트는 데이터 편집 가능)와 같은 좌표의 웹 미리보기 HTML이 함께 나온다.
 
-1. `node scripts/install-assets.js ppt DIR`로 서식을 설치한다. DIR에 deck.py, clay.py, preview.py, gallery.html(39종 예시), sample.json(12장 예시 명세), art/(박주임 그림·아이콘)가 생긴다.
+1. `node scripts/install-assets.js ppt DIR`로 서식을 설치한다. DIR에 deck.py, clay.py, preview.py, templates.html(템플릿 10종), gallery.html(장별 구성 39종), sample.json(12장 예시 명세), art/(박주임 그림·아이콘)가 생긴다.
 2. 자료를 읽고 장마다 독자가 얻을 답 한 가지를 정한다. 제목(heading)은 주제어가 아니라 결론 문장으로 쓴다(“월별 참여 현황” 대신 “6월 연인원은 3월보다 12명 늘었습니다”).
 3. references/selection.md로 표현을 고르고 references/ppt-layouts.md에서 레이아웃과 칸을 확인해 `발표.json`을 쓴다. sample.json을 복사해 고치는 것이 가장 빠르다.
 4. `py deck.py 발표.json`을 실행한다. 명세 옆 `발표/` 폴더에 발표.pptx, 발표.html, assets/가 생긴다. 명세 오류는 몇 번째 장의 어느 칸인지 한국어로 알려 준다.
@@ -28,7 +40,7 @@
 }
 ```
 
-- 덱 칸: `title`(웹 제목·기본 바닥글), `kind`(표지 이름표), `brand`(오른쪽 위, 없으면 비움), `footer`, `transition`(기본 fade, 간지는 push), `animate`(false면 요소 효과 없음), `output`(파일 이름).
+- 덱 칸: `title`(웹 제목·기본 바닥글), `kind`(표지 이름표), `brand`(오른쪽 위, 없으면 비움), `footer`, `transition`(생략 시 fade, 간지는 push), `animate`(false면 요소 효과 없음), `output`(파일 이름).
 - 장 칸: `layout`, `label`(왼쪽 위 이름표. 없으면 마지막 간지 제목 → 레이아웃 이름), `heading`, `notes`(발표자 메모), `transition`(fade, push, split, wipe, diamond, cover, zoom, none), `animate`.
 - 사진은 명세 파일 기준 경로로 넣는다(`"photo": "사진/모임.jpg"`). 칸 비율에 맞게 잘리며 `focus: [가로, 세로]`(0~1)로 살릴 곳을 정한다. 사진이 없으면 ‘그림 바꾸기’로 바꿀 자리가 들어간다.
 - 숫자 칸(values, value·target)은 JSON 숫자로, 보여 줄 숫자(value: "24명")는 글자로 쓴다. 막대·도넛 값은 0 이상이어야 한다.

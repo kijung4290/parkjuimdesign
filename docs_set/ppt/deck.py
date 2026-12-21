@@ -14,6 +14,7 @@ from pptx.chart.data import CategoryChartData
 from pptx.oxml import parse_xml
 from pptx.oxml.ns import nsdecls, qn
 import clay as c
+import themes
 from clay import (fill,text,box,flat,line,para,fit,measure,mark,cue_since,tag,put,person,picture,photo,chip,back,
                   arrow,trapezoid,funnel_piece,triangle,circle,shade,ring,check,find_art,made,qr_png,
                   blue,green,gold,red,ink,sub,accent,paper,px,rgb)
@@ -23,8 +24,8 @@ DEEP=[accent,'147953','A74A30',NAVY,'B84550','2E7D8C']
 TONE=[(accent,'FFFFFF'),('147953','FFFFFF'),(gold,ink),('B84550','FFFFFF'),(NAVY,'FFFFFF'),('2E7D8C','FFFFFF')]
 TINTS=[TINT,'E5F6EF','FDF1D6','FBE9EB','E3E8F7','E1F3F5']
 SERIES=[blue,green,gold,red,NAVY,'A7CAFF']
-TRANSITIONS=('fade','push','split','wipe','diamond','cover','zoom','none')
-COMMON={'layout','label','heading','notes','transition','animate'}
+TRANSITIONS=tuple(themes.TRANSITIONS)
+COMMON={'layout','label','heading','notes','transition','animate','animation'}
 
 class SpecError(Exception):pass
 LAYOUTS={}
@@ -349,24 +350,27 @@ def source_line(s,y=610):
 def cover(s):
  begin(s)
  p=s.get('person',2)
- box(780,135,407,407,TINT,203)
+ themes.cover_art(c)
+ x=themes.THEMES[c.theme][-1]
+ offset=486 if x<500 else 0
  if p:
   m=mark()
-  person(p,787,114,395)
+  person(p,x,114,395)
   cue_since(m,'float',50)
- box(737,184,55,55,gold)
- box(1134,466,76,76,green,38)
+ if c.theme=="clay":
+  box(737,184,55,55,gold)
+  box(1134,466,76,76,green,38)
  if s.get('highlight'):
-  line(74,157,680,93,need(s,'title'),72,min_size=48)
+  line(offset+74,157,680,93,need(s,'title'),72,min_size=48)
   m=mark()
-  line(70,246,680,126,s['highlight'],108,accent,min_size=60)
+  line(offset+70,246,680,126,s['highlight'],108,accent,min_size=60)
   cue_since(m,'focus',450)
  else:
   m=mark()
-  para(74,150,680,230,need(s,'title'),72,ink,True,lh=1.25,min_size=46,max_lines=2,valign='middle')
+  para(offset+74,150,680,230,need(s,'title'),72,ink,True,lh=1.25,min_size=46,max_lines=2,valign='middle')
   cue_since(m,'focus',450)
- if s.get('subtitle'):line(76,405,664,57,s['subtitle'],34,min_size=24)
- if s.get('meta'):line(76,474,680,45,s['meta'],25,sub,False)
+ if s.get('subtitle'):line(offset+76,405,664,57,s['subtitle'],34,min_size=24)
+ if s.get('meta'):line(offset+76,474,680,45,s['meta'],25,sub,False)
 
 @layout('cover-photo','사진 표지','어두운 바탕 위 사진 한 장을 가득 채운 표지.',
  {'title':'*첫 줄 제목','highlight':'크게 강조할 말','subtitle':'부제','meta':'날짜·장소','photo':'사진 파일 경로 (없으면 교체용 자리)','focus':'[가로, 세로] 사진에서 살릴 중심, 0~1 (기본 [0.77, 0.44])'})
@@ -1426,7 +1430,12 @@ def build(spec,out,stem):
  state.clear()
  state['base']=Path(spec.get('_base','.')).resolve()
  effects=[]
- base=spec.get('transition','fade')
+ def option(value,choices):
+  try:return themes.resolve(value,choices)
+  except ValueError as e:raise SpecError(str(e)) from None
+ c.theme=option(spec.get('template','clay'),themes.THEMES)
+ base=option(spec.get('transition','fade'),themes.TRANSITIONS)
+ animation=option(spec.get('animation','auto'),themes.ANIMATIONS)
  problems=[]
  for i,s in enumerate(spec['slides']):
   name=s.get('layout') if isinstance(s,dict) else None
@@ -1441,11 +1450,10 @@ def build(spec,out,stem):
   except KeyError as e:raise SpecError(f'{where}: {e} 칸이 필요합니다') from None
   assert len(c.pages)==before+1
   if s.get('notes'):c.notes(str(s['notes']))
-  if s.get('animate',spec.get('animate',True)) is False:
-   c.cues[-1].clear()
-   c.pages[-1][:]=[re.sub(r' data-cue="[^"]*" data-delay="[^"]*"','',p) for p in c.pages[-1]]
-  fx=s.get('transition') or ('push' if name=='section' else base)
-  if fx not in TRANSITIONS:raise SpecError(f'{where}: 전환은 {", ".join(TRANSITIONS)} 중 하나입니다')
+  kind=option(s.get('animation',animation),themes.ANIMATIONS)
+  themes.motion(c,kind if s.get('animate',spec.get('animate',True)) else 'none')
+  default='push' if name=='section' and 'transition' not in spec else base
+  fx=option(s.get('transition',default),themes.TRANSITIONS)
   effects.append(fx)
  title=spec.get('title',stem)
  if example:nav=''.join(f'<a href="{escape(l["href"])}">{escape(l["text"])}</a>' for l in spec.get('links',[]))
@@ -1458,7 +1466,7 @@ def build(spec,out,stem):
    '<!--pj-site-nav--><nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴">'
    '<span class="pj-nav-group"><span class="pj-nav-lbl">업무·UI</span>'
    '<a href="../../index.html">웹앱 UI</a><a href="../index.html">문서</a><a href="../charts.html">도표</a>'
-   '<a href="gallery.html" aria-current="page" class="is-active">PPT 39</a></span>'
+   '<a href="templates.html">PPT 템플릿 10</a></span>'
    '<span class="pj-nav-group"><span class="pj-nav-lbl">자산·3D</span>'
    '<a href="../../art.html">캐릭터·아이콘</a><a href="../../3d.html">3D 레퍼런스</a></span>'
    '<span class="pj-nav-group"><span class="pj-nav-lbl">홍보물</span>'

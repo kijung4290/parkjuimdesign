@@ -35,6 +35,8 @@ cues=[]
 report=[]
 deck=slide=None
 slots=0
+import themes, sys
+theme="clay"
 def new_deck():
  global deck,slide,slots
  deck=Presentation()
@@ -172,11 +174,13 @@ def text(x,y,w,h,s,size=24,c=ink,b=True,a='left'):
  write(shape.text_frame,s,size,c,b,a)
  put(x,y,w,h,escape(s),f'font-size:{size}px;color:#{c};font-weight:{800 if b else 500};text-align:{a};line-height:{h}px','txt')
 def box(x,y,w,h,c=paper,r=28):
+ if theme!='clay' and min(w,h)>90 and r<min(w,h)/2:r=themes.THEMES[theme][-2]
  shape=slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,*map(px,(x,y,w,h)))
  shape.adjustments[0]=min(.5,r/min(w,h))
  shape.line.fill.background()
  fill(shape,c)
- clay(shape)
+ if theme=='clay':clay(shape)
+ else:shape._element.spPr.append(OxmlElement('a:effectLst'))
  put(x,y,w,h,'',f'background:#{c};border-radius:{r}px','tile')
 def flat(x,y,w,h,c='DCE4F0',r=0):
  # 그림자 없는 바탕(막대 트랙, 눈금선). 테마 기본 그림자도 빈 효과 목록으로 끈다.
@@ -315,6 +319,7 @@ def start(label,heading='',dark=False):
  backgrounds.append(dark)
  pages.append([])
  cues.append([])
+ themes.decorate(sys.modules[__name__],dark)
  say=line if fit_chrome else text
  say(74,48,800,36,label,21,'A8CDFF' if dark else accent)
  if brand:say(910,48,294,36,brand,19,'DAE3F4' if dark else sub,False,'right')
@@ -437,7 +442,8 @@ def form(kind,x,y,w,h,c,poly,adj=None,rotation=0):
  if rotation:shape.rotation=rotation
  shape.line.fill.background()
  fill(shape,c)
- clay(shape)
+ if theme=='clay':clay(shape)
+ else:shape._element.spPr.append(OxmlElement('a:effectLst'))
  put(x,y,w,h,f'<i style="background:#{c};clip-path:polygon({poly})"></i>','','form')
  return shape
 def arrow(x,y,w,h,c):
@@ -666,6 +672,7 @@ def finish(effects,pptx,html,viewer=None):
   transition.append(node)
   s._element.insert_element_before(transition,'p:timing','p:extLst')
  for s,actions in zip(deck.slides,cues):add_timing(s,actions)
+ if viewer:viewer=themes.apply(sys.modules[__name__],viewer)
  deck.save(pptx)
  slides=''.join(f'<section data-fx="{effects[i%len(effects)]}" aria-label="{i+1}장" class="{"dark" if backgrounds[i] else ""}">'+''.join(p)+'</section>' for i,p in enumerate(pages))
  Path(html).write_text((viewer or (HERE/'viewer.tpl').read_text('utf-8-sig')).replace('<!--slides-->',slides),encoding='utf8')
