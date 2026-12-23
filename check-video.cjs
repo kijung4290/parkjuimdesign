@@ -44,7 +44,9 @@ for(const lang of langs){
   const footer=scene(name).match(/<p[^>]*id="[^"]*-sub"[^>]*>([^<]*)<\/p>/)[1]
   assert(scriptText.split(/\r?\n/).includes(footer),name)
  }
- const files=JSON.parse(fs.readFileSync('video/manifest.json','utf8'))
+ // 스킬 ZIP에는 완성 예제 영상이 없어 설치본의 목록을 기준으로 본다.
+ const own=path.join(path.dirname(script),'../assets/video/manifest.json')
+ const files=JSON.parse(fs.readFileSync(fs.existsSync(own)?own:'video/manifest.json','utf8'))
  for(const f of files)assert(fs.existsSync(path.join(cwd,f)),f)
  // 어두운 버전(Night Clay) 설치 및 빌드 검증
  const whiteCwd=path.join(work,lang+'-white')
@@ -116,7 +118,7 @@ assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'
    await p.locator('[data-vtheme="light"]').click()
    assert((await v.getAttribute('poster')).endsWith('/thumbnail.png'))
    await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
-   assert.equal(await p.locator('a[href="'+lang+'.zip"][download]').count(),1)
+   assert.equal(await p.locator('a[href$="/releases/latest/download/'+lang+'.zip"]').count(),1)
    assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
    assert.equal(await p.locator('.storyboard-strip img').count(),5)
    assert.equal(await p.locator('#pipPreview').count(),1)
@@ -165,7 +167,7 @@ assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'
    await p.waitForFunction(()=>document.querySelector('#minimalVideo').readyState>=1)
    assert.deepEqual(await mv.evaluate(e=>[e.videoWidth,e.videoHeight,Math.round(e.duration)]),[1920,1080,lang==='en'?50:56])
    assert((await p.locator('#minimalInstallCmd').textContent()).endsWith(lang==='en'?'minimal en':'minimal'))
-   assert.equal(await p.locator('#minimalSection a[href="minimal.zip"][download]').count(),1)
+   assert.equal(await p.locator('#minimalSection a[href$="/releases/latest/download/minimal.zip"]').count(),1)
    await p.locator('#theme').click()
   }
   assert.deepEqual(errors,[])

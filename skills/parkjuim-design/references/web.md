@@ -1,6 +1,6 @@
 ﻿# 웹앱 적용
 - clay.css를 로드하고 UI를 .pj 컨테이너 안에 둔다. .pj.night-mode로 야간 색상을 적용한다. CSS @scope 지원 브라우저를 쓴다. 글꼴은 제공된 PretendardVariable.woff2를 @font-face로 등록하고 LICENSE.txt를 유지한다.
-- 인터랙션은 clay.js를 defer로 한 번 로드한다. btn btn-primary, btn btn-weak, clay-surface, clay-sunken, clay-input, badge badge-blue를 조합한다. 색은 --clay-blue, --clay-green, --clay-yellow, --clay-red를 사용한다.
+- 인터랙션은 clay.js를 defer로 한 번 로드한다. btn btn-primary, btn btn-weak, clay-surface, clay-sunken, clay-input, badge badge-blue를 조합한다. 색은 --clay-blue, --clay-green, --clay-yellow, --clay-red를 사용한다. 흰 글씨를 얹는 배경에는 대비를 맞춘 --clay-blue-btn, --clay-red-btn을 쓰고, 연한 배경 위 글씨에는 --clay-blue-text, --clay-green-text, --clay-yellow-text, --clay-red-text를 쓴다.
 - 40번 메인 페이지, 41번 관리자 모드, 42번 마이페이지 중 하나를 선택하면 세 화면이 연결된 모임 신청 예제가 생성된다. webapp.css와 webapp.js를 추가한다. 가상 데이터는 각 예제에서만 유지한다. 관리자 모드는 화면 시연용이며 실제 서비스에는 서버 측 권한 검사가 필요하다.
 - 35~39번은 dashboard.js를 추가한다. weeks의 예시 값을 교체한다. 같은 기간의 페이지별 합계와 요일별 합계가 같아야 한다. 35번은 전체 화면이고 36~39번은 개별 시각화다.
 - park-1부터 park-6까지 기본, 둥근 안경, 윙크, 활짝 웃음, 집중, 깜짝 SVG다. img로 참조한다.

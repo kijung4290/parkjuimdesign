@@ -2,7 +2,7 @@
 
 ## 기준 화면
 
-`references/thumbnail.png`(표지)와 `references/scene.png`(본편 대표 장면), `references/storyboard.png`(전체 6장면 보드)가 기준입니다. `references/example-video.mp4`는 실제 완성 결과입니다.
+`references/thumbnail.png`(표지)와 `references/scene.png`(본편 대표 장면), `references/storyboard.png`(전체 6장면 보드)가 기준입니다. 실제 완성 결과는 `references/example-video.mp4`이며, 스킬로 설치해 파일이 없으면 [웹에서 재생](https://kijung4290.github.io/parkjuimdesign/video/ko/references/example-video.mp4)합니다.
 
 ## 색상과 질감 (Clay Kit 웹앱 키트 동일)
 

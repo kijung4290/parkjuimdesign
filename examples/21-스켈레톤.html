@@ -14,12 +14,12 @@
   --surface-paper: #FFFDF6;
 
   /* 무광 점토 기본 컬러 */
-  --clay-blue: #3B86F7;
+  --clay-blue: #3B86F7; --clay-blue-btn: #2A6FE0; --clay-blue-btn-dark: #1C4FAE;
   --clay-blue-dark: #2568CF;
   --clay-blue-soft: #DCE9FE;
-  --clay-blue-text: #2266CC;
+  --clay-blue-text: #2063C7; --clay-green-text: #0F7547; --clay-red-text: #B8303D; --clay-yellow-text: #8A5B00;
 
-  --clay-red: #EE5864;
+  --clay-red: #EE5864; --clay-red-btn: #C63B47; --clay-red-btn-dark: #982832;
   --clay-red-dark: #C63B47;
   --clay-red-soft: #FDE2E4;
 
@@ -31,7 +31,7 @@
 
   --ink-primary: #191F28;
   --ink-secondary: #4E5968;
-  --ink-muted: #8B95A1;
+  --ink-muted: #5E6876; --ink-disabled: #8B95A1;
 
   /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
   --shadow-drop: rgba(25, 35, 52, 0.13);
@@ -48,12 +48,12 @@ body.night-mode {
   --surface-sub: #1F242E;
   --surface-paper: #32312D;
 
-  --clay-blue: #4A90F8;
+  --clay-blue: #4A90F8; --clay-blue-btn: #2F70DE; --clay-blue-btn-dark: #1F4E9E;
   --clay-blue-dark: #2862BA;
   --clay-blue-soft: #243754;
-  --clay-blue-text: #84B6FF;
+  --clay-blue-text: #84B6FF; --clay-green-text: #5EE8A8; --clay-red-text: #FF959E; --clay-yellow-text: #FFD470;
 
-  --clay-red: #E85D68;
+  --clay-red: #E85D68; --clay-red-btn: #C4414C; --clay-red-btn-dark: #8A2B35;
   --clay-red-dark: #A83540;
   --clay-red-soft: #44262B;
 
@@ -65,7 +65,7 @@ body.night-mode {
 
   --ink-primary: #F2F4F8;
   --ink-secondary: #B4BDCB;
-  --ink-muted: #7C8594;
+  --ink-muted: #9CA6B4; --ink-disabled: #7C8594;
 
   --shadow-drop: rgba(5, 8, 14, 0.48);
   --shadow-deep: rgba(5, 8, 14, 0.65);
@@ -151,7 +151,7 @@ body::before {
   gap: 10px;
   align-items: center;
 }
-.bones i{display:block;height:16px;margin:10px 0;background:var(--ink-muted);opacity:.46;box-shadow:inset 2px 3px 5px var(--inner-shade);border-radius:10px;animation:pulse 1s steps(8) infinite alternate}.bones i:first-child{width:42%}.bones i:last-child{width:75%}@keyframes pulse{to{opacity:.18}}
+.bones i{display:block;height:16px;margin:10px 0;background:var(--ink-disabled);opacity:.46;box-shadow:inset 2px 3px 5px var(--inner-shade);border-radius:10px;animation:pulse 1s steps(8) infinite alternate}.bones i:first-child{width:42%}.bones i:last-child{width:75%}@keyframes pulse{to{opacity:.18}}
 
 
 button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}

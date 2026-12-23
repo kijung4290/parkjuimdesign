@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>발표 템플릿 · 박주임 디자인</title>
+<title>발표 템플릿 · 박주임 디자인</title><!--pj-share--><meta name="description" content="기관 소개부터 연간 결산까지 상황별 발표 템플릿 10종. 전환과 강조 효과를 골라 PPTX로 저장"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="박주임 디자인"><meta property="og:title" content="발표 템플릿 · 박주임 디자인"><meta property="og:description" content="기관 소개부터 연간 결산까지 상황별 발표 템플릿 10종. 전환과 강조 효과를 골라 PPTX로 저장"><meta property="og:url" content="https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/templates.html"><meta property="og:image" content="https://kijung4290.github.io/parkjuimdesign/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><!--/pj-share-->
 <style>
 @font-face{font-family:Pretendard;src:url(../assets/PretendardVariable.woff2);font-weight:100 900}
 *{box-sizing:border-box}

@@ -18,7 +18,7 @@ const install=(...args)=>execFileSync(process.execPath,[path.resolve(process.arg
   p.on('pageerror',e=>{console.error(e);process.exitCode=1})
   const open=name=>p.goto(pathToFileURL(path.join(dir,name,'index.html')).href)
   await open('web')
-  assert.equal(await p.locator('.btn-primary').first().evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(59, 134, 247)')
+  assert.equal(await p.locator('.btn-primary').first().evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(42, 111, 224)')
   await p.locator('.btn-primary').first().click()
   await p.locator('.toast.show').waitFor()
   await p.locator('.db-switch button').last().click()

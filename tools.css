@@ -122,7 +122,7 @@
 }
 
 .tl-btn-primary {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -133,9 +133,9 @@
 }
 
 .tl-btn-danger {
-  background: var(--clay-red);
+  background: var(--clay-red-btn);
   color: #fff;
-  box-shadow: 3px 5px 10px rgba(238, 88, 100, 0.25), inset 2px 3px 4px rgba(255, 255, 255, 0.3), inset -3px -4px 6px var(--clay-red-dark);
+  box-shadow: 3px 5px 10px rgba(238, 88, 100, 0.25), inset 2px 3px 4px rgba(255, 255, 255, 0.3), inset -3px -4px 6px var(--clay-red-btn-dark);
 }
 
 .tl-btn-sm {
@@ -208,7 +208,7 @@
 
 .tl-chip[aria-pressed="true"],
 .tl-chip.active {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -431,8 +431,8 @@
   outline-offset: -2px;
 }
 
-.tl-cal-day[aria-selected="true"] {
-  background: var(--clay-blue);
+.tl-cal-day[aria-pressed="true"] {
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -451,7 +451,7 @@
   display: block;
 }
 
-.tl-cal-day[aria-selected="true"] .tl-cal-dots i {
+.tl-cal-day[aria-pressed="true"] .tl-cal-dots i {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
@@ -505,7 +505,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--ink-muted);
+  background: var(--ink-disabled);
   box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.5), 2px 3px 5px var(--shadow-drop);
 }
 
@@ -567,7 +567,7 @@
 }
 
 .tl-step-btn[aria-current="step"] {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -802,7 +802,7 @@
 }
 
 .tl-nav-item[aria-current="page"] {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -1004,7 +1004,7 @@
 }
 
 .tl-noti-item:not(.unread) .tl-noti-dot {
-  background: var(--ink-muted);
+  background: var(--ink-disabled);
   opacity: 0.35;
 }
 
@@ -1256,7 +1256,7 @@
 }
 
 .tl-msg.me .tl-bubble {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
   border-bottom-right-radius: 5px;

@@ -14,12 +14,12 @@
   --surface-paper: #FFFDF6;
 
   /* 무광 점토 기본 컬러 */
-  --clay-blue: #3B86F7;
+  --clay-blue: #3B86F7; --clay-blue-btn: #2A6FE0; --clay-blue-btn-dark: #1C4FAE;
   --clay-blue-dark: #2568CF;
   --clay-blue-soft: #DCE9FE;
-  --clay-blue-text: #2266CC;
+  --clay-blue-text: #2063C7; --clay-green-text: #0F7547; --clay-red-text: #B8303D; --clay-yellow-text: #8A5B00;
 
-  --clay-red: #EE5864;
+  --clay-red: #EE5864; --clay-red-btn: #C63B47; --clay-red-btn-dark: #982832;
   --clay-red-dark: #C63B47;
   --clay-red-soft: #FDE2E4;
 
@@ -31,7 +31,7 @@
 
   --ink-primary: #191F28;
   --ink-secondary: #4E5968;
-  --ink-muted: #8B95A1;
+  --ink-muted: #5E6876; --ink-disabled: #8B95A1;
 
   /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
   --shadow-drop: rgba(25, 35, 52, 0.13);
@@ -48,12 +48,12 @@ body.night-mode {
   --surface-sub: #1F242E;
   --surface-paper: #32312D;
 
-  --clay-blue: #4A90F8;
+  --clay-blue: #4A90F8; --clay-blue-btn: #2F70DE; --clay-blue-btn-dark: #1F4E9E;
   --clay-blue-dark: #2862BA;
   --clay-blue-soft: #243754;
-  --clay-blue-text: #84B6FF;
+  --clay-blue-text: #84B6FF; --clay-green-text: #5EE8A8; --clay-red-text: #FF959E; --clay-yellow-text: #FFD470;
 
-  --clay-red: #E85D68;
+  --clay-red: #E85D68; --clay-red-btn: #C4414C; --clay-red-btn-dark: #8A2B35;
   --clay-red-dark: #A83540;
   --clay-red-soft: #44262B;
 
@@ -65,7 +65,7 @@ body.night-mode {
 
   --ink-primary: #F2F4F8;
   --ink-secondary: #B4BDCB;
-  --ink-muted: #7C8594;
+  --ink-muted: #9CA6B4; --ink-disabled: #7C8594;
 
   --shadow-drop: rgba(5, 8, 14, 0.48);
   --shadow-deep: rgba(5, 8, 14, 0.65);
@@ -275,7 +275,7 @@ body::before {
 }
 
 .tl-btn-primary {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -286,9 +286,9 @@ body::before {
 }
 
 .tl-btn-danger {
-  background: var(--clay-red);
+  background: var(--clay-red-btn);
   color: #fff;
-  box-shadow: 3px 5px 10px rgba(238, 88, 100, 0.25), inset 2px 3px 4px rgba(255, 255, 255, 0.3), inset -3px -4px 6px var(--clay-red-dark);
+  box-shadow: 3px 5px 10px rgba(238, 88, 100, 0.25), inset 2px 3px 4px rgba(255, 255, 255, 0.3), inset -3px -4px 6px var(--clay-red-btn-dark);
 }
 
 .tl-btn-sm {
@@ -361,7 +361,7 @@ body::before {
 
 .tl-chip[aria-pressed="true"],
 .tl-chip.active {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -584,8 +584,8 @@ body::before {
   outline-offset: -2px;
 }
 
-.tl-cal-day[aria-selected="true"] {
-  background: var(--clay-blue);
+.tl-cal-day[aria-pressed="true"] {
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -604,7 +604,7 @@ body::before {
   display: block;
 }
 
-.tl-cal-day[aria-selected="true"] .tl-cal-dots i {
+.tl-cal-day[aria-pressed="true"] .tl-cal-dots i {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
 }
 
@@ -658,7 +658,7 @@ body::before {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--ink-muted);
+  background: var(--ink-disabled);
   box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.5), 2px 3px 5px var(--shadow-drop);
 }
 
@@ -720,7 +720,7 @@ body::before {
 }
 
 .tl-step-btn[aria-current="step"] {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -955,7 +955,7 @@ body::before {
 }
 
 .tl-nav-item[aria-current="page"] {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
 }
@@ -1157,7 +1157,7 @@ body::before {
 }
 
 .tl-noti-item:not(.unread) .tl-noti-dot {
-  background: var(--ink-muted);
+  background: var(--ink-disabled);
   opacity: 0.35;
 }
 
@@ -1409,7 +1409,7 @@ body::before {
 }
 
 .tl-msg.me .tl-bubble {
-  background: var(--clay-blue);
+  background: var(--clay-blue-btn);
   color: #fff;
   box-shadow: var(--tl-blue-shadow);
   border-bottom-right-radius: 5px;
@@ -1937,7 +1937,7 @@ body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{fon
               <button type="button" class="tl-btn tl-btn-sm" data-nav="1" aria-label="다음 달">›</button>
             </div>
           </div>
-          <div class="tl-cal-grid" role="grid" aria-label="${viewY}년 ${viewM + 1}월 달력">
+          <div class="tl-cal-grid" role="group" aria-label="${viewY}년 ${viewM + 1}월 달력">
             ${[...'일월화수목금토'].map(w => `<div class="tl-cal-dow">${w}</div>`).join('')}
             ${cells.map(c => {
               const k = keyOf(c.y, c.m, c.d)
@@ -1945,7 +1945,7 @@ body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{fon
               const isSel = k === selectedKey
               const isTabbable = isSel || (!hasSelInView && k === fallbackKey)
               return `<button type="button" class="tl-cal-day tl-num ${c.other ? 'other' : ''} ${k === todayKey ? 'today' : ''}"
-                data-date="${k}" aria-selected="${isSel}" tabindex="${isTabbable ? '0' : '-1'}"
+                data-date="${k}" aria-pressed="${isSel}" tabindex="${isTabbable ? '0' : '-1'}"
                 aria-label="${c.y}년 ${c.m + 1}월 ${c.d}일${evs.length ? ', 일정 ' + evs.length + '건' : ''}">
                 <span>${c.d}</span>
                 <span class="tl-cal-dots">${evs.slice(0, 3).map(ev => `<i style="background:${colorHex[ev.color]}"></i>`).join('')}</span>
@@ -2815,9 +2815,9 @@ body{max-width:600px;margin:auto} .row-wrap{justify-content:center} .friends{fon
               <button type="button" class="tl-btn tl-btn-sm" data-read-all ${unreadCount === 0 ? 'disabled' : ''}>모두 읽음</button>
             </div>
           </div>
-          <div class="tl-row" role="tablist" aria-label="알림 필터">
-            <button type="button" class="tl-chip" role="tab" aria-selected="${tab === 'all'}" aria-pressed="${tab === 'all'}" data-tab="all">전체 (${list.length})</button>
-            <button type="button" class="tl-chip" role="tab" aria-selected="${tab === 'unread'}" aria-pressed="${tab === 'unread'}" data-tab="unread">안 읽음 (${unreadCount})</button>
+          <div class="tl-row" role="group" aria-label="알림 필터">
+            <button type="button" class="tl-chip" aria-pressed="${tab === 'all'}" data-tab="all">전체 (${list.length})</button>
+            <button type="button" class="tl-chip" aria-pressed="${tab === 'unread'}" data-tab="unread">안 읽음 (${unreadCount})</button>
           </div>
           <ul class="tl-noti-list">
             ${shown.length ? shown.map(n => `<li class="tl-noti-item ${n.unread ? 'unread' : ''}">

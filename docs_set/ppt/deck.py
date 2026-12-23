@@ -1461,7 +1461,7 @@ def build(spec,out,stem):
    '<a href="../../cardnews.html">카드뉴스</a><a href="../../poster.html">홍보포스터</a></span>'
    '<span class="pj-nav-group"><span class="pj-nav-lbl">모션</span>'
    '<a href="../../video/index.html">영상 키트</a></span>'
-   '<a class="pj-nav-dl" href="../../parkjuim-design.zip" download>스킬 ZIP ↓</a>'
+   '<a class="pj-nav-dl" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>'
    '</nav><!--/pj-site-nav-->\n'
   )
   viewer=viewer.replace('<body><main>',f'<body><main>\n{site_nav}',1)

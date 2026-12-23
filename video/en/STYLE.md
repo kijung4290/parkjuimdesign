@@ -2,7 +2,7 @@
 
 ## Reference frames
 
-`references/thumbnail.png`, `references/scene.png`, and `references/storyboard.png` define the target look. `references/example-video.mp4` is the rendered 32-second output.
+`references/thumbnail.png`, `references/scene.png`, and `references/storyboard.png` define the target look. `references/example-video.mp4` is the rendered 32-second output. If you installed the skill and the file is missing, [watch it online](https://kijung4290.github.io/parkjuimdesign/video/en/references/example-video.mp4).
 
 ## Color & Tactile Clay Depth
 

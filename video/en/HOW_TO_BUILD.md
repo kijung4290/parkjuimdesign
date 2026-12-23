@@ -17,4 +17,4 @@ npm run dev
 - `npm run build` regenerates `index.html`, `compositions/*.html`, `SCRIPT.md`, and `index.motion.json`.
 - Preview in the browser with `npm run dev`, then run `npm run render` to create `renders/video.mp4` and `renders/thumbnail.png`.
 
-[Example](references/example-video.mp4) · [Assets & Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)
+[Example](https://kijung4290.github.io/parkjuimdesign/video/en/references/example-video.mp4) · [Assets & Credits](ASSETS.md) · [Style](STYLE.md) · [Motion](MOTION.md)

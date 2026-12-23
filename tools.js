@@ -340,7 +340,7 @@
               <button type="button" class="tl-btn tl-btn-sm" data-nav="1" aria-label="다음 달">›</button>
             </div>
           </div>
-          <div class="tl-cal-grid" role="grid" aria-label="${viewY}년 ${viewM + 1}월 달력">
+          <div class="tl-cal-grid" role="group" aria-label="${viewY}년 ${viewM + 1}월 달력">
             ${[...'일월화수목금토'].map(w => `<div class="tl-cal-dow">${w}</div>`).join('')}
             ${cells.map(c => {
               const k = keyOf(c.y, c.m, c.d)
@@ -348,7 +348,7 @@
               const isSel = k === selectedKey
               const isTabbable = isSel || (!hasSelInView && k === fallbackKey)
               return `<button type="button" class="tl-cal-day tl-num ${c.other ? 'other' : ''} ${k === todayKey ? 'today' : ''}"
-                data-date="${k}" aria-selected="${isSel}" tabindex="${isTabbable ? '0' : '-1'}"
+                data-date="${k}" aria-pressed="${isSel}" tabindex="${isTabbable ? '0' : '-1'}"
                 aria-label="${c.y}년 ${c.m + 1}월 ${c.d}일${evs.length ? ', 일정 ' + evs.length + '건' : ''}">
                 <span>${c.d}</span>
                 <span class="tl-cal-dots">${evs.slice(0, 3).map(ev => `<i style="background:${colorHex[ev.color]}"></i>`).join('')}</span>
@@ -1218,9 +1218,9 @@
               <button type="button" class="tl-btn tl-btn-sm" data-read-all ${unreadCount === 0 ? 'disabled' : ''}>모두 읽음</button>
             </div>
           </div>
-          <div class="tl-row" role="tablist" aria-label="알림 필터">
-            <button type="button" class="tl-chip" role="tab" aria-selected="${tab === 'all'}" aria-pressed="${tab === 'all'}" data-tab="all">전체 (${list.length})</button>
-            <button type="button" class="tl-chip" role="tab" aria-selected="${tab === 'unread'}" aria-pressed="${tab === 'unread'}" data-tab="unread">안 읽음 (${unreadCount})</button>
+          <div class="tl-row" role="group" aria-label="알림 필터">
+            <button type="button" class="tl-chip" aria-pressed="${tab === 'all'}" data-tab="all">전체 (${list.length})</button>
+            <button type="button" class="tl-chip" aria-pressed="${tab === 'unread'}" data-tab="unread">안 읽음 (${unreadCount})</button>
           </div>
           <ul class="tl-noti-list">
             ${shown.length ? shown.map(n => `<li class="tl-noti-item ${n.unread ? 'unread' : ''}">

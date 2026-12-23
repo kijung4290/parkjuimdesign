@@ -18,4 +18,4 @@ npm run dev
 - 미리보기(`npm run dev`)로 확인한 뒤 `npm run render`로 `renders/video.mp4`와 `renders/thumbnail.png`를 만듭니다. `references/`는 완성 예시입니다.
 - 내레이션이 필요하면 `ELEVENLABS_NARRATION.md`를 읽고 2초 표지 이후에 음성 트랙을 연결합니다.
 
-[예제 영상](references/example-video.mp4) · [자산과 출처](ASSETS.md) · [디자인 기준](STYLE.md) · [움직임 기준](MOTION.md)
+[예제 영상](https://kijung4290.github.io/parkjuimdesign/video/ko/references/example-video.mp4) · [자산과 출처](ASSETS.md) · [디자인 기준](STYLE.md) · [움직임 기준](MOTION.md)

@@ -105,14 +105,14 @@ document.fonts.ready.then(()=>{
  for(const f of fs.readdirSync(src('docs_set/ppt')).filter(name=>/\.(html|tpl|py|png|pptx|svg|css|js|json|txt)$/.test(name))){
   const source='docs_set/ppt/'+f
   if(f.endsWith('.html')||f.endsWith('.tpl')){
-   files.set(f,read(source).replace(/<!--pj-site-nav-->[\s\S]*?<!--\/pj-site-nav-->/g,'').replace('../assets/','assets/').replace(/\.\.\/\.\.\/(?:avatars|icons)\//g,'art/').replace(/<a id="back".*?<\/a>/,''))
+   files.set(f,read(source).replace(/<!--pj-share-->.*?<!--\/pj-share-->/g,'').replace(/<!--pj-site-nav-->[\s\S]*?<!--\/pj-site-nav-->/g,'').replace('../assets/','assets/').replace(/\.\.\/\.\.\/(?:avatars|icons)\//g,'art/').replace(/<a id="back".*?<\/a>/,''))
   }else copy(source,f)
  }
 }else if(mode==='doc'){
  const key=ids[0]
  if(ids.length!==1||!['index','project','plan','onepage','minutes','invite','meeting','results','guide','charts','patterns'].includes(key))fail('Choose a document template')
  for(const f of fs.readdirSync(src(docAssets)))copy(docAssets+f,'assets/'+f)
- files.set('index.html',read('docs_set/'+key+'.html').replace('<body ','<body data-standalone '))
+ files.set('index.html',read('docs_set/'+key+'.html').replace(/<!--pj-share-->.*?<!--\/pj-share-->/g,'').replace('<body ','<body data-standalone '))
 }else{
  const selected=[...new Set(ids)]
  const artName=file=>read(file).match(/aria-label="([^"]+)"/)?.[1]||'박주임'

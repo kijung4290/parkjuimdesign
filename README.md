@@ -1,10 +1,21 @@
 # 박주임 Clay Kit
 
+무광 점토 느낌으로 맞춘 디자인 키트입니다. 웹앱 UI 57종, A4 문서 서식, 발표 템플릿, 카드뉴스·홍보포스터, 캐릭터 14종과 아이콘 24종, 영상 템플릿을 브라우저에서 바로 보고 가져다 쓸 수 있습니다.
+
+[![박주임 디자인 첫 화면](preview.jpg)](https://kijung4290.github.io/parkjuimdesign/)
+
+| 하고 싶은 일 | 바로 가기 |
+|---|---|
+| 둘러보기 | [웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) |
+| AI 도구에 스킬로 설치하기 | [스킬 ZIP 받기(약 38MB)](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip) · [설치 방법](#codex에서-사용하기) |
+| 영상 편집본 받기 | [한국어](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/ko.zip) · [English](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/en.zip) · [미니멀](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip) |
+| 컴포넌트 하나만 보기 | 주소 뒤에 번호를 붙입니다. 예: [45번 월간 캘린더](https://kijung4290.github.io/parkjuimdesign/#c45) |
+
 [웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) · [캐릭터 14종과 아이콘 24종](art.html) · [3D 레퍼런스 · 캐릭터 · 아이콘 28종](3d.html) · [카드뉴스 키트 8종](cardnews.html) · [홍보포스터 키트 12종](poster.html)
 
 <img src="avatars/park-1.svg" width="150" alt="기본"> <img src="avatars/park-2.svg" width="150" alt="안경">
 
-[PPT 템플릿 10종](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/templates.html) · [장별 레이아웃 PPTX](docs_set/ppt/gallery.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [사업계획서](docs_set/plan.html) · [원페이지 기획서](https://kijung4290.github.io/parkjuimdesign/docs_set/onepage.html) · [회의록](docs_set/minutes.html) · [주민 안내문](docs_set/invite.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://kijung4290.github.io/parkjuimdesign/parkjuim-design.zip)
+[PPT 템플릿 10종](https://kijung4290.github.io/parkjuimdesign/docs_set/ppt/templates.html) · [장별 레이아웃 PPTX](docs_set/ppt/gallery.pptx) · [문서 서식](https://kijung4290.github.io/parkjuimdesign/docs_set/index.html) · [사업계획서](docs_set/plan.html) · [원페이지 기획서](https://kijung4290.github.io/parkjuimdesign/docs_set/onepage.html) · [회의록](docs_set/minutes.html) · [주민 안내문](docs_set/invite.html) · [도표 17종](https://kijung4290.github.io/parkjuimdesign/docs_set/charts.html) · [A4 인쇄 예시](docs_set/preview.pdf) · [Codex 스킬 ZIP](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip)
 
 ## 영상
 
@@ -83,6 +94,17 @@ node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 작업 폴더의 build.cjs는 같은 폴더 design.html의 현재 줄 범위를 참조한다. 원본 구조가 바뀌면 범위를 갱신한다. node build.cjs로 index.html을 다시 생성한다. check.cjs는 로컬 Chrome과 Playwright로 테스트하고 examples를 생성한다.
 
 
-node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. FFmpeg가 설치된 상태에서 인수를 생략하면 영상 편집용 ZIP 두 개와 스킬 ZIP을 갱신한다.
+node build.cjs는 dist와 스킬의 컴포넌트 목록도 생성한다. Chrome과 Playwright 환경에서 node check-skill.cjs로 웹, 문서, 자산 복사를 점검한다. 빈 임시 폴더를 만들고 node check-docs.cjs 임시폴더로 서식을 검사한다. PyMuPDF가 설치된 Python으로 python package-skill.py 임시폴더를 실행하면 PDF와 스킬 ZIP을 갱신한다. 인수를 생략하면 영상 편집용 ZIP 세 개와 스킬 ZIP을 `release/`에 만든다. 스킬 ZIP에는 완성 예제 영상 네 개를 넣지 않는다.
 
-추가 검사는 `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-deck.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장, `python deck.py 명세.json`은 JSON 명세 기반 발표 자료를 만든다.
+첫 화면의 메뉴와 소개는 `layout.html`, 스타일은 `site.css`, 동작은 `site.js`에서 고친다. `index.html`은 빌드 결과라 직접 고치면 다음 빌드에서 사라진다. 흰 글씨를 얹는 배경에는 `--clay-blue-btn`·`--clay-red-btn`을 쓰고, 밝은 `--clay-blue`·`--clay-red`는 장식과 차트에 쓴다.
+
+### ZIP 배포
+
+ZIP은 저장소에 커밋하지 않고 GitHub Releases에 올린다. 사이트의 내려받기 단추는 항상 최신 릴리스를 가리키므로 **릴리스마다 ZIP 네 개를 모두 올린다.** 예전 ZIP 주소는 `404.html`이 최신 릴리스로 보내 준다.
+
+```sh
+py -3 package-skill.py
+gh release create v1.0.1 release/parkjuim-design.zip release/ko.zip release/en.zip release/minimal.zip --title "v1.0.1"
+```
+
+추가 검사는 `node check-site.cjs`, `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-deck.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장, `python deck.py 명세.json`은 JSON 명세 기반 발표 자료를 만든다.

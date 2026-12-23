@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박주임 자산실 · 캐릭터와 아이콘</title>
+  <title>박주임 자산실 · 캐릭터와 아이콘</title><meta name="description" content="박주임 캐릭터 14종과 업무 아이콘 24종을 SVG와 PNG로 내려받는 자산실"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="박주임 디자인"><meta property="og:title" content="박주임 자산실 · 캐릭터와 아이콘"><meta property="og:description" content="박주임 캐릭터 14종과 업무 아이콘 24종을 SVG와 PNG로 내려받는 자산실"><meta property="og:url" content="https://kijung4290.github.io/parkjuimdesign/art.html"><meta property="og:image" content="https://kijung4290.github.io/parkjuimdesign/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
   <style>
     /* 로컬 Pretendard Variable 글꼴 등록 */
     @font-face {
@@ -28,12 +28,12 @@
       --surface-paper: #FFFDF6;
 
       /* 무광 점토 기본 컬러 */
-      --clay-blue: #3B86F7;
+      --clay-blue: #3B86F7; --clay-blue-btn: #2A6FE0; --clay-blue-btn-dark: #1C4FAE;
       --clay-blue-dark: #2568CF;
       --clay-blue-soft: #DCE9FE;
-      --clay-blue-text: #2266CC;
+      --clay-blue-text: #2063C7; --clay-green-text: #0F7547; --clay-red-text: #B8303D; --clay-yellow-text: #8A5B00;
 
-      --clay-red: #EE5864;
+      --clay-red: #EE5864; --clay-red-btn: #C63B47; --clay-red-btn-dark: #982832;
       --clay-red-dark: #C63B47;
       --clay-red-soft: #FDE2E4;
 
@@ -45,7 +45,7 @@
 
       --ink-primary: #191F28;
       --ink-secondary: #4E5968;
-      --ink-muted: #8B95A1;
+      --ink-muted: #5E6876; --ink-disabled: #8B95A1;
 
       /* 방향성 스튜디오 조명 (좌상단 -> 우하단) */
       --shadow-drop: rgba(25, 35, 52, 0.13);
@@ -62,12 +62,12 @@
       --surface-sub: #1F242E;
       --surface-paper: #32312D;
 
-      --clay-blue: #4A90F8;
+      --clay-blue: #4A90F8; --clay-blue-btn: #2F70DE; --clay-blue-btn-dark: #1F4E9E;
       --clay-blue-dark: #2862BA;
       --clay-blue-soft: #243754;
-      --clay-blue-text: #84B6FF;
+      --clay-blue-text: #84B6FF; --clay-green-text: #5EE8A8; --clay-red-text: #FF959E; --clay-yellow-text: #FFD470;
 
-      --clay-red: #E85D68;
+      --clay-red: #E85D68; --clay-red-btn: #C4414C; --clay-red-btn-dark: #8A2B35;
       --clay-red-dark: #A83540;
       --clay-red-soft: #44262B;
 
@@ -79,7 +79,7 @@
 
       --ink-primary: #F2F4F8;
       --ink-secondary: #B4BDCB;
-      --ink-muted: #7C8594;
+      --ink-muted: #9CA6B4; --ink-disabled: #7C8594;
 
       --shadow-drop: rgba(5, 8, 14, 0.48);
       --shadow-deep: rgba(5, 8, 14, 0.65);
@@ -201,12 +201,12 @@
     }
 
     .btn-primary {
-      background: var(--clay-blue);
+      background: var(--clay-blue-btn);
       color: #FFFFFF;
       box-shadow:
         4px 6px 12px rgba(49, 130, 246, 0.28),
         inset 2px 3px 5px rgba(255, 255, 255, 0.35),
-        inset -3px -4px 7px var(--clay-blue-dark);
+        inset -3px -4px 7px var(--clay-blue-btn-dark);
     }
 
     .btn-weak {
@@ -247,9 +247,9 @@
     }
 
     .badge-blue { background: var(--clay-blue-soft); color: var(--clay-blue-text); }
-    .badge-green { background: var(--clay-green-soft); color: var(--clay-green); }
-    .badge-yellow { background: var(--clay-yellow-soft); color: #A67300; }
-    body.night-mode .badge-yellow { color: var(--clay-yellow); }
+    .badge-green { background: var(--clay-green-soft); color: var(--clay-green-text); }
+    .badge-yellow { background: var(--clay-yellow-soft); color: var(--clay-yellow-text); }
+    body.night-mode .badge-yellow { color: var(--clay-yellow-text); }
 
     /* 상단 헤더 (site.css 구조와 일치) */
     .site-header,
@@ -355,8 +355,8 @@
     }
     .pj-nav-dock a:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 3px 5px 10px var(--shadow-drop); transform: translateY(-1px); }
     .pj-nav-dock a[aria-current="page"], .pj-nav-dock a.is-active {
-      background: var(--clay-blue); color: #FFFFFF;
-      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-dark);
+      background: var(--clay-blue-btn); color: #FFFFFF;
+      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-btn-dark);
     }
     .pj-nav-dock a.pj-nav-dl { margin-left: auto; background: var(--clay-blue-soft); color: var(--clay-blue-text); }
     @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-nav-dock a.pj-nav-dl { margin-left: 0; } }
@@ -773,7 +773,7 @@
     }
   </style>
 </head>
-<body>
+<body><script>try{if(localStorage.getItem('pj-theme')==='night')document.body.classList.add('night-mode')}catch{}</script>
   <!-- 무광 점토 질감 SVG 노이즈 필터 -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <filter id="matteClayNoise">
@@ -819,7 +819,7 @@
         <span class="pj-nav-lbl">모션</span>
         <a href="video/index.html">영상 키트</a>
       </div>
-      <a class="pj-nav-dl" href="parkjuim-design.zip" download>스킬 ZIP ↓</a>
+      <a class="pj-nav-dl" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
     </nav>
 
     <!-- 히어로: 자산실 소개 및 대표 캐릭터 미리보기 -->
@@ -952,9 +952,11 @@
     let currentFilter = 'all';
 
     // 야간 모드 전환
+    themeButton.setAttribute('aria-pressed', String(document.body.classList.contains('night-mode')));
     themeButton.addEventListener('click', () => {
       const isNight = document.body.classList.toggle('night-mode');
       themeButton.setAttribute('aria-pressed', String(isNight));
+      try { localStorage.setItem('pj-theme', isNight ? 'night' : 'day') } catch {}
     });
 
     // 단일 자산 카드 생성

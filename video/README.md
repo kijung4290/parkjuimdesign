@@ -6,7 +6,7 @@
 
 ## 미니멀 템플릿 (흰 배경 · 스크린캐스트)
 
-클레이와 별도로, 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄우는 정지 제목 카드와 효과 없는 화면 녹화로 만드는 강의·자기소개 영상 템플릿을 제공한다. 줌·자막 바·화살표 없이 마우스 커서만으로 시선을 이끈다. [미니멀 템플릿 안내](minimal/README.md) · [스타일 기준과 AI 프롬프트](minimal/STYLE.md) · [예제 영상](minimal/references/example-video.mp4) · [편집본 ZIP](minimal.zip)
+클레이와 별도로, 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄우는 정지 제목 카드와 효과 없는 화면 녹화로 만드는 강의·자기소개 영상 템플릿을 제공한다. 줌·자막 바·화살표 없이 마우스 커서만으로 시선을 이끈다. [미니멀 템플릿 안내](minimal/README.md) · [스타일 기준과 AI 프롬프트](minimal/STYLE.md) · [예제 영상](minimal/references/example-video.mp4) · [편집본 ZIP](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip)
 
 ```sh
 node skills/parkjuim-design/scripts/install-assets.js video my-intro minimal
@@ -19,7 +19,7 @@ node skills/parkjuim-design/scripts/install-assets.js video my-intro-en minimal 
 
 ## 새 프로젝트
 
-[한국어 편집본](ko.zip) 또는 [English project](en.zip)를 새 폴더에 풀거나 저장소 루트에서 아래 명령 중 하나를 실행한다.
+[한국어 편집본](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/ko.zip) 또는 [English project](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/en.zip)를 새 폴더에 풀거나 저장소 루트에서 아래 명령 중 하나를 실행한다.
 
 ```sh
 node skills/parkjuim-design/scripts/install-assets.js video my-film-ko ko
@@ -30,4 +30,4 @@ node skills/parkjuim-design/scripts/install-assets.js video my-film-en en
 
 ## 관리
 
-언어별 프로젝트 파일은 `ko`와 `en`에서 관리한다. `manifest.json`에 두 언어 공통으로 배포할 상대 경로만 등록한다. FFmpeg를 설치하고 저장소 루트에서 `py -3 package-skill.py`를 실행하면 언어별 ZIP(`ko.zip`, `en.zip`)과 전체 스킬 ZIP(`parkjuim-design.zip`)에 같은 편집 소스가 포함된다. 웹과 언어별 ZIP은 예제 MP4 원본을 제공한다. 전체 스킬 ZIP은 파일 크기를 줄이기 위해 예제 4편의 영상만 다시 압축하고 해상도, 프레임 속도, 오디오는 유지한다. 배포 전 `node check-video.cjs`로 확인한다.
+언어별 프로젝트 파일은 `ko`와 `en`에서 관리한다. `manifest.json`에 두 언어 공통으로 배포할 상대 경로만 등록한다. 저장소 루트에서 `py -3 package-skill.py`를 실행하면 `release/`에 언어별 ZIP(`ko.zip`, `en.zip`, `minimal.zip`)과 전체 스킬 ZIP(`parkjuim-design.zip`)이 생긴다. 웹과 언어별 ZIP은 완성 예제 MP4를 제공하고, 전체 스킬 ZIP은 크기를 줄이기 위해 클레이 예제 4편을 넣지 않는다. ZIP은 커밋하지 않고 GitHub Releases에 올린다. 배포 전 `node check-video.cjs`로 확인한다.

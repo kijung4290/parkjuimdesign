@@ -5,3 +5,5 @@ clay-kit/
 __pycache__/
 *.pyc
 /tmp/
+/release/
+*.zip

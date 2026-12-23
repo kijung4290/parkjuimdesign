@@ -8,7 +8,7 @@
 .ws-content button,.ws-tag,.ws-content input{font:inherit;border:none;padding:9px 14px;border-radius:13px;font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink-secondary);background:var(--surface-card);box-shadow:var(--lift)}
 .ws-content button:hover{filter:brightness(.95)}
 .ws-content button:active{transform:translateY(2px)}
-.ws-content button.ws-blue{color:white;background:var(--clay-blue);box-shadow:inset 2px 3px 4px #fff6,inset -2px -3px 6px var(--clay-blue-dark),2px 4px 7px #3b86f733}
+.ws-content button.ws-blue{color:white;background:var(--clay-blue-btn);box-shadow:inset 2px 3px 4px #fff6,inset -2px -3px 6px var(--clay-blue-btn-dark),2px 4px 7px #3b86f733}
 .ws-note,.ws-content p,.ws-card span{color:var(--ink-secondary)}
 .ws-note{font-size:13px}
 .ws-note button{padding:3px 5px;box-shadow:none;background:transparent;color:var(--clay-blue-text)}

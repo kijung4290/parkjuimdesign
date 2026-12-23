@@ -3,7 +3,7 @@
 .db-head{justify-content:space-between;margin:0 0 18px;flex-wrap:wrap;color:var(--ink-secondary);font-weight:600}
 .db-switch{padding:4px;gap:2px}
 .db-switch button{border:none;background:none;padding:7px 13px;border-radius:12px;color:inherit;font-size:13px;font-weight:700}
-.db-switch [aria-pressed=true]{background:var(--clay-blue);color:white;box-shadow:inset 2px 2px 4px #fff5,inset -2px -3px 5px var(--clay-blue-dark),2px 3px 5px var(--shadow-drop)}
+.db-switch [aria-pressed=true]{background:var(--clay-blue-btn);color:white;box-shadow:inset 2px 2px 4px #fff5,inset -2px -3px 5px var(--clay-blue-btn-dark),2px 3px 5px var(--shadow-drop)}
 .db-grid,.db-stats{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .db-panel{position:relative;padding:22px;min-width:0}
 .db-panel h4{font-size:16px;letter-spacing:-.02em;margin-bottom:16px}
