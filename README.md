@@ -108,3 +108,14 @@ gh release create v1.0.1 release/parkjuim-design.zip release/ko.zip release/en.z
 ```
 
 추가 검사는 `node check-site.cjs`, `node check-tools.cjs`, `node check-charts.cjs`, `node check-layouts.cjs`, `node check-deck.cjs`, `node check-kit.cjs`로 실행한다. 마지막 검사는 인수로 압축을 푼 parkjuim-design 폴더 경로를 전달해 설치본도 확인할 수 있다. 발표 서식 폴더에서 `python layouts.py`는 선택형 15장, `python plots.py`는 편집 가능한 도표 11장, `python deck.py 명세.json`은 JSON 명세 기반 발표 자료를 만든다.
+
+## 라이선스
+
+[MIT](LICENSE)입니다. 저작권과 라이선스 문구를 함께 두면 상업적 용도를 포함해 자유롭게 쓰고 고치고 나눌 수 있습니다. 아래 자산은 각자의 조건을 따릅니다.
+
+| 자산 | 조건 |
+|---|---|
+| Pretendard 글꼴 | [SIL Open Font License 1.1](docs_set/assets/LICENSE.txt) |
+| GSAP (`video/*/assets/gsap.min.js`) | [GreenSock Standard License](https://gsap.com/standard-license/) |
+| fflate (`docs_set/ppt/fflate.js`) | [MIT, Arjun Barrett](docs_set/ppt/fflate-LICENSE.txt) |
+| 미니멀 영상의 예제 내레이션 (`video/minimal/assets/voice`) | ElevenLabs로 만든 음성이며 [ElevenLabs 약관](https://elevenlabs.io/terms-of-use)을 따름 |

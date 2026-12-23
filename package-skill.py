@@ -37,6 +37,7 @@ for lang in ('ko','en'):
         for name in entries:
             assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
             archive.write(video/lang/name,name)
+        archive.write('LICENSE','LICENSE')
 # 미니멀(흰 배경·스크린캐스트) 템플릿은 별도 목록과 ZIP으로 관리한다.
 minimal=video/'minimal'
 minimal_manifest=minimal/'manifest.json'
@@ -45,6 +46,7 @@ with ZipFile(out/'minimal.zip','w',ZIP_DEFLATED) as archive:
     for name in minimal_entries:
         assert not Path(name).is_absolute() and all(not s.startswith('.') for s in Path(name).parts)
         archive.write(minimal/name,name)
+    archive.write('LICENSE','LICENSE')
 # 완성 예제 영상은 사이트와 언어별 ZIP에 있으므로 스킬에서는 목록과 파일을 함께 뺀다.
 SITE_ONLY={'references/example-video.mp4','references/example-video-dark.mp4'}
 def build_skill():
@@ -61,6 +63,7 @@ def write_assets(dest):
     for lang in ('ko','en'):
         for name in skill_entries:
             dest.write(video/lang/name,skill.name+'/assets/video/'+lang+'/'+name)
+    dest.write('LICENSE',skill.name+'/LICENSE')
     dest.write(minimal_manifest,skill.name+'/assets/video/minimal/manifest.json')
     for name in minimal_entries:
         dest.write(minimal/name,skill.name+'/assets/video/minimal/'+name)
