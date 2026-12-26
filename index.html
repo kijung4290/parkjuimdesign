@@ -2266,94 +2266,135 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}bu
 
 .tones{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:14px 4px;font-size:13px}@media(max-width:930px){.tones{grid-template-columns:repeat(2,1fr)}}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}
 
-body{padding:24px 4% 96px;word-break:keep-all}
-main{max-width:1180px;margin:auto;position:relative}
-.tools,#gallery>article>header,#codeDialog header,#codeDialog footer,#tabs,#filters,.tools label{display:flex;align-items:center;gap:14px}
+body{padding:20px 3.5% 88px;word-break:keep-all}
+main{max-width:1320px;margin:auto;position:relative}
+.tools,#gallery>article>header,#codeDialog header,#codeDialog footer,#tabs,#filters,.tools label{display:flex;align-items:center;gap:12px}
 
 /* === 단일 플로팅 필 헤더 === */
-.pj-topbar{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;border-radius:999px;margin-bottom:22px}
+.pj-topbar{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;border-radius:999px;margin-bottom:18px}
 .pj-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-primary);flex-shrink:0}
-.pj-brand strong{font-size:21px;letter-spacing:-0.04em;font-weight:900;line-height:1}
-.mark{width:32px;height:30px;flex-shrink:0;border-radius:55% 55% 44% 44%;background:radial-gradient(ellipse 2px 3px at 37% 50%,#142849 90%,transparent),radial-gradient(ellipse 2px 3px at 64% 50%,#142849 90%,transparent),#549bff;box-shadow:inset 3px 3px 5px #fff8,inset -4px -5px 6px #225ac4,2px 4px 6px var(--shadow-drop);transform:rotate(-10deg)}
+.pj-brand strong{font-size:20px;letter-spacing:-0.04em;font-weight:900;line-height:1}
+.mark{width:30px;height:28px;flex-shrink:0;border-radius:55% 55% 44% 44%;background:radial-gradient(ellipse 2px 3px at 37% 50%,#142849 90%,transparent),radial-gradient(ellipse 2px 3px at 64% 50%,#142849 90%,transparent),#549bff;box-shadow:inset 3px 3px 5px #fff8,inset -4px -5px 6px #225ac4,2px 4px 6px var(--shadow-drop);transform:rotate(-10deg)}
 .pj-nav-dock{display:flex;align-items:center;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:var(--surface-sub);box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light);overflow-x:auto;scrollbar-width:none;max-width:100%}
 .pj-nav-dock::-webkit-scrollbar{display:none}
 .pj-nav-dock a{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;color:var(--ink-secondary);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
 .pj-nav-dock a:hover{color:var(--ink-primary);background:var(--surface-card);box-shadow:2px 3px 7px var(--shadow-drop);text-decoration:none}
 .pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 2px 2px 4px rgba(255,255,255,.35),inset -2px -3px 5px var(--clay-blue-btn-dark)}
 .pj-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-#theme{width:42px;height:42px;padding:0;border-radius:50%}
+#theme{width:40px;height:40px;padding:0;border-radius:50%}
 #theme .icon-sun{display:none}
 body.night-mode #theme .icon-moon{display:none}
 body.night-mode #theme .icon-sun{display:block;color:var(--clay-yellow)}
-#save{padding:10px 16px;font-size:13.5px;border-radius:999px}
+#save{padding:9px 15px;font-size:13px;border-radius:999px}
 
-/* === 비대칭 점토 벤토 히어로 === */
-.bento-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-bottom:18px}
-.bento-main{grid-column:span 7;padding:28px 30px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.bento-main-body{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.bento-copy{min-width:0;flex:1}
-.bento-copy small{display:inline-block;font-size:12px;font-weight:850;letter-spacing:1.8px;color:var(--clay-blue-text)}
-h1{font-size:clamp(34px,4.2vw,54px);line-height:1.18;letter-spacing:-.055em;font-weight:850;margin:8px 0 12px}
+/* === 컴팩트 스튜디오 히어로 배너 (긴 스크롤 방지) === */
+.studio-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 26px;margin-bottom:22px}
+.studio-banner-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:8px}
+.studio-banner-copy small{font-size:11.5px;font-weight:850;letter-spacing:1.8px;color:var(--clay-blue-text)}
+.studio-title-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px}
+h1{font-size:clamp(30px,3.4vw,42px);line-height:1.12;letter-spacing:-.055em;font-weight:900;margin:0}
 h1 span,#count{color:var(--clay-blue)}
-.bento-copy p{font-size:15.5px;line-height:1.62;color:var(--ink-secondary);letter-spacing:-.025em;max-width:420px;text-wrap:balance}
-.bento-visual{flex:0 0 256px;max-width:45%}
-.bento-visual .friends{font-size:clamp(11px,1.15vw,14.8px)}
-.bento-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid #8996ac38}
-.bento-cta a{text-decoration:none}
-.bento-cta .btn{padding:11px 17px;font-size:14px}
+.studio-title-row p{font-size:15.5px;color:var(--ink-secondary);letter-spacing:-.025em;margin:0}
+.studio-title-row strong{color:var(--ink-primary);font-weight:800}
+.studio-eco-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:4px}
+.studio-eco-links a{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--surface-sub);color:var(--ink-secondary);font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:inset 1.5px 2px 4px var(--inner-shade),inset -1.5px -1.5px 3px var(--inner-light);transition:background .15s ease,color .15s ease,transform .12s ease}
+.studio-eco-links a:hover{background:var(--surface-card);color:var(--ink-primary);box-shadow:2px 4px 8px var(--shadow-drop);transform:translateY(-1px);text-decoration:none}
+.studio-eco-links a span{color:var(--clay-blue-text);font-weight:900}
+.studio-eco-links a.eco-zip{background:var(--clay-blue-soft);color:var(--clay-blue-text);box-shadow:2px 3px 7px var(--shadow-drop)}
+.studio-banner-visual{flex:0 0 200px;max-width:34%}
+.studio-banner-visual .friends{font-size:clamp(10px,0.95vw,12.5px)}
 
-.bento-side{grid-column:span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.bento-toy{grid-column:span 2;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.bento-toy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;color:var(--ink-secondary)}
-.bento-toy-stage{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 18px;border-radius:16px;background:radial-gradient(#8596af30 .9px,transparent 1px) 0 0/14px 14px,var(--bg-canvas);box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light)}
-.bento-toy-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bento-toy-switch{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--ink-secondary);cursor:pointer}
+/* === 라이브 스플릿 워크스페이스 (좌: 카탈로그 / 우: 고정 프롬프트·코드 인스펙터) === */
+.studio-split{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:22px;align-items:start}
+.studio-catalog{min-width:0}
 
-.bento-stat{padding:20px 22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
-.bento-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bento-arrow{font-size:14px;font-weight:800;color:var(--ink-muted);transition:transform .16s ease,color .16s ease}
-.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);box-shadow:10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade);text-decoration:none}
-.bento-stat:hover .bento-arrow{transform:translate(2px,-2px);color:var(--clay-blue-text)}
-.bento-stat .badge{width:fit-content}
-.bento-stat-body strong{display:block;font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-0.04em;color:var(--ink-primary)}
-.bento-stat-body strong span{font-size:16px;font-weight:800;color:var(--ink-muted);margin-left:2px}
-.bento-stat-body p{margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink-secondary);line-height:1.4}
+/* === 도구바, 카테고리 & 하부 페이지 탭 === */
+.tools{justify-content:space-between;gap:12px;padding:2px 0 4px;scroll-margin-top:16px}
+h2{font-size:21px;letter-spacing:-.04em;font-weight:900}
+#count{font-size:17px;margin-left:4px}
+.tools label{padding:10px 14px;gap:8px;color:var(--ink-secondary);width:290px;max-width:100%}
+#search{border:0;background:none;min-width:0;width:100%;color:inherit;font-size:14.5px;font-weight:600;outline:none}
+#filters{margin:12px 0 14px;gap:7px;flex-wrap:wrap}
+#filters button,#tabs button{border-radius:999px;padding:8px 14px;font-size:13.5px}
 
-/* === 6개 영역 에코시스템 바로가기 === */
-.eco-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:34px}
-.eco-tile{padding:14px 16px;border-radius:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
-.eco-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.eco-cat{font-size:11.5px;font-weight:800;color:var(--ink-muted)}
-.eco-num{font-size:12.5px;font-weight:900;color:var(--clay-blue-text)}
-.eco-tile strong{font-size:14px;font-weight:850;letter-spacing:-0.03em;color:var(--ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px;border-radius:18px;background:var(--surface-sub);box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light);margin-bottom:16px}
+.sub-tabs-bottom{margin:18px 0 0;justify-content:center}
+.sub-tabs button{border:0;background:transparent;color:var(--ink-secondary);font-size:13px;font-weight:800;padding:7px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.sub-tabs button:hover{color:var(--ink-primary);background:var(--surface-card);box-shadow:2px 3px 7px var(--shadow-drop)}
+.sub-tabs button.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 1.5px 2px 4px rgba(255,255,255,.32)}
+.sub-tabs .sub-range{font-size:11.5px;font-weight:700;opacity:.76;margin-left:3px}
+.sub-tabs .sub-all{margin-left:auto}
+
+/* === 갤러리 카드 === */
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#gallery>article{padding:18px 20px 20px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:16px;cursor:pointer;border:2px solid transparent;transition:border-color .16s ease,box-shadow .18s ease,transform .14s ease,background .25s ease}
+#gallery>article:hover{box-shadow:10px 14px 26px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade)}
+#gallery>article.is-selected{border-color:var(--clay-blue);box-shadow:0 0 0 3px rgba(59,134,247,.16),10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade)}
+#gallery>article:target{outline:3px solid var(--clay-blue);outline-offset:4px}
+#gallery>article>header{gap:8px;margin-bottom:13px;flex-wrap:wrap}
+h3{font-size:17px;letter-spacing:-.04em;font-weight:850}
+.no{font-size:12px;font-weight:800;color:var(--ink-muted);text-decoration:none;padding:3px 7px;border-radius:8px;background:var(--surface-sub);min-width:28px;text-align:center}
+.no:hover{color:var(--clay-blue-text)}
+#gallery>article>header small{display:none}
+.card-actions{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.card-act{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer;background:var(--surface-sub);color:var(--ink-secondary);transition:background .14s ease,color .14s ease,transform .1s ease}
+.card-act:hover{color:var(--ink-primary);background:var(--clay-blue-soft)}
+.card-act.card-prompt{background:var(--clay-blue-soft);color:var(--clay-blue-text)}
+.card-act.card-pick.is-picked{background:var(--clay-blue-btn);color:#fff}
+.source{border:0;border-radius:999px;padding:5px 9px;background:transparent;color:var(--ink-secondary);font-size:12px;font-weight:800}
+.source:hover{color:var(--clay-blue-text);background:var(--surface-sub);text-decoration:none}
+.demo{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);min-height:112px;flex:1;border-radius:15px;background:radial-gradient(#8596af30 .9px,transparent 1px) 0 0/14px 14px,var(--bg-canvas);padding:16px;box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light)}
+.demo .row-wrap{justify-content:center}
+.demo .friends{font-size:clamp(10px,1.3vw,15px)}
+.demo .btn:not(.btn-lg){padding-inline:12px}
+#empty{text-align:center;padding:44px 0}
+.wide-dashboard{grid-column:1/-1}
+
+/* === 우측 고정 라이브 프롬프트·코드 인스펙터 === */
+.pj-inspector{position:sticky;top:18px;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin}
+.ins-mobile-head{display:none}
+.ins-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ins-meta{min-width:0}
+.ins-no{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--clay-blue-text);margin-bottom:3px}
+.ins-meta h2{font-size:21px;line-height:1.2;margin:0}
+.ins-meta small{display:block;font-size:12.5px;color:var(--ink-muted);margin-top:2px;font-weight:600}
+#insPickBtn.is-picked{background:var(--clay-blue-btn);color:#fff}
+
+.ins-topic label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink-secondary);margin-bottom:6px}
+.ins-topic label span{font-size:11px;font-weight:700;color:var(--ink-muted)}
+.ins-topic .clay-input{padding:10px 13px;font-size:13.5px;border-radius:13px}
+
+.ins-scope,.ins-tabs{display:grid;gap:4px;padding:4px;border-radius:14px}
+.ins-scope{grid-template-columns:1fr 1fr}
+.ins-tabs{grid-template-columns:repeat(3,1fr)}
+.ins-scope button,.ins-tabs button{border:0;background:transparent;color:var(--ink-secondary);font-size:12.5px;font-weight:800;padding:8px 6px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.ins-scope button.is-active{background:var(--surface-card);color:var(--ink-primary);box-shadow:2px 3px 7px var(--shadow-drop)}
+.ins-tabs button.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 1.5px 2px 4px rgba(255,255,255,.32)}
+#basketBadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--clay-blue-soft);color:var(--clay-blue-text);font-size:11px;margin-left:3px}
+
+.ins-code-wrap{border-radius:16px;overflow:hidden;background:#131823;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.ins-code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#93A4BE;font-weight:700}
+.ins-link{border:0;background:none;color:#7EB2FF;font-size:11.5px;font-weight:800;padding:2px 4px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ins-link:hover{text-decoration:underline}
+.ins-basket .ins-link{color:var(--clay-blue-text)}
+#insOutput{margin:0;padding:13px 14px;color:#DCE8FA;font:12.5px/1.65 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;word-break:break-word;min-height:176px;max-height:260px;overflow:auto;tab-size:2}
+
+.ins-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+.ins-actions .btn{padding:11px 12px;font-size:13.5px}
+
+.ins-basket{padding:12px 13px;border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.ins-basket-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--ink-secondary)}
+.ins-basket-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ins-basket-empty{font-size:12px;color:var(--ink-muted);line-height:1.45}
+.basket-chip{display:inline-flex;align-items:center;gap:5px;border:0;padding:5px 10px;border-radius:999px;background:var(--surface-card);color:var(--ink-primary);font-size:12px;font-weight:800;cursor:pointer;box-shadow:2px 3px 6px var(--shadow-drop)}
+.basket-chip span{opacity:.55;font-weight:900}
 
 /* === 야간 모드 토스트 대비 보정 === */
 body.night-mode .toast{background:#2E3544;color:#F2F4F8;box-shadow:0 12px 28px rgba(0,0,0,.55),inset 1px 1.5px 3px rgba(255,224,185,.14)}
 
-/* === 컴포넌트 도구바 & 갤러리 === */
-.tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px;scroll-margin-top:18px}
-h2{font-size:24px;letter-spacing:-.04em;font-weight:850}
-#count{font-size:19px;margin-left:4px}
-.tools label{padding:11px 16px;gap:9px;color:var(--ink-secondary);width:280px}
-#search{border:0;background:none;min-width:0;width:100%;color:inherit;font-size:15px}
-#filters{margin:18px 0 24px;gap:9px;flex-wrap:wrap}
-#filters button,#tabs button{border-radius:50px;padding:9px 17px;font-size:14.5px}
-#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-#gallery>article{padding:24px 26px 28px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:16px}
-#gallery>article:hover{box-shadow:10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade)}
-#gallery>article>header{gap:10px;margin-bottom:18px}
-h3{font-size:20px;letter-spacing:-.04em}
-#gallery>article:target{outline:3px solid var(--clay-blue);outline-offset:4px}
-.no{font-size:13px;font-weight:700;color:var(--ink-muted);text-decoration:none;padding:4px 0;min-width:24px}
-.no:hover{color:var(--clay-blue-text);text-decoration:underline}
-#gallery>article>header small{color:var(--ink-secondary);font-weight:500;font-size:14px}
-.source{margin-left:auto;border:none;background:none;color:var(--clay-blue-text);font-size:14px;padding:6px;font-weight:700}
-.source:hover{text-decoration:underline}
-.demo{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);min-height:124px;flex:1;border-radius:17px;background:radial-gradient(#8596af30 .9px,transparent 1px) 0 0/14px 14px,var(--bg-canvas);padding:22px;box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light)}
-.demo .row-wrap{justify-content:center}
-.demo .friends{font-size:clamp(10px,1.5vw,16px)}
-.demo .btn:not(.btn-lg){padding-inline:14px}
-#empty{text-align:center;padding:44px 0}
+/* === 모바일 하단 고정 전환 바 === */
+.mobile-dock{display:none}
+.ins-backdrop{position:fixed;inset:0;background:rgba(12,18,30,.54);backdrop-filter:blur(4px);z-index:45}
 
 /* === 코드 다이얼로그 === */
 #codeDialog{margin:auto;border:0;background:var(--surface-card);color:inherit;border-radius:24px;padding:24px;width:min(800px,95vw)}
@@ -2362,57 +2403,62 @@ h3{font-size:20px;letter-spacing:-.04em}
 #tabs{margin:18px 0;gap:7px;flex-wrap:wrap}
 #codeDialog pre{padding:20px;background:#192334;color:#d3e5ff;border-radius:16px;overflow:auto;height:47vh;font:14px/1.65 Consolas,monospace;tab-size:2}
 #codeDialog footer{justify-content:flex-end;margin-top:18px;flex-wrap:wrap;gap:8px}
-.wide-dashboard{grid-column:1/-1}
 
-/* === 반응형 === */
-@media(max-width:1100px){
-  .pj-topbar{flex-wrap:wrap;border-radius:24px;padding:12px 14px;gap:10px}
+/* === 반응형 (태블릿 & 모바일) === */
+@media(max-width:1180px){
+  .pj-topbar{flex-wrap:wrap;border-radius:22px;padding:11px 13px;gap:10px}
   .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .pj-actions{margin-left:auto}
-  .bento-main{grid-column:span 12}
-  .bento-side{grid-column:span 12}
-  .bento-visual{flex:0 0 250px}
-  .bento-visual .friends{font-size:15px}
-  .eco-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .studio-split{grid-template-columns:minmax(0,1fr) 370px;gap:18px}
+  #gallery{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:980px){
-  #gallery>article{padding:18px}
-  .demo{padding:16px}
-  #gallery>article>header small{display:none}
+
+@media(max-width:1024px){
+  body{padding-bottom:104px}
+  .studio-split{grid-template-columns:minmax(0,1fr)}
+  #gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pj-inspector{display:none;position:fixed;left:12px;right:12px;bottom:74px;top:auto;max-height:76dvh;z-index:50;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.38),inset 2px 3px 6px var(--inner-light)}
+  .pj-inspector.is-open{display:flex}
+  .ins-mobile-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #8996ac35;font-size:14px}
+  .mobile-dock{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;padding:6px;border-radius:999px;background:var(--surface-card);box-shadow:0 12px 30px var(--shadow-deep),inset 2px 2px 5px var(--inner-light),inset -2px -3px 6px var(--inner-shade)}
+  .mobile-dock button{border:0;background:transparent;color:var(--ink-secondary);font-size:12.5px;font-weight:850;padding:10px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .mobile-dock button.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32)}
+  #mDockCount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11px;margin-left:3px}
+  .mobile-dock button:not(.is-active) #mDockCount{background:var(--clay-blue-soft);color:var(--clay-blue-text)}
 }
+
 @media(max-width:760px){
-  body{padding:16px 14px 80px}
-  .pj-topbar{padding:10px 12px;border-radius:20px}
+  body{padding:14px 12px 104px}
+  .pj-topbar{padding:10px;border-radius:20px}
   .pj-brand strong{font-size:18px}
-  .mark{width:28px;height:26px}
-  #theme{width:38px;height:38px}
-  #save{padding:8px 12px;font-size:12.5px}
+  .mark{width:26px;height:24px}
+  #theme{width:36px;height:36px}
+  #save{padding:8px 12px;font-size:12px}
   .pj-nav-dock a{font-size:12px;padding:6px 10px}
-  .bento-hero{gap:14px;margin-bottom:14px}
-  .bento-main{padding:20px 18px}
-  .bento-main-body{flex-direction:column-reverse;text-align:center;gap:12px}
-  .bento-copy small{display:none}
-  .bento-copy p{font-size:14.5px;margin:0 auto}
-  .bento-visual{flex:none;width:100%;max-width:220px}
-  .bento-visual .friends,.demo .friends{font-size:min(3.5vw,15px)}
-  .bento-cta{justify-content:center;gap:8px;padding-top:14px}
-  .bento-cta .btn{padding:9px 13px;font-size:13px}
-  .bento-side{gap:12px}
-  .bento-toy{padding:16px}
-  .bento-toy-stage{padding:12px 14px}
-  .bento-stat{padding:16px}
-  .bento-stat-body strong{font-size:26px}
-  .eco-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
-  .eco-tile{padding:12px 13px}
-  #gallery{grid-template-columns:minmax(0,1fr);gap:18px}
-  #tabs button,#filters button,#codeDialog footer button.btn{padding:9px 12px;font-size:13px}
-  .tools label{width:52%;padding:10px 12px}
-  .tools{padding-top:18px}
-  h2{font-size:20px}
-  #filters{gap:8px;margin:14px 0 20px}
-  .demo{padding:16px 11px}
-  #codeDialog{padding:16px}
+  .studio-banner{flex-direction:column-reverse;text-align:center;padding:18px 16px;gap:12px;margin-bottom:16px}
+  .studio-banner-copy small{display:none}
+  .studio-title-row{justify-content:center;gap:6px}
+  .studio-title-row p{font-size:14px}
+  .studio-eco-links{justify-content:center}
+  .studio-eco-links a{font-size:12px;padding:5px 10px}
+  .studio-banner-visual{flex:none;width:100%;max-width:190px}
+  .studio-banner-visual .friends,.demo .friends{font-size:min(3.5vw,14px)}
+  .tools{flex-wrap:wrap}
+  .tools label{width:100%;padding:9px 12px}
+  h2{font-size:19px}
+  #filters{gap:6px;margin:10px 0 12px}
+  #filters button,#tabs button{padding:7px 12px;font-size:12.5px}
+  .sub-tabs{padding:5px;gap:4px;border-radius:14px}
+  .sub-tabs button{padding:6px 9px;font-size:12px}
+  .sub-tabs .sub-range{display:none}
+  #gallery{grid-template-columns:minmax(0,1fr);gap:14px}
+  #gallery>article{padding:15px 14px 16px}
+  .demo{padding:14px 10px}
   .demo .btn:not(.btn-lg){padding-inline:10px}
+  .pj-inspector{padding:16px;gap:11px;left:8px;right:8px;bottom:70px}
+  #insOutput{min-height:130px;max-height:200px;font-size:12px}
+  #codeDialog{padding:16px}
+  #codeDialog footer button.btn{padding:9px 12px;font-size:13px}
 }
 </style></head><body><svg width="0" height="0" style="position:absolute;">
 <filter id="matteClayNoise">
@@ -2431,15 +2477,24 @@ h3{font-size:20px;letter-spacing:-.04em}
   </div>
 </header>
 
-<section class="bento-hero" aria-label="박주임 디자인 소개">
-  <div class="bento-main clay-surface">
-    <div class="bento-main-body">
-      <div class="bento-copy">
-        <small>PARK JUIM &nbsp;/&nbsp; DESIGN SYSTEM</small>
-        <h1>박주임 디자인<span>.</span></h1>
-        <p>웹앱 UI 57종부터 A4 문서, PPT 10종, 3D·캐릭터, 카드뉴스와 영상까지 무광 점토 질감으로 맞춘 키트입니다.</p>
-      </div>
-      <div class="bento-visual"><div class="friends"><svg class="park" role="img" aria-label="박주임 윙크" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<section class="studio-banner clay-surface" aria-label="박주임 디자인 소개">
+  <div class="studio-banner-copy">
+    <small>PARK JUIM &nbsp;/&nbsp; LIVE PROMPT &amp; CODE STUDIO</small>
+    <div class="studio-title-row">
+      <h1>박주임 디자인<span>.</span></h1>
+      <p>요소를 클릭해 <strong>AI 프롬프트</strong>와 <strong>코드</strong>를 바로 가져가세요.</p>
+    </div>
+    <div class="studio-eco-links" aria-label="확장 디자인 키트 바로가기">
+      <a href="docs_set/index.html">문서·도표 <span class="num">27</span></a>
+      <a href="docs_set/ppt/templates.html">PPT 템플릿 <span class="num">10</span></a>
+      <a href="art.html">캐릭터·아이콘 <span class="num">38</span></a>
+      <a href="3d.html">3D 키트 <span class="num">28</span></a>
+      <a href="cardnews.html">카드뉴스·포스터 <span class="num">20</span></a>
+      <a href="video/index.html">영상·썸네일</a>
+      <a class="eco-zip" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
+    </div>
+  </div>
+  <div class="studio-banner-visual"><div class="friends"><svg class="park" role="img" aria-label="박주임 윙크" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="pj16-skin" cx="34%" cy="26%" r="76%">
  <stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/>
@@ -2564,63 +2619,85 @@ h3{font-size:20px;letter-spacing:-.04em}
 <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
 <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
 </g></g></svg></div></div>
-    </div>
-    <div class="bento-cta">
-      <a class="btn btn-primary" href="#gallerySection">57종 컴포넌트 보기</a>
-      <button type="button" id="copyCli" class="btn btn-secondary">스킬 설치 명령 복사</button>
-      <a class="btn btn-weak" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
-    </div>
-  </div>
-
-  <div class="bento-side">
-    <div class="bento-toy clay-surface">
-      <div class="bento-toy-head">
-        <span>직접 눌러보는 무광 점토 UI</span>
-        <span class="badge badge-green">Live</span>
-      </div>
-      <div class="bento-toy-stage">
-        <div class="bento-toy-btns">
-          <button type="button" class="btn btn-primary btn-sm" onclick="showToast('점토 눌림 피드백이 작동해요')">저장하기</button>
-          <button type="button" class="btn btn-weak btn-sm" onclick="showToast('미리보기 버튼이에요')">미리보기</button>
-        </div>
-        <label class="bento-toy-switch">
-          <span>알림</span>
-          <span class="clay-switch"><input type="checkbox" checked aria-label="히어로 미리보기 알림 스위치" onchange="showToast(this.checked?'알림을 켰어요':'알림을 껐어요')"><span class="switch-track"><span class="switch-thumb"></span></span></span>
-        </label>
-      </div>
-    </div>
-
-    <a class="bento-stat clay-surface" href="docs_set/ppt/templates.html">
-      <span class="bento-stat-top"><span class="badge badge-yellow">PPT · 발표</span><span class="bento-arrow" aria-hidden="true">↗</span></span>
-      <div class="bento-stat-body">
-        <strong class="num">10<span>종</span></strong>
-        <p>발표 템플릿 · 39 레이아웃</p>
-      </div>
-    </a>
-
-    <a class="bento-stat clay-surface" href="3d.html">
-      <span class="bento-stat-top"><span class="badge badge-red">3D · 오브젝트</span><span class="bento-arrow" aria-hidden="true">↗</span></span>
-      <div class="bento-stat-body">
-        <strong class="num">28<span>종</span></strong>
-        <p>3D 레퍼런스 12 · 투명 PNG</p>
-      </div>
-    </a>
-  </div>
 </section>
 
-<section class="eco-strip" aria-label="박주임 디자인 영역 바로가기">
-  <a class="eco-tile clay-surface" href="#gallerySection"><span class="eco-top"><span class="eco-cat">업무·UI</span><span class="eco-num num">57</span></span><strong>웹앱 UI 키트</strong></a>
-  <a class="eco-tile clay-surface" href="docs_set/index.html"><span class="eco-top"><span class="eco-cat">문서·도표</span><span class="eco-num num">27</span></span><strong>A4 문서 &amp; 도표</strong></a>
-  <a class="eco-tile clay-surface" href="docs_set/ppt/templates.html"><span class="eco-top"><span class="eco-cat">발표 자료</span><span class="eco-num num">10</span></span><strong>PPT 템플릿</strong></a>
-  <a class="eco-tile clay-surface" href="art.html"><span class="eco-top"><span class="eco-cat">캐릭터·아이콘</span><span class="eco-num num">38</span></span><strong>캐릭터 14·아이콘 24</strong></a>
-  <a class="eco-tile clay-surface" href="cardnews.html"><span class="eco-top"><span class="eco-cat">홍보물</span><span class="eco-num num">20</span></span><strong>카드뉴스·포스터</strong></a>
-  <a class="eco-tile clay-surface" href="video/index.html"><span class="eco-top"><span class="eco-cat">모션</span><span class="eco-num num">3</span></span><strong>영상 편집 키트</strong></a>
-</section>
+<div class="studio-split">
+  <section class="studio-catalog" aria-label="컴포넌트 탐색">
+    <div id="gallerySection" class="tools">
+      <h2>컴포넌트 <span id="count"></span></h2>
+      <label class="clay-sunken"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색 (예: 달력, 버튼)" id="search"></label>
+    </div>
+    <nav id="filters" aria-label="카테고리"></nav>
+    <nav id="subTabsTop" class="sub-tabs" aria-label="하부 페이지 탭" hidden></nav>
+    <div id="gallery"></div>
+    <p hidden id="empty">검색 결과가 없어요. <button class="btn btn-weak">전체 보기</button></p>
+    <nav id="subTabsBottom" class="sub-tabs sub-tabs-bottom" aria-label="하단 페이지 이동" hidden></nav>
+  </section>
 
-<div id="gallerySection" class="tools"><h2>컴포넌트 <span id="count"></span></h2><label class="clay-sunken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색" id="search"></label></div>
-<nav id="filters" aria-label="카테고리"></nav>
-<div id="gallery"></div><p hidden id="empty">검색 결과가 없어요. <button class="btn btn-weak">전체 보기</button></p>
+  <aside id="inspector" class="pj-inspector clay-surface" aria-label="라이브 프롬프트·코드 인스펙터">
+    <div class="ins-mobile-head">
+      <strong>라이브 프롬프트 · 코드 스튜디오</strong>
+      <button type="button" id="insClose" class="btn btn-secondary btn-sm" aria-label="인스펙터 닫기">닫기 ✕</button>
+    </div>
+
+    <div class="ins-head">
+      <div class="ins-meta">
+        <span id="insNo" class="ins-no num">SPECIMEN #01</span>
+        <h2 id="insTitle">버튼</h2>
+        <small id="insEn">Buttons</small>
+      </div>
+      <button type="button" id="insPickBtn" class="btn btn-weak btn-sm">+ 조합 담기</button>
+    </div>
+
+    <div class="ins-topic">
+      <label for="topicInput">내 프로젝트 주제 <span>프롬프트에 실시간 반영</span></label>
+      <input id="topicInput" class="clay-input" type="text" placeholder="예: 팀 주간 업무 대시보드, 복지관 신청 페이지" autocomplete="off">
+    </div>
+
+    <div class="ins-scope clay-sunken" role="tablist" aria-label="출력 대상 선택">
+      <button type="button" id="scopeSingle" class="is-active" role="tab" aria-selected="true">선택 요소</button>
+      <button type="button" id="scopeBasket" role="tab" aria-selected="false">담은 조합 <span id="basketBadge" class="num">0</span></button>
+    </div>
+
+    <div class="ins-tabs clay-sunken" role="tablist" aria-label="가져오기 형식">
+      <button type="button" data-ins-tab="prompt" class="is-active" role="tab" aria-selected="true">✨ AI 프롬프트</button>
+      <button type="button" data-ins-tab="code" role="tab" aria-selected="false">&lt;/&gt; 코드</button>
+      <button type="button" data-ins-tab="cli" role="tab" aria-selected="false">⌘ CLI 설치</button>
+    </div>
+
+    <div class="ins-code-wrap">
+      <div class="ins-code-bar">
+        <span id="insModeHint">Codex · Claude · Cursor 바로 붙여넣기</span>
+        <button type="button" id="insFullCode" class="ins-link">전체 코드 창 ↗</button>
+      </div>
+      <pre id="insOutput" tabindex="0"></pre>
+    </div>
+
+    <div class="ins-actions">
+      <button type="button" id="insCopy" class="btn btn-primary">✨ AI 프롬프트 복사</button>
+      <button type="button" id="insDownload" class="btn btn-secondary">HTML 저장</button>
+    </div>
+
+    <div id="basketBox" class="ins-basket clay-sunken">
+      <div class="ins-basket-head">
+        <span>조합에 담은 요소 (<strong id="basketCount" class="num">0</strong>)</span>
+        <button type="button" id="basketClear" class="ins-link" hidden>비우기</button>
+      </div>
+      <div id="basketChips" class="ins-basket-chips">
+        <span class="ins-basket-empty">카드에서 <b>+ 담기</b>를 누르면 여러 요소를 한 프롬프트로 합쳐드려요.</span>
+      </div>
+    </div>
+  </aside>
+</div>
 </main>
+
+<nav class="mobile-dock" aria-label="모바일 빠른 전환">
+  <button type="button" data-mdock="catalog" class="is-active">요소 보기</button>
+  <button type="button" data-mdock="inspector">✨ 프롬프트·코드</button>
+  <button type="button" data-mdock="basket">조합 <span id="mDockCount" class="num">0</span></button>
+</nav>
+<div id="insBackdrop" class="ins-backdrop" hidden></div>
+
 <dialog id="codeDialog" aria-labelledby="title"><header><h2 id="title"></h2><button class="btn btn-secondary" id="close" aria-label="닫기">✕</button></header>
 <div id="tabs"></div><pre tabindex="0"></pre><footer><button id="svgSave" class="btn btn-weak" style="display:none">SVG 저장</button><button id="file" class="btn btn-secondary">HTML 저장</button><button id="copy" class="btn btn-primary">코드 복사</button></footer></dialog>
 <div inert class="modal-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
@@ -2733,12 +2810,26 @@ const isWideTool=item=>/data-tool="(table|kanban|sidebar)"/.test(item.html)
 const original='<!doctype html>\n'+document.documentElement.outerHTML.replace(/(<body) class="night-mode"/,'$1')
 // 검색할 때 함께 찾을 비슷한 말. 번호는 컴포넌트 번호다.
 const aliases={1:'단추 클릭',3:'태그 라벨 뱃지',4:'태그 분류',6:'사용자 계정',8:'숫자 분 타이머',9:'글 입력칸 텍스트',10:'토글 켜기 끄기',11:'선택 동의',12:'게이지 퍼센트 진행바',13:'메일 오류 확인',14:'드롭다운 달력 날짜',15:'탭 전환',16:'접기 펼치기 자주 묻는 질문 faq',17:'안내 알림 공지사항',18:'로딩 기다림',19:'토스트 메시지 안내',20:'팝업 하단 창',21:'로딩 자리표시',22:'결과 없음 데이터 없음',23:'컬러 색깔',24:'글꼴 폰트 글자 서체',25:'그림자 카드 패널',26:'탭바 내비게이션 네비게이션',27:'할 일 업무 목록',28:'진도 교육',35:'통계 현황 그래프',36:'지표 실적 숫자',37:'꺾은선 그래프 추이',38:'원그래프 파이 비율',39:'막대그래프 순위',40:'홈 신청 모임',41:'승인 관리 신청자',42:'내 신청 취소',43:'추천 검색어 찾기',44:'첨부 업로드 드래그',45:'달력 일정 날짜 스케줄 캘린더',46:'이력 연혁 기록 순서',47:'마법사 신청서 단계',48:'표 목록 정렬 페이지',49:'할 일 업무 보드 드래그',50:'메뉴 내비게이션 네비게이션',51:'팝업 대화상자 창',52:'도움말 말풍선',53:'알림 목록 벨',54:'만족도 평가 별점 설문',55:'서명 사인 도장 동의서',56:'앨범 이미지 사진첩',57:'메신저 대화 챗봇'}
+const PAGE_SIZE=12
+
 function download(name,code){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([code],{type:name.endsWith('.svg')?'image/svg+xml':'text/html;charset=utf-8'}))
  a.download=name.endsWith('.svg')?name:name+'.html'
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true}
+ catch{
+  const ta=document.createElement('textarea')
+  ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0'
+  document.body.append(ta);ta.select()
+  let ok=false
+  try{ok=document.execCommand('copy')}catch{}
+  ta.remove()
+  return ok
+ }
 }
 $('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|video\/|(?:index|art|3d|cardnews|poster)\.html|favicon\.svg)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
 function syncThemeBtn(night){
@@ -2750,20 +2841,6 @@ $('#theme').onclick=()=>{
  const night=document.body.classList.toggle('night-mode')
  syncThemeBtn(night)
  try{localStorage.setItem('pj-theme',night?'night':'day')}catch{}
-}
-const cliBtn=$('#copyCli')
-if(cliBtn)cliBtn.onclick=async()=>{
- const cmd='node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2'
- let copied=false
- try{await navigator.clipboard.writeText(cmd);copied=true}
- catch{
-  const ta=document.createElement('textarea')
-  ta.value=cmd;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0'
-  document.body.append(ta);ta.select()
-  try{copied=document.execCommand('copy')}catch{}
-  ta.remove()
- }
- if(typeof showToast==='function')showToast(copied?'스킬 설치 명령을 복사했어요':'클립보드 접근이 제한돼 직접 복사해 주세요')
 }
 function option(container,text,click){
  const button=document.createElement('button')
@@ -2777,11 +2854,10 @@ function option(container,text,click){
  }
  container.append(button)
 }
-function showCode(item){
- $('#title').textContent=item.title
+function buildFullHtml(item){
  const html=[item.html,item.extra,kit.noise].join('\n')
  const css=[kit.base,item.css,kit.common,'body{max-width:'+(['대시보드','웹앱 예시'].includes(item.group)||isWideTool(item)?1120:600)+'px;margin:auto} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
- const full=`<!doctype html>
+ return {html,css,full:`<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -2798,7 +2874,11 @@ ${html}
 ${item.script}
 <\/script>
 </body>
-</html>`
+</html>`}
+}
+function showCode(item){
+ $('#title').textContent=item.title
+ const {html,css,full}=buildFullHtml(item)
  const tabs=$('#tabs'),pre=$('#codeDialog pre')
  tabs.replaceChildren()
  for(const [name,code] of Object.entries({HTML:html,CSS:css,JavaScript:item.script,'전체 코드':full})){
@@ -2807,15 +2887,8 @@ ${item.script}
  tabs.firstChild.click()
  $('#file').onclick=()=>download(item.en.replace(/\W+/g,'-'),full)
  $('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText(pre.textContent)}
-  catch{
-   const range=document.createRange()
-   range.selectNodeContents(pre)
-   getSelection().removeAllRanges()
-   getSelection().addRange(range)
-   if(!document.execCommand('copy')){$('#copy').textContent='Ctrl+C로 복사';return}
-  }
-  $('#copy').textContent='복사 완료'
+  const ok=await copyText(pre.textContent)
+  $('#copy').textContent=ok?'복사 완료':'Ctrl+C로 복사'
  }
  const svgButton=document.getElementById('svgSave')
  const svg=item.html.match(/<svg class="park"[\s\S]*?<\/svg>/)
@@ -2829,65 +2902,286 @@ let pressedOutside=false
 const outside=e=>{const r=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)}
 dialog.onpointerdown=e=>{pressedOutside=outside(e)}
 dialog.onclick=e=>{if(pressedOutside&&outside(e))dialog.close()}
+
+/* === 라이브 프롬프트 · 코드 스튜디오 상태 === */
+let selectedIdx=0, insTab='prompt', insScope='single'
+const basket=new Set()
+
+function cliTokenOf(idx){
+ if(idx>=28&&idx<=33)return 'park-'+(idx-27)
+ return String(idx+1).padStart(2,'0')
+}
+function buildPromptFor(indices){
+ const topic=($('#topicInput')?.value||'').trim()
+ const target=topic?`"${topic}" 화면`:'새 웹앱 화면'
+ if(indices.length===1){
+  const i=indices[0], item=kit.list[i], no=String(i+1).padStart(2,'0')
+  const extra=item.group==='대시보드'
+   ?'\n- 숫자는 tabular-nums(.num)로 정렬하고 주간 비교 전환과 반응형 차트를 포함해줘.'
+   :item.group==='도구'
+    ?'\n- 실제 클릭·입력·필터가 브라우저에서 바로 동작하는 실무 도구로 구성해줘.'
+    :item.group==='캐릭터'
+     ?'\n- 박주임 SVG 캐릭터의 무광 점토 질감과 그라디언트 ID 중복 방지를 지켜줘.'
+     :'\n- 좌상단 스튜디오 조명, 양각(.clay-surface)·음각(.clay-sunken) 대비, 버튼 눌림 피드백을 유지해줘.'
+  return `$parkjuim-design의 ${no}번 ${item.title}(${item.en}) 요소를 사용해 ${target}을 만들어줘.${extra}\n- 낮/밤 모드(.night-mode)와 데스크톱·모바일(360px) 반응형으로 깔끔하게 맞춰줘.`
+ }
+ const names=indices.map(i=>`${String(i+1).padStart(2,'0')}번 ${kit.list[i].title}`).join(', ')
+ return `$parkjuim-design 스킬을 사용해 ${target}을 만들어줘.\n포함할 요소(${indices.length}개): ${names}\n- 무광 점토 양각(.clay-surface)·음각(.clay-sunken) 질감과 좌상단 조명 유지\n- 낮/밤 모드(.night-mode) 전환과 모바일(360px) 가로 넘침 없는 반응형으로 구성해줘.`
+}
+function buildCliFor(indices){
+ const tokens=[...new Set(indices.map(cliTokenOf))]
+ return `node skills/parkjuim-design/scripts/install-assets.js web my-app ${tokens.join(' ')}`
+}
+function activeIndices(){
+ if(insScope==='basket'&&basket.size>0)return [...basket].sort((a,b)=>a-b)
+ return [selectedIdx]
+}
+function getInspectorText(){
+ const indices=activeIndices()
+ if(insTab==='prompt')return buildPromptFor(indices)
+ if(insTab==='cli')return buildCliFor(indices)
+ const item=kit.list[selectedIdx]
+ if(insScope==='basket'&&basket.size>1){
+  return indices.map(i=>`<!-- ${String(i+1).padStart(2,'0')}. ${kit.list[i].title} -->\n${kit.list[i].html}`).join('\n\n')
+ }
+ return item.html + (item.css?`\n\n<style>\n${item.css.trim()}\n</style>`:'') + (item.script?`\n\n<script>\n${item.script.trim()}\n<\/script>`:'')
+}
+function renderInspector(){
+ const item=kit.list[selectedIdx], no=String(selectedIdx+1).padStart(2,'0')
+ $('#insNo').textContent=`SPECIMEN #${no} · ${item.group}`
+ $('#insTitle').textContent=item.title
+ $('#insEn').textContent=item.en
+ const inBasket=basket.has(selectedIdx)
+ const pickBtn=$('#insPickBtn')
+ pickBtn.textContent=inBasket?'✓ 조합에 담김':'+ 조합 담기'
+ pickBtn.classList.toggle('is-picked',inBasket)
+ $('#basketBadge').textContent=basket.size
+ $('#basketCount').textContent=basket.size
+ $('#mDockCount').textContent=basket.size
+ $('#basketClear').hidden=basket.size===0
+
+ if(insScope==='basket'&&basket.size===0)insScope='single'
+ $('#scopeSingle').classList.toggle('is-active',insScope==='single')
+ $('#scopeSingle').setAttribute('aria-selected',String(insScope==='single'))
+ $('#scopeBasket').classList.toggle('is-active',insScope==='basket')
+ $('#scopeBasket').setAttribute('aria-selected',String(insScope==='basket'))
+ for(const b of document.querySelectorAll('[data-ins-tab]')){
+  const on=b.dataset.insTab===insTab
+  b.classList.toggle('is-active',on)
+  b.setAttribute('aria-selected',String(on))
+ }
+ const hints={prompt:'Codex · Claude · Cursor 바로 붙여넣기',code:'HTML · CSS · JS 스니펫 미리보기',cli:'스킬 폴더에서 선택한 조각만 자동 복사'}
+ $('#insModeHint').textContent=hints[insTab]
+ $('#insOutput').textContent=getInspectorText()
+ const copyLabels={prompt:insScope==='basket'?`✨ 조합 프롬프트(${basket.size}) 복사`:'✨ AI 프롬프트 복사',code:'</> 코드 복사',cli:'⌘ CLI 명령 복사'}
+ $('#insCopy').textContent=copyLabels[insTab]
+
+ const chips=$('#basketChips')
+ if(!basket.size){
+  chips.innerHTML='<span class="ins-basket-empty">카드에서 <b>+ 담기</b>를 누르면 여러 요소를 한 프롬프트로 합쳐드려요.</span>'
+ }else{
+  chips.replaceChildren(...[...basket].sort((a,b)=>a-b).map(i=>{
+   const btn=document.createElement('button')
+   btn.type='button'
+   btn.className='basket-chip'
+   btn.innerHTML=`${String(i+1).padStart(2,'0')} ${kit.list[i].title} <span>×</span>`
+   btn.onclick=()=>toggleBasket(i)
+   return btn
+  }))
+ }
+ cards.forEach((c,i)=>{
+  c.classList.toggle('is-selected',i===selectedIdx)
+  const p=c.querySelector('.card-pick')
+  if(p){
+   const on=basket.has(i)
+   p.classList.toggle('is-picked',on)
+   p.textContent=on?'✓ 담김':'+ 담기'
+  }
+ })
+}
+function selectCard(i){
+ selectedIdx=i
+ if(insScope==='basket'&&basket.size===0)insScope='single'
+ renderInspector()
+}
+function toggleBasket(i){
+ if(basket.has(i))basket.delete(i)
+ else basket.add(i)
+ if(basket.size===0&&insScope==='basket')insScope='single'
+ renderInspector()
+}
+
+/* === 카드 생성 === */
 const cards=kit.list.map((item,i)=>{
  const no=String(i+1).padStart(2,'0')
  const card=document.createElement('article')
  card.id='c'+no
  card.className='clay-surface' + (item.en==='Analytics dashboard'||item.group==='웹앱 예시'||isWideTool(item)?' wide-dashboard':'')
- card.innerHTML=`<header><a class="no num" href="#c${no}" aria-label="${no}번 ${item.title} 바로 가는 주소">${no}</a><h3>${item.title}</h3><small>${item.en}</small><button class="source" aria-label="${item.title} 코드 보기">&lt;/&gt; 코드 보기</button></header><div class="demo"><div>${item.html}</div></div>`
+ card.innerHTML=`<header><a class="no num" href="#c${no}" aria-label="${no}번 ${item.title} 바로 가는 주소">${no}</a><h3>${item.title}</h3><small>${item.en}</small><span class="card-actions"><button type="button" class="card-act card-prompt" aria-label="${item.title} 프롬프트 복사">✨ 프롬프트</button><button type="button" class="card-act card-pick" aria-label="${item.title} 조합 담기">+ 담기</button><button type="button" class="source" aria-label="${item.title} 코드 보기">&lt;/&gt; 코드</button></span></header><div class="demo"><div>${item.html}</div></div>`
  card.searchText=[card.id,item.title,item.en,item.group,aliases[i+1],card.querySelector('.demo').textContent].join(' ').toLowerCase()
- card.querySelector('.source').onclick=()=>showCode(item)
+ card.querySelector('.source').onclick=e=>{e.stopPropagation();selectCard(i);showCode(item)}
+ card.querySelector('.card-prompt').onclick=async e=>{
+  e.stopPropagation()
+  selectCard(i)
+  insScope='single';insTab='prompt';renderInspector()
+  const ok=await copyText(buildPromptFor([i]))
+  if(typeof showToast==='function')showToast(ok?`${item.title} AI 프롬프트를 복사했어요`:'클립보드 접근이 제한돼 우측에서 복사해 주세요')
+ }
+ card.querySelector('.card-pick').onclick=e=>{
+  e.stopPropagation()
+  toggleBasket(i)
+  if(typeof showToast==='function')showToast(basket.has(i)?`${item.title}을(를) 조합에 담았어요`:`${item.title}을(를) 조합에서 뺐어요`)
+ }
+ card.onclick=e=>{
+  if(e.target.closest('button,a,input,select,textarea,label,summary'))return
+  selectCard(i)
+ }
  return card
 })
-let group='전체',eventFromUser=false
-function filter(){
- const words=$('#search').value.trim().toLowerCase().split(/\s+/)
+
+/* === 카테고리 필터 + 하부 페이지 탭 === */
+let group='전체', page=0, showAllPages=false, paginateReady=false, eventFromUser=false
+
+function renderSubTabs(visible){
+ const searching=!!$('#search').value.trim()
+ const totalPages=Math.ceil(visible.length/PAGE_SIZE)
+ const show=paginateReady&&!searching&&totalPages>1
+ for(const nav of [$('#subTabsTop'),$('#subTabsBottom')]){
+  nav.hidden=!show
+  if(!show){nav.replaceChildren();continue}
+  const frag=document.createDocumentFragment()
+  for(let p=0;p<totalPages;p++){
+   const start=p*PAGE_SIZE+1, end=Math.min((p+1)*PAGE_SIZE,visible.length)
+   const btn=document.createElement('button')
+   btn.type='button'
+   btn.className=(!showAllPages&&page===p)?'is-active':''
+   btn.setAttribute('aria-pressed',String(!showAllPages&&page===p))
+   btn.innerHTML=`${p+1}쪽<span class="sub-range num">(${start}–${end})</span>`
+   btn.onclick=()=>{
+    showAllPages=false;page=p;filter(false)
+    if(nav.id==='subTabsBottom')$('#gallerySection').scrollIntoView({behavior:'smooth'})
+   }
+   frag.append(btn)
+  }
+  const allBtn=document.createElement('button')
+  allBtn.type='button'
+  allBtn.className='sub-all'+(showAllPages?' is-active':'')
+  allBtn.setAttribute('aria-pressed',String(showAllPages))
+  allBtn.textContent=`전체 ${visible.length}개`
+  allBtn.onclick=()=>{showAllPages=!showAllPages;page=0;filter(false)}
+  frag.append(allBtn)
+  nav.replaceChildren(frag)
+ }
+}
+
+function filter(resetPage=true){
+ const q=$('#search').value.trim().toLowerCase()
+ const words=q?q.split(/\s+/):[]
  const visible=cards.filter((card,i)=>{
   const item=kit.list[i]
   return (group==='전체'||item.group===group)&&words.every(word=>card.searchText.includes(word))
  })
- $('#gallery').replaceChildren(...visible)
+ if(resetPage){page=0;showAllPages=false}
+ const totalPages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE))
+ if(page>=totalPages)page=0
+ const slice=(!paginateReady||q||showAllPages||visible.length<=PAGE_SIZE)?visible:visible.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE)
+ $('#gallery').replaceChildren(...slice)
  $('#count').textContent=visible.length
  $('#empty').hidden=!!visible.length
+ renderSubTabs(visible)
 }
+
 for(const label of new Set(['전체','웹앱 예시','대시보드','도구',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
  group=label
  $('#search').value=''
- filter()
+ filter(true)
  if(eventFromUser){
   try{history.replaceState(null,'',location.pathname+location.search+(label==='대시보드'?'#dashboard':label==='웹앱 예시'?'#apps':label==='도구'?'#tools':''))}catch{}
  }
 })
-$('#search').oninput=filter
+$('#search').oninput=()=>filter(true)
 $('#empty button').onclick=()=>{$('#search').value='';$('#filters button').click()}
 $('#filters button').click()
 
+/* === 인스펙터 & 모바일 하단 탭 바 이벤트 === */
+$('#topicInput').oninput=renderInspector
+$('#insPickBtn').onclick=()=>toggleBasket(selectedIdx)
+$('#scopeSingle').onclick=()=>{insScope='single';renderInspector()}
+$('#scopeBasket').onclick=()=>{
+ if(!basket.size){if(typeof showToast==='function')showToast('먼저 카드에서 + 담기를 눌러 요소를 담아주세요');return}
+ insScope='basket';renderInspector()
+}
+for(const b of document.querySelectorAll('[data-ins-tab]')){
+ b.onclick=()=>{insTab=b.dataset.insTab;renderInspector()}
+}
+$('#insCopy').onclick=async()=>{
+ const ok=await copyText(getInspectorText())
+ if(typeof showToast==='function')showToast(ok?'클립보드에 복사했어요':'클립보드 접근이 제한돼 직접 복사해 주세요')
+}
+$('#insFullCode').onclick=()=>showCode(kit.list[selectedIdx])
+$('#insDownload').onclick=()=>{
+ const item=kit.list[selectedIdx]
+ download(item.en.replace(/\W+/g,'-'),buildFullHtml(item).full)
+}
+$('#basketClear').onclick=()=>{basket.clear();insScope='single';renderInspector();if(typeof showToast==='function')showToast('담은 조합을 비웠어요')}
 
+function setMobileSheet(open,mode='catalog'){
+ const ins=$('#inspector'), bd=$('#insBackdrop')
+ ins.classList.toggle('is-open',open)
+ bd.hidden=!open
+ for(const b of document.querySelectorAll('[data-mdock]')){
+  b.classList.toggle('is-active',b.dataset.mdock===mode)
+ }
+}
+for(const b of document.querySelectorAll('[data-mdock]')){
+ b.onclick=()=>{
+  const m=b.dataset.mdock
+  if(m==='catalog'){setMobileSheet(false,'catalog');return}
+  if(m==='basket'){
+   if(basket.size)insScope='basket'
+   else if(typeof showToast==='function')showToast('카드에서 + 담기를 누르면 조합 프롬프트가 완성돼요')
+   renderInspector()
+   setMobileSheet(true,'basket')
+   return
+  }
+  insScope='single';renderInspector();setMobileSheet(true,'inspector')
+ }
+}
+$('#insClose').onclick=()=>setMobileSheet(false,'catalog')
+$('#insBackdrop').onclick=()=>setMobileSheet(false,'catalog')
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#inspector').classList.contains('is-open'))setMobileSheet(false,'catalog')})
+
+renderInspector()
 
 function applyInitialGroup(){
+ paginateReady=true
  eventFromUser=true
  const groupName={'#dashboard':'대시보드','#apps':'웹앱 예시','#tools':'도구'}[location.hash]
  if(groupName)[...$('#filters').children].find(b=>b.textContent===groupName).click()
+ else filter(false)
  showLinked()
 }
-// #c45 같은 주소로 들어오면 숨은 카드까지 모두 펼치고 그 자리로 옮긴다.
+// #c45 같은 주소로 들어오면 해당 하부 탭으로 전환하고 그 자리로 옮긴다.
 function showLinked(){
- const card=/^#c\d\d$/.test(location.hash)&&cards.find(el=>'#'+el.id===location.hash)
+ const idx=/^#c\d\d$/.test(location.hash)?Number(location.hash.slice(2))-1:-1
+ const card=idx>=0&&cards[idx]
  if(!card)return
+ selectCard(idx)
  if(!card.isConnected){
   group='전체'
   $('#search').value=''
+  showAllPages=false
+  page=Math.floor(idx/PAGE_SIZE)
   for(const b of $('#filters').children){
    const on=b===$('#filters').firstChild
    b.className='btn btn-'+(on?'primary':'secondary')
    b.setAttribute('aria-pressed',on)
   }
-  filter()
+  filter(false)
  }
  card.scrollIntoView()
 }
 addEventListener('hashchange',showLinked)
-
 
 // 예시 데이터. 월요일부터 일요일까지의 조회 수와 주간 집계입니다.
 function initDashboard(root) {
