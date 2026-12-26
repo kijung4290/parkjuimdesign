@@ -14,6 +14,9 @@ main{max-width:1180px;margin:auto;position:relative}
 .pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 2px 2px 4px rgba(255,255,255,.35),inset -2px -3px 5px var(--clay-blue-btn-dark)}
 .pj-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #theme{width:42px;height:42px;padding:0;border-radius:50%}
+#theme .icon-sun{display:none}
+body.night-mode #theme .icon-moon{display:none}
+body.night-mode #theme .icon-sun{display:block;color:var(--clay-yellow)}
 #save{padding:10px 16px;font-size:13.5px;border-radius:999px}
 
 /* === 비대칭 점토 벤토 히어로 === */
@@ -24,9 +27,9 @@ main{max-width:1180px;margin:auto;position:relative}
 .bento-copy small{display:inline-block;font-size:12px;font-weight:850;letter-spacing:1.8px;color:var(--clay-blue-text)}
 h1{font-size:clamp(34px,4.2vw,54px);line-height:1.18;letter-spacing:-.055em;font-weight:850;margin:8px 0 12px}
 h1 span,#count{color:var(--clay-blue)}
-.bento-copy p{font-size:16px;line-height:1.6;color:var(--ink-secondary);letter-spacing:-.025em;max-width:410px}
-.bento-visual{flex:0 0 235px;max-width:44%}
-.bento-visual .friends{font-size:clamp(10px,1.05vw,13.5px)}
+.bento-copy p{font-size:15.5px;line-height:1.62;color:var(--ink-secondary);letter-spacing:-.025em;max-width:420px;text-wrap:balance}
+.bento-visual{flex:0 0 256px;max-width:45%}
+.bento-visual .friends{font-size:clamp(11px,1.15vw,14.8px)}
 .bento-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid #8996ac38}
 .bento-cta a{text-decoration:none}
 .bento-cta .btn{padding:11px 17px;font-size:14px}
@@ -39,7 +42,10 @@ h1 span,#count{color:var(--clay-blue)}
 .bento-toy-switch{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--ink-secondary);cursor:pointer}
 
 .bento-stat{padding:20px 22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
-.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);text-decoration:none}
+.bento-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bento-arrow{font-size:14px;font-weight:800;color:var(--ink-muted);transition:transform .16s ease,color .16s ease}
+.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);box-shadow:10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade);text-decoration:none}
+.bento-stat:hover .bento-arrow{transform:translate(2px,-2px);color:var(--clay-blue-text)}
 .bento-stat .badge{width:fit-content}
 .bento-stat-body strong{display:block;font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-0.04em;color:var(--ink-primary)}
 .bento-stat-body strong span{font-size:16px;font-weight:800;color:var(--ink-muted);margin-left:2px}
@@ -52,6 +58,9 @@ h1 span,#count{color:var(--clay-blue)}
 .eco-cat{font-size:11.5px;font-weight:800;color:var(--ink-muted)}
 .eco-num{font-size:12.5px;font-weight:900;color:var(--clay-blue-text)}
 .eco-tile strong{font-size:14px;font-weight:850;letter-spacing:-0.03em;color:var(--ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* === 야간 모드 토스트 대비 보정 === */
+body.night-mode .toast{background:#2E3544;color:#F2F4F8;box-shadow:0 12px 28px rgba(0,0,0,.55),inset 1px 1.5px 3px rgba(255,224,185,.14)}
 
 /* === 컴포넌트 도구바 & 갤러리 === */
 .tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px;scroll-margin-top:18px}
@@ -90,11 +99,11 @@ h3{font-size:20px;letter-spacing:-.04em}
 /* === 반응형 === */
 @media(max-width:1100px){
   .pj-topbar{flex-wrap:wrap;border-radius:24px;padding:12px 14px;gap:10px}
-  .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px}
+  .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .pj-actions{margin-left:auto}
   .bento-main{grid-column:span 12}
   .bento-side{grid-column:span 12}
-  .bento-visual{flex:0 0 240px}
+  .bento-visual{flex:0 0 250px}
   .bento-visual .friends{font-size:15px}
   .eco-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

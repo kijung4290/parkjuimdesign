@@ -2282,6 +2282,9 @@ main{max-width:1180px;margin:auto;position:relative}
 .pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 2px 2px 4px rgba(255,255,255,.35),inset -2px -3px 5px var(--clay-blue-btn-dark)}
 .pj-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #theme{width:42px;height:42px;padding:0;border-radius:50%}
+#theme .icon-sun{display:none}
+body.night-mode #theme .icon-moon{display:none}
+body.night-mode #theme .icon-sun{display:block;color:var(--clay-yellow)}
 #save{padding:10px 16px;font-size:13.5px;border-radius:999px}
 
 /* === 비대칭 점토 벤토 히어로 === */
@@ -2292,9 +2295,9 @@ main{max-width:1180px;margin:auto;position:relative}
 .bento-copy small{display:inline-block;font-size:12px;font-weight:850;letter-spacing:1.8px;color:var(--clay-blue-text)}
 h1{font-size:clamp(34px,4.2vw,54px);line-height:1.18;letter-spacing:-.055em;font-weight:850;margin:8px 0 12px}
 h1 span,#count{color:var(--clay-blue)}
-.bento-copy p{font-size:16px;line-height:1.6;color:var(--ink-secondary);letter-spacing:-.025em;max-width:410px}
-.bento-visual{flex:0 0 235px;max-width:44%}
-.bento-visual .friends{font-size:clamp(10px,1.05vw,13.5px)}
+.bento-copy p{font-size:15.5px;line-height:1.62;color:var(--ink-secondary);letter-spacing:-.025em;max-width:420px;text-wrap:balance}
+.bento-visual{flex:0 0 256px;max-width:45%}
+.bento-visual .friends{font-size:clamp(11px,1.15vw,14.8px)}
 .bento-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid #8996ac38}
 .bento-cta a{text-decoration:none}
 .bento-cta .btn{padding:11px 17px;font-size:14px}
@@ -2307,7 +2310,10 @@ h1 span,#count{color:var(--clay-blue)}
 .bento-toy-switch{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--ink-secondary);cursor:pointer}
 
 .bento-stat{padding:20px 22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
-.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);text-decoration:none}
+.bento-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bento-arrow{font-size:14px;font-weight:800;color:var(--ink-muted);transition:transform .16s ease,color .16s ease}
+.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);box-shadow:10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade);text-decoration:none}
+.bento-stat:hover .bento-arrow{transform:translate(2px,-2px);color:var(--clay-blue-text)}
 .bento-stat .badge{width:fit-content}
 .bento-stat-body strong{display:block;font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-0.04em;color:var(--ink-primary)}
 .bento-stat-body strong span{font-size:16px;font-weight:800;color:var(--ink-muted);margin-left:2px}
@@ -2320,6 +2326,9 @@ h1 span,#count{color:var(--clay-blue)}
 .eco-cat{font-size:11.5px;font-weight:800;color:var(--ink-muted)}
 .eco-num{font-size:12.5px;font-weight:900;color:var(--clay-blue-text)}
 .eco-tile strong{font-size:14px;font-weight:850;letter-spacing:-0.03em;color:var(--ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* === 야간 모드 토스트 대비 보정 === */
+body.night-mode .toast{background:#2E3544;color:#F2F4F8;box-shadow:0 12px 28px rgba(0,0,0,.55),inset 1px 1.5px 3px rgba(255,224,185,.14)}
 
 /* === 컴포넌트 도구바 & 갤러리 === */
 .tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px;scroll-margin-top:18px}
@@ -2358,11 +2367,11 @@ h3{font-size:20px;letter-spacing:-.04em}
 /* === 반응형 === */
 @media(max-width:1100px){
   .pj-topbar{flex-wrap:wrap;border-radius:24px;padding:12px 14px;gap:10px}
-  .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px}
+  .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .pj-actions{margin-left:auto}
   .bento-main{grid-column:span 12}
   .bento-side{grid-column:span 12}
-  .bento-visual{flex:0 0 240px}
+  .bento-visual{flex:0 0 250px}
   .bento-visual .friends{font-size:15px}
   .eco-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -2417,8 +2426,8 @@ h3{font-size:20px;letter-spacing:-.04em}
   <a class="pj-brand" href="index.html"><i class="mark"></i><strong>Clay Kit</strong></a>
   <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴"><a href="index.html" aria-current="page" class="is-active">웹앱 UI</a><a href="docs_set/index.html">문서</a><a href="docs_set/charts.html">도표</a><a href="docs_set/ppt/templates.html">PPT 10</a><a href="art.html">캐릭터·아이콘</a><a href="3d.html">3D 레퍼런스</a><a href="cardnews.html">카드뉴스</a><a href="poster.html">홍보포스터</a><a href="video/index.html">영상 키트</a></nav>
   <div class="pj-actions">
-    <button id="theme" class="btn btn-secondary" aria-label="야간 모드" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg></button>
-    <button id="save" class="btn btn-primary"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>UI 다운로드</button>
+    <button id="theme" class="btn btn-secondary" aria-label="야간 모드" aria-pressed="false"><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+    <button id="save" class="btn btn-primary"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>UI 다운로드</button>
   </div>
 </header>
 
@@ -2428,7 +2437,7 @@ h3{font-size:20px;letter-spacing:-.04em}
       <div class="bento-copy">
         <small>PARK JUIM &nbsp;/&nbsp; DESIGN SYSTEM</small>
         <h1>박주임 디자인<span>.</span></h1>
-        <p>웹앱 UI 57종부터 A4 문서, PPT 10종, 3D·캐릭터, 카드뉴스와 영상까지 무광 점토 질감으로 맞춘 디자인 키트입니다.</p>
+        <p>웹앱 UI 57종부터 A4 문서, PPT 10종, 3D·캐릭터, 카드뉴스와 영상까지 무광 점토 질감으로 맞춘 키트입니다.</p>
       </div>
       <div class="bento-visual"><div class="friends"><svg class="park" role="img" aria-label="박주임 윙크" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -2582,18 +2591,18 @@ h3{font-size:20px;letter-spacing:-.04em}
     </div>
 
     <a class="bento-stat clay-surface" href="docs_set/ppt/templates.html">
-      <span class="badge badge-yellow">PPT · 문서</span>
+      <span class="bento-stat-top"><span class="badge badge-yellow">PPT · 발표</span><span class="bento-arrow" aria-hidden="true">↗</span></span>
       <div class="bento-stat-body">
         <strong class="num">10<span>종</span></strong>
-        <p>발표 템플릿 · A4 문서</p>
+        <p>발표 템플릿 · 39 레이아웃</p>
       </div>
     </a>
 
     <a class="bento-stat clay-surface" href="3d.html">
-      <span class="badge badge-red">3D · 홍보</span>
+      <span class="bento-stat-top"><span class="badge badge-red">3D · 오브젝트</span><span class="bento-arrow" aria-hidden="true">↗</span></span>
       <div class="bento-stat-body">
-        <strong class="num">28<span>+</span></strong>
-        <p>3D 키트 · 카드뉴스 · 영상</p>
+        <strong class="num">28<span>종</span></strong>
+        <p>3D 레퍼런스 12 · 투명 PNG</p>
       </div>
     </a>
   </div>
@@ -2601,14 +2610,14 @@ h3{font-size:20px;letter-spacing:-.04em}
 
 <section class="eco-strip" aria-label="박주임 디자인 영역 바로가기">
   <a class="eco-tile clay-surface" href="#gallerySection"><span class="eco-top"><span class="eco-cat">업무·UI</span><span class="eco-num num">57</span></span><strong>웹앱 UI 키트</strong></a>
-  <a class="eco-tile clay-surface" href="docs_set/index.html"><span class="eco-top"><span class="eco-cat">문서·도표</span><span class="eco-num num">24</span></span><strong>A4 문서 &amp; 도표</strong></a>
+  <a class="eco-tile clay-surface" href="docs_set/index.html"><span class="eco-top"><span class="eco-cat">문서·도표</span><span class="eco-num num">27</span></span><strong>A4 문서 &amp; 도표</strong></a>
   <a class="eco-tile clay-surface" href="docs_set/ppt/templates.html"><span class="eco-top"><span class="eco-cat">발표 자료</span><span class="eco-num num">10</span></span><strong>PPT 템플릿</strong></a>
-  <a class="eco-tile clay-surface" href="art.html"><span class="eco-top"><span class="eco-cat">캐릭터</span><span class="eco-num num">38</span></span><strong>캐릭터·아이콘</strong></a>
+  <a class="eco-tile clay-surface" href="art.html"><span class="eco-top"><span class="eco-cat">캐릭터·아이콘</span><span class="eco-num num">38</span></span><strong>캐릭터 14·아이콘 24</strong></a>
   <a class="eco-tile clay-surface" href="cardnews.html"><span class="eco-top"><span class="eco-cat">홍보물</span><span class="eco-num num">20</span></span><strong>카드뉴스·포스터</strong></a>
   <a class="eco-tile clay-surface" href="video/index.html"><span class="eco-top"><span class="eco-cat">모션</span><span class="eco-num num">3</span></span><strong>영상 편집 키트</strong></a>
 </section>
 
-<div id="gallerySection" class="tools"><h2>컴포넌트 <span id="count"></span></h2><label class="clay-sunken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색" id="search"></label></div>
+<div id="gallerySection" class="tools"><h2>컴포넌트 <span id="count"></span></h2><label class="clay-sunken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색" id="search"></label></div>
 <nav id="filters" aria-label="카테고리"></nav>
 <div id="gallery"></div><p hidden id="empty">검색 결과가 없어요. <button class="btn btn-weak">전체 보기</button></p>
 </main>
@@ -2732,17 +2741,29 @@ function download(name,code){
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|video\/|(?:index|art|3d|cardnews|poster)\.html|favicon\.svg)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
-$('#theme').setAttribute('aria-pressed',document.body.classList.contains('night-mode'))
-$('#theme').onclick=e=>{
+function syncThemeBtn(night){
+ $('#theme').setAttribute('aria-pressed',night)
+ $('#theme').setAttribute('aria-label',night?'주간 모드':'야간 모드')
+}
+syncThemeBtn(document.body.classList.contains('night-mode'))
+$('#theme').onclick=()=>{
  const night=document.body.classList.toggle('night-mode')
- e.currentTarget.setAttribute('aria-pressed',night)
+ syncThemeBtn(night)
  try{localStorage.setItem('pj-theme',night?'night':'day')}catch{}
 }
 const cliBtn=$('#copyCli')
 if(cliBtn)cliBtn.onclick=async()=>{
  const cmd='node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2'
- try{await navigator.clipboard.writeText(cmd)}catch{}
- if(typeof showToast==='function')showToast('스킬 설치 명령을 복사했어요')
+ let copied=false
+ try{await navigator.clipboard.writeText(cmd);copied=true}
+ catch{
+  const ta=document.createElement('textarea')
+  ta.value=cmd;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0'
+  document.body.append(ta);ta.select()
+  try{copied=document.execCommand('copy')}catch{}
+  ta.remove()
+ }
+ if(typeof showToast==='function')showToast(copied?'스킬 설치 명령을 복사했어요':'클립보드 접근이 제한돼 직접 복사해 주세요')
 }
 function option(container,text,click){
  const button=document.createElement('button')

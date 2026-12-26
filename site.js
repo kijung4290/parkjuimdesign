@@ -11,17 +11,29 @@ function download(name,code){
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('#save').onclick=()=>download('clay-kit',original.replace(/href="(docs_set\/|video\/|(?:index|art|3d|cardnews|poster)\.html|favicon\.svg)/g,'href="https://kijung4290.github.io/parkjuimdesign/$1'))
-$('#theme').setAttribute('aria-pressed',document.body.classList.contains('night-mode'))
-$('#theme').onclick=e=>{
+function syncThemeBtn(night){
+ $('#theme').setAttribute('aria-pressed',night)
+ $('#theme').setAttribute('aria-label',night?'주간 모드':'야간 모드')
+}
+syncThemeBtn(document.body.classList.contains('night-mode'))
+$('#theme').onclick=()=>{
  const night=document.body.classList.toggle('night-mode')
- e.currentTarget.setAttribute('aria-pressed',night)
+ syncThemeBtn(night)
  try{localStorage.setItem('pj-theme',night?'night':'day')}catch{}
 }
 const cliBtn=$('#copyCli')
 if(cliBtn)cliBtn.onclick=async()=>{
  const cmd='node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2'
- try{await navigator.clipboard.writeText(cmd)}catch{}
- if(typeof showToast==='function')showToast('스킬 설치 명령을 복사했어요')
+ let copied=false
+ try{await navigator.clipboard.writeText(cmd);copied=true}
+ catch{
+  const ta=document.createElement('textarea')
+  ta.value=cmd;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0'
+  document.body.append(ta);ta.select()
+  try{copied=document.execCommand('copy')}catch{}
+  ta.remove()
+ }
+ if(typeof showToast==='function')showToast(copied?'스킬 설치 명령을 복사했어요':'클립보드 접근이 제한돼 직접 복사해 주세요')
 }
 function option(container,text,click){
  const button=document.createElement('button')
