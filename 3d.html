@@ -1501,6 +1501,9 @@
       if (location.hash.toLowerCase().includes('dark') || document.body.classList.contains('night-mode')) applyTheme(true);
 
       syncStudioUI();
+      const navDock = document.querySelector('.pj-nav-dock');
+      const navAct = navDock && navDock.querySelector('.is-active');
+      if (navAct) navDock.scrollLeft = Math.max(0, navAct.offsetLeft - (navDock.clientWidth - navAct.offsetWidth) / 2);
     })();
   </script>
 </body>

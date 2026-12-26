@@ -2944,6 +2944,9 @@
       document.addEventListener('studio-language',localizeStudio);
       localizeStudio();
       requestAnimationFrame(tick);
+      const navDock = document.querySelector('.pj-nav-dock');
+      const navAct = navDock && navDock.querySelector('.is-active');
+      if (navAct) navDock.scrollLeft = Math.max(0, navAct.offsetLeft - (navDock.clientWidth - navAct.offsetWidth) / 2);
     })();
   </script>
 </body>

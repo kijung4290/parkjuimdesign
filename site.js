@@ -5,6 +5,11 @@ const original='<!doctype html>\n'+document.documentElement.outerHTML.replace(/(
 const aliases={1:'단추 클릭',3:'태그 라벨 뱃지',4:'태그 분류',6:'사용자 계정',8:'숫자 분 타이머',9:'글 입력칸 텍스트',10:'토글 켜기 끄기',11:'선택 동의',12:'게이지 퍼센트 진행바',13:'메일 오류 확인',14:'드롭다운 달력 날짜',15:'탭 전환',16:'접기 펼치기 자주 묻는 질문 faq',17:'안내 알림 공지사항',18:'로딩 기다림',19:'토스트 메시지 안내',20:'팝업 하단 창',21:'로딩 자리표시',22:'결과 없음 데이터 없음',23:'컬러 색깔',24:'글꼴 폰트 글자 서체',25:'그림자 카드 패널',26:'탭바 내비게이션 네비게이션',27:'할 일 업무 목록',28:'진도 교육',35:'통계 현황 그래프',36:'지표 실적 숫자',37:'꺾은선 그래프 추이',38:'원그래프 파이 비율',39:'막대그래프 순위',40:'홈 신청 모임',41:'승인 관리 신청자',42:'내 신청 취소',43:'추천 검색어 찾기',44:'첨부 업로드 드래그',45:'달력 일정 날짜 스케줄 캘린더',46:'이력 연혁 기록 순서',47:'마법사 신청서 단계',48:'표 목록 정렬 페이지',49:'할 일 업무 보드 드래그',50:'메뉴 내비게이션 네비게이션',51:'팝업 대화상자 창',52:'도움말 말풍선',53:'알림 목록 벨',54:'만족도 평가 별점 설문',55:'서명 사인 도장 동의서',56:'앨범 이미지 사진첩',57:'메신저 대화 챗봇'}
 const PAGE_SIZE=12
 
+function josa(word,a,b){
+ const code=word.trim().charCodeAt(word.trim().length-1)
+ if(code>=0xAC00&&code<=0xD7A3)return (code-0xAC00)%28?a:b
+ return a
+}
 function download(name,code){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([code],{type:name.endsWith('.svg')?'image/svg+xml':'text/html;charset=utf-8'}))
@@ -69,6 +74,34 @@ ${item.script}
 </body>
 </html>`}
 }
+function buildBundleHtml(indices){
+ const items=indices.map(i=>kit.list[i])
+ const css=[kit.base,...new Set(items.map(x=>x.css).filter(Boolean)),kit.common,'body{max-width:1120px;margin:auto;display:grid;gap:24px} .bundle-part{padding:24px} .bundle-part h2{font-size:18px;margin-bottom:14px} .row-wrap{justify-content:center} .friends{font-size:clamp(10px,3.5vw,18px)}'].join('\n')
+ const body=items.map((x,k)=>`<section class="clay-surface bundle-part"><h2>${String(indices[k]+1).padStart(2,'0')} · ${x.title}</h2>${x.html}</section>`).join('\n')
+ const extras=[...new Set(items.map(x=>x.extra).filter(Boolean))].join('\n')
+ const scripts=[...new Set(items.map(x=>x.script).filter(Boolean))].join('\n')
+ const title=($('#topicInput')?.value||'').trim()||`박주임 디자인 조합 (${items.length}개)`
+ return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+${kit.font}
+<style>
+${css}
+</style>
+</head>
+<body class="${document.body.className}">
+${kit.noise}
+${body}
+${extras}
+<script>
+${scripts}
+<\/script>
+</body>
+</html>`
+}
 function showCode(item){
  $('#title').textContent=item.title
  const {html,css,full}=buildFullHtml(item)
@@ -97,8 +130,21 @@ dialog.onpointerdown=e=>{pressedOutside=outside(e)}
 dialog.onclick=e=>{if(pressedOutside&&outside(e))dialog.close()}
 
 /* === 라이브 프롬프트 · 코드 스튜디오 상태 === */
-let selectedIdx=0, insTab='prompt', insScope='single'
+let selectedIdx=0, insTab='prompt', insScope='single', copyResetTimer=null
 const basket=new Set()
+
+try{
+ const savedTopic=sessionStorage.getItem('pj-topic')
+ if(savedTopic&&$('#topicInput'))$('#topicInput').value=savedTopic
+ const savedBasket=JSON.parse(sessionStorage.getItem('pj-basket')||'[]')
+ if(Array.isArray(savedBasket))savedBasket.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<kit.list.length)basket.add(i)})
+}catch{}
+function persistStudio(){
+ try{
+  sessionStorage.setItem('pj-topic',($('#topicInput')?.value||'').trim())
+  sessionStorage.setItem('pj-basket',JSON.stringify([...basket]))
+ }catch{}
+}
 
 function cliTokenOf(idx){
  if(idx>=28&&idx<=33)return 'park-'+(idx-27)
@@ -122,8 +168,8 @@ function buildPromptFor(indices){
  return `$parkjuim-design 스킬을 사용해 ${target}을 만들어줘.\n포함할 요소(${indices.length}개): ${names}\n- 무광 점토 양각(.clay-surface)·음각(.clay-sunken) 질감과 좌상단 조명 유지\n- 낮/밤 모드(.night-mode) 전환과 모바일(360px) 가로 넘침 없는 반응형으로 구성해줘.`
 }
 function buildCliFor(indices){
- const tokens=[...new Set(indices.map(cliTokenOf))]
- return `node skills/parkjuim-design/scripts/install-assets.js web my-app ${tokens.join(' ')}`
+ const tokens=[...new Set(indices.map(cliTokenOf))].join(' ')
+ return `# 새 웹 페이지로 바로 생성\nnode skills/parkjuim-design/scripts/install-assets.js web my-app ${tokens}\n\n# 기존 프로젝트에 조각 파일만 복사\nnode skills/parkjuim-design/scripts/install-assets.js assets my-components ${tokens}`
 }
 function activeIndices(){
  if(insScope==='basket'&&basket.size>0)return [...basket].sort((a,b)=>a-b)
@@ -140,10 +186,19 @@ function getInspectorText(){
  return item.html + (item.css?`\n\n<style>\n${item.css.trim()}\n</style>`:'') + (item.script?`\n\n<script>\n${item.script.trim()}\n<\/script>`:'')
 }
 function renderInspector(){
+ if(insScope==='basket'&&basket.size===0)insScope='single'
+ const isBundle=insScope==='basket'&&basket.size>0
+ const indices=activeIndices()
  const item=kit.list[selectedIdx], no=String(selectedIdx+1).padStart(2,'0')
- $('#insNo').textContent=`SPECIMEN #${no} · ${item.group}`
- $('#insTitle').textContent=item.title
- $('#insEn').textContent=item.en
+ if(isBundle){
+  $('#insNo').textContent=`COMPOSED BUNDLE · ${indices.length}개 요소`
+  $('#insTitle').textContent=`담은 요소 ${indices.length}개 조합`
+  $('#insEn').textContent=indices.map(i=>'#'+String(i+1).padStart(2,'0')).join(' · ')
+ }else{
+  $('#insNo').textContent=`SPECIMEN #${no} · ${item.group}`
+  $('#insTitle').textContent=item.title
+  $('#insEn').textContent=item.en
+ }
  const inBasket=basket.has(selectedIdx)
  const pickBtn=$('#insPickBtn')
  pickBtn.textContent=inBasket?'✓ 조합에 담김':'+ 조합 담기'
@@ -151,9 +206,9 @@ function renderInspector(){
  $('#basketBadge').textContent=basket.size
  $('#basketCount').textContent=basket.size
  $('#mDockCount').textContent=basket.size
+ if($('#mDockNo'))$('#mDockNo').textContent='#'+no
  $('#basketClear').hidden=basket.size===0
 
- if(insScope==='basket'&&basket.size===0)insScope='single'
  $('#scopeSingle').classList.toggle('is-active',insScope==='single')
  $('#scopeSingle').setAttribute('aria-selected',String(insScope==='single'))
  $('#scopeBasket').classList.toggle('is-active',insScope==='basket')
@@ -163,11 +218,17 @@ function renderInspector(){
   b.classList.toggle('is-active',on)
   b.setAttribute('aria-selected',String(on))
  }
- const hints={prompt:'Codex · Claude · Cursor 바로 붙여넣기',code:'HTML · CSS · JS 스니펫 미리보기',cli:'스킬 폴더에서 선택한 조각만 자동 복사'}
+ const topicVal=($('#topicInput')?.value||'').trim()
+ for(const b of document.querySelectorAll('[data-topic-preset]')){
+  b.classList.toggle('is-active',b.dataset.topicPreset===topicVal)
+ }
+ const hints={prompt:'Codex · Claude · Cursor 바로 붙여넣기',code:isBundle?`조합 HTML 스니펫 (${indices.length}개)`:'HTML · CSS · JS 스니펫 미리보기',cli:'Node.js 18+ · 오프라인 자산 자동 설치'}
  $('#insModeHint').textContent=hints[insTab]
  $('#insOutput').textContent=getInspectorText()
- const copyLabels={prompt:insScope==='basket'?`✨ 조합 프롬프트(${basket.size}) 복사`:'✨ AI 프롬프트 복사',code:'</> 코드 복사',cli:'⌘ CLI 명령 복사'}
+ const copyLabels={prompt:isBundle?`✨ 조합 프롬프트(${indices.length}) 복사`:'✨ AI 프롬프트 복사',code:isBundle?`</> 조합 코드(${indices.length}) 복사`:'</> 코드 복사',cli:'⌘ CLI 명령 복사'}
+ clearTimeout(copyResetTimer)
  $('#insCopy').textContent=copyLabels[insTab]
+ $('#insDownload').textContent=isBundle?`조합 HTML (${indices.length}) 저장`:'HTML 저장'
 
  const chips=$('#basketChips')
  if(!basket.size){
@@ -201,6 +262,7 @@ function toggleBasket(i){
  if(basket.has(i))basket.delete(i)
  else basket.add(i)
  if(basket.size===0&&insScope==='basket')insScope='single'
+ persistStudio()
  renderInspector()
 }
 
@@ -223,7 +285,8 @@ const cards=kit.list.map((item,i)=>{
  card.querySelector('.card-pick').onclick=e=>{
   e.stopPropagation()
   toggleBasket(i)
-  if(typeof showToast==='function')showToast(basket.has(i)?`${item.title}을(를) 조합에 담았어요`:`${item.title}을(를) 조합에서 뺐어요`)
+  const particle=josa(item.title,'을','를')
+  if(typeof showToast==='function')showToast(basket.has(i)?`${item.title}${particle} 조합에 담았어요`:`${item.title}${particle} 조합에서 뺐어요`)
  }
  card.onclick=e=>{
   if(e.target.closest('button,a,input,select,textarea,label,summary'))return
@@ -282,6 +345,11 @@ function filter(resetPage=true){
  $('#count').textContent=visible.length
  $('#empty').hidden=!!visible.length
  renderSubTabs(visible)
+ // 현재 화면에 선택된 카드가 보이지 않으면 첫 번째 카드로 인스펙터를 자동 동기화한다.
+ if(paginateReady&&slice.length&&!slice.includes(cards[selectedIdx])){
+  const firstIdx=cards.indexOf(slice[0])
+  if(firstIdx>=0)selectCard(firstIdx)
+ }
 }
 
 for(const label of new Set(['전체','웹앱 예시','대시보드','도구',...kit.list.map(item=>item.group)]))option($('#filters'),label,()=>{
@@ -297,7 +365,14 @@ $('#empty button').onclick=()=>{$('#search').value='';$('#filters button').click
 $('#filters button').click()
 
 /* === 인스펙터 & 모바일 하단 탭 바 이벤트 === */
-$('#topicInput').oninput=renderInspector
+$('#topicInput').oninput=()=>{persistStudio();renderInspector()}
+for(const b of document.querySelectorAll('[data-topic-preset]')){
+ b.onclick=()=>{
+  const cur=($('#topicInput').value||'').trim()
+  $('#topicInput').value=cur===b.dataset.topicPreset?'':b.dataset.topicPreset
+  persistStudio();renderInspector()
+ }
+}
 $('#insPickBtn').onclick=()=>toggleBasket(selectedIdx)
 $('#scopeSingle').onclick=()=>{insScope='single';renderInspector()}
 $('#scopeBasket').onclick=()=>{
@@ -309,14 +384,26 @@ for(const b of document.querySelectorAll('[data-ins-tab]')){
 }
 $('#insCopy').onclick=async()=>{
  const ok=await copyText(getInspectorText())
+ if(ok){
+  const prev=$('#insCopy').textContent
+  $('#insCopy').textContent='✓ 복사 완료'
+  clearTimeout(copyResetTimer)
+  copyResetTimer=setTimeout(()=>{$('#insCopy').textContent=prev},1500)
+ }
  if(typeof showToast==='function')showToast(ok?'클립보드에 복사했어요':'클립보드 접근이 제한돼 직접 복사해 주세요')
 }
 $('#insFullCode').onclick=()=>showCode(kit.list[selectedIdx])
 $('#insDownload').onclick=()=>{
+ if(insScope==='basket'&&basket.size>0){
+  const indices=activeIndices()
+  download('clay-kit-bundle',buildBundleHtml(indices))
+  if(typeof showToast==='function')showToast(`선택한 ${indices.length}개 요소 조합 HTML을 저장했어요`)
+  return
+ }
  const item=kit.list[selectedIdx]
  download(item.en.replace(/\W+/g,'-'),buildFullHtml(item).full)
 }
-$('#basketClear').onclick=()=>{basket.clear();insScope='single';renderInspector();if(typeof showToast==='function')showToast('담은 조합을 비웠어요')}
+$('#basketClear').onclick=()=>{basket.clear();insScope='single';persistStudio();renderInspector();if(typeof showToast==='function')showToast('담은 조합을 비웠어요')}
 
 function setMobileSheet(open,mode='catalog'){
  const ins=$('#inspector'), bd=$('#insBackdrop')
@@ -342,7 +429,13 @@ for(const b of document.querySelectorAll('[data-mdock]')){
 }
 $('#insClose').onclick=()=>setMobileSheet(false,'catalog')
 $('#insBackdrop').onclick=()=>setMobileSheet(false,'catalog')
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#inspector').classList.contains('is-open'))setMobileSheet(false,'catalog')})
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#inspector').classList.contains('is-open')){setMobileSheet(false,'catalog');return}
+ if(e.key==='Escape'&&document.activeElement===$('#search')&&$('#search').value){$('#search').value='';filter(true);return}
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){
+  e.preventDefault();$('#search').focus()
+ }
+})
 
 renderInspector()
 

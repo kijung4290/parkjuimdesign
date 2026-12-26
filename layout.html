@@ -60,6 +60,11 @@
     <div class="ins-topic">
       <label for="topicInput">내 프로젝트 주제 <span>프롬프트에 실시간 반영</span></label>
       <input id="topicInput" class="clay-input" type="text" placeholder="예: 팀 주간 업무 대시보드, 복지관 신청 페이지" autocomplete="off">
+      <div class="ins-presets" aria-label="추천 주제 빠른 입력">
+        <button type="button" data-topic-preset="주간 업무 대시보드">주간 업무 대시보드</button>
+        <button type="button" data-topic-preset="모임 신청 페이지">모임 신청 페이지</button>
+        <button type="button" data-topic-preset="일정·칸반 보드">일정·칸반 보드</button>
+      </div>
     </div>
 
     <div class="ins-scope clay-sunken" role="tablist" aria-label="출력 대상 선택">
@@ -101,7 +106,7 @@
 
 <nav class="mobile-dock" aria-label="모바일 빠른 전환">
   <button type="button" data-mdock="catalog" class="is-active">요소 보기</button>
-  <button type="button" data-mdock="inspector">✨ 프롬프트·코드</button>
+  <button type="button" data-mdock="inspector">✨ <span id="mDockNo" class="num">#01</span> 프롬프트·코드</button>
   <button type="button" data-mdock="basket">조합 <span id="mDockCount" class="num">0</span></button>
 </nav>
 <div id="insBackdrop" class="ins-backdrop" hidden></div>

@@ -41,7 +41,7 @@ input{cursor:text;width:100%}label:first-child{flex:1;min-width:200px;white-spac
 output{display:block;margin-top:10px;overflow-wrap:anywhere}
 @media(max-width:840px){body{padding:16px 14px 70px;font-size:14px}.ppt-topbar{border-radius:20px;padding:8px 10px;gap:6px;margin-bottom:20px}.ppt-home{padding:7px 12px;font-size:13px}.ppt-topbar a:not(.ppt-home){padding:6px 9px;font-size:13px}main{grid-template-columns:1fr}aside{position:static;padding:14px}.controls{gap:10px}label:first-child{flex-basis:100%}}
 </style>
-<nav class="ppt-topbar" aria-label="발표 템플릿 이동"><a class="ppt-home" href="../../index.html">← 메인으로</a><a id="back" href="../index.html">문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
+<nav class="ppt-topbar" aria-label="발표 템플릿 이동"><!--pj-site-nav--><a class="ppt-home" href="../../index.html">← 메인으로</a><!--/pj-site-nav--><a id="back" href="../index.html">문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
 <h1>상황별 발표 템플릿 10종</h1>
 <p>발표 목적에 맞는 구성을 선택하세요. 선택한 효과는 미리보기와 예시 PPTX에 적용됩니다. 입력한 내용은 요청문에만 들어갑니다.</p>
 <aside>
