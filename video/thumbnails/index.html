@@ -123,6 +123,12 @@ document.querySelectorAll('[data-filter]').forEach(button => {
   };
 });
 select('#close').onclick = () => modal.close();
+const requestedId = new URLSearchParams(location.search).get('example');
+const requested = examples.find(item => item.id === requestedId);
+if (requested) {
+  showExample(requested);
+  modal.addEventListener('close', () => history.replaceState(null, '', location.pathname), {once:true});
+}
 select('form').onsubmit = e => e.preventDefault();
 modal.onclick = e => { if(e.target === modal) modal.close(); };
 select('.copy').onclick = async () => {
