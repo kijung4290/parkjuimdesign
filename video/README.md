@@ -4,6 +4,12 @@
 
 웹앱 키트(Clay Kit)와 동일한 무광 점토 질감(`#ECEEF2` 웜 그레이 스튜디오 바탕 · 3중 점토 입체 그림자 · 낮/밤 모드), 3D 점토 박주임 캐릭터 14종 · 업무 아이콘 24종, Pretendard Variable 타이포그래피, **24가지 모션그래픽 핵심 기법(`MOTION_24.md`)**, **미키마우징 효과음·BGM 오디오 더킹**, **직접 촬영 영상용 클레이 PiP(`assets/footage/`)**와 **캐릭터 없는 유튜브 썸네일 3종(흰 배경·노란 지도·어두운 야경)**을 결합한 영상 템플릿입니다. 첫 2초의 표지 썸네일과 5초씩 여섯 장면(낮 모드 5장면 + 밤 모드 피날레 1장면)을 합친 32초 예제입니다.
 
+## 영상 썸네일
+
+영상의 핵심 키워드를 한 장면으로 보여 주는 [박주임 영상 썸네일 제작법](../skills/parkjuim-design/references/video-thumbnail.md)을 참고한다. 일반 영상과 Shorts의 구도, 제목, 소재를 각각 기획한다.
+
+![일반 영상과 Shorts의 장면별 예시](../skills/parkjuim-design/references/video-thumbnail.png)
+
 ## 미니멀 템플릿 (흰 배경 · 스크린캐스트)
 
 클레이와 별도로, 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄우는 정지 제목 카드와 효과 없는 화면 녹화로 만드는 강의·자기소개 영상 템플릿을 제공한다. 줌·자막 바·화살표 없이 마우스 커서만으로 시선을 이끈다. [미니멀 템플릿 안내](minimal/README.md) · [스타일 기준과 AI 프롬프트](minimal/STYLE.md) · [예제 영상](minimal/references/example-video.mp4) · [편집본 ZIP](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip)

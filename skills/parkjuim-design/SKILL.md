@@ -1,6 +1,6 @@
 ---
 name: parkjuim-design
-description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(템플릿 10종과 공통 효과를 조합해 장별 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 클레이 모션그래픽 영상, 흰 배경·얇은 글씨·스크린캐스트로 만드는 미니멀 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·영상·사업 보고 발표를 요청하면 사용한다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
+description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI·대시보드 또는 Pretendard A4 문서, PPT 발표 자료(템플릿 10종과 공통 효과를 조합해 장별 레이아웃 39종의 편집 가능한 PPTX와 웹 미리보기 생성), 한국어·영어 클레이 모션그래픽 영상, 흰 배경·얇은 글씨·스크린캐스트로 만드는 미니멀 영상과 점토 도표를 제작한다. 박주임 스타일 발표·PPT·슬라이드·영상·사업 보고 발표를 요청하면 사용한다. 박주임 영상 썸네일, 유튜브 썸네일, 쇼츠 표지 요청에는 영상별 핵심 키워드를 캐릭터 없는 한 장면으로 그린다. 일반 문서나 다른 브랜드 요청에는 자동 적용하지 않는다.
 ---
 
 스킬 폴더 기준으로 필요한 모드만 선택한다. Node.js로 scripts/install-assets.js를 실행한다. 대상은 작업 프로젝트 안의 새 폴더로 지정한다. 다른 내용의 기존 파일은 덮어쓰지 않는다. 전체 갤러리와 SVG 원문을 읽지 않는다.
@@ -8,6 +8,12 @@ description: 박주임 디자인, Clay Kit, docs_set을 요청할 때 웹앱 UI�
 작업을 시작할 때 references/selection.md의 선택 기준을 적용한다. 자료의 목적과 분량에 맞춰 표현을 고르고 사용자 요청을 우선한다. 기존 클레이 색과 질감, 서체를 유지한다.
 
 ## 영상
+
+### 영상 썸네일
+
+유튜브 맞춤 썸네일과 Shorts 표지는 [영상 썸네일 제작법](references/video-thumbnail.md)을 먼저 읽는다. 영상마다 핵심 동작과 결과가 드러나는 독립된 장면을 만든다. 썸네일만 요청하면 영상 프로젝트 설치와 렌더링을 생략한다. 영상 안의 첫 2초 표지나 기존 흰색·노란색·야경 템플릿을 지정하면 아래 영상 제작 지침을 따른다.
+
+### 영상 제작
 
 클레이 모션그래픽은 요청한 언어를 우선하고 그다음 시청자 언어, 요청문 언어 순서로 고른다. 스킬 폴더에서 `node scripts/install-assets.js video DIR ko` (노란 표지), `node scripts/install-assets.js video DIR ko white` (흰 표지) 또는 `node scripts/install-assets.js video DIR ko dark` (어두운 밤 모드 버전)를 실행한다(영어는 `en` / `en white` / `en dark`). 프로젝트 안에서도 `npm run build:light` / `npm run build:white` / `npm run build:dark`로 노란색, 흰색, 야경 표지를 즉시 전환할 수 있다. 두 언어가 필요하면 별도 폴더에 각각 설치한다. 프로젝트의 README.md와 STYLE.md, MOTION.md, PIP_GUIDE.md 및 스킬의 `references/video-kit.md`(토킹 박주임 14종 립싱크 PiP · 유튜브 상황별 자막 8종 · 기존 6종 · 고정 및 모션 효과 7종)를 읽고 HyperFrames 작업 지침을 따른다.
 

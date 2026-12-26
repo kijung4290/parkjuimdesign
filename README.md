@@ -7,6 +7,7 @@
 | 하고 싶은 일 | 바로 가기 |
 |---|---|
 | 둘러보기 | [웹에서 보기](https://kijung4290.github.io/parkjuimdesign/) |
+| 영상 썸네일 | [영상별 키워드로 만드는 유튜브·Shorts 썸네일과 예시](skills/parkjuim-design/references/video-thumbnail.md) |
 | AI 도구에 스킬로 설치하기 | [스킬 ZIP 받기(약 38MB)](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip) · [설치 방법](#codex에서-사용하기) |
 | 영상 편집본 받기 | [한국어](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/ko.zip) · [English](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/en.zip) · [미니멀](https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip) |
 | 컴포넌트 하나만 보기 | 주소 뒤에 번호를 붙입니다. 예: [45번 월간 캘린더](https://kijung4290.github.io/parkjuimdesign/#c45) |
