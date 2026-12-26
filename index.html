@@ -2266,29 +2266,74 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}bu
 
 .tones{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:14px 4px;font-size:13px}@media(max-width:930px){.tones{grid-template-columns:repeat(2,1fr)}}.tones i{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 3px 4px 6px #fff7,inset -4px -5px 8px #0003,3px 5px 9px var(--shadow-drop);margin:0 auto 10px}
 
-body{padding:26px 5% 90px;word-break:keep-all}
-main{max-width:1120px;margin:auto;position:relative}
-main>header,.tools,#gallery>article>header,#codeDialog header,#codeDialog footer,#tabs,#filters,main>header strong,.tools label,.hero{display:flex;align-items:center;gap:14px}
-main>header strong{margin-right:auto;font-size:25px;letter-spacing:-1px;gap:10px;font-weight:900}
-.mark{width:36px;height:34px;border-radius:55% 55% 44% 44%;background:radial-gradient(ellipse 2px 3px at 37% 50%,#142849 90%,transparent),radial-gradient(ellipse 2px 3px at 64% 50%,#142849 90%,transparent),#549bff;box-shadow:inset 3px 3px 5px #fff8,inset -4px -5px 6px #225ac4,2px 4px 6px var(--shadow-drop);transform:rotate(-10deg)}
-#theme{padding:12px;border-radius:50%}
-.hero{justify-content:space-between;padding:28px 6% 45px 1%}
-.hero small{font-size:13px;font-weight:850;letter-spacing:2px;color:var(--clay-blue-text)}
-h1{font-size:clamp(39px,5vw,66px);line-height:1.24;letter-spacing:-.055em;font-weight:850;margin:10px 0}
+body{padding:24px 4% 96px;word-break:keep-all}
+main{max-width:1180px;margin:auto;position:relative}
+.tools,#gallery>article>header,#codeDialog header,#codeDialog footer,#tabs,#filters,.tools label{display:flex;align-items:center;gap:14px}
+
+/* === 단일 플로팅 필 헤더 === */
+.pj-topbar{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;border-radius:999px;margin-bottom:22px}
+.pj-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-primary);flex-shrink:0}
+.pj-brand strong{font-size:21px;letter-spacing:-0.04em;font-weight:900;line-height:1}
+.mark{width:32px;height:30px;flex-shrink:0;border-radius:55% 55% 44% 44%;background:radial-gradient(ellipse 2px 3px at 37% 50%,#142849 90%,transparent),radial-gradient(ellipse 2px 3px at 64% 50%,#142849 90%,transparent),#549bff;box-shadow:inset 3px 3px 5px #fff8,inset -4px -5px 6px #225ac4,2px 4px 6px var(--shadow-drop);transform:rotate(-10deg)}
+.pj-nav-dock{display:flex;align-items:center;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:var(--surface-sub);box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.pj-nav-dock::-webkit-scrollbar{display:none}
+.pj-nav-dock a{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;color:var(--ink-secondary);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.pj-nav-dock a:hover{color:var(--ink-primary);background:var(--surface-card);box-shadow:2px 3px 7px var(--shadow-drop);text-decoration:none}
+.pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:2px 4px 10px rgba(42,111,224,.32),inset 2px 2px 4px rgba(255,255,255,.35),inset -2px -3px 5px var(--clay-blue-btn-dark)}
+.pj-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#theme{width:42px;height:42px;padding:0;border-radius:50%}
+#save{padding:10px 16px;font-size:13.5px;border-radius:999px}
+
+/* === 비대칭 점토 벤토 히어로 === */
+.bento-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.bento-main{grid-column:span 7;padding:28px 30px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.bento-main-body{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.bento-copy{min-width:0;flex:1}
+.bento-copy small{display:inline-block;font-size:12px;font-weight:850;letter-spacing:1.8px;color:var(--clay-blue-text)}
+h1{font-size:clamp(34px,4.2vw,54px);line-height:1.18;letter-spacing:-.055em;font-weight:850;margin:8px 0 12px}
 h1 span,#count{color:var(--clay-blue)}
-.hero p{font-size:18px;color:var(--ink-secondary);letter-spacing:-.03em}
-.tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px}
-h2{letter-spacing:-.04em}
+.bento-copy p{font-size:16px;line-height:1.6;color:var(--ink-secondary);letter-spacing:-.025em;max-width:410px}
+.bento-visual{flex:0 0 235px;max-width:44%}
+.bento-visual .friends{font-size:clamp(10px,1.05vw,13.5px)}
+.bento-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid #8996ac38}
+.bento-cta a{text-decoration:none}
+.bento-cta .btn{padding:11px 17px;font-size:14px}
+
+.bento-side{grid-column:span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bento-toy{grid-column:span 2;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.bento-toy-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800;color:var(--ink-secondary)}
+.bento-toy-stage{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 18px;border-radius:16px;background:radial-gradient(#8596af30 .9px,transparent 1px) 0 0/14px 14px,var(--bg-canvas);box-shadow:inset 2px 3px 6px var(--inner-shade),inset -2px -2px 4px var(--inner-light)}
+.bento-toy-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bento-toy-switch{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--ink-secondary);cursor:pointer}
+
+.bento-stat{padding:20px 22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+.bento-stat:hover,.eco-tile:hover{transform:translateY(-2px);text-decoration:none}
+.bento-stat .badge{width:fit-content}
+.bento-stat-body strong{display:block;font-size:32px;font-weight:900;line-height:1.1;letter-spacing:-0.04em;color:var(--ink-primary)}
+.bento-stat-body strong span{font-size:16px;font-weight:800;color:var(--ink-muted);margin-left:2px}
+.bento-stat-body p{margin-top:5px;font-size:13.5px;font-weight:700;color:var(--ink-secondary);line-height:1.4}
+
+/* === 6개 영역 에코시스템 바로가기 === */
+.eco-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.eco-tile{padding:14px 16px;border-radius:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
+.eco-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.eco-cat{font-size:11.5px;font-weight:800;color:var(--ink-muted)}
+.eco-num{font-size:12.5px;font-weight:900;color:var(--clay-blue-text)}
+.eco-tile strong{font-size:14px;font-weight:850;letter-spacing:-0.03em;color:var(--ink-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* === 컴포넌트 도구바 & 갤러리 === */
+.tools{justify-content:space-between;border-top:1px solid #8996ac40;padding-top:26px;scroll-margin-top:18px}
+h2{font-size:24px;letter-spacing:-.04em;font-weight:850}
 #count{font-size:19px;margin-left:4px}
-.tools label{padding:11px 16px;gap:9px;color:var(--ink-secondary);width:270px}
+.tools label{padding:11px 16px;gap:9px;color:var(--ink-secondary);width:280px}
 #search{border:0;background:none;min-width:0;width:100%;color:inherit;font-size:15px}
-#filters{margin:20px 0 26px;gap:10px;flex-wrap:wrap}
-#filters button,#tabs button{border-radius:50px;padding:10px 19px;font-size:15px}
-#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-#gallery>article{padding:24px 26px 28px;min-width:0;display:flex;flex-direction:column}
+#filters{margin:18px 0 24px;gap:9px;flex-wrap:wrap}
+#filters button,#tabs button{border-radius:50px;padding:9px 17px;font-size:14.5px}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#gallery>article{padding:24px 26px 28px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:16px}
+#gallery>article:hover{box-shadow:10px 15px 28px var(--shadow-drop),inset 3px 4px 8px var(--inner-light),inset -4px -6px 10px var(--inner-shade)}
 #gallery>article>header{gap:10px;margin-bottom:18px}
 h3{font-size:20px;letter-spacing:-.04em}
-#gallery>article{scroll-margin-top:16px}
 #gallery>article:target{outline:3px solid var(--clay-blue);outline-offset:4px}
 .no{font-size:13px;font-weight:700;color:var(--ink-muted);text-decoration:none;padding:4px 0;min-width:24px}
 .no:hover{color:var(--clay-blue-text);text-decoration:underline}
@@ -2300,26 +2345,66 @@ h3{font-size:20px;letter-spacing:-.04em}
 .demo .friends{font-size:clamp(10px,1.5vw,16px)}
 .demo .btn:not(.btn-lg){padding-inline:14px}
 #empty{text-align:center;padding:44px 0}
+
+/* === 코드 다이얼로그 === */
 #codeDialog{margin:auto;border:0;background:var(--surface-card);color:inherit;border-radius:24px;padding:24px;width:min(800px,95vw)}
 #codeDialog::backdrop{background:#111a2e80;backdrop-filter:blur(5px)}
 #codeDialog header{justify-content:space-between}
 #tabs{margin:18px 0;gap:7px;flex-wrap:wrap}
 #codeDialog pre{padding:20px;background:#192334;color:#d3e5ff;border-radius:16px;overflow:auto;height:47vh;font:14px/1.65 Consolas,monospace;tab-size:2}
 #codeDialog footer{justify-content:flex-end;margin-top:18px;flex-wrap:wrap;gap:8px}
-@media(max-width:980px){.hero{padding-right:0}.friends{font-size:1.65vw}#gallery>article{padding:18px}.demo{padding:16px}#gallery>article>header small{display:none}}
-@media(max-width:760px){#gallery{grid-template-columns:minmax(0,1fr);gap:18px}.hero{flex-direction:column-reverse;text-align:center;padding:22px 0}.friends,.demo .friends{font-size:min(3.5vw,16px)}.hero p{font-size:15px}.hero small{display:none}main>header strong{font-size:20px}main>header{gap:8px}#save,#tabs button,#filters button,#codeDialog footer button.btn{padding:10px 12px;font-size:13px}.tools label{width:49%;padding:10px}.tools{padding-top:18px}h2{font-size:19px}#filters{gap:8px;margin:14px 0 20px}.demo{padding:16px 11px}.mark{width:30px;height:29px}#codeDialog{padding:16px}.demo .btn:not(.btn-lg){padding-inline:10px}}
-
 .wide-dashboard{grid-column:1/-1}
-.pj-nav-dock{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:8px 10px;border-radius:20px;background:var(--surface-sub);box-shadow:inset 3px 4px 8px var(--inner-shade),inset -2px -2px 5px var(--inner-light);max-width:100%}
-.pj-nav-group{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;padding-right:10px;border-right:1.5px solid var(--inner-shade)}
-.pj-nav-group:last-of-type{border-right:0;padding-right:0}
-.pj-nav-lbl{font-size:11px;font-weight:850;color:var(--ink-muted);letter-spacing:-0.01em;padding:0 6px 0 4px;white-space:nowrap}
-.pj-nav-dock a{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:12px;color:var(--ink-secondary);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease,transform .12s ease,box-shadow .15s ease}
-.pj-nav-dock a:hover{color:var(--ink-primary);background:var(--surface-card);box-shadow:3px 5px 10px var(--shadow-drop);transform:translateY(-1px);text-decoration:none}
-.pj-nav-dock a[aria-current="page"],.pj-nav-dock a.is-active{background:var(--clay-blue-btn);color:#fff;box-shadow:3px 5px 12px rgba(59,134,247,.34),inset 2px 2px 4px rgba(255,255,255,.36),inset -2px -3px 5px var(--clay-blue-btn-dark)}
-.pj-nav-dock a.pj-nav-dl{margin-left:auto;background:var(--clay-blue-soft);color:var(--clay-blue-text)}
-@media(max-width:900px){.pj-nav-group{border-right:0;padding-right:0}.pj-nav-dock a.pj-nav-dl{margin-left:0}}
-@media(max-width:760px){.pj-nav-dock{gap:6px;padding:6px 8px}.pj-nav-dock a{font-size:12px;padding:6px 9px}}
+
+/* === 반응형 === */
+@media(max-width:1100px){
+  .pj-topbar{flex-wrap:wrap;border-radius:24px;padding:12px 14px;gap:10px}
+  .pj-nav-dock{order:3;width:100%;margin:0;border-radius:16px}
+  .pj-actions{margin-left:auto}
+  .bento-main{grid-column:span 12}
+  .bento-side{grid-column:span 12}
+  .bento-visual{flex:0 0 240px}
+  .bento-visual .friends{font-size:15px}
+  .eco-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  #gallery>article{padding:18px}
+  .demo{padding:16px}
+  #gallery>article>header small{display:none}
+}
+@media(max-width:760px){
+  body{padding:16px 14px 80px}
+  .pj-topbar{padding:10px 12px;border-radius:20px}
+  .pj-brand strong{font-size:18px}
+  .mark{width:28px;height:26px}
+  #theme{width:38px;height:38px}
+  #save{padding:8px 12px;font-size:12.5px}
+  .pj-nav-dock a{font-size:12px;padding:6px 10px}
+  .bento-hero{gap:14px;margin-bottom:14px}
+  .bento-main{padding:20px 18px}
+  .bento-main-body{flex-direction:column-reverse;text-align:center;gap:12px}
+  .bento-copy small{display:none}
+  .bento-copy p{font-size:14.5px;margin:0 auto}
+  .bento-visual{flex:none;width:100%;max-width:220px}
+  .bento-visual .friends,.demo .friends{font-size:min(3.5vw,15px)}
+  .bento-cta{justify-content:center;gap:8px;padding-top:14px}
+  .bento-cta .btn{padding:9px 13px;font-size:13px}
+  .bento-side{gap:12px}
+  .bento-toy{padding:16px}
+  .bento-toy-stage{padding:12px 14px}
+  .bento-stat{padding:16px}
+  .bento-stat-body strong{font-size:26px}
+  .eco-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
+  .eco-tile{padding:12px 13px}
+  #gallery{grid-template-columns:minmax(0,1fr);gap:18px}
+  #tabs button,#filters button,#codeDialog footer button.btn{padding:9px 12px;font-size:13px}
+  .tools label{width:52%;padding:10px 12px}
+  .tools{padding-top:18px}
+  h2{font-size:20px}
+  #filters{gap:8px;margin:14px 0 20px}
+  .demo{padding:16px 11px}
+  #codeDialog{padding:16px}
+  .demo .btn:not(.btn-lg){padding-inline:10px}
+}
 </style></head><body><svg width="0" height="0" style="position:absolute;">
 <filter id="matteClayNoise">
   <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
@@ -2328,11 +2413,24 @@ h3{font-size:20px;letter-spacing:-.04em}
   </svg>
   <div class="global-grain"></div><script>try{if(localStorage.getItem('pj-theme')==='night')document.body.classList.add('night-mode')}catch{}</script>
 <main>
-<header><strong><i class="mark"></i>Clay Kit</strong>
-<button id="theme" class="btn btn-secondary" aria-label="야간 모드" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg></button>
-<button id="save" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>UI 다운로드</button></header>
-<nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴"><span class="pj-nav-group"><span class="pj-nav-lbl">업무·UI</span><a href="index.html" aria-current="page" class="is-active">웹앱 UI</a><a href="docs_set/index.html">문서</a><a href="docs_set/charts.html">도표</a><a href="docs_set/ppt/templates.html">PPT 템플릿 10</a></span><span class="pj-nav-group"><span class="pj-nav-lbl">자산·3D</span><a href="art.html">캐릭터·아이콘</a><a href="3d.html">3D 레퍼런스</a></span><span class="pj-nav-group"><span class="pj-nav-lbl">홍보물</span><a href="cardnews.html">카드뉴스</a><a href="poster.html">홍보포스터</a></span><span class="pj-nav-group"><span class="pj-nav-lbl">모션</span><a href="video/index.html">영상 키트</a></span><a class="pj-nav-dl" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a></nav>
-<section class="hero"><div><small>PARK JUIM &nbsp; / &nbsp; DESIGN SYSTEM</small><h1>박주임 디자인<span>.</span></h1><p>웹앱 UI, A4 문서, 발표 서식, 3D 레퍼런스, 카드뉴스와 영상을 한곳에서 살펴보세요.</p></div><div class="friends"><svg class="park" role="img" aria-label="박주임 윙크" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+<header class="pj-topbar clay-surface">
+  <a class="pj-brand" href="index.html"><i class="mark"></i><strong>Clay Kit</strong></a>
+  <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴"><a href="index.html" aria-current="page" class="is-active">웹앱 UI</a><a href="docs_set/index.html">문서</a><a href="docs_set/charts.html">도표</a><a href="docs_set/ppt/templates.html">PPT 10</a><a href="art.html">캐릭터·아이콘</a><a href="3d.html">3D 레퍼런스</a><a href="cardnews.html">카드뉴스</a><a href="poster.html">홍보포스터</a><a href="video/index.html">영상 키트</a></nav>
+  <div class="pj-actions">
+    <button id="theme" class="btn btn-secondary" aria-label="야간 모드" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg></button>
+    <button id="save" class="btn btn-primary"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>UI 다운로드</button>
+  </div>
+</header>
+
+<section class="bento-hero" aria-label="박주임 디자인 소개">
+  <div class="bento-main clay-surface">
+    <div class="bento-main-body">
+      <div class="bento-copy">
+        <small>PARK JUIM &nbsp;/&nbsp; DESIGN SYSTEM</small>
+        <h1>박주임 디자인<span>.</span></h1>
+        <p>웹앱 UI 57종부터 A4 문서, PPT 10종, 3D·캐릭터, 카드뉴스와 영상까지 무광 점토 질감으로 맞춘 디자인 키트입니다.</p>
+      </div>
+      <div class="bento-visual"><div class="friends"><svg class="park" role="img" aria-label="박주임 윙크" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="pj16-skin" cx="34%" cy="26%" r="76%">
  <stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/>
@@ -2456,14 +2554,66 @@ h3{font-size:20px;letter-spacing:-.04em}
 <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
 <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
 <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
-</g></g></svg></div></section>
-<div class="tools"><h2>컴포넌트 <span id="count"></span></h2><label class="clay-sunken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색" id="search"></label></div>
+</g></g></svg></div></div>
+    </div>
+    <div class="bento-cta">
+      <a class="btn btn-primary" href="#gallerySection">57종 컴포넌트 보기</a>
+      <button type="button" id="copyCli" class="btn btn-secondary">스킬 설치 명령 복사</button>
+      <a class="btn btn-weak" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
+    </div>
+  </div>
+
+  <div class="bento-side">
+    <div class="bento-toy clay-surface">
+      <div class="bento-toy-head">
+        <span>직접 눌러보는 무광 점토 UI</span>
+        <span class="badge badge-green">Live</span>
+      </div>
+      <div class="bento-toy-stage">
+        <div class="bento-toy-btns">
+          <button type="button" class="btn btn-primary btn-sm" onclick="showToast('점토 눌림 피드백이 작동해요')">저장하기</button>
+          <button type="button" class="btn btn-weak btn-sm" onclick="showToast('미리보기 버튼이에요')">미리보기</button>
+        </div>
+        <label class="bento-toy-switch">
+          <span>알림</span>
+          <span class="clay-switch"><input type="checkbox" checked aria-label="히어로 미리보기 알림 스위치" onchange="showToast(this.checked?'알림을 켰어요':'알림을 껐어요')"><span class="switch-track"><span class="switch-thumb"></span></span></span>
+        </label>
+      </div>
+    </div>
+
+    <a class="bento-stat clay-surface" href="docs_set/ppt/templates.html">
+      <span class="badge badge-yellow">PPT · 문서</span>
+      <div class="bento-stat-body">
+        <strong class="num">10<span>종</span></strong>
+        <p>발표 템플릿 · A4 문서</p>
+      </div>
+    </a>
+
+    <a class="bento-stat clay-surface" href="3d.html">
+      <span class="badge badge-red">3D · 홍보</span>
+      <div class="bento-stat-body">
+        <strong class="num">28<span>+</span></strong>
+        <p>3D 키트 · 카드뉴스 · 영상</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="eco-strip" aria-label="박주임 디자인 영역 바로가기">
+  <a class="eco-tile clay-surface" href="#gallerySection"><span class="eco-top"><span class="eco-cat">업무·UI</span><span class="eco-num num">57</span></span><strong>웹앱 UI 키트</strong></a>
+  <a class="eco-tile clay-surface" href="docs_set/index.html"><span class="eco-top"><span class="eco-cat">문서·도표</span><span class="eco-num num">24</span></span><strong>A4 문서 &amp; 도표</strong></a>
+  <a class="eco-tile clay-surface" href="docs_set/ppt/templates.html"><span class="eco-top"><span class="eco-cat">발표 자료</span><span class="eco-num num">10</span></span><strong>PPT 템플릿</strong></a>
+  <a class="eco-tile clay-surface" href="art.html"><span class="eco-top"><span class="eco-cat">캐릭터</span><span class="eco-num num">38</span></span><strong>캐릭터·아이콘</strong></a>
+  <a class="eco-tile clay-surface" href="cardnews.html"><span class="eco-top"><span class="eco-cat">홍보물</span><span class="eco-num num">20</span></span><strong>카드뉴스·포스터</strong></a>
+  <a class="eco-tile clay-surface" href="video/index.html"><span class="eco-top"><span class="eco-cat">모션</span><span class="eco-num num">3</span></span><strong>영상 편집 키트</strong></a>
+</section>
+
+<div id="gallerySection" class="tools"><h2>컴포넌트 <span id="count"></span></h2><label class="clay-sunken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="컴포넌트 검색" placeholder="컴포넌트 검색" id="search"></label></div>
 <nav id="filters" aria-label="카테고리"></nav>
 <div id="gallery"></div><p hidden id="empty">검색 결과가 없어요. <button class="btn btn-weak">전체 보기</button></p>
 </main>
 <dialog id="codeDialog" aria-labelledby="title"><header><h2 id="title"></h2><button class="btn btn-secondary" id="close" aria-label="닫기">✕</button></header>
 <div id="tabs"></div><pre tabindex="0"></pre><footer><button id="svgSave" class="btn btn-weak" style="display:none">SVG 저장</button><button id="file" class="btn btn-secondary">HTML 저장</button><button id="copy" class="btn btn-primary">코드 복사</button></footer></dialog>
-
 <div inert class="modal-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
 <div class="clay-surface bottom-sheet">
   <div class="sheet-handle"></div>
@@ -2587,6 +2737,12 @@ $('#theme').onclick=e=>{
  const night=document.body.classList.toggle('night-mode')
  e.currentTarget.setAttribute('aria-pressed',night)
  try{localStorage.setItem('pj-theme',night?'night':'day')}catch{}
+}
+const cliBtn=$('#copyCli')
+if(cliBtn)cliBtn.onclick=async()=>{
+ const cmd='node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2'
+ try{await navigator.clipboard.writeText(cmd)}catch{}
+ if(typeof showToast==='function')showToast('스킬 설치 명령을 복사했어요')
 }
 function option(container,text,click){
  const button=document.createElement('button')

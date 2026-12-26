@@ -17,6 +17,12 @@ $('#theme').onclick=e=>{
  e.currentTarget.setAttribute('aria-pressed',night)
  try{localStorage.setItem('pj-theme',night?'night':'day')}catch{}
 }
+const cliBtn=$('#copyCli')
+if(cliBtn)cliBtn.onclick=async()=>{
+ const cmd='node skills/parkjuim-design/scripts/install-assets.js web my-app 01 35 park-2'
+ try{await navigator.clipboard.writeText(cmd)}catch{}
+ if(typeof showToast==='function')showToast('스킬 설치 명령을 복사했어요')
+}
 function option(container,text,click){
  const button=document.createElement('button')
  button.textContent=text
