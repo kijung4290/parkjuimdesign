@@ -52,12 +52,15 @@ textarea{display:block;resize:vertical;font-size:15px;line-height:1.65}
 .actions{margin-top:16px}.copy{border-radius:13px;padding:12px 18px}
 #status{font-size:14px;color:#244eb0;margin-top:8px;min-height:22px}
 @media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#short .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail{grid-template-columns:1fr}#large{max-height:32vh}.top{position:sticky;top:0;background:#fafbfd}form{padding:18px}}
-@media(max-width:600px){.grid{grid-template-columns:1fr;gap:14px}#short .grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{margin:32px 0 20px}header p{font-size:15px}.filters{margin-top:8px}.filters button{padding:8px 12px}.top h2{font-size:19px}.card span{font-size:13px}.actions{font-size:14px}nav{font-size:14px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:14px}#short .grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{margin:32px 0 20px}header p{font-size:15px}.filters{margin-top:8px}.filters button{padding:8px 12px}.top h2{font-size:19px}.card span{font-size:13px}.actions{font-size:14px}nav{font-size:14px;flex-wrap:wrap}}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-home{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:#dce9fe;color:#1d5bc4;font-size:13.5px;font-weight:800}
+.nav-home:hover{background:#cfe2fd;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="../../"><img src="../../favicon.svg" width="30" height="30" alt="">박주임 디자인</a><a href="../#thumbSection">← 영상 키트</a></nav>
+<nav><a href="../../index.html"><img src="../../favicon.svg" width="30" height="30" alt="">박주임 디자인</a><div class="nav-links"><a class="nav-home" href="../../index.html">← 메인으로</a><a href="../#thumbSection">← 영상 키트</a></div></nav>
 <header>
 <div><h1>영상 썸네일<span>.</span></h1><p>마음에 드는 장면을 골라 제목을 바꾸고 이미지 생성 프롬프트를 복사하세요.</p></div>
 <div class="filters" role="group" aria-label="영상 형식">

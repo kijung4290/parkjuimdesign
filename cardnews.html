@@ -116,26 +116,35 @@
     /* 공통 상단 바 + 통일된 클레이 탭 네비게이션 */
     header.topbar {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 14px 18px;
-    }
-    .topbar-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 999px;
+      flex-wrap: nowrap;
+    }
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .pj-home-btn {
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 850;
       font-size: 17px;
       color: var(--ink-primary);
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
     }
     .brand .mark {
       width: 24px;
@@ -145,31 +154,41 @@
       box-shadow: 2px 3px 8px rgba(59, 134, 247, 0.35), inset 1.5px 2px 4px rgba(255, 255, 255, 0.48);
       display: inline-block;
     }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+    header.topbar .top-actions { flex-shrink: 0; flex-wrap: nowrap; }
 
-    .pj-tabs {
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 8px 10px; border-radius: 18px; background: var(--surface-sub);
-      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
+    .pj-nav-dock {
+      display: flex; align-items: center; gap: 2px; margin: 0 auto;
+      padding: 4px; border-radius: 999px; background: var(--surface-sub);
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
     }
-    .pj-nav-group {
-      display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
-      padding-right: 10px; border-right: 1.5px solid var(--inner-shade);
-    }
-    .pj-nav-group:last-of-type { border-right: 0; padding-right: 0; }
-    .pj-nav-lbl { font-size: 11px; font-weight: 850; color: var(--ink-muted); padding: 0 6px 0 4px; white-space: nowrap; }
+    .pj-nav-dock::-webkit-scrollbar { display: none; }
     .pj-tab {
-      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px;
       font-size: 13px; font-weight: 800; color: var(--ink-secondary); text-decoration: none; white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
-    .pj-tab:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 3px 5px 10px var(--shadow-drop); transform: translateY(-1px); }
+    .pj-tab:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 2px 3px 7px var(--shadow-drop); }
     .pj-tab.is-active, .pj-tab[aria-current="page"] {
       background: var(--clay-blue-btn); color: #FFFFFF;
-      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-btn-dark);
+      box-shadow: 2px 4px 10px rgba(42, 111, 224, 0.32), inset 2px 2px 4px rgba(255, 255, 255, 0.35), inset -2px -3px 5px var(--clay-blue-btn-dark);
     }
-    .pj-tab-dl { margin-left: auto; background: var(--clay-blue-soft); color: var(--clay-blue-text); }
-    @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-tab-dl { margin-left: 0; } }
+    @media (max-width: 1120px) {
+      header.topbar { flex-wrap: wrap; border-radius: 22px; padding: 11px 12px; gap: 10px; }
+      header.topbar .top-actions { margin-left: auto; }
+      .pj-nav-dock {
+        order: 3; width: 100%; margin: 0; border-radius: 16px; padding-right: 26px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+      }
+    }
+    @media (max-width: 760px) {
+      header.topbar { padding: 10px; border-radius: 20px; gap: 8px; }
+      .pj-home-btn { padding: 7px 11px; font-size: 12.5px; }
+      .pj-tab { font-size: 12px; padding: 6px 10px; }
+      .brand-sub { display: none; }
+    }
 
     .btn {
       font-family: inherit;
@@ -221,12 +240,22 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .toolbar > div,
+    .toolbar .top-actions {
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: wrap;
+      flex-shrink: 1;
     }
     .seg-group {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       gap: 4px;
       padding: 4px;
-      border-radius: 999px;
+      border-radius: 20px;
       background: var(--surface-sub);
       box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
     }
@@ -252,8 +281,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+      scrollbar-width: none;
       padding: 8px 6px;
+    }
+    .slide-strip::-webkit-scrollbar { display: none; }
+    @media (max-width: 600px) {
+      .toolbar { padding: 12px 14px; }
+      .seg-btn { font-size: 12px; padding: 6px 10px; }
     }
     .slide-pill {
       border: 0;
@@ -466,36 +504,14 @@
 <body><script>try{if(localStorage.getItem('pj-theme')==='night')document.body.classList.add('night-mode')}catch{}</script>
   <div class="container">
     <header class="clay-surface topbar">
-      <div class="topbar-row">
-        <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit · 카드뉴스</a>
-        <div class="top-actions">
-          <button id="theme" class="btn btn-secondary btn-sm" type="button" aria-label="낮/밤 모드 전환" aria-pressed="false">🌙 밤 모드</button>
-          <a class="btn btn-primary btn-sm" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
-        </div>
+      <div class="topbar-left">
+        <a class="btn btn-weak pj-home-btn" href="index.html">← 메인으로</a>
+        <a class="brand" href="index.html"><i class="mark" aria-hidden="true"></i>Clay Kit<span class="brand-sub"> · 카드뉴스</span></a>
       </div>
-      <nav class="pj-tabs" aria-label="박주임 디자인 전체 메뉴">
-        <div class="pj-nav-group">
-          <span class="pj-nav-lbl">업무·UI</span>
-          <a class="pj-tab" href="index.html">웹앱 UI</a>
-          <a class="pj-tab" href="docs_set/index.html">문서</a>
-          <a class="pj-tab" href="docs_set/charts.html">도표</a>
-          <a class="pj-tab" href="docs_set/ppt/templates.html">PPT 템플릿 10</a>
-        </div>
-        <div class="pj-nav-group">
-          <span class="pj-nav-lbl">자산·3D</span>
-          <a class="pj-tab" href="art.html">캐릭터·아이콘</a>
-          <a class="pj-tab" href="3d.html">3D 레퍼런스</a>
-        </div>
-        <div class="pj-nav-group">
-          <span class="pj-nav-lbl">홍보물</span>
-          <a class="pj-tab is-active" href="cardnews.html" aria-current="page">카드뉴스</a>
-          <a class="pj-tab" href="poster.html">홍보포스터</a>
-        </div>
-        <div class="pj-nav-group">
-          <span class="pj-nav-lbl">모션</span>
-          <a class="pj-tab" href="video/index.html">영상 키트</a>
-        </div>
-      </nav>
+      <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴"><a class="pj-tab" href="index.html">웹앱 UI</a><a class="pj-tab" href="docs_set/index.html">문서</a><a class="pj-tab" href="docs_set/charts.html">도표</a><a class="pj-tab" href="docs_set/ppt/templates.html">PPT 10</a><a class="pj-tab" href="art.html">캐릭터·아이콘</a><a class="pj-tab" href="3d.html">3D 레퍼런스</a><a class="pj-tab is-active" href="cardnews.html" aria-current="page">카드뉴스</a><a class="pj-tab" href="poster.html">홍보포스터</a><a class="pj-tab" href="video/index.html">영상 키트</a></nav>
+      <div class="top-actions">
+        <button id="theme" class="btn btn-secondary btn-sm" type="button" aria-label="낮/밤 모드 전환" aria-pressed="false">🌙 밤 모드</button>
+      </div>
     </header>
 
     <section class="hero">

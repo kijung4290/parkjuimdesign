@@ -251,8 +251,7 @@
     .badge-yellow { background: var(--clay-yellow-soft); color: var(--clay-yellow-text); }
     body.night-mode .badge-yellow { color: var(--clay-yellow-text); }
 
-    /* 상단 헤더 (site.css 구조와 일치) */
-    .site-header,
+    /* 상단 헤더 (메인 페이지와 통일된 플로팅 필 헤더) */
     .tools,
     .tools label,
     .hero,
@@ -262,20 +261,41 @@
       gap: 14px;
     }
 
-    .brand {
-      margin-right: auto;
+    .pj-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pj-left {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 25px;
-      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+    .pj-home-btn {
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pj-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      letter-spacing: -0.04em;
       font-weight: 900;
       text-decoration: none;
+      color: var(--ink-primary);
+      white-space: nowrap;
     }
-
     .mark {
-      width: 36px;
-      height: 34px;
+      width: 30px;
+      height: 28px;
       border-radius: 55% 55% 44% 44%;
       background:
         radial-gradient(ellipse 2px 3px at 37% 50%, #142849 90%, transparent),
@@ -288,11 +308,35 @@
       transform: rotate(-10deg);
       flex: none;
     }
-
-    #theme {
-      padding: 12px;
-      border-radius: 50%;
+    .pj-nav-dock {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0 auto;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      box-shadow: inset 2px 3px 6px var(--inner-shade), inset -2px -2px 4px var(--inner-light);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
     }
+    .pj-nav-dock::-webkit-scrollbar { display: none; }
+    .pj-nav-dock a {
+      display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 999px;
+      color: var(--ink-secondary); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pj-nav-dock a:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 2px 3px 7px var(--shadow-drop); }
+    .pj-nav-dock a[aria-current="page"], .pj-nav-dock a.is-active {
+      background: var(--clay-blue-btn); color: #FFFFFF;
+      box-shadow: 2px 4px 10px rgba(42, 111, 224, 0.32), inset 2px 2px 4px rgba(255, 255, 255, 0.35), inset -2px -3px 5px var(--clay-blue-btn-dark);
+    }
+    .pj-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #theme { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+    #theme .icon-sun { display: none; }
+    body.night-mode #theme .icon-moon { display: none; }
+    body.night-mode #theme .icon-sun { display: block; color: var(--clay-yellow); }
 
     /* 히어로 영역 */
     .hero {
@@ -326,41 +370,23 @@
       letter-spacing: -0.03em;
     }
 
-    .pj-nav-dock {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 14px 0 6px;
-      padding: 8px 10px;
-      border-radius: 20px;
-      background: var(--surface-sub);
-      box-shadow: inset 3px 4px 8px var(--inner-shade), inset -2px -2px 5px var(--inner-light);
-      max-width: 100%;
+    @media (max-width: 1120px) {
+      .pj-topbar { flex-wrap: wrap; border-radius: 22px; padding: 11px 12px; gap: 10px; }
+      .pj-actions { margin-left: auto; }
+      .pj-nav-dock {
+        order: 3; width: 100%; margin: 0; border-radius: 16px; padding-right: 26px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+      }
     }
-    .pj-nav-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      padding-right: 10px;
-      border-right: 1.5px solid var(--inner-shade);
+    @media (max-width: 760px) {
+      .pj-topbar { padding: 10px; border-radius: 20px; gap: 8px; }
+      .pj-brand { font-size: 17px; }
+      .mark { width: 26px; height: 24px; }
+      .pj-home-btn { padding: 7px 11px; font-size: 12.5px; }
+      #theme { width: 36px; height: 36px; }
+      .pj-nav-dock a { font-size: 12px; padding: 6px 10px; }
     }
-    .pj-nav-group:last-of-type { border-right: 0; padding-right: 0; }
-    .pj-nav-lbl { font-size: 11px; font-weight: 850; color: var(--ink-muted); padding: 0 6px 0 4px; white-space: nowrap; }
-    .pj-nav-dock a {
-      display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 12px;
-      color: var(--ink-secondary); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-    }
-    .pj-nav-dock a:hover { color: var(--ink-primary); background: var(--surface-card); box-shadow: 3px 5px 10px var(--shadow-drop); transform: translateY(-1px); }
-    .pj-nav-dock a[aria-current="page"], .pj-nav-dock a.is-active {
-      background: var(--clay-blue-btn); color: #FFFFFF;
-      box-shadow: 3px 5px 12px rgba(59, 134, 247, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.36), inset -2px -3px 5px var(--clay-blue-btn-dark);
-    }
-    .pj-nav-dock a.pj-nav-dl { margin-left: auto; background: var(--clay-blue-soft); color: var(--clay-blue-text); }
-    @media (max-width: 900px) { .pj-nav-group { border-right: 0; padding-right: 0; } .pj-nav-dock a.pj-nav-dl { margin-left: 0; } }
-    @media (max-width: 760px) { .pj-nav-dock { gap: 6px; padding: 6px 8px; } .pj-nav-dock a { font-size: 12px; padding: 6px 9px; } }
 
     /* 히어로 우측 박주임 캐릭터 트리오 */
     .friends {
@@ -784,43 +810,20 @@
   <div class="global-grain" aria-hidden="true"></div>
 
   <main>
-    <!-- 상단 바: 브랜드, 홈으로 돌아가기, 야간 모드 -->
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="박주임 디자인 홈으로 이동">
-        <i class="mark" aria-hidden="true"></i>Clay Kit
-      </a>
-      <a class="btn btn-secondary home-link" href="index.html">홈으로 돌아가기</a>
-      <button id="theme" class="btn btn-secondary" type="button" aria-label="야간 모드" aria-pressed="false">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z" />
-        </svg>
-      </button>
+    <!-- 상단 바: 메인으로 돌아가기, 전체 메뉴, 야간 모드 -->
+    <header class="pj-topbar clay-surface">
+      <div class="pj-left">
+        <a class="btn btn-weak pj-home-btn" href="index.html">← 메인으로</a>
+        <a class="pj-brand" href="index.html" aria-label="박주임 디자인 홈으로 이동"><i class="mark" aria-hidden="true"></i>Clay Kit</a>
+      </div>
+      <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴"><a href="index.html">웹앱 UI</a><a href="docs_set/index.html">문서</a><a href="docs_set/charts.html">도표</a><a href="docs_set/ppt/templates.html">PPT 10</a><a href="art.html" aria-current="page" class="is-active">캐릭터·아이콘</a><a href="3d.html">3D 레퍼런스</a><a href="cardnews.html">카드뉴스</a><a href="poster.html">홍보포스터</a><a href="video/index.html">영상 키트</a></nav>
+      <div class="pj-actions">
+        <button id="theme" class="btn btn-secondary" type="button" aria-label="야간 모드" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z" /></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
     </header>
-
-    <nav class="pj-nav-dock" aria-label="박주임 디자인 전체 메뉴">
-      <div class="pj-nav-group">
-        <span class="pj-nav-lbl">업무·UI</span>
-        <a href="index.html">웹앱 UI</a>
-        <a href="docs_set/index.html">문서</a>
-        <a href="docs_set/charts.html">도표</a>
-        <a href="docs_set/ppt/templates.html">PPT 템플릿 10</a>
-      </div>
-      <div class="pj-nav-group">
-        <span class="pj-nav-lbl">자산·3D</span>
-        <a href="art.html" aria-current="page" class="is-active">캐릭터·아이콘</a>
-        <a href="3d.html">3D 레퍼런스</a>
-      </div>
-      <div class="pj-nav-group">
-        <span class="pj-nav-lbl">홍보물</span>
-        <a href="cardnews.html">카드뉴스</a>
-        <a href="poster.html">홍보포스터</a>
-      </div>
-      <div class="pj-nav-group">
-        <span class="pj-nav-lbl">모션</span>
-        <a href="video/index.html">영상 키트</a>
-      </div>
-      <a class="pj-nav-dl" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">스킬 ZIP ↓</a>
-    </nav>
 
     <!-- 히어로: 자산실 소개 및 대표 캐릭터 미리보기 -->
     <section class="hero">

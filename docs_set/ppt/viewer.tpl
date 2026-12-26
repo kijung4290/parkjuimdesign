@@ -45,7 +45,7 @@ tr:first-child{background:#202a40;color:white;font-weight:800}tr:last-child{back
 @media print{section{opacity:1!important;transform:none!important;clip-path:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}main,#stage{width:1280px;aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0}#slides{transform:none!important}section{display:block;break-after:page}section:last-child{break-after:auto}}
 </style></head>
 <body><main>
-<header><nav><a id="back" href="../index.html">← 문서 서식</a><strong>박주임 PPT · 16:9</strong></nav><nav><button onclick="print()">인쇄 · PDF</button><a class="primary" href="parkjuim.pptx" download>원본 PPTX 다운로드</a></nav></header>
+<header><nav><a href="../../index.html" style="background:#dce9fe;color:#1d5bc4">← 메인으로</a><a id="back" href="../index.html">← 문서 서식</a><strong>박주임 PPT · 16:9</strong></nav><nav><button onclick="print()">인쇄 · PDF</button><a class="primary" href="parkjuim.pptx" download>원본 PPTX 다운로드</a></nav></header>
 <div id="stage"><div id="slides"><!--slides--></div></div>
 <footer><select id="page" aria-label="슬라이드 선택"></select>
 <nav id="motion"><label>전환<select id="effect">

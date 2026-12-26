@@ -23,7 +23,7 @@ const items=links.map(([url,label],i)=>{
  const group=i%4===0?'<h2>'+groups[i/4]+'</h2>':''
  return group+'<a href="'+url+'"'+(currentFile===url?' aria-current="page"':'')+'>'+label+(i===11?icon('arrow'):'')+'</a>'
 }).join('')
-nav.innerHTML=(standalone?'':'<a class="doc-back" href="../index.html">'+icon('back')+'웹앱 디자인</a>')+
+nav.innerHTML=(standalone?'':'<a class="doc-back" href="../index.html">'+icon('back')+'메인으로</a>')+
  '<div class="doc-brand"><span>'+icon('book')+'</span>박주임 문서 서식</div>'+
  (standalone?'':'<button class="doc-toggle" aria-controls="doc-list" aria-expanded="false">'+icon('menu')+'서식 목록</button><div id="doc-list">'+items+'</div>')+
  '<div class="doc-actions"><button class="doc-print">'+icon('print')+'인쇄 · PDF 저장</button><small>A4 세로 · '+count+'쪽 · 배율 100%</small></div>'+

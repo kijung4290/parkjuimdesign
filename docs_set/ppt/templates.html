@@ -8,10 +8,14 @@
 body{margin:0 auto;padding:26px 5vw 80px;max-width:1440px;background:#eff2f6;color:#192334;font:500 16px/1.5 Pretendard,sans-serif}
 a{color:#275892;text-decoration:none;font-weight:700}
 a:hover{text-decoration:underline}
-nav,.links,.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-nav{margin-bottom:36px}
-h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;margin:0}
-p{margin:4px 0 20px;color:#445469}
+nav,.links,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ppt-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px;padding:10px 14px;border-radius:999px;background:#f8f9fb;box-shadow:6px 10px 22px #19233418,inset 2px 3px 6px #ffffffd6,inset -3px -4px 8px #8c98ac30}
+.ppt-home{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#dce9fe;color:#1d5bc4;font-size:14px;font-weight:800;box-shadow:2px 3px 8px #19233414;text-decoration:none}
+.ppt-home:hover{background:#cfe2fd;text-decoration:none}
+.ppt-topbar a:not(.ppt-home){padding:7px 11px;border-radius:999px;color:#415066;font-size:14px;font-weight:700}
+.ppt-topbar a:not(.ppt-home):hover{background:#edf1f6;color:#192334;text-decoration:none}
+h1{font-size:clamp(28px,4vw,52px);letter-spacing:-.05em;margin:0}
+p{margin:6px 0 20px;color:#445469}
 main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 article,aside{background:white;border-radius:22px;padding:14px;box-shadow:0 6px 18px #1f355310}
 article:has([aria-pressed=true]){outline:3px solid var(--accent)}
@@ -35,9 +39,9 @@ input{cursor:text;width:100%}label:first-child{flex:1;min-width:200px;white-spac
 #actions a{background:#e6eefb;padding:7px 12px;border-radius:10px}
 #actions a[aria-disabled=true]{color:#687889;background:#edf1f6;cursor:default}
 output{display:block;margin-top:10px;overflow-wrap:anywhere}
-@media(max-width:840px){main{grid-template-columns:1fr}aside{position:static}.controls{gap:10px}label:first-child{flex-basis:100%}body{font-size:14px}}
+@media(max-width:840px){body{padding:16px 14px 70px;font-size:14px}.ppt-topbar{border-radius:20px;padding:8px 10px;gap:6px;margin-bottom:20px}.ppt-home{padding:7px 12px;font-size:13px}.ppt-topbar a:not(.ppt-home){padding:6px 9px;font-size:13px}main{grid-template-columns:1fr}aside{position:static;padding:14px}.controls{gap:10px}label:first-child{flex-basis:100%}}
 </style>
-<nav><a id="back" href="../index.html">← 문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
+<nav class="ppt-topbar" aria-label="발표 템플릿 이동"><a class="ppt-home" href="../../index.html">← 메인으로</a><a id="back" href="../index.html">문서 서식</a><a href="gallery.html">장별 레이아웃 39종 ↗</a><a href="plots.pptx" download>도표 11종 ↓</a></nav>
 <h1>상황별 발표 템플릿 10종</h1>
 <p>발표 목적에 맞는 구성을 선택하세요. 선택한 효과는 미리보기와 예시 PPTX에 적용됩니다. 입력한 내용은 요청문에만 들어갑니다.</p>
 <aside>
