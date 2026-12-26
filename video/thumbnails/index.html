@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 썸네일과 프롬프트 · 박주임 디자인</title>
+<meta name="description" content="박주임의 유튜브 썸네일 14장을 둘러보고 장면별 이미지 생성 프롬프트를 복사하세요.">
+<link rel="icon" href="../../favicon.svg">
+<meta property="og:image" content="https://kijung4290.github.io/parkjuimdesign/skills/parkjuim-design/references/thumbnails/qr.jpg">
+<style>
+@font-face{font-family:Pretendard;src:url(../../docs_set/assets/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#eceef2;color:#20283b;font:500 16px/1.55 Pretendard,sans-serif;letter-spacing:-.025em}
+main{width:min(1180px,92%);margin:0 auto 90px}
+nav,header,.actions,.top,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:23px 0;border-bottom:1px solid #ccd2de}
+a{color:#244eb0;text-decoration:none;font-weight:750}
+a:hover{text-decoration:underline}
+nav a:first-child{display:flex;align-items:center;gap:10px;color:inherit;font-size:19px;font-weight:850}
+header{margin:46px 0 32px;flex-wrap:wrap;align-items:end}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.065em;line-height:1.15;font-weight:900}
+h1 span{color:#315adc}p,footer{color:#505d74}header p{margin:12px 0 0}
+button,input,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;font-weight:750}
+.filters{background:#dfe4ed;padding:5px;border-radius:17px;box-shadow:inset 1px 2px 4px #36436320;display:flex}
+.filters button{background:none;padding:9px 15px;border-radius:13px;color:#46536a;font-size:15px}
+.filters [aria-pressed=true],.copy{background:#2855cf;color:white;box-shadow:0 3px 7px #20449133}
+section{margin:32px 0 46px}
+h2{font-size:23px;letter-spacing:-.04em}
+small{font-size:14px;color:#596882;margin-left:10px;font-weight:600;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+#short .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:#fafbfd;padding:7px 7px 0;border-radius:19px;box-shadow:3px 6px 14px #243a6019,-3px -3px 7px #ffffffd9;transition:transform .18s}
+.card:hover{transform:translateY(-3px)}
+.card img{display:block;width:100%;height:auto;border-radius:14px}
+.card span{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#254eb4;padding:10px 8px}
+.card span::after{content:'↗';font-size:17px}
+button:focus-visible,a:focus-visible{outline:3px solid #3263df;outline-offset:3px}
+footer{font-size:14px;border-top:1px solid #ccd2de;padding-top:20px;flex-wrap:wrap}
+dialog{border:none;padding:0;color:inherit;background:#fafbfd;border-radius:25px;width:min(1060px,94%);max-height:92dvh}
+dialog::backdrop{background:#10192dc9}
+body:has(dialog[open]){overflow:hidden}
+.top{padding:14px 22px;border-bottom:1px solid #dce1eb}
+#close{width:40px;height:40px;border-radius:50%;font-size:25px;background:#e6ebf3}
+.detail{display:grid;grid-template-columns:1.2fr 1fr}
+.preview{display:grid;place-items:center;background:#e4e8f0;padding:18px}
+#large{display:block;max-width:100%;max-height:60vh;border-radius:14px;box-shadow:0 6px 18px #17254429}
+form{padding:24px}
+label{display:block;font-size:15px;font-weight:750;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #c6cedc;border-radius:12px;background:white;padding:11px 13px}
+input{font-weight:700;margin-bottom:16px}
+textarea{display:block;resize:vertical;font-size:15px;line-height:1.65}
+.actions{margin-top:16px}.copy{border-radius:13px;padding:12px 18px}
+#status{font-size:14px;color:#244eb0;margin-top:8px;min-height:22px}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#short .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail{grid-template-columns:1fr}#large{max-height:32vh}.top{position:sticky;top:0;background:#fafbfd}form{padding:18px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:14px}#short .grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{margin:32px 0 20px}header p{font-size:15px}.filters{margin-top:8px}.filters button{padding:8px 12px}.top h2{font-size:19px}.card span{font-size:13px}.actions{font-size:14px}nav{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../"><img src="../../favicon.svg" width="30" height="30" alt="">박주임 디자인</a><a href="../#thumbSection">← 영상 키트</a></nav>
+<header>
+<div><h1>영상 썸네일<span>.</span></h1><p>마음에 드는 장면을 골라 제목을 바꾸고 이미지 생성 프롬프트를 복사하세요.</p></div>
+<div class="filters" role="group" aria-label="영상 형식">
+<button data-filter="all" aria-pressed="true">전체 14</button>
+<button data-filter="wide" aria-pressed="false">일반 영상 4</button>
+<button data-filter="short" aria-pressed="false">Shorts 10</button>
+</div>
+</header>
+<section id="wide"><h2>일반 영상<small>16:9 · 1280 × 720</small></h2><div class="grid"></div></section>
+<section id="short"><h2>Shorts<small>9:16 · 1080 × 1920</small></h2><div class="grid"></div></section>
+<footer><a href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip">박주임 디자인 스킬 ZIP ↓</a><p>스킬과 갤러리가 같은 예시와 재구성한 프롬프트를 사용합니다. 생성 결과는 달라질 수 있습니다.</p><a href="https://github.com/kijung4290/parkjuimdesign/blob/main/skills/parkjuim-design/references/video-thumbnail.md">썸네일 제작 가이드 ↗</a></footer>
+</main>
+<dialog aria-labelledby="heading">
+<div class="top"><h2 id="heading">썸네일 프롬프트</h2><button id="close" aria-label="닫기" autofocus>×</button></div>
+<div class="detail">
+<div class="preview"><img id="large" alt=""></div>
+<form method="dialog">
+<label for="wording">제목 문구</label><input id="wording">
+<label for="prompt">이미지 생성 프롬프트</label><textarea id="prompt" rows="9" readonly></textarea>
+<div class="actions"><a id="download" download>예시 JPG 저장 ↓</a><button class="copy" type="button">프롬프트 복사</button></div>
+<p id="status" role="status">제목을 바꾸면 프롬프트에 반영됩니다.</p>
+</form>
+</div>
+</dialog>
+<script src="../../skills/parkjuim-design/references/thumbnails.js"></script>
+<script>
+const {examples} = thumbnailKit;
+const imagePath = "../../skills/parkjuim-design/references/thumbnails/";
+const select = selector => document.querySelector(selector);
+const modal = select('dialog'), wording = select('#wording'), promptText = select('#prompt'), notice = select('#status');
+function showExample(item) {
+  const {id,title} = item;
+  select('#large').src = select('#download').href = imagePath+id+'.jpg';
+  select('#large').alt = title;
+  wording.value = title;
+  function update() {
+    promptText.value = thumbnailKit.prompt({...item,title:wording.value});
+    notice.textContent = '제목을 바꾸면 프롬프트에 반영됩니다.';
+  }
+  wording.oninput = update;
+  update();
+  modal.showModal();
+  modal.scrollTop = promptText.scrollTop = 0;
+}
+examples.forEach((item) => {
+  const vertical = item.format === 'short';
+  const card = document.createElement('button');
+  card.className = 'card';
+  card.setAttribute('aria-haspopup','dialog');
+  const image = new Image(vertical?1080:1280,vertical?1920:720);
+  image.src = imagePath+item.id+'.jpg';
+  image.alt = item.title;
+  const label = document.createElement('span');
+  label.textContent = '프롬프트 보기';
+  card.append(image,label);
+  card.onclick = () => showExample(item);
+  select(vertical?'#short .grid':'#wide .grid').append(card);
+});
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.onclick = () => {
+    for (const tab of document.querySelectorAll('[data-filter]')) tab.setAttribute('aria-pressed',tab===button);
+    for (const section of document.querySelectorAll('section')) section.hidden = !['all',section.id].includes(button.dataset.filter);
+  };
+});
+select('#close').onclick = () => modal.close();
+select('form').onsubmit = e => e.preventDefault();
+modal.onclick = e => { if(e.target === modal) modal.close(); };
+select('.copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(promptText.value);
+    notice.textContent = '프롬프트를 복사했습니다.';
+  } catch {
+    promptText.focus();
+    promptText.select();
+    notice.textContent = '선택된 프롬프트를 직접 복사하세요.';
+  }
+};
+</script>
+</body>
+</html>

@@ -69,7 +69,8 @@ def write_assets(dest):
         dest.write(minimal/name,skill.name+'/assets/video/minimal/'+name)
     for folder in [skill,Path('dist'),Path('avatars'),Path('icons'),Path('docs_set')]:
         for p in sorted(folder.rglob('*')):
-            if p.is_file() and p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx','.json'}:
+            thumbnail = p.parent == skill/'references'/'thumbnails' and p.suffix == '.jpg'
+            if p.is_file() and (thumbnail or p.suffix in {'.md','.css','.svg','.woff2','.html','.js','.yaml','.txt','.tpl','.py','.png','.pptx','.json'}):
                 target=p.relative_to(skill) if folder==skill else Path('assets')/p
                 dest.write(p,(Path(skill.name)/target).as_posix())
 build_skill()

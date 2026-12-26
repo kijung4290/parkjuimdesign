@@ -1,4 +1,4 @@
 interface:
   display_name: "박주임 디자인"
-  short_description: "박주임 웹 UI, A4 문서와 편집 가능한 PPT 발표 자료 제작"
-  default_prompt: "Use $parkjuim-design to build a Korean web app, A4 document or presentation."
+  short_description: "웹 UI, 문서, PPT, 영상과 주제별 유튜브·쇼츠 썸네일 제작"
+  default_prompt: "$parkjuim-design으로 요청한 자료를 만들어 주세요. 썸네일은 영상별로 핵심 동작을 한 장면에 담고 제목이 크게 읽히게 해 주세요."
