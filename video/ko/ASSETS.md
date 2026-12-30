@@ -2,7 +2,8 @@
 
 | 자산 | 출처 및 라이선스 |
 | --- | --- |
-| 박주임 클레이 캐릭터 14종 (`assets/art/park-1..14.svg`) | 박주임 Clay Kit (`avatars/`) 벡터 원본 |
+| 점토 주민 캐릭터 14종 (`assets/art/neighbor-1..14.svg`) | 자체 제작 벡터 원본 (`assets/talk-rig.js`로 그림) |
+| 표지 그림 3종 (`assets/neighborhood*.webp`) | 미색·저녁은 자체 제작 3D 장면, 흰색은 기존 표지 그림의 색을 낮춘 것 |
 | 박주임 클레이 업무 아이콘 24종 (`assets/art/*.svg`) | 박주임 Clay Kit (`icons/`) 벡터 원본 |
 | Pretendard Variable (`assets/fonts/PretendardVariable.woff2`) | 길형진, SIL Open Font License 1.1 ([포함된 라이선스](assets/fonts/Pretendard-OFL.txt)) |
 | GSAP 3.14.2 (`assets/gsap.min.js`) | GreenSock Standard License ([라이선스 안내](https://gsap.com/standard-license/)) |

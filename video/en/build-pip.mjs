@@ -1,11 +1,11 @@
-// Generates the Clay Picture-in-Picture (PiP) demo composition featuring Talking Park Juim (14 rigged characters) + self-filmed footage support.
+// Generates the Clay Picture-in-Picture (PiP) demo composition featuring Talking Avatar (14 rigged characters) + self-filmed footage support.
 import { writeFileSync } from 'node:fs';
 import {
-  artImg, topbar, talkingParkPip, talkingParkMotion,
+  artImg, topbar, talkingPip, talkingMotion,
   captionBar, captionMotion, ambientScript, writeSceneHtml,
 } from './clay-motion.mjs';
 
-const SUB = 'Park Juim lip-syncs and switches poses in time with your voiceover';
+const SUB = 'The avatar lip-syncs and switches poses in time with your voiceover';
 
 const extraCss = `
   .pip-demo-stage{position:absolute;left:112px;top:164px;width:1360px;height:716px;overflow:hidden;will-change:transform,opacity}
@@ -33,13 +33,13 @@ const graphicsHtml = `
   <div id="pip-demo-stage" class="clay-card-strong pip-demo-stage">
     <div class="browser-top" data-layout-ignore>
       <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-      <div class="browser-url">webapp.parkjuim.kr · Talking Park Juim PiP + Self-Filmed Video</div>
+      <div class="browser-url">webapp.parkjuim.kr · Talking Avatar PiP + Self-Filmed Video</div>
     </div>
     <div class="pip-demo-body">
       <div class="pip-demo-left">
         <div class="pip-demo-banner">
           <div>
-            <h1 id="pip-demo-title">Talking Park Juim &amp; <span class="hl-blue">Clay PiP</span></h1>
+            <h1 id="pip-demo-title">Talking Avatar &amp; <span class="hl-blue">Clay PiP</span></h1>
             <p data-layout-ignore>14 rigged characters with lip-sync · webcam footage · 6 caption FX</p>
           </div>
         </div>
@@ -56,16 +56,16 @@ const graphicsHtml = `
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
         <div style="font-size:19px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">Choose PiP &amp; Caption Mode</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Park Juim</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Avatar</b><span>talkingPip({ character: 'neighbor-8' })</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Filmed Webcam MP4</b><span>Drop assets/footage/presenter.mp4</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>8 Caption Styles</b><span>captionBar + captionMotion auto-safe</span></div></div>
       </div>
     </div>
   </div>
   <div id="pip-alt" class="pip-alt-wrap" data-layout-ignore>
-    ${talkingParkPip({
+    ${talkingPip({
       id: 'pip-bubble',
-      character: 'park-13',
+      character: 'neighbor-13',
       label: 'Guide · Bubble PiP',
       shape: 'circle',
       corner: 'top-right',
@@ -73,10 +73,10 @@ const graphicsHtml = `
     })}
     <span class="clay-sunken pip-alt-note">14 expressions &amp; poses</span>
   </div>
-  ${talkingParkPip({
+  ${talkingPip({
     id: 'pip-speaker',
-    character: 'park-8',
-    label: 'Presenter · Park Juim',
+    character: 'neighbor-8',
+    label: 'Presenter · Resident',
     camBadge: 'VOICE · LIVE',
     shape: 'card',
     corner: 'bottom-right',
@@ -85,14 +85,14 @@ const graphicsHtml = `
 
 const textHtml = `
   ${topbar('pip-demo', 1, 1, 'Talking Avatar · Clay PiP')}
-  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: 'Park Juim', pipSafe: true })}
+  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: 'Resident', pipSafe: true })}
 `;
 
 const motionJs = `
   ${ambientScript('pip-demo', 1, 1, { customCaption: true })}
   tl.fromTo('#pip-demo-stage',{y:30,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.05);
-  ${talkingParkMotion('pip-bubble', { script: SUB, poses: [{ at: 0, pose: 'park-13' }, { at: 2.4, pose: 'park-4' }], enterAt: 0.2, blinkOffset: 0.3 })}
-  ${talkingParkMotion('pip-speaker', { script: SUB, poses: [{ at: 0, pose: 'park-8' }, { at: 2.5, pose: 'park-12' }], enterAt: 0.32, blinkOffset: 1.1 })}
+  ${talkingMotion('pip-bubble', { script: SUB, poses: [{ at: 0, pose: 'neighbor-13' }, { at: 2.4, pose: 'neighbor-5' }], enterAt: 0.2, blinkOffset: 0.3 })}
+  ${talkingMotion('pip-speaker', { script: SUB, poses: [{ at: 0, pose: 'neighbor-8' }, { at: 2.5, pose: 'neighbor-12' }], enterAt: 0.32, blinkOffset: 1.1 })}
   ${captionMotion('pip-demo', { effect: 'word-karaoke', at: 0.22, talkStart: 0.36, talkDuration: 3.85 })}
 `;
 
@@ -101,7 +101,7 @@ writeFileSync(
   writeSceneHtml({
     id: 'pip-demo',
     lang: 'en',
-    title: 'Talking Park Juim & Self-Filmed · Clay PiP Demo',
+    title: 'Talking Avatar & Self-Filmed · Clay PiP Demo',
     duration: 5,
     theme: 'day',
     extraCss,

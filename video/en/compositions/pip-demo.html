@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Talking Park Juim & Self-Filmed · Clay PiP Demo</title>
+<title>Talking Avatar & Self-Filmed · Clay PiP Demo</title>
 </head>
 <body>
 <template>
@@ -237,7 +237,7 @@
   position:absolute;left:620px;right:112px;bottom:56px;
   display:flex;justify-content:flex-end;pointer-events:none;
 }
-/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+/* 말하는 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
 .pip-talk-stage{
   position:relative;width:100%;height:100%;overflow:hidden;
   display:flex;align-items:flex-end;justify-content:center;
@@ -366,7 +366,7 @@
 }
 .cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
 .cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
-/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+/* 5) speech-bubble: 말하는 캐릭터 말풍선 자막 (우측/좌측 꼬리) */
 .caption-pill.cap-speech-bubble{
   position:relative;
   background:#FFFFFF;
@@ -420,13 +420,13 @@
   <div id="pip-demo-stage" class="clay-card-strong pip-demo-stage">
     <div class="browser-top" data-layout-ignore>
       <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-      <div class="browser-url">webapp.parkjuim.kr · Talking Park Juim PiP + Self-Filmed Video</div>
+      <div class="browser-url">webapp.parkjuim.kr · Talking Avatar PiP + Self-Filmed Video</div>
     </div>
     <div class="pip-demo-body">
       <div class="pip-demo-left">
         <div class="pip-demo-banner">
           <div>
-            <h1 id="pip-demo-title">Talking Park Juim &amp; <span class="hl-blue">Clay PiP</span></h1>
+            <h1 id="pip-demo-title">Talking Avatar &amp; <span class="hl-blue">Clay PiP</span></h1>
             <p data-layout-ignore>14 rigged characters with lip-sync · webcam footage · 6 caption FX</p>
           </div>
         </div>
@@ -443,7 +443,7 @@
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
         <div style="font-size:19px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">Choose PiP &amp; Caption Mode</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Park Juim</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>Talking Avatar</b><span>talkingPip({ character: 'neighbor-8' })</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>Filmed Webcam MP4</b><span>Drop assets/footage/presenter.mp4</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>8 Caption Styles</b><span>captionBar + captionMotion auto-safe</span></div></div>
       </div>
@@ -454,52 +454,20 @@
   <div class="pip-viewport">
     <div class="pip-talk-stage is-light">
       <div class="pip-talk-dots" aria-hidden="true"></div>
-      <div class="pj-rig-mount" data-current-pose="park-13" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Guide · Bubble PiP">
-      <defs><radialGradient id="pip-bubble-init-f-skin" cx="34%" cy="26%" r="76%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-bubble-init-f-hair" cx="34%" cy="26%" r="76%"><stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/></radialGradient><radialGradient id="pip-bubble-init-f-top" cx="34%" cy="26%" r="76%"><stop stop-color="#ffdc89"/><stop offset=".68" stop-color="#ffaf43"/><stop offset="1" stop-color="#b55418"/></radialGradient><radialGradient id="pip-bubble-init-f-pink" cx="34%" cy="26%" r="76%"><stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/></radialGradient></defs>
-      <defs><radialGradient id="pip-bubble-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-bubble-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-bubble-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-bubble-init-c-r" cx="32%" cy="20%" r="84%"><stop stop-color="#ffbeb6"/><stop offset=".68" stop-color="#f55f6b"/><stop offset="1" stop-color="#b52a45"/></radialGradient><radialGradient id="pip-bubble-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-bubble-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-bubble-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-bubble-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><filter id="pip-bubble-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
+      <div class="pj-rig-mount" data-current-pose="neighbor-13" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Guide · Bubble PiP">
+      <defs><radialGradient id="pip-bubble-init-f-skin" cx="34%" cy="24%" r="80%"><stop stop-color="#ffe3cb"/><stop offset=".64" stop-color="#f3bf9b"/><stop offset="1" stop-color="#c78a66"/></radialGradient><radialGradient id="pip-bubble-init-f-hair" cx="34%" cy="24%" r="80%"><stop stop-color="#c79a6b"/><stop offset=".64" stop-color="#9c7046"/><stop offset="1" stop-color="#644526"/></radialGradient><radialGradient id="pip-bubble-init-f-top" cx="34%" cy="24%" r="80%"><stop stop-color="#c9dbe6"/><stop offset=".64" stop-color="#92b0c3"/><stop offset="1" stop-color="#5e7d91"/></radialGradient></defs>
+      <defs><radialGradient id="pip-bubble-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-bubble-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-bubble-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-bubble-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-bubble-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-bubble-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><radialGradient id="pip-bubble-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3cb"/><stop offset=".68" stop-color="#f3bf9b"/><stop offset="1" stop-color="#c78a66"/></radialGradient><radialGradient id="pip-bubble-init-c-t" cx="32%" cy="20%" r="84%"><stop stop-color="#c9dbe6"/><stop offset=".68" stop-color="#92b0c3"/><stop offset="1" stop-color="#5e7d91"/></radialGradient><radialGradient id="pip-bubble-init-c-a" cx="32%" cy="20%" r="84%"><stop stop-color="#c9dbe6"/><stop offset=".68" stop-color="#92b0c3"/><stop offset="1" stop-color="#5e7d91"/></radialGradient><filter id="pip-bubble-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
       <g class="pj-rig-body" filter="url(#pip-bubble-init-depth)">
-        <ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-bubble-init-c-y)"/>
-        <g transform="translate(34 3) scale(.86)">
-      <g class="pj-rig-head" data-base-tilt="5" transform="rotate(5 100 138)">
-        <ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pip-bubble-init-f-hair)"/>
-        <g fill="url(#pip-bubble-init-f-skin)">
-          <ellipse cx="39" cy="103" rx="15" ry="19"/>
-          <ellipse cx="161" cy="103" rx="15" ry="19"/>
-          <rect x="40" y="33" width="120" height="118" rx="55"/>
-        </g>
-        <g fill="url(#pip-bubble-init-f-pink)" opacity=".78">
-          <ellipse cx="61" cy="112" rx="11" ry="6"/>
-          <ellipse cx="139" cy="112" rx="11" ry="6"/>
-        </g>
-        <path class="pj-rig-brows" d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <g class="pj-eyes-open"><path d="M71 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M117 99q6-10 12 0" stroke="#342521" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-        <g class="pj-eyes-shut" style="display:none"><path d="M71 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
-        <ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pip-bubble-init-f-skin)"/>
-        <g class="pj-rig-mouth">
-          <g class="pj-v-rest"><path d="M86 122q14 13 28 0" stroke="#592e24" stroke-width="3.8" stroke-linecap="round" fill="none"/></g>
-          <g class="pj-v-sm" style="display:none">
-            <ellipse cx="100" cy="125" rx="8.5" ry="6.2" fill="#47221c"/>
-            <ellipse cx="100" cy="128.2" rx="5.4" ry="2.6" fill="#fc8176"/>
-          </g>
-          <g class="pj-v-open" style="display:none">
-            <path d="M84 119Q100 123 116 119C115 142 85 142 84 119" fill="#47221c"/>
-            <path d="M90 131Q100 124 110 131Q100 140 90 131" fill="#fc8176"/>
-          </g>
-          <g class="pj-v-oh" style="display:none">
-            <ellipse cx="100" cy="125.5" rx="6.6" ry="9.2" fill="#47221c"/>
-            <ellipse cx="100" cy="130" rx="4.2" ry="3.1" fill="#fc8176"/>
-          </g>
-        </g>
-
-        <g fill="url(#pip-bubble-init-f-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
-          <path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
-          <ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
-          <path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
-          <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
-          <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
-          <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
-        </g>
-      </g></g><g class="pj-rig-prop"><path d="M86 151L56 177M154 151L184 177" stroke="url(#pip-bubble-init-c-y)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="38" y="145" width="164" height="61" rx="15" fill="url(#pip-bubble-init-c-b)"/><path d="M89 175H151M133 159L151 175 133 191" stroke="url(#pip-bubble-init-c-w)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="42" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/><circle cx="198" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/></g>
+        <g transform="translate(34 5) scale(.86)"><g class="pj-rig-head" data-base-tilt="3" transform="rotate(3 100 138)"><ellipse cx="100" cy="75" rx="51" ry="47" fill="url(#pip-bubble-init-f-hair)" /></g></g><ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-bubble-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-bubble-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-bubble-init-c-t)"/>
+        <g transform="translate(34 5) scale(.86)"><g class="pj-rig-head" data-base-tilt="3" transform="rotate(3 100 138)"><ellipse cx="49" cy="101" rx="10" ry="13" fill="url(#pip-bubble-init-f-skin)" /><ellipse cx="151" cy="101" rx="10" ry="13" fill="url(#pip-bubble-init-f-skin)" /><rect x="52" y="49" width="96" height="97" rx="42" fill="url(#pip-bubble-init-f-skin)"/><ellipse cx="64" cy="113" rx="9.5" ry="5.6" fill="#ee9280" opacity=".42"/><ellipse cx="136" cy="113" rx="9.5" ry="5.6" fill="#ee9280" opacity=".42"/><path d="M69 86l16-1M115 85l16 1" stroke="#7d5836" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <g class="pj-eyes-open"><ellipse cx="80" cy="100" rx="4.2" ry="5.4" fill="#3a2a26" /><circle cx="78.7" cy="98" r="1.3" fill="#fff" opacity=".85"/><ellipse cx="120" cy="100" rx="4.2" ry="5.4" fill="#3a2a26" /><circle cx="118.7" cy="98" r="1.3" fill="#fff" opacity=".85"/></g>
+        <g class="pj-eyes-shut" style="display:none"><path d="M74 100q6 5 12 0" stroke="#3a2a26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M114 100q6 5 12 0" stroke="#3a2a26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
+        <ellipse cx="100" cy="109" rx="4.6" ry="4.8" fill="url(#pip-bubble-init-f-skin)" /><g class="pj-rig-mouth">
+          <g class="pj-v-rest"><path d="M88 121q12 7 24 0" stroke="#6a392e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
+          <g class="pj-v-sm" style="display:none"><ellipse cx="100" cy="124" rx="7.6" ry="5" fill="#5b2c26" /><ellipse cx="100" cy="126.6" rx="4.8" ry="2.2" fill="#ee8f84" /></g>
+          <g class="pj-v-open" style="display:none"><g transform="translate(0 0)"><path d="M86 118Q100 121 114 118C113 137 87 137 86 118" fill="#5b2c26" /><path d="M91 128Q100 122 109 128Q100 136 91 128" fill="#ee8f84" /></g></g>
+          <g class="pj-v-oh" style="display:none"><ellipse cx="100" cy="125" rx="5.8" ry="7.6" fill="#5b2c26" /><ellipse cx="100" cy="128.6" rx="3.6" ry="2.6" fill="#ee8f84" /></g>
+        </g><g style="filter:drop-shadow(0 2.5px 2px rgba(70,45,30,.22))"><path d="M50 80Q42 46 64 34Q70 18 90 24Q104 10 120 22Q142 20 144 38Q158 52 150 80Q146 62 134 57Q100 62 66 57Q54 62 50 80" fill="url(#pip-bubble-init-f-hair)" /></g></g></g><g class="pj-rig-prop"><path d="M86 151L56 177M154 151L184 177" stroke="url(#pip-bubble-init-c-t)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="38" y="145" width="164" height="61" rx="15" fill="url(#pip-bubble-init-c-b)"/><path d="M89 175H151M133 159L151 175 133 191" stroke="url(#pip-bubble-init-c-w)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="42" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/><circle cx="198" cy="179" r="12" fill="url(#pip-bubble-init-c-s)"/></g>
       </g>
     </svg></div>
     </div>
@@ -513,63 +481,26 @@
   <div class="pip-viewport">
     <div class="pip-talk-stage">
       <div class="pip-talk-dots" aria-hidden="true"></div>
-      <div class="pj-rig-mount" data-current-pose="park-8" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Presenter · Park Juim">
-      <defs><radialGradient id="pip-speaker-init-f-skin" cx="34%" cy="26%" r="76%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-speaker-init-f-hair" cx="34%" cy="26%" r="76%"><stop stop-color="#52514b"/><stop offset=".68" stop-color="#302f2e"/><stop offset="1" stop-color="#151517"/></radialGradient><radialGradient id="pip-speaker-init-f-top" cx="34%" cy="26%" r="76%"><stop stop-color="#c6c48c"/><stop offset=".68" stop-color="#95945a"/><stop offset="1" stop-color="#595734"/></radialGradient><radialGradient id="pip-speaker-init-f-pink" cx="34%" cy="26%" r="76%"><stop stop-color="#ffa18b"/><stop offset=".68" stop-color="#f78e7a"/><stop offset="1" stop-color="#ea7963"/></radialGradient></defs>
-      <defs><radialGradient id="pip-speaker-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-speaker-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-speaker-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-speaker-init-c-r" cx="32%" cy="20%" r="84%"><stop stop-color="#ffbeb6"/><stop offset=".68" stop-color="#f55f6b"/><stop offset="1" stop-color="#b52a45"/></radialGradient><radialGradient id="pip-speaker-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-speaker-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-speaker-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#ffe3bd"/><stop offset=".68" stop-color="#ffbd92"/><stop offset="1" stop-color="#d47c57"/></radialGradient><radialGradient id="pip-speaker-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><filter id="pip-speaker-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
+      <div class="pj-rig-mount" data-current-pose="neighbor-8" data-layout-allow-overflow><svg class="pj-rig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 234" role="img" aria-label="Presenter · Resident">
+      <defs><radialGradient id="pip-speaker-init-f-skin" cx="34%" cy="24%" r="80%"><stop stop-color="#f3cfae"/><stop offset=".64" stop-color="#d39b72"/><stop offset="1" stop-color="#9a6644"/></radialGradient><radialGradient id="pip-speaker-init-f-hair" cx="34%" cy="24%" r="80%"><stop stop-color="#7a5a4a"/><stop offset=".64" stop-color="#533a2f"/><stop offset="1" stop-color="#2f201a"/></radialGradient><radialGradient id="pip-speaker-init-f-top" cx="34%" cy="24%" r="80%"><stop stop-color="#f7e6bd"/><stop offset=".64" stop-color="#e3c27c"/><stop offset="1" stop-color="#ad8a45"/></radialGradient></defs>
+      <defs><radialGradient id="pip-speaker-init-c-b" cx="32%" cy="20%" r="84%"><stop stop-color="#a6d4ff"/><stop offset=".68" stop-color="#438afa"/><stop offset="1" stop-color="#2057b8"/></radialGradient><radialGradient id="pip-speaker-init-c-g" cx="32%" cy="20%" r="84%"><stop stop-color="#a2f4cf"/><stop offset=".68" stop-color="#26ba7c"/><stop offset="1" stop-color="#10714e"/></radialGradient><radialGradient id="pip-speaker-init-c-y" cx="32%" cy="20%" r="84%"><stop stop-color="#fff0a9"/><stop offset=".68" stop-color="#ffc84a"/><stop offset="1" stop-color="#ce7915"/></radialGradient><radialGradient id="pip-speaker-init-c-w" cx="32%" cy="20%" r="84%"><stop stop-color="#ffffff"/><stop offset=".68" stop-color="#eef3fc"/><stop offset="1" stop-color="#adc0d7"/></radialGradient><radialGradient id="pip-speaker-init-c-n" cx="32%" cy="20%" r="84%"><stop stop-color="#8291ad"/><stop offset=".68" stop-color="#384461"/><stop offset="1" stop-color="#161f39"/></radialGradient><radialGradient id="pip-speaker-init-c-c" cx="32%" cy="20%" r="84%"><stop stop-color="#d5956c"/><stop offset=".68" stop-color="#94512c"/><stop offset="1" stop-color="#573327"/></radialGradient><radialGradient id="pip-speaker-init-c-s" cx="32%" cy="20%" r="84%"><stop stop-color="#f3cfae"/><stop offset=".68" stop-color="#d39b72"/><stop offset="1" stop-color="#9a6644"/></radialGradient><radialGradient id="pip-speaker-init-c-t" cx="32%" cy="20%" r="84%"><stop stop-color="#f7e6bd"/><stop offset=".68" stop-color="#e3c27c"/><stop offset="1" stop-color="#ad8a45"/></radialGradient><radialGradient id="pip-speaker-init-c-a" cx="32%" cy="20%" r="84%"><stop stop-color="#f7e6bd"/><stop offset=".68" stop-color="#e3c27c"/><stop offset="1" stop-color="#ad8a45"/></radialGradient><filter id="pip-speaker-init-depth" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-color="#1b305a" flood-opacity=".22"/></filter></defs>
       <g class="pj-rig-body" filter="url(#pip-speaker-init-depth)">
-        <ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-speaker-init-c-b)"/>
-        <g class="pj-rig-prop"><rect x="141" y="60" width="95" height="98" rx="9" fill="url(#pip-speaker-init-c-w)"/><g transform="translate(164 71) scale(.68)"><rect x="13" y="52" width="20" height="33" rx="9" fill="url(#pip-speaker-init-c-g)"/><rect x="40" y="33" width="20" height="52" rx="9" fill="url(#pip-speaker-init-c-b)"/><rect x="67" y="13" width="20" height="72" rx="9" fill="url(#pip-speaker-init-c-y)"/></g><path d="M88 150L70 183M146 147L178 162" stroke="url(#pip-speaker-init-c-b)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M176 161L213 98" stroke="url(#pip-speaker-init-c-n)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="175" cy="161" r="12" fill="url(#pip-speaker-init-c-s)"/><circle cx="70" cy="185" r="12" fill="url(#pip-speaker-init-c-s)"/></g><g transform="translate(-3 3) scale(.86)">
-      <g class="pj-rig-head" data-base-tilt="-3" transform="rotate(-3 100 138)">
-        <ellipse cx="100" cy="71" rx="74" ry="63" fill="url(#pip-speaker-init-f-hair)"/>
-        <g fill="url(#pip-speaker-init-f-skin)">
-          <ellipse cx="39" cy="103" rx="15" ry="19"/>
-          <ellipse cx="161" cy="103" rx="15" ry="19"/>
-          <rect x="40" y="33" width="120" height="118" rx="55"/>
-        </g>
-        <g fill="url(#pip-speaker-init-f-pink)" opacity=".78">
-          <ellipse cx="61" cy="112" rx="11" ry="6"/>
-          <ellipse cx="139" cy="112" rx="11" ry="6"/>
-        </g>
-        <path class="pj-rig-brows" d="M68 81q9-5 18 0m28 0q9-6 18 -1" stroke="#432d25" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <g class="pj-eyes-open"><ellipse cx="77" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="75.6" cy="93" r="1.4" fill="#fff" opacity=".82"/><ellipse cx="123" cy="96" rx="4.6" ry="6.5" fill="#302423"/><circle cx="121.6" cy="93" r="1.4" fill="#fff" opacity=".82"/></g>
-        <g class="pj-eyes-shut" style="display:none"><path d="M71 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117 98q6 5 12 0" stroke="#342521" stroke-width="3.8" fill="none" stroke-linecap="round"/></g>
-        <ellipse cx="100" cy="109" rx="5" ry="6" fill="url(#pip-speaker-init-f-skin)"/>
-        <g class="pj-rig-mouth">
-          <g class="pj-v-rest"><path d="M87 123q13 10 26 0" stroke="#592e24" stroke-width="3.6" stroke-linecap="round" fill="none"/></g>
-          <g class="pj-v-sm" style="display:none">
-            <ellipse cx="100" cy="125" rx="8.5" ry="6.2" fill="#47221c"/>
-            <ellipse cx="100" cy="128.2" rx="5.4" ry="2.6" fill="#fc8176"/>
-          </g>
-          <g class="pj-v-open" style="display:none">
-            <path d="M84 119Q100 123 116 119C115 142 85 142 84 119" fill="#47221c"/>
-            <path d="M90 131Q100 124 110 131Q100 140 90 131" fill="#fc8176"/>
-          </g>
-          <g class="pj-v-oh" style="display:none">
-            <ellipse cx="100" cy="125.5" rx="6.6" ry="9.2" fill="#47221c"/>
-            <ellipse cx="100" cy="130" rx="4.2" ry="3.1" fill="#fc8176"/>
-          </g>
-        </g>
-        <g stroke="#392f2b" stroke-width="3.8" fill="#fff" fill-opacity=".09">
-                <rect x="57" y="78" width="37" height="35" rx="17.5"/>
-                <rect x="106" y="78" width="37" height="35" rx="17.5"/>
-                <path d="M94 94q6-4 12 0M57 93l-16-5m102 5 16-5" fill="none"/>
-              </g>
-              <path d="M63 92l7-8m43 8 7-8" stroke="#fff" opacity=".7" stroke-width="3" stroke-linecap="round"/>
-        <g fill="url(#pip-speaker-init-f-hair)" style="filter:drop-shadow(0px 3px 2px #4f261841)">
-          <path d="M41 93Q7 69 32 43Q23 38 25 28Q37 36 49 20Q69 -3 102 12Q131 -6 154 22Q163 34 177 28Q178 37 170 42Q192 65 159 94L142 59L60 53Z"/>
-          <ellipse cx="59" cy="47" rx="24" ry="31" transform="rotate(32 59 47)"/>
-          <path d="M99 13C63 4 52 76 85 69Q99 64 99 13"/>
-          <path d="M119 12C82 4 72 81 111 71Q101 58 119 12"/>
-          <path d="M128 12C97 4 94 77 137 70Q127 52 128 12"/>
-          <ellipse cx="141" cy="44" rx="22" ry="32" transform="rotate(-36 141 44)"/>
-        </g>
-      </g></g>
+        <g transform="translate(-3 5) scale(.86)"><g class="pj-rig-head" data-base-tilt="-3" transform="rotate(-3 100 138)"><ellipse cx="100" cy="26" rx="21" ry="19" fill="url(#pip-speaker-init-f-hair)" /><ellipse cx="100" cy="76" rx="57" ry="52" fill="url(#pip-speaker-init-f-hair)" /></g></g><ellipse cx="120" cy="217" rx="77" ry="9" fill="#1a1d31" opacity=".14"/><rect x="82" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="126" y="170" width="32" height="45" rx="15" fill="url(#pip-speaker-init-c-n)"/><rect x="71" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="125" y="199" width="44" height="19" rx="9" fill="url(#pip-speaker-init-c-w)"/><rect x="77" y="115" width="86" height="73" rx="29" fill="url(#pip-speaker-init-c-t)"/>
+        <g class="pj-rig-prop"><rect x="141" y="60" width="95" height="98" rx="9" fill="url(#pip-speaker-init-c-w)"/><g transform="translate(164 71) scale(.68)"><rect x="13" y="52" width="20" height="33" rx="9" fill="url(#pip-speaker-init-c-g)"/><rect x="40" y="33" width="20" height="52" rx="9" fill="url(#pip-speaker-init-c-b)"/><rect x="67" y="13" width="20" height="72" rx="9" fill="url(#pip-speaker-init-c-y)"/></g><path d="M88 150L70 183M146 147L178 162" stroke="url(#pip-speaker-init-c-t)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M176 161L213 98" stroke="url(#pip-speaker-init-c-n)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="175" cy="161" r="12" fill="url(#pip-speaker-init-c-s)"/><circle cx="70" cy="185" r="12" fill="url(#pip-speaker-init-c-s)"/></g><g transform="translate(-3 5) scale(.86)"><g class="pj-rig-head" data-base-tilt="-3" transform="rotate(-3 100 138)"><ellipse cx="49" cy="103" rx="10" ry="13" fill="url(#pip-speaker-init-f-skin)" /><ellipse cx="151" cy="103" rx="10" ry="13" fill="url(#pip-speaker-init-f-skin)" /><rect x="51" y="45" width="98" height="100" rx="47" fill="url(#pip-speaker-init-f-skin)"/><ellipse cx="64" cy="113" rx="9.5" ry="5.6" fill="#ee9280" opacity=".42"/><ellipse cx="136" cy="113" rx="9.5" ry="5.6" fill="#ee9280" opacity=".42"/><path d="M70 87q8-4 15 0M115 87q7-4 15 0" stroke="#432e25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <g class="pj-eyes-open"><ellipse cx="80" cy="100" rx="4.2" ry="5.4" fill="#3a2a26" /><circle cx="78.7" cy="98" r="1.3" fill="#fff" opacity=".85"/><ellipse cx="120" cy="100" rx="4.2" ry="5.4" fill="#3a2a26" /><circle cx="118.7" cy="98" r="1.3" fill="#fff" opacity=".85"/></g>
+        <g class="pj-eyes-shut" style="display:none"><path d="M74 100q6 5 12 0" stroke="#3a2a26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M114 100q6 5 12 0" stroke="#3a2a26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
+        <ellipse cx="100" cy="109" rx="4.6" ry="4.8" fill="url(#pip-speaker-init-f-skin)" /><g class="pj-rig-mouth">
+          <g class="pj-v-rest"><path d="M88 121q12 9 24 0" stroke="#6a392e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g>
+          <g class="pj-v-sm" style="display:none"><ellipse cx="100" cy="124" rx="7.6" ry="5" fill="#5b2c26" /><ellipse cx="100" cy="126.6" rx="4.8" ry="2.2" fill="#ee8f84" /></g>
+          <g class="pj-v-open" style="display:none"><g transform="translate(0 0)"><path d="M86 118Q100 121 114 118C113 137 87 137 86 118" fill="#5b2c26" /><path d="M91 128Q100 122 109 128Q100 136 91 128" fill="#ee8f84" /></g></g>
+          <g class="pj-v-oh" style="display:none"><ellipse cx="100" cy="125" rx="5.8" ry="7.6" fill="#5b2c26" /><ellipse cx="100" cy="128.6" rx="3.6" ry="2.6" fill="#ee8f84" /></g>
+        </g><g style="filter:drop-shadow(0 2.5px 2px rgba(70,45,30,.22))"><path d="M48 90Q44 33 100 29Q156 33 152 90Q146 62 118 50Q84 58 66 63Q52 70 48 90" fill="url(#pip-speaker-init-f-hair)" /></g><path d="M83 38Q100 31 117 38" stroke="#e3c27c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g></g>
       </g>
     </svg></div>
     </div>
     <div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div><span class="pip-cam-badge num" data-layout-ignore>VOICE · LIVE</span>
   </div>
-  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Presenter · Park Juim</span></div>
+  <div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>Presenter · Resident</span></div>
 </div>
 </div>
 </div>
@@ -583,7 +514,7 @@
   </div>
 </div>
   <div class="yt-zone pip-right" style="--yt-size:32px">
-  <div id="pip-demo-caption" class="yt-cap yt-shorts"><p class="yt-line" id="pip-demo-sub" data-var-text="pip-demo-sub">Park Juim lip-syncs and switches poses in time with your voiceover</p></div>
+  <div id="pip-demo-caption" class="yt-cap yt-shorts"><p class="yt-line" id="pip-demo-sub" data-var-text="pip-demo-sub">The avatar lip-syncs and switches poses in time with your voiceover</p></div>
 </div>
 
 </div>
@@ -607,36 +538,36 @@
   tl.fromTo('#pip-bubble',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.2);
   (function(){
     const host = document.getElementById('pip-bubble');
-    if (!host || !window.ParkJuimRig) return;
+    if (!host || !window.TalkRig) return;
     const sched = null
-      ? window.ParkJuimRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
-      : window.ParkJuimRig.textToSchedule("Park Juim lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
-    const poses = [{"at":0,"pose":"park-13"},{"at":2.4,"pose":"park-4"}];
+      ? window.TalkRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
+      : window.TalkRig.textToSchedule("The avatar lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
+    const poses = [{"at":0,"pose":"neighbor-13"},{"at":2.4,"pose":"neighbor-5"}];
     const st = { t: 0 };
-    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: 0.3 });
+    window.TalkRig.applyFrame(host, 0, sched, { poses, blinkOffset: 0.3 });
     tl.to(st, {
       t: 5,
       duration: 5,
       ease: 'none',
-      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 0.3 }),
+      onUpdate: () => window.TalkRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 0.3 }),
     }, 0);
   })();
 
   tl.fromTo('#pip-speaker',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},0.32);
   (function(){
     const host = document.getElementById('pip-speaker');
-    if (!host || !window.ParkJuimRig) return;
+    if (!host || !window.TalkRig) return;
     const sched = null
-      ? window.ParkJuimRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
-      : window.ParkJuimRig.textToSchedule("Park Juim lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
-    const poses = [{"at":0,"pose":"park-8"},{"at":2.5,"pose":"park-12"}];
+      ? window.TalkRig.envelopeToSchedule(null, { start: 0.36, step: 1/30 })
+      : window.TalkRig.textToSchedule("The avatar lip-syncs and switches poses in time with your voiceover", { start: 0.36, duration: 3.85 });
+    const poses = [{"at":0,"pose":"neighbor-8"},{"at":2.5,"pose":"neighbor-12"}];
     const st = { t: 0 };
-    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: 1.1 });
+    window.TalkRig.applyFrame(host, 0, sched, { poses, blinkOffset: 1.1 });
     tl.to(st, {
       t: 5,
       duration: 5,
       ease: 'none',
-      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 1.1 }),
+      onUpdate: () => window.TalkRig.applyFrame(host, st.t, sched, { poses, blinkOffset: 1.1 }),
     }, 0);
   })();
 

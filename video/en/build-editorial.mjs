@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import {
   artImg, topbar, captionPill, captionBar, captionMotion,
-  talkingParkPip, talkingParkMotion,
+  talkingPip, talkingMotion,
   cursorSvg, ambientScript, writeSceneHtml,
   disneySquashPop, staggerBlurIn, slowDrift, parallaxDrift, speedRampScale,
   hardCutPunch3d, dollyZoom3d, typewriterCue, stopMotionStep,
@@ -55,8 +55,8 @@ const scenes = [
           <circle id="people-dot" cx="486" cy="346" r="9" fill="#3B86F7"/>
         </svg>
         <div id="people-worker" class="clay-sunken p-avatar-box z-pop">
-          <div class="p-avatar-img">${artImg('park-13', 'Park Juim welcoming neighbors')}</div>
-          <span class="p-avatar-tag" data-layout-ignore>Worker · Park Juim</span>
+          <div class="p-avatar-img">${artImg('neighbor-13', 'Community worker welcoming neighbors')}</div>
+          <span class="p-avatar-tag" data-layout-ignore>Community Worker</span>
         </div>
         <div id="people-center" class="clay-card p-center-box z-pop">
           <div class="clay-icon-badge p-center-ico">${artImg('home', 'Community Center', '')}</div>
@@ -143,7 +143,7 @@ const scenes = [
     `,
     graphicsHtml: `
       <div id="listen-card" class="clay-card-strong l-card">
-        <div id="listen-worker" class="l-avatar">${artImg('park-2', 'Park Juim listening')}</div>
+        <div id="listen-worker" class="l-avatar">${artImg('neighbor-5', 'Community worker listening')}</div>
         <div class="l-info" data-layout-ignore>
           <span class="l-badge">● Listening live</span>
           <div class="clay-sunken l-eq" aria-hidden="true">
@@ -184,7 +184,7 @@ const scenes = [
           <span class="k-mask"><span id="listen-l2" class="k-line hl-blue">to residents</span></span>
         </h1>
       </div>
-      ${captionBar('listen', 'What feels hard right now? What could change together?', { style: 'yt-interview', speaker: 'Park Juim' })}`,
+      ${captionBar('listen', 'What feels hard right now? What could change together?', { style: 'yt-interview', speaker: 'Worker' })}`,
     motionJs: `
       ${ambientScript('listen', 2, TOTAL, { customCaption: true })}
       ${captionMotion('listen', { effect: 'mask-slide', at: 0.2 })}
@@ -268,9 +268,9 @@ const scenes = [
         <div id="gather-team" class="clay-card-strong g-team">
           <span class="clay-pill clay-pill-blue">Let’s try it together!</span>
           <div class="g-faces">
-            <div id="gather-f1" class="g-face">${artImg('park-3', 'Neighbor 1')}</div>
-            <div id="gather-f2" class="g-face-mid">${artImg('park-4', 'Neighbor 2')}</div>
-            <div id="gather-f3" class="g-face">${artImg('park-1', 'Neighbor 3')}</div>
+            <div id="gather-f1" class="g-face">${artImg('neighbor-1', 'Neighbor 1')}</div>
+            <div id="gather-f2" class="g-face-mid">${artImg('neighbor-2', 'Neighbor 2')}</div>
+            <div id="gather-f3" class="g-face">${artImg('neighbor-3', 'Neighbor 3')}</div>
           </div>
         </div>
         <div class="g-mini-grid" data-layout-ignore>
@@ -373,7 +373,7 @@ const scenes = [
         </div>
       </div>
       <div id="connect-n1" class="clay-card-strong c-node c-n1">
-        <div style="width:106px;height:112px;flex:none">${artImg('park-1', 'Residents')}</div>
+        <div style="width:106px;height:112px;flex:none">${artImg('neighbor-1', 'Residents')}</div>
         <div>
           <h2>Residents</h2>
           <p data-layout-ignore>Local voices &amp; leaders</p>
@@ -405,7 +405,7 @@ const scenes = [
         <span>·</span>
         <span style="color:var(--clay-green-text)">Connected</span>
       </div>
-      ${talkingParkPip({ id: 'connect-pip', character: 'park-13', label: 'Park Juim · Guide', shape: 'circle', corner: 'bottom-left' })}`,
+      ${talkingPip({ id: 'connect-pip', character: 'neighbor-13', label: 'Worker · Guide', shape: 'circle', corner: 'bottom-left' })}`,
     textHtml: `
       ${topbar('connect', 4, TOTAL, 'Connect')}
       <div class="c-head">
@@ -413,10 +413,10 @@ const scenes = [
           <span class="k-mask"><span id="connect-l1" class="k-line">Connect <span class="hl-blue">people and resources</span></span></span>
         </h1>
       </div>
-      ${captionBar('connect', 'Linking residents, local shops, and partners into one network', { style: 'yt-narration', speaker: 'Park Juim · Voice Sync', pipSafe: 'left' })}`,
+      ${captionBar('connect', 'Linking residents, local shops, and partners into one network', { style: 'yt-narration', speaker: 'Voice Sync', pipSafe: 'left' })}`,
     motionJs: `
       ${ambientScript('connect', 4, TOTAL, { customCaption: true })}
-      ${talkingParkMotion('connect-pip', { script: 'Linking residents, local shops, and partners into one network', poses: [{ at: 0, pose: 'park-13' }, { at: 2.5, pose: 'park-4' }], enterAt: 0.26 })}
+      ${talkingMotion('connect-pip', { script: 'Linking residents, local shops, and partners into one network', poses: [{ at: 0, pose: 'neighbor-13' }, { at: 2.5, pose: 'neighbor-5' }], enterAt: 0.26 })}
       ${captionMotion('connect', { effect: 'still', at: 0.22 })}
       ${camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       ${slowDrift('#connect-grid', { scale: 1.05, x: -16, y: -8, duration: 4.7 })}
@@ -470,7 +470,7 @@ const scenes = [
     `,
     graphicsHtml: `
       <div id="act-actor" class="clay-card-strong a-actor-card">
-        <div id="act-worker">${talkingParkPip({ id: 'act-pip', character: 'park-8', label: 'Presenter · Park', camBadge: 'LIVE · PiP', shape: 'card', corner: 'bottom-left' }).replace('class="pip-shell ', 'class="pip-shell a-pip-host ')}</div>
+        <div id="act-worker">${talkingPip({ id: 'act-pip', character: 'neighbor-8', label: 'Presenter · Resident', camBadge: 'LIVE · PiP', shape: 'card', corner: 'bottom-left' }).replace('class="pip-shell ', 'class="pip-shell a-pip-host ')}</div>
         <div class="a-actor-copy">
           <strong>Start small, grow steady</strong>
           <p data-layout-ignore>Resident-made plans turn into<br>visible neighborhood results every month</p>
@@ -527,7 +527,7 @@ const scenes = [
       ${captionBar('act', 'Residents pick a first step and move it forward together', { style: 'yt-guide', kicker: 'ACTION' })}`,
     motionJs: `
       ${ambientScript('act', 5, TOTAL, { customCaption: true })}
-      ${talkingParkMotion('act-pip', { script: 'Residents pick a first step and move it forward together', poses: [{ at: 0, pose: 'park-8' }, { at: 2.15, pose: 'park-12' }], enterAt: 0.36 })}
+      ${talkingMotion('act-pip', { script: 'Residents pick a first step and move it forward together', poses: [{ at: 0, pose: 'neighbor-8' }, { at: 2.15, pose: 'neighbor-12' }], enterAt: 0.36 })}
       ${captionMotion('act', { effect: 'mask-slide', at: 0.2, talkStart: 0.38, talkDuration: 3.4 })}
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
@@ -571,9 +571,9 @@ const scenes = [
         <div class="t-glow" aria-hidden="true"></div>
         <div id="together-heart" class="t-heart love">${artImg('heart', 'Shared care')}</div>
         <div class="t-trio">
-          <div id="together-p1" class="t-p1">${artImg('park-3', 'Park Juim winking')}</div>
-          <div id="together-p2" class="t-p2">${artImg('park-2', 'Park Juim with glasses')}</div>
-          <div id="together-p3" class="t-p3">${artImg('park-4', 'Park Juim smiling')}</div>
+          <div id="together-p1" class="t-p1">${artImg('neighbor-6', 'Child')}</div>
+          <div id="together-p2" class="t-p2">${artImg('neighbor-4', 'Neighbor with a top knot')}</div>
+          <div id="together-p3" class="t-p3">${artImg('neighbor-5', 'Neighbor with short hair')}</div>
         </div>
         <div id="together-pl" class="clay-pill clay-pill-dark t-pill-l" data-layout-ignore>✦ Better together</div>
         <div id="together-pr" class="clay-pill clay-pill-blue t-pill-r" data-layout-ignore>✦ Side by side</div>
@@ -634,7 +634,7 @@ const hosts = scenes
 
 writeFileSync(
   'index.html',
-  `<!doctype html><html lang="en" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><script src="assets/park-rig.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
+  `<!doctype html><html lang="en" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>Community Organizing</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><script src="assets/talk-rig.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
 );
 
 writeFileSync(

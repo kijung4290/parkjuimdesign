@@ -8,35 +8,28 @@ const white = (process.argv.find(a=>a.startsWith('--theme='))?.split('=')[1] || 
 const label = 'Community Organizing';
 const [first,second] = white ? ['Neighbors','in action'] : night ? ['What brings','us together?'] : ['Small steps.','Big change.'];
 
-// 흰 배경에는 별도 모형을 쓰고, 지도와 야경은 한 자산에서 선택한다.
+// 표지 그림 세 장은 모두 1920×1080 입체 장면이다. 글자는 먹색, 강조색은 하나만 쓴다.
+const look = white
+  ? { art: 'neighborhood-white.webp', bg: '#fff', topic: '#6b737c', ink: '#2c333c', accent: '#a85f50', size: 165 }
+  : night
+    ? { art: 'neighborhood-night.webp', bg: '#76818d', topic: '#dfe5ea', ink: '#ffffff', accent: '#ffe3b5', size: 143 }
+    : { art: 'neighborhood.webp', bg: '#f3f0ea', topic: '#6b737c', ink: '#2c333c', accent: '#a85f50', size: 146 };
 const thumbCss = `${FONT_FACE}
-#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${night?'#080f32':'#ffda56'};font-family:Pretendard,sans-serif}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${look.bg};font-family:Pretendard,sans-serif}
 #thumbnail-art,#thumbnail-copy{position:absolute;inset:0}
-#thumbnail-art{left:auto;right:-2px;width:1076px;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 12%)}
-#thumbnail-art img{position:absolute;width:2160px;height:1080px;left:${night?'-1082px':'-2px'};top:0}
-#thumbnail-copy{padding:0 0 0 100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:${night?'linear-gradient(90deg,#060c2d 0%,#09123a 37%,transparent 52%)':'linear-gradient(100deg,#ffec91 0%,#ffdb5c 36%,transparent 52%)'}}
-.topic{display:flex;gap:22px;align-items:center;font-weight:830;font-size:57px;color:${night?'#c6dcff':'#17284b'};letter-spacing:-.035em}
-.topic::before{content:'';display:block;width:62px;height:12px;border-radius:6px;background:${night?'#ffbf37':'#eb432a'}}
-#thumbnail-title{margin:44px 0 34px -8px;font-size:${night?143:149}px;font-weight:900;letter-spacing:-.064em;line-height:1.07;white-space:nowrap;color:${night?'#fff':'#0b1b43'}}
-#thumbnail-title span{display:block}
-#thumbnail-title strong{font-weight:900;display:inline-block;margin-top:22px;${night?'color:#ffda51;text-shadow:0 6px 30px #ffab2438':'background:#102455;color:#fff;padding:5px 32px 24px 23px;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 12px 0 #081636'}}
-${white?`
-#root{background:#fff}
-#thumbnail-copy{background:none}
-#thumbnail-art{width:1040px;right:0;mask-image:none}
-#thumbnail-art img{width:1040px;height:1040px;left:0;top:20px}
-.topic{color:#2855ad}
-.topic::before{background:#ff493e}
-#thumbnail-title{font-size:165px;color:#101c39}
-#thumbnail-title strong{color:#135be3;background:none;padding:0;transform:none;box-shadow:none;margin-top:8px}
-`:''}
+#thumbnail-art img{position:absolute;inset:0;width:1920px;height:1080px}
+#thumbnail-copy{padding:0 0 0 104px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.topic{font-weight:750;font-size:54px;color:${look.topic};letter-spacing:-.035em}
+#thumbnail-title{margin:30px 0 40px -6px;font-size:${look.size}px;font-weight:850;letter-spacing:-.058em;line-height:1.14;white-space:nowrap;color:${look.ink}}
+#thumbnail-title span,#thumbnail-title strong{display:block;font-weight:850}
+#thumbnail-title strong{color:${look.accent}}
 `;
 writeFileSync('compositions/thumbnail.html',`<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><title>${label}</title></head>
 <body><template><style>${thumbCss}</style>
 <div id="root" data-composition-id="thumbnail" data-width="1920" data-height="1080" data-duration="${seconds}" data-fps="30" data-no-timeline>
  <div id="thumbnail-art" class="clip" data-start="0" data-duration="${seconds}" data-track-index="0" data-track-kind="graphics" data-hold>
-  <img src="assets/neighborhood${white?'-white':''}.webp" alt="" data-layout-ignore>
+  <img src="assets/${look.art}" alt="" data-layout-ignore>
  </div>
  <div id="thumbnail-copy" class="clip" data-start="0" data-duration="${seconds}" data-track-index="1" data-track-kind="graphics" data-hold>
   <div class="topic">${label}</div>

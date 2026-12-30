@@ -23,8 +23,16 @@ for(const lang of langs){
  for (const [name,style] of Object.entries({people:'dialogue',listen:'interview',gather:'shorts',connect:'narration',act:'guide',together:'vlog'})) {
   assert(scene(name).includes('class="yt-cap yt-'+style+'"'),name)
  }
- assert(scene('people').includes('--bg-canvas:#ECEEF2')&&scene('people').includes('assets/art/park-13.svg'))
- assert(scene('listen').includes('id="eq1"')&&scene('listen').includes('assets/art/park-2.svg'))
+ assert(scene('people').includes('--bg-canvas:#ECEEF2')&&scene('people').includes('assets/art/neighbor-13.svg'))
+ assert(scene('listen').includes('id="eq1"')&&scene('listen').includes('assets/art/neighbor-5.svg'))
+ // 영상에는 박주임 캐릭터를 넣지 않는다. 정지 그림은 말하는 캐릭터 엔진에서 만든 것과 같아야 한다.
+ for(const name of ['people','listen','gather','connect','act','together'])assert(!/park-\d|박주임|Park Juim/.test(scene(name).replace(/<style>[\s\S]*?<\/style>/g,'').replace(/\/\/.*|\/\*[\s\S]*?\*\//g,'')),name)
+ assert(!fs.readdirSync(path.join(cwd,'assets/art')).some(f=>f.startsWith('park-')))
+ // 설치한 프로젝트는 ES 모듈이라 불러온 값 대신 전역에 등록된 엔진을 쓴다.
+ const loaded=require(path.join(cwd,'assets/talk-rig.js')),rig=loaded.CHARACTERS?loaded:globalThis.TalkRig
+ assert.equal(rig.CHARACTERS.length,14)
+ for(const c of rig.CHARACTERS)assert.equal(rig.CHARACTERS.find(x=>x.id===c.swap)?.person,c.person,c.id+' 포즈 전환은 같은 사람이어야 한다')
+ for(const c of rig.CHARACTERS)assert.equal(fs.readFileSync(path.join(cwd,'assets/art',c.id+'.svg'),'utf8').replaceAll('\r','').trim(),rig.renderCharacterSvg(c.id,{uid:c.id.replace('neighbor-','nb'),label:c[lang],still:true}).replace(/\s*\n\s*/g,'\n'),c.id)
  assert.equal((scene('gather').match(/class="g-tick tick"/g)||[]).length,3)
  assert(scene('gather').includes('id="gather-cursor"'))
  assert(scene('act').includes('id="act-ring"')&&scene('act').includes('id="act-toast"'))
@@ -52,7 +60,7 @@ for(const lang of langs){
  const whiteCwd=path.join(work,lang+'-white')
  install(lang+'-white',lang,'white')
  const white=fs.readFileSync(path.join(whiteCwd,'compositions/thumbnail.html'),'utf8')
- assert(white.includes('assets/neighborhood-white.webp')&&white.includes('background:#fff')&&!white.includes('park-'))
+ assert(white.includes('assets/neighborhood-white.webp')&&white.includes('background:#fff')&&!white.includes('neighbor-'))
  const darkCwd=path.join(work,lang+'-dark')
  install(lang+'-dark',lang,'dark')
  const darkHtml=fs.readFileSync(path.join(darkCwd,'index.html'),'utf8')

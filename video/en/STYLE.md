@@ -20,7 +20,7 @@
 ## Clay Character & Icon Library (`assets/art/`)
 
 38 razor-sharp Clay Kit vector SVGs are bundled in `assets/art/`:
-- **14 Park Juim characters**: `park-1.svg` through `park-14.svg` (6 expressions + 8 work poses)
+- **14 neighbor characters**: `neighbor-1.svg` through `neighbor-14.svg` (6 portraits + 8 work poses)
 - **24 clay icons**: `home`, `people`, `chat`, `list`, `calendar`, `heart`, `gift`, `approve`, `idea`, `location`, `chart`, `document`, etc.
 
 ## Typography (Pretendard Variable)
@@ -35,6 +35,6 @@ Bundled at `assets/fonts/PretendardVariable.woff2` (weights 100–900):
 
 Use `npm run build:white` for the white cover with navy and blue type and `assets/neighborhood-white.webp`.
 
-The light cover uses a red pin over a sunny neighborhood map. The dark cover uses a glowing heart connecting windows at night. Keep both covers free of characters and statistics.
+The light cover shows a clay village and heart pin on cream. The dark cover shows a slate-blue evening village with a heart of small bulbs. Use muted colors instead of primaries or neon. Keep both covers free of characters and statistics.
 
 Vary body layouts per beat: asymmetric split bento, live chat feed, interactive cursor checklist, ecosystem hub, tilted 3D dashboard, and a Night Clay finale. For software tutorials and self-filmed PiP clips, see `PRODUCT_SCREENS.md` and `PIP_GUIDE.md` (`assets/footage/`).

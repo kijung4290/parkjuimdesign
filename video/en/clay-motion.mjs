@@ -5,8 +5,8 @@ import './assets/yt-captions.js';
 const yt = globalThis.YTCaptions;
 import { createRequire } from 'node:module';
 const _req = createRequire(import.meta.url);
-const _mod = _req('./assets/park-rig.js');
-const ParkRig = _mod && _mod.renderCharacterSvg ? _mod : globalThis.ParkJuimRig;
+const _mod = _req('./assets/talk-rig.js');
+const TalkRig = _mod && _mod.renderCharacterSvg ? _mod : globalThis.TalkRig;
 
 export const FONT_FACE = `@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:block}`;
 
@@ -301,7 +301,7 @@ export function baseCss(theme = 'day', lang = 'ko') {
   position:absolute;left:620px;right:112px;bottom:56px;
   display:flex;justify-content:flex-end;pointer-events:none;
 }
-/* 박주임 토킹 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
+/* 말하는 캐릭터 PiP 스튜디오 & 음성 파형 이퀄라이저 */
 .pip-talk-stage{
   position:relative;width:100%;height:100%;overflow:hidden;
   display:flex;align-items:flex-end;justify-content:center;
@@ -395,7 +395,7 @@ ${yt.css}
 }
 .cap-ed-body{display:flex;flex-direction:column;justify-content:center;gap:3px}
 .cap-ed-kicker{font-size:18px;font-weight:850;color:var(--clay-blue-text);letter-spacing:0.02em}
-/* 5) speech-bubble: 박주임 토킹 말풍선 자막 (우측/좌측 꼬리) */
+/* 5) speech-bubble: 말하는 캐릭터 말풍선 자막 (우측/좌측 꼬리) */
 .caption-pill.cap-speech-bubble{
   position:relative;
   background:${isNight ? '#2A3242' : '#FFFFFF'};
@@ -466,7 +466,7 @@ export function pipFrame({
   id = 'pip',
   src = '',
   poster = '',
-  label = '직접 촬영 · 박주임',
+  label = '직접 촬영',
   camBadge = 'CAM',
   shape = 'card', // 'card' | 'circle'
   corner = 'bottom-right', // 'bottom-right' | 'bottom-left' | 'top-right'
@@ -490,7 +490,7 @@ export function pipFrame({
   const media = src
     ? `<video id="${id}-video" class="clip pip-media" data-start="${start}" data-duration="${duration}" data-media-start="${mediaStart}" data-track-index="${trackIndex}" src="${src}"${posterAttr} ${audioAttr} playsinline></video>`
     : placeholderHtml ||
-      `<div class="pip-media" style="display:grid;place-items:center;background:linear-gradient(145deg,#252C3A,#1B1F27)">${artImg('park-2', label, 'clay-art')}</div>`;
+      `<div class="pip-media" style="display:grid;place-items:center;background:linear-gradient(145deg,#252C3A,#1B1F27)">${artImg('neighbor-5', label, 'clay-art')}</div>`;
   const badgeHtml = shape === 'card' && camBadge ? `<span class="pip-cam-badge num" data-layout-ignore>${camBadge}</span>` : '';
   const tagHtml = label
     ? `<div class="pip-tag" data-layout-ignore><span class="pip-rec-dot" aria-hidden="true"></span><span>${label}</span></div>`
@@ -511,11 +511,11 @@ export function pipEnterMotion(id = 'pip', at = 0.28) {
   return `tl.fromTo('#${id}',{y:36,scale:0.86,opacity:0},{y:0,scale:1,opacity:1,duration:0.58,ease:'back.out(1.5)'},${at});`;
 }
 
-// ── 음성 반응형 박주임 토킹 캐릭터 PiP (14종 웹앱 표정·동작 + 4단계 입 모양·눈 깜빡임·고개·소품·이퀄라이저) ──
-export function talkingParkPip({
-  id = 'pip-park',
-  character = 'park-8', // 'park-1' ~ 'park-14'
-  label = '박주임 · 음성 연동',
+// ── 음성 반응형 말하는 캐릭터 PiP (14종 웹앱 표정·동작 + 4단계 입 모양·눈 깜빡임·고개·소품·이퀄라이저) ──
+export function talkingPip({
+  id = 'pip-talk',
+  character = 'neighbor-8', // 'neighbor-1' ~ 'neighbor-14'
+  label = '음성 연동',
   camBadge = 'VOICE · SYNC',
   shape = 'card', // 'card' | 'circle'
   corner = 'bottom-right', // 'bottom-right' | 'bottom-left' | 'top-right'
@@ -529,7 +529,7 @@ export function talkingParkPip({
   };
   const shapeCls = shape === 'circle' ? 'pip-circle' : 'pip-card';
   const stageCls = backdrop === 'light' ? 'pip-talk-stage is-light' : 'pip-talk-stage';
-  const svgHtml = ParkRig.renderCharacterSvg(character, { uid: id + '-init', label });
+  const svgHtml = TalkRig.renderCharacterSvg(character, { uid: id + '-init', label });
   const eqHtml = showEq
     ? `<div class="pip-eq" aria-hidden="true" data-layout-ignore><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span><span class="pip-eq-bar"></span></div>`
     : '';
@@ -549,13 +549,13 @@ export function talkingParkPip({
 </div>`;
 }
 
-// HyperFrames 탐색 안전(Seek-Safe) 박주임 립싱크 & 제스처 타임라인 구동
-export function talkingParkMotion(
-  id = 'pip-park',
+// HyperFrames 탐색 안전(Seek-Safe) 캐릭터 립싱크 & 제스처 타임라인 구동
+export function talkingMotion(
+  id = 'pip-talk',
   {
     script = '',
     envelope = null,
-    poses = null, // 예: [{ at: 0, pose: 'park-8' }, { at: 2.35, pose: 'park-12' }]
+    poses = null, // 예: [{ at: 0, pose: 'neighbor-8' }, { at: 2.35, pose: 'neighbor-12' }]
     enterAt = 0.24,
     talkStart = 0.36,
     talkDuration = 3.85,
@@ -570,18 +570,18 @@ export function talkingParkMotion(
   ${pipEnterMotion(id, enterAt)}
   (function(){
     const host = document.getElementById('${id}');
-    if (!host || !window.ParkJuimRig) return;
+    if (!host || !window.TalkRig) return;
     const sched = ${safeEnv}
-      ? window.ParkJuimRig.envelopeToSchedule(${safeEnv}, { start: ${talkStart}, step: 1/30 })
-      : window.ParkJuimRig.textToSchedule(${safeScript}, { start: ${talkStart}, duration: ${talkDuration} });
+      ? window.TalkRig.envelopeToSchedule(${safeEnv}, { start: ${talkStart}, step: 1/30 })
+      : window.TalkRig.textToSchedule(${safeScript}, { start: ${talkStart}, duration: ${talkDuration} });
     const poses = ${safePoses};
     const st = { t: 0 };
-    window.ParkJuimRig.applyFrame(host, 0, sched, { poses, blinkOffset: ${blinkOffset} });
+    window.TalkRig.applyFrame(host, 0, sched, { poses, blinkOffset: ${blinkOffset} });
     tl.to(st, {
       t: ${sceneDuration},
       duration: ${sceneDuration},
       ease: 'none',
-      onUpdate: () => window.ParkJuimRig.applyFrame(host, st.t, sched, { poses, blinkOffset: ${blinkOffset} }),
+      onUpdate: () => window.TalkRig.applyFrame(host, st.t, sched, { poses, blinkOffset: ${blinkOffset} }),
     }, 0);
   })();`;
 }
@@ -592,7 +592,7 @@ export function captionBar(
   text,
   {
     style = 'clay-dark',
-    speaker = '박주임',
+    speaker = '안내',
     kicker = '',
     pipSafe = false, // false | true | 'right' | 'left'
   } = {}

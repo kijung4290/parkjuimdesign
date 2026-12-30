@@ -1,37 +1,38 @@
-# Talking Park Juim Avatar · Filmed PiP & Scene Caption Guide
+# Talking Avatar · Filmed PiP & Scene Caption Guide
 
-Standard specification for combining **(1) Voice-reactive Talking Park Juim Avatar PiP (all 14 rigged web-app characters)**, **(2) Self-filmed webcam/camera footage PiP**, and **(3) 8 YouTube styles, 6 classic Clay styles and 7 effects including still captions** in Park Juim Clay Motion Graphics. See `references/pip-example.png` and `compositions/pip-demo.html` (`build-pip.mjs`).
+Standard specification for combining **(1) Voice-reactive Talking Avatar PiP (all 14 rigged web-app characters)**, **(2) Self-filmed webcam/camera footage PiP**, and **(3) 8 YouTube styles, 6 classic Clay styles and 7 effects including still captions** in Park Juim Clay Motion Graphics. See `references/pip-example.png` and `compositions/pip-demo.html` (`build-pip.mjs`).
 
-## 1. Talking Park Juim Avatar PiP (`talkingParkPip` · 14 Characters)
+## 1. Talking Avatar PiP (`talkingPip` · 14 Characters)
 
-Even without turning on a camera, all **14 Park Juim characters** (`park-1`..`park-6` portraits + `park-7`..`park-14` work poses) animate with **4 clay mouth visemes (`rest`, `sm`, `open`, `oh`)**, natural eye blinks, head nods, prop gestures, and a 5-bar live voice equalizer synced deterministically to your script or voiceover envelope.
+Even without turning on a camera, all **14 neighbor characters** (`neighbor-1`..`neighbor-6` portraits + `neighbor-7`..`neighbor-14` work poses) animate with **4 clay mouth visemes (`rest`, `sm`, `open`, `oh`)**, natural eye blinks, head nods, prop gestures, and a 5-bar live voice equalizer synced deterministically to your script or voiceover envelope.
 
-- **6 Expressions**: `park-1` (Smile), `park-2` (Glasses), `park-3` (Wink), `park-4` (Big Laugh), `park-5` (Focused), `park-6` (Surprised)
-- **8 Action Poses**: `park-7` (Laptop), `park-8` (Presenting), `park-9` (Thinking), `park-10` (Checklist), `park-11` (Searching), `park-12` (Thumbs Up), `park-13` (Guiding), `park-14` (Coffee)
+- **6 Neighbors**: `neighbor-1` (Bob Haircut), `neighbor-2` (Curly-Haired Elder), `neighbor-3` (Shopkeeper), `neighbor-4` (Top Knot), `neighbor-5` (Short Hair), `neighbor-6` (Pigtails)
+- **8 Action Poses**: `neighbor-7` (Laptop), `neighbor-8` (Presenting), `neighbor-9` (Thinking), `neighbor-10` (Checklist), `neighbor-11` (Searching), `neighbor-12` (Thumbs Up), `neighbor-13` (Guiding), `neighbor-14` (Coffee)
+- **Pose swaps**: keep the same person. 1↔7, 2↔14, 3↔10, 4·8↔12, 5·9↔13, 6↔11 (`swap` in `talk-rig.js`).
 
 ```js
-import { talkingParkPip, talkingParkMotion, captionBar, captionMotion } from './clay-motion.mjs';
+import { talkingPip, talkingMotion, captionBar, captionMotion } from './clay-motion.mjs';
 
-const pipHtml = talkingParkPip({
+const pipHtml = talkingPip({
   id: 'pip-host',
-  character: 'park-8',          // park-1 .. park-14
-  label: 'Presenter · Park Juim',
+  character: 'neighbor-8',          // neighbor-1 .. neighbor-14
+  label: 'Presenter · Resident',
   camBadge: 'VOICE · LIVE',
   shape: 'card',                // 'card' (16:9) | 'circle' (1:1)
   corner: 'bottom-right',       // 'bottom-right' | 'bottom-left' | 'top-right'
 });
 
 const motion = `
-  ${talkingParkMotion('pip-host', {
+  ${talkingMotion('pip-host', {
     script: 'Residents pick a first step and move it forward together',
-    poses: [{ at: 0, pose: 'park-8' }, { at: 2.2, pose: 'park-12' }], // Presenting -> Thumbs Up!
+    poses: [{ at: 0, pose: 'neighbor-8' }, { at: 2.2, pose: 'neighbor-12' }], // Presenting -> Thumbs Up!
     talkStart: 0.36,
     talkDuration: 3.85,
   })}
 `;
 ```
 
-> Include `<script src="assets/park-rig.js"></script>` in root `index.html` (included automatically by `build-editorial.mjs`).
+> Include `<script src="assets/talk-rig.js"></script>` in root `index.html` (included automatically by `build-editorial.mjs`).
 
 ## 2. YouTube captions by scene
 
@@ -59,7 +60,7 @@ Pair `captionBar(id, text, options)` with `captionMotion(id, options)`. Pass `pi
 | `clay-glass` | Frosted soft-clay bezel + bold blue speaker badge (`speaker`) | `blur-reveal` · `word-pop` |
 | `highlight-slab` | Tilted warm-yellow clay highlight slab behind key word | `word-pop` · `bounce-stamp` |
 | `editorial-bar` | Broadcast lower-third with vertical accent bar + `kicker` label | `typewriter` · `mask-slide` |
-| `speech-bubble` | Tactile 3D clay speech bubble next to Talking Park Juim PiP | `word-karaoke` · `mask-slide` |
+| `speech-bubble` | Tactile 3D clay speech bubble next to Talking Avatar PiP | `word-karaoke` · `mask-slide` |
 
 - **7 Effects (`effect`)**: `still` · `word-karaoke` · `word-pop` · `blur-reveal` · `typewriter` · `mask-slide` · `bounce-stamp`
 

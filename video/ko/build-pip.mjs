@@ -1,13 +1,13 @@
-// 직접 촬영 영상 및 음성 반응형 박주임 토킹 캐릭터 클레이 PiP(화면 속 화면) 데모 장면을 생성한다.
+// 직접 촬영 영상 및 음성 반응형 말하는 캐릭터 클레이 PiP(화면 속 화면) 데모 장면을 생성한다.
 // 실제 촬영 파일이 있으면 pipFrame({ src: 'assets/footage/presenter.mp4' })를 쓰고,
-// 촬영 없이 음성·대본만 있을 때는 talkingParkPip()으로 14종 박주임 캐릭터가 입 모양·고개·손동작을 맞춰 발표한다.
+// 촬영 없이 음성·대본만 있을 때는 talkingPip()으로 14종 주민 캐릭터가 입 모양·고개·손동작을 맞춰 발표한다.
 import { writeFileSync } from 'node:fs';
 import {
-  artImg, topbar, talkingParkPip, talkingParkMotion,
+  artImg, topbar, talkingPip, talkingMotion,
   captionBar, captionMotion, ambientScript, writeSceneHtml,
 } from './clay-motion.mjs';
 
-const SUB = '음성에 맞춰 박주임이 입 모양·표정·동작을 바꾸며 함께 발표합니다';
+const SUB = '음성에 맞춰 캐릭터가 입 모양·표정·동작을 바꾸며 함께 발표합니다';
 
 const extraCss = `
   .pip-demo-stage{position:absolute;left:112px;top:164px;width:1360px;height:716px;overflow:hidden;will-change:transform,opacity}
@@ -35,13 +35,13 @@ const graphicsHtml = `
   <div id="pip-demo-stage" class="clay-card-strong pip-demo-stage">
     <div class="browser-top" data-layout-ignore>
       <div class="browser-dots"><i style="background:#EE5864"></i><i style="background:#F5B82E"></i><i style="background:#22B573"></i></div>
-      <div class="browser-url">webapp.parkjuim.kr · 토킹 박주임 PiP + 직접 촬영 영상 겸용</div>
+      <div class="browser-url">webapp.parkjuim.kr · 말하는 캐릭터 PiP + 직접 촬영 영상 겸용</div>
     </div>
     <div class="pip-demo-body">
       <div class="pip-demo-left">
         <div class="pip-demo-banner">
           <div>
-            <h1 id="pip-demo-title">토킹 박주임 &amp; <span class="hl-blue">클레이 PiP</span></h1>
+            <h1 id="pip-demo-title">말하는 캐릭터 &amp; <span class="hl-blue">클레이 PiP</span></h1>
             <p data-layout-ignore>웹앱 캐릭터 14종 립싱크 · 직접 촬영 영상 · 6종 자막 이펙트</p>
           </div>
         </div>
@@ -58,16 +58,16 @@ const graphicsHtml = `
       </div>
       <div class="clay-sunken pip-demo-right" data-layout-ignore>
         <div style="font-size:20px;font-weight:900;color:var(--ink-secondary);margin-bottom:2px">PiP &amp; 자막 모드 선택</div>
-        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>토킹 박주임 PiP</b><span>talkingParkPip({ character: 'park-8' })</span></div></div>
+        <div class="clay-card pip-step-row"><span class="pip-step-num num">1</span><div><b>말하는 캐릭터 PiP</b><span>talkingPip({ character: 'neighbor-8' })</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">2</span><div><b>직접 촬영 MP4</b><span>assets/footage/presenter.mp4 자동 전환</span></div></div>
         <div class="clay-card pip-step-row"><span class="pip-step-num num">3</span><div><b>상황별 자막 8종</b><span>captionBar + captionMotion 충돌 방지</span></div></div>
       </div>
     </div>
   </div>
   <div id="pip-alt" class="pip-alt-wrap" data-layout-ignore>
-    ${talkingParkPip({
+    ${talkingPip({
       id: 'pip-bubble',
-      character: 'park-13',
+      character: 'neighbor-13',
       label: '안내 · 원형 버블',
       shape: 'circle',
       corner: 'top-right',
@@ -75,10 +75,10 @@ const graphicsHtml = `
     })}
     <span class="clay-sunken pip-alt-note">14종 표정·동작 자유 선택</span>
   </div>
-  ${talkingParkPip({
+  ${talkingPip({
     id: 'pip-speaker',
-    character: 'park-8',
-    label: '발표 · 박주임 (음성 연동)',
+    character: 'neighbor-8',
+    label: '발표 · 주민 (음성 연동)',
     camBadge: 'VOICE · LIVE',
     shape: 'card',
     corner: 'bottom-right',
@@ -86,15 +86,15 @@ const graphicsHtml = `
 `;
 
 const textHtml = `
-  ${topbar('pip-demo', 1, 1, '토킹 박주임 · 클레이 PiP')}
-  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: '박주임', pipSafe: true })}
+  ${topbar('pip-demo', 1, 1, '말하는 캐릭터 · 클레이 PiP')}
+  ${captionBar('pip-demo', SUB, { style: 'yt-shorts', speaker: '주민', pipSafe: true })}
 `;
 
 const motionJs = `
   ${ambientScript('pip-demo', 1, 1, { customCaption: true })}
   tl.fromTo('#pip-demo-stage',{y:30,opacity:0},{y:0,opacity:1,duration:0.6,ease:'power3.out'},0.05);
-  ${talkingParkMotion('pip-bubble', { script: SUB, poses: [{ at: 0, pose: 'park-13' }, { at: 2.4, pose: 'park-4' }], enterAt: 0.2, blinkOffset: 0.3 })}
-  ${talkingParkMotion('pip-speaker', { script: SUB, poses: [{ at: 0, pose: 'park-8' }, { at: 2.5, pose: 'park-12' }], enterAt: 0.32, blinkOffset: 1.1 })}
+  ${talkingMotion('pip-bubble', { script: SUB, poses: [{ at: 0, pose: 'neighbor-13' }, { at: 2.4, pose: 'neighbor-5' }], enterAt: 0.2, blinkOffset: 0.3 })}
+  ${talkingMotion('pip-speaker', { script: SUB, poses: [{ at: 0, pose: 'neighbor-8' }, { at: 2.5, pose: 'neighbor-12' }], enterAt: 0.32, blinkOffset: 1.1 })}
   ${captionMotion('pip-demo', { effect: 'word-karaoke', at: 0.22, talkStart: 0.36, talkDuration: 3.85 })}
 `;
 
@@ -103,7 +103,7 @@ writeFileSync(
   writeSceneHtml({
     id: 'pip-demo',
     lang: 'ko',
-    title: '토킹 박주임 & 직접 촬영 · 클레이 PiP 데모',
+    title: '말하는 캐릭터 & 직접 촬영 · 클레이 PiP 데모',
     duration: 5,
     theme: 'day',
     extraCss,

@@ -1,6 +1,6 @@
 # Park Juim Clay Motion Graphics
 
-The light cover uses a red pin over a sunny neighborhood map. The dark cover uses a glowing heart connecting windows at night. Keep both covers free of characters and statistics.
+The light cover shows a clay village and heart pin on cream. The dark cover shows a slate-blue evening village with a heart of small bulbs. Use muted colors instead of primaries or neon. Keep both covers free of characters and statistics.
 
 Light example `references/thumbnail.png` · Dark example `references/thumbnail-dark.png`
 
@@ -30,7 +30,7 @@ npm run dev
 
 ## Bundled Clay Assets (`assets/art/`)
 
-- 14 Park Juim clay character SVGs (`park-1.svg` – `park-14.svg`)
+- 14 neighbor clay character SVGs (`neighbor-1.svg` – `neighbor-14.svg`)
 - 24 clay work icon SVGs (`home.svg`, `people.svg`, `chat.svg`, `list.svg`, `heart.svg`, etc.)
 - Pretendard Variable font (`assets/fonts/PretendardVariable.woff2`)
 - Local GSAP 3.14.2 (`assets/gsap.min.js`)

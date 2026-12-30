@@ -2,7 +2,8 @@
 
 | Asset | Source or license notice |
 | --- | --- |
-| 14 Park Juim Clay Characters (`assets/art/park-1..14.svg`) | Park Juim Clay Kit (`avatars/`) vector originals |
+| 14 Clay Neighbor Characters (`assets/art/neighbor-1..14.svg`) | Original vectors drawn by `assets/talk-rig.js` |
+| 3 Cover images (`assets/neighborhood*.webp`) | Cream and evening covers are original 3D scenes; the white cover is the earlier artwork with muted colors |
 | 24 Clay Work Icons (`assets/art/*.svg`) | Park Juim Clay Kit (`icons/`) vector originals |
 | Pretendard Variable (`assets/fonts/PretendardVariable.woff2`) | Kil Hyung-jin, SIL Open Font License 1.1 ([Bundled license](assets/fonts/Pretendard-OFL.txt)) |
 | GSAP 3.14.2 (`assets/gsap.min.js`) | GreenSock Standard License ([License](https://gsap.com/standard-license/)) |

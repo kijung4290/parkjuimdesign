@@ -1,6 +1,6 @@
 # 박주임 클레이 모션그래픽
 
-밝은 표지는 노란 지도와 빨간 핀, 어두운 표지는 남색 배경과 창문을 잇는 하트 조명을 사용합니다. 표지에는 캐릭터나 통계 카드를 넣지 않습니다.
+밝은 표지는 미색 바탕의 점토 마을과 하트 핀, 어두운 표지는 회청색 저녁 마을과 작은 전구 하트를 사용합니다. 원색과 네온 대신 채도를 낮춘 색을 씁니다. 표지에는 캐릭터나 통계 카드를 넣지 않습니다.
 
 밝은 표지 예시 `references/thumbnail.png` · 어두운 표지 예시 `references/thumbnail-dark.png`
 
@@ -29,7 +29,7 @@ npm run dev
 
 ## 포함된 클레이 자산 (`assets/art/`)
 
-- 박주임 캐릭터 SVG 14종 (`park-1.svg` ~ `park-14.svg`)
+- 주민 캐릭터 SVG 14종 (`neighbor-1.svg` ~ `neighbor-14.svg`)
 - 업무 아이콘 SVG 24종 (`home.svg`, `people.svg`, `chat.svg`, `list.svg`, `heart.svg` 등)
 - Pretendard Variable 글꼴 (`assets/fonts/PretendardVariable.woff2`)
 - 로컬 GSAP 3.14.2 (`assets/gsap.min.js`)

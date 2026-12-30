@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import {
   artImg, topbar, captionPill, captionBar, captionMotion,
-  talkingParkPip, talkingParkMotion,
+  talkingPip, talkingMotion,
   cursorSvg, ambientScript, writeSceneHtml,
   disneySquashPop, staggerBlurIn, slowDrift, parallaxDrift, speedRampScale,
   hardCutPunch3d, dollyZoom3d, typewriterCue, stopMotionStep,
@@ -55,8 +55,8 @@ const scenes = [
           <circle id="people-dot" cx="486" cy="346" r="9" fill="#3B86F7"/>
         </svg>
         <div id="people-worker" class="clay-sunken p-avatar-box z-pop">
-          <div class="p-avatar-img">${artImg('park-13', '안내하는 박주임')}</div>
-          <span class="p-avatar-tag" data-layout-ignore>사회복지사 · 박주임</span>
+          <div class="p-avatar-img">${artImg('neighbor-13', '안내하는 사회복지사')}</div>
+          <span class="p-avatar-tag" data-layout-ignore>사회복지사</span>
         </div>
         <div id="people-center" class="clay-card p-center-box z-pop">
           <div class="clay-icon-badge p-center-ico">${artImg('home', '복지관', '')}</div>
@@ -143,7 +143,7 @@ const scenes = [
     `,
     graphicsHtml: `
       <div id="listen-card" class="clay-card-strong l-card">
-        <div id="listen-worker" class="l-avatar">${artImg('park-2', '경청하는 박주임')}</div>
+        <div id="listen-worker" class="l-avatar">${artImg('neighbor-5', '경청하는 사회복지사')}</div>
         <div class="l-info" data-layout-ignore>
           <span class="l-badge">● 실시간 경청 중</span>
           <div class="clay-sunken l-eq" aria-hidden="true">
@@ -184,7 +184,7 @@ const scenes = [
           <span class="k-mask"><span id="listen-l2" class="k-line hl-blue">이야기를 듣고</span></span>
         </h1>
       </div>
-      ${captionBar('listen', '불편한 점, 바라는 일, 동네의 가능성을 함께 듣습니다', { style: 'yt-interview', speaker: '박주임' })}`,
+      ${captionBar('listen', '불편한 점, 바라는 일, 동네의 가능성을 함께 듣습니다', { style: 'yt-interview', speaker: '사회복지사' })}`,
     motionJs: `
       ${ambientScript('listen', 2, TOTAL, { customCaption: true })}
       ${captionMotion('listen', { effect: 'mask-slide', at: 0.2 })}
@@ -268,9 +268,9 @@ const scenes = [
         <div id="gather-team" class="clay-card-strong g-team">
           <span class="clay-pill clay-pill-blue">같이 해볼까요?</span>
           <div class="g-faces">
-            <div id="gather-f1" class="g-face">${artImg('park-3', '이웃 1')}</div>
-            <div id="gather-f2" class="g-face-mid">${artImg('park-4', '이웃 2')}</div>
-            <div id="gather-f3" class="g-face">${artImg('park-1', '이웃 3')}</div>
+            <div id="gather-f1" class="g-face">${artImg('neighbor-1', '이웃 1')}</div>
+            <div id="gather-f2" class="g-face-mid">${artImg('neighbor-2', '이웃 2')}</div>
+            <div id="gather-f3" class="g-face">${artImg('neighbor-3', '이웃 3')}</div>
           </div>
         </div>
         <div class="g-mini-grid" data-layout-ignore>
@@ -374,7 +374,7 @@ const scenes = [
         </div>
       </div>
       <div id="connect-n1" class="clay-card-strong c-node c-n1">
-        <div style="width:106px;height:112px;flex:none">${artImg('park-1', '주민')}</div>
+        <div style="width:106px;height:112px;flex:none">${artImg('neighbor-1', '주민')}</div>
         <div>
           <h2>지역 주민</h2>
           <p data-layout-ignore>골목의 주인 · 활동가</p>
@@ -406,7 +406,7 @@ const scenes = [
         <span>·</span>
         <span style="color:var(--clay-green-text)">연결 완료</span>
       </div>
-      ${talkingParkPip({ id: 'connect-pip', character: 'park-13', label: '박주임 · 안내', shape: 'circle', corner: 'bottom-left' })}`,
+      ${talkingPip({ id: 'connect-pip', character: 'neighbor-13', label: '사회복지사 · 안내', shape: 'circle', corner: 'bottom-left' })}`,
     textHtml: `
       ${topbar('connect', 4, TOTAL, '연결')}
       <div class="c-head">
@@ -414,10 +414,10 @@ const scenes = [
           <span class="k-mask"><span id="connect-l1" class="k-line">주민·가게·기관의 <span class="hl-blue">힘을 연결하고</span></span></span>
         </h1>
       </div>
-      ${captionBar('connect', '마을 안의 사람과 자원을 하나의 네트워크로 잇습니다', { style: 'yt-narration', speaker: '박주임 · 음성 연동', pipSafe: 'left' })}`,
+      ${captionBar('connect', '마을 안의 사람과 자원을 하나의 네트워크로 잇습니다', { style: 'yt-narration', speaker: '음성 연동', pipSafe: 'left' })}`,
     motionJs: `
       ${ambientScript('connect', 4, TOTAL, { customCaption: true })}
-      ${talkingParkMotion('connect-pip', { script: '마을 안의 사람과 자원을 하나의 네트워크로 잇습니다', poses: [{ at: 0, pose: 'park-13' }, { at: 2.5, pose: 'park-4' }], enterAt: 0.26 })}
+      ${talkingMotion('connect-pip', { script: '마을 안의 사람과 자원을 하나의 네트워크로 잇습니다', poses: [{ at: 0, pose: 'neighbor-13' }, { at: 2.5, pose: 'neighbor-5' }], enterAt: 0.26 })}
       ${captionMotion('connect', { effect: 'still', at: 0.22 })}
       ${camera3dOrbit('#connect-world', { ryFrom: -3.6, ryTo: 3.6, rxFrom: 2.2, rxTo: -1.6, zFrom: -24, zTo: 18, at: 0.02, duration: 4.55 })}
       ${slowDrift('#connect-grid', { scale: 1.05, x: -16, y: -8, duration: 4.7 })}
@@ -472,7 +472,7 @@ const scenes = [
     `,
     graphicsHtml: `
       <div id="act-actor" class="clay-card-strong a-actor-card">
-        <div id="act-worker">${talkingParkPip({ id: 'act-pip', character: 'park-8', label: '발표 · 박주임', camBadge: 'LIVE · PiP', shape: 'card', corner: 'bottom-left' }).replace('class="pip-shell ', 'class="pip-shell a-pip-host ')}</div>
+        <div id="act-worker">${talkingPip({ id: 'act-pip', character: 'neighbor-8', label: '발표 · 주민', camBadge: 'LIVE · PiP', shape: 'card', corner: 'bottom-left' }).replace('class="pip-shell ', 'class="pip-shell a-pip-host ')}</div>
         <div class="a-actor-copy">
           <strong>작은 변화부터 직접</strong>
           <p data-layout-ignore>주민이 만든 계획이<br>매달 눈에 보이는 성과로 이어집니다</p>
@@ -529,7 +529,7 @@ const scenes = [
       ${captionBar('act', '계획에서 멈추지 않고, 주민이 직접 움직입니다', { style: 'yt-guide', kicker: '실천' })}`,
     motionJs: `
       ${ambientScript('act', 5, TOTAL, { customCaption: true })}
-      ${talkingParkMotion('act-pip', { script: '계획에서 멈추지 않고, 주민이 직접 움직입니다', poses: [{ at: 0, pose: 'park-8' }, { at: 2.15, pose: 'park-12' }], enterAt: 0.36 })}
+      ${talkingMotion('act-pip', { script: '계획에서 멈추지 않고, 주민이 직접 움직입니다', poses: [{ at: 0, pose: 'neighbor-8' }, { at: 2.15, pose: 'neighbor-12' }], enterAt: 0.36 })}
       ${captionMotion('act', { effect: 'mask-slide', at: 0.2, talkStart: 0.38, talkDuration: 3.4 })}
       tl.fromTo('#act-l1',{y:'110%'},{y:'0%',duration:0.6,ease:'power4.out'},0.05);
       tl.fromTo('#act-l2',{y:'110%'},{y:'0%',duration:0.66,ease:'power4.out'},0.16);
@@ -573,9 +573,9 @@ const scenes = [
         <div class="t-glow" aria-hidden="true"></div>
         <div id="together-heart" class="t-heart love">${artImg('heart', '함께하는 마음')}</div>
         <div class="t-trio">
-          <div id="together-p1" class="t-p1">${artImg('park-3', '박주임 윙크')}</div>
-          <div id="together-p2" class="t-p2">${artImg('park-2', '박주임 둥근 안경')}</div>
-          <div id="together-p3" class="t-p3">${artImg('park-4', '박주임 활짝 웃음')}</div>
+          <div id="together-p1" class="t-p1">${artImg('neighbor-6', '어린이')}</div>
+          <div id="together-p2" class="t-p2">${artImg('neighbor-4', '올림머리 청년')}</div>
+          <div id="together-p3" class="t-p3">${artImg('neighbor-5', '짧은 머리 청년')}</div>
         </div>
         <div id="together-pl" class="clay-pill clay-pill-dark t-pill-l" data-layout-ignore>✦ 혼자보다, 함께</div>
         <div id="together-pr" class="clay-pill clay-pill-blue t-pill-r" data-layout-ignore>✦ 주민 곁에서</div>
@@ -636,7 +636,7 @@ const hosts = scenes
 
 writeFileSync(
   'index.html',
-  `<!doctype html><html lang="ko" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>주민의 연결에서 시작되는 변화</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><script src="assets/park-rig.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
+  `<!doctype html><html lang="ko" data-clay-theme="${THEME}" data-composition-variables='${JSON.stringify(variables)}'><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>주민의 연결에서 시작되는 변화</title><script src="assets/gsap.min.js"></script><script src="assets/clay-3d.js"></script><script src="assets/talk-rig.js"></script><style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:${ROOT_BG}}.clip{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">${hosts}</div><script>const tl=gsap.timeline({paused:true});window.__timelines['main']=tl;</script></body></html>`
 );
 
 writeFileSync(

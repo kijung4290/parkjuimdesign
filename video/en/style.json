@@ -67,8 +67,8 @@
     "engine": "clay-motion.mjs",
     "directory": "assets/art",
     "avatars": [
-      "park-1", "park-2", "park-3", "park-4", "park-5", "park-6", "park-7",
-      "park-8", "park-9", "park-10", "park-11", "park-12", "park-13", "park-14"
+      "neighbor-1", "neighbor-2", "neighbor-3", "neighbor-4", "neighbor-5", "neighbor-6", "neighbor-7",
+      "neighbor-8", "neighbor-9", "neighbor-10", "neighbor-11", "neighbor-12", "neighbor-13", "neighbor-14"
     ],
     "icons": [
       "approve", "bell", "book", "budget", "calculator", "calendar", "camera", "chart",
