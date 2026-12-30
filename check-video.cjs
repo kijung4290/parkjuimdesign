@@ -127,9 +127,19 @@ assert.throws(()=>execFileSync(process.execPath,[script,'video',path.join(work,'
    assert((await v.getAttribute('poster')).endsWith('/thumbnail.png'))
    await p.waitForFunction(()=>document.querySelector('#exampleVideo')?.getAttribute('src')?.includes('example-video.mp4')&&document.querySelector('#exampleVideo')?.readyState>=1)
    assert.equal(await p.locator('a[href$="/releases/latest/download/'+lang+'.zip"]').count(),1)
-   assert.equal(await p.locator('a[download][href$=".mp4"]').count(),1)
-   assert.equal(await p.locator('.storyboard-strip img').count(),5)
-   assert.equal(await p.locator('#pipPreview').count(),1)
+   assert.equal(await p.locator('.tpl').count(),2)
+   for(const id of ['minimal','example'])assert.equal(await p.locator('#'+id+'Section a[download][href$=".mp4"]').count(),1)
+   assert.equal(await p.locator('a[href$="/parkjuim-design.zip"]').count(),1)
+   assert.equal(await p.locator('#clayScenes img').count(),4)
+   assert((await p.locator('#storyboard').getAttribute('src')).startsWith(lang+'/references/storyboard'))
+   assert.equal(await p.locator('#thumbRow img').count(),6)
+   // 빈 문구가 없고, 접어 둔 구역은 주소로 바로 열려야 한다.
+   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('[data-i18n],code[id]')].filter(e=>!e.textContent.trim()).map(e=>e.dataset.i18n||e.id)),[])
+   for(const id of ['clayScenes','pipSection','motion24Section']){
+    await p.evaluate(h=>{location.hash=h},id)
+    await p.waitForFunction(h=>{const e=document.getElementById(h);return (e.closest('details')||e.querySelector('details')).open},id)
+    assert.equal(await p.evaluate(()=>document.documentElement.lang),lang,'구역 이동으로 언어가 바뀌면 안 된다')
+   }
    for(const suffix of ['','-white','-dark']){
     const id=suffix==='-white'?'White':suffix?'Dark':''
     const expected=lang+'/references/thumbnail'+suffix+'.png'

@@ -444,22 +444,8 @@
     body.night-mode #theme .icon-moon { display: none; }
     body.night-mode #theme .icon-sun { display: block; color: var(--clay-yellow); }
 
-    /* 히어로 섹션 */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      align-items: center;
-      gap: 34px;
-      padding: 34px 0 42px;
-    }
-
-    .hero small {
-      display: block;
-      font-size: 13px;
-      font-weight: 850;
-      letter-spacing: 2px;
-      color: var(--clay-blue-text);
-    }
+    /* 첫 화면 */
+    .hero { padding: 34px 0 28px; }
 
     h1 {
       font-size: clamp(36px, 4.6vw, 60px);
@@ -477,15 +463,16 @@
       font-size: 17.5px;
       color: var(--ink-secondary);
       letter-spacing: -0.02em;
-      max-width: 540px;
+      max-width: 760px;
+      word-break: keep-all;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
+    .page-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .page-jump a {
+      padding: 8px 14px; border-radius: 999px; background: var(--surface-card); color: var(--ink-secondary);
+      font-size: 14px; font-weight: 750; text-decoration: none; box-shadow: 2px 4px 9px var(--shadow-drop), inset 1.5px 2px 4px var(--inner-light);
     }
+    .page-jump a:hover { color: var(--clay-blue-text); }
 
     .pj-nav-dock {
       display: flex;
@@ -530,41 +517,52 @@
       .lang-btn { font-size: 11.5px; padding: 5px 9px; }
     }
 
-    /* 영상 무대 프레임 */
-    .paper-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--surface-sub);
-      border-radius: 16px;
-      border: 1.5px solid var(--paper-border);
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(20, 22, 26, 0.04);
-    }
+    /* 템플릿 카드 두 장: 줄마다 높이를 맞춘다 */
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 24px; }
+    .tpl { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 14px; padding: 24px 26px 26px; min-width: 0; align-content: start; }
+    .tpl > * { min-width: 0; }
+    .tpl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-height: 40px; }
+    .tpl-meta { font-size: 14px; font-weight: 650; color: var(--ink-secondary); }
+    .tpl-top .vtheme-switch { margin-left: auto; }
+    .tpl h2 { font-size: 26px; font-weight: 850; letter-spacing: -0.045em; line-height: 1.3; }
+    .tpl-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #fff; border: 1.5px solid var(--paper-border); }
+    .tpl-points { margin: 0; padding-left: 20px; display: grid; gap: 5px; font-size: 15px; line-height: 1.55; color: var(--ink-secondary); align-content: start; }
+    .tpl-points li::marker { color: var(--clay-blue); }
+    .tpl-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: start; }
+    .tpl-label { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--ink-secondary); }
+    .cmd-block.is-prompt { align-items: flex-start; }
+    .cmd-block.is-prompt pre { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: Pretendard, sans-serif; font-weight: 550; font-size: 14px; line-height: 1.6; }
+    .cmd-block.is-prompt code { font: inherit; }
+    .panel-lead, .tpl-points, .fold > summary > span, .fold-text { word-break: keep-all; }
 
-    .paper-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    /* 접어 두는 구역 */
+    .fold > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::after { content: '+'; grid-area: 1 / 2 / span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--clay-blue-soft); color: var(--clay-blue-text); font-size: 21px; font-weight: 700; line-height: 1; }
+    .fold[open] > summary::after { content: '−'; }
+    .fold > summary > :first-child { font-size: 19px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.35; }
+    .fold > summary > h2:first-child { font-size: 24px; }
+    .fold > summary > span { grid-column: 1; font-size: 15px; color: var(--ink-secondary); }
+    .fold > summary:focus-visible { outline: 3px solid var(--clay-blue); outline-offset: 6px; border-radius: 12px; }
+    .fold-inner { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(137, 150, 172, 0.28); }
+    .fold-inner > summary > :first-child { font-size: 17px; }
+    .fold-text { margin: 14px 0 12px; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.6; }
+    .fold-link { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 750; color: var(--clay-blue-text); }
 
-    #thumbSection { scroll-margin-top:20px }
-    #thumbSection h3 { margin:20px 0 10px; font-size:17px }
-    .prompt-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
-    #shortExamples { grid-template-columns:repeat(5,minmax(0,1fr)) }
-    .prompt-grid a { display:block; border-radius:15px; overflow:hidden; box-shadow:0 4px 10px #15204024 }
-    .prompt-grid img { display:block; width:100%; height:auto }
-    .prompt-grid a:is(:hover,:focus-visible) { outline:3px solid #487bf6; outline-offset:3px }
-    .intro-covers summary { cursor:pointer; font-weight:750; margin:22px 0 10px }
-    @media(max-width:880px) {
-      .prompt-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
-      #shortExamples { grid-template-columns:repeat(2,minmax(0,1fr)) }
-    }
-    @media(max-width:540px) { .prompt-grid { grid-template-columns:1fr } }
+    #minimalSection, #exampleSection, #talkCaptionStudio, #thumbSection, #motion24Section, #usageSection, #clayScenes, #pipSection { scroll-margin-top: 20px; }
+    /* 가로·세로 썸네일을 한 줄에 같은 높이로 놓는다 */
+    .thumb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1.7778fr)) repeat(4, minmax(0, 0.5625fr)); gap: 12px; }
+    .thumb-row a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 10px #15204024; }
+    .thumb-row img { display: block; width: 100%; height: auto; }
+    .thumb-row a:is(:hover, :focus-visible) { outline: 3px solid #487bf6; outline-offset: 3px; }
+    .m24-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .m24-grid .style-card { padding: 16px; gap: 8px; }
+    .m24-grid .style-index { width: auto; padding: 0 11px; height: 30px; align-self: flex-start; white-space: nowrap; }
+    .usage-box .usage-label { font-weight: 800; font-size: 14px; margin: 2px 0 -4px; }
     .thumb-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
-    .thumb-grid .storyboard-strip { margin-top:0 }
-    .thumb-grid .btn { margin-top:14px; width:100%; justify-content:center }
+    .thumb-grid { margin-top:16px }
+    .thumb-grid .storyboard-strip { margin:0 }
+    .thumb-grid .btn { margin-top:10px; width:100%; justify-content:center }
     @media (max-width:760px) { .thumb-grid { grid-template-columns:1fr } }
 
     .storyboard-strip {
@@ -592,24 +590,6 @@
       height: auto;
       border-radius: 12px;
       border: 1.5px solid var(--paper-border);
-    }
-
-    .hero-stage {
-      padding: 14px;
-      min-width: 0;
-    }
-
-    .stage-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 0 4px;
-      font-size: 13px;
-      color: var(--ink-secondary);
-      font-weight: 600;
-      flex-wrap: wrap;
     }
 
     /* 섹션 공통 레이아웃 */
@@ -654,116 +634,6 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-    }
-
-    /* 16:9 영상 플레이어 */
-    .video-stage {
-      padding: 14px;
-      border-radius: 20px;
-      margin-top: 16px;
-    }
-
-    .video-shell {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #1B1F27;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid var(--paper-border);
-    }
-
-    .video-player {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #1B1F27;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .helper-note {
-      margin-top: 14px;
-      padding: 14px 16px;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
-
-    .helper-note code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.9em;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface-card);
-      color: var(--ink-primary);
-      font-weight: 700;
-    }
-
-    /* 스토리보드 소개 스트립 */
-    .storyboard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .storyboard-card {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .storyboard-card .paper-frame {
-      border-radius: 12px;
-    }
-
-    .storyboard-card h3 {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .storyboard-card p {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    /* 4종 스타일 특징 그리드 */
-    .minimal-stage {
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .minimal-player {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      background: #ffffff;
-    }
-
-    .minimal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .style-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
     }
 
     .style-card {
@@ -921,15 +791,9 @@
 
     /* 반응형 브레이크포인트 */
     @media (max-width: 1020px) {
-      .hero {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-        padding: 26px 0 34px;
-      }
-
-      .style-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .tpl-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+      .tpl { grid-row: auto; grid-template-rows: none; }
+      .m24-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
       .usage-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -964,9 +828,7 @@
         font-size: 13px;
       }
 
-      .hero small {
-        font-size: 12px;
-      }
+      .hero { padding: 24px 0 20px; }
 
       .hero-desc {
         font-size: 15.5px;
@@ -988,14 +850,12 @@
         font-size: 20px;
       }
 
-      .storyboard-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .style-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-      }
+      .tpl { padding: 20px 18px 22px; }
+      .tpl-actions { gap: 7px; }
+      .tpl-actions .btn { flex: 1 1 auto; padding: 11px 10px; font-size: 14px; }
+      .thumb-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+      .thumb-row .is-wide { grid-column: span 2; }
+      .m24-grid { grid-template-columns: minmax(0, 1fr); }
 
       .npm-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1441,209 +1301,107 @@
       </div>
     </header>
 
-    <!-- 히어로: 클레이 모션그래픽 소개 및 대표 장면 미리보기 -->
+    <!-- 첫 화면: 소개와 바로가기 -->
     <section class="hero" aria-labelledby="heroHeading">
-      <div>
-        <small data-i18n="eyebrow">PARK JUIM &nbsp; / &nbsp; CLAY MOTION GRAPHICS</small>
-        <h1 id="heroHeading"><span data-i18n="heroTitle">박주임 영상</span><span class="accent-dot" aria-hidden="true">.</span></h1>
-        <p class="hero-desc" data-i18n="heroDesc">
-          웹앱 키트와 같은 무광 점토 질감, 3D 점토 주민 캐릭터 14종·아이콘 24종, 키네틱 벤토·커서 인터랙션·밤 모드 피날레를 담은 1080p 30fps 클레이 모션그래픽 템플릿입니다.
-        </p>
-        <div class="hero-badges">
-          <span class="badge badge-ink num">1080p · 30fps</span>
-          <span class="badge badge-blue" data-i18n="badgeStyle">무광 점토 · 3D 캐릭터 14 · 아이콘 24</span>
-          <span class="badge badge-green" data-i18n="badgeTopic">키네틱 벤토 · 밤 모드 피날레</span>
-          <span class="badge badge-yellow" data-i18n="badgeLang">한국어 · English</span>
-          <a class="badge badge-blue" href="#youtubeCaptions" data-i18n="ytJump">상황별 자막 8종 보기 ↓</a>
-          <a class="badge badge-blue" href="thumbnails/" data-i18n="galleryLink">썸네일 14종 · 프롬프트 보기 ↗</a>
-        </div>
-      </div>
-
-      <div class="clay-surface hero-stage">
-        <div class="paper-frame">
-          <img id="scene" width="1920" height="1080" alt="">
-        </div>
-        <div class="stage-caption">
-          <span data-i18n="stageCaptionLeft">클레이 모션그래픽 · 3D 대시보드 &amp; 벤토 프리뷰</span>
-          <span class="num">16:9 · 1080p · 30fps</span>
-        </div>
-      </div>
+      <h1 id="heroHeading"><span data-i18n="heroTitle">박주임 영상</span><span class="accent-dot" aria-hidden="true">.</span></h1>
+      <p class="hero-desc" data-i18n="heroDesc">용도에 맞는 템플릿을 골라 편집본을 받으세요. 요청문을 복사해 AI에게 맡겨도 됩니다.</p>
+      <nav class="page-jump" data-i18n-aria="jumpAria" aria-label="이 페이지에서 이동">
+        <a href="#talkCaptionStudio" data-i18n="jumpStudio">자막·캐릭터</a>
+        <a href="#thumbSection" data-i18n="jumpThumb">썸네일</a>
+        <a href="#motion24Section" data-i18n="jumpMotion">모션 24선</a>
+        <a href="#usageSection" data-i18n="jumpUsage">설치와 사용법</a>
+      </nav>
     </section>
 
     <div class="section-stack">
-      <section id="thumbSection" class="clay-surface panel" aria-labelledby="thumbHeading">
-        <div class="panel-head">
+      <!-- 1. 템플릿 두 가지. 두 카드는 같은 순서(쓰임 → 영상 → 특징 → 받기 → 요청문)로 맞춘다. -->
+      <div class="tpl-grid">
+        <section id="minimalSection" class="clay-surface tpl" aria-labelledby="minimalHeading">
+          <div class="tpl-top">
+            <span class="badge badge-blue" data-i18n="minUse">설명 영상</span>
+            <span class="tpl-meta" data-i18n="minMeta">56초 · 내레이션</span>
+          </div>
           <div>
-            <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 썸네일</h2>
-            <p class="panel-lead" data-i18n="galleryLead">이미지를 누르면 해당 장면의 프롬프트를 보고 제목을 바꿔 복사할 수 있어요.</p>
+            <h2 id="minimalHeading" data-i18n="minHeading">미니멀 템플릿</h2>
+            <p class="panel-lead" data-i18n="minLead">흰 배경에 단어 하나, 그리고 화면 녹화. 사용법 안내, 강의, 자기소개처럼 설명에 집중하는 영상에 씁니다.</p>
           </div>
-          <a class="btn btn-primary" href="thumbnails/" data-i18n="galleryLink">썸네일 14종 · 프롬프트 보기 ↗</a>
-        </div>
-        <h3 data-i18n="wideLabel">일반 영상 · 16:9</h3>
-        <div class="prompt-grid" id="wideExamples"></div>
-        <h3>Shorts · 9:16</h3>
-        <div class="prompt-grid" id="shortExamples"></div>
-        <script src="../skills/parkjuim-design/references/thumbnails.js"></script>
-        <script>
-          for (const { id, title, format } of thumbnailKit.examples) {
-            const link = document.createElement('a');
-            link.href = 'thumbnails/?example=' + encodeURIComponent(id);
-            const image = format === 'short' ? new Image(1080,1920) : new Image(1280,720);
-            image.alt = title;
-            image.loading = 'lazy';
-            image.src = '../skills/parkjuim-design/references/thumbnails/' + id + '.jpg';
-            link.append(image);
-            document.getElementById(format + 'Examples').append(link);
-          }
-        </script>
-        <details class="intro-covers">
-          <summary data-i18n="introLabel">클레이 영상 표지 3종 · 1920 × 1080 PNG</summary>
-            <p class="panel-lead" data-i18n="thumbLead">밝은 표지는 흰 배경과 미색 배경 중에서 고르세요. 어두운 표지는 회청색 저녁 마을에 작은 전구로 하트를 그렸습니다.</p>
-          <div class="thumb-grid">
-            <div class="clay-sunken storyboard-strip">
-              <div class="storyboard-strip-head"><span data-i18n="thumbWhite">흰 배경</span></div>
-              <img id="thumbPreviewWhite" src="ko/references/thumbnail-white.png" alt="흰 배경 위 점토 마을과 하트" loading="lazy" width="1920" height="1080">
-              <a id="thumbSectionDownloadWhite" class="btn btn-primary" href="ko/references/thumbnail-white.png" download="community-organizing-ko-thumbnail-white.png" data-i18n="thumbWhiteDownload">흰 배경 PNG ↓</a>
-            </div>
-            <div class="clay-sunken storyboard-strip">
-              <div class="storyboard-strip-head"><span data-i18n="thumbLight">미색 배경</span></div>
-              <img id="thumbPreview" src="ko/references/thumbnail.png" alt="하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목" loading="lazy" width="1920" height="1080">
-              <a id="thumbSectionDownload" class="btn btn-primary" href="ko/references/thumbnail.png" download="community-organizing-ko-thumbnail.png" data-i18n="thumbDayDownload">미색 배경 PNG ↓</a>
-            </div>
-            <div class="clay-sunken storyboard-strip">
-              <div class="storyboard-strip-head"><span data-i18n="thumbDark">저녁 배경</span></div>
-              <img id="thumbPreviewDark" src="ko/references/thumbnail-dark.png" alt="저녁 마을 위 하트 모양 전구와 ‘이웃은 어떻게 연결될까?’ 제목" loading="lazy" width="1920" height="1080">
-              <a id="thumbSectionDownloadDark" class="btn btn-primary" href="ko/references/thumbnail-dark.png" download="community-organizing-ko-thumbnail-dark.png" data-i18n="thumbNightDownload">저녁 배경 PNG ↓</a>
-            </div>
+          <video id="minimalVideo" class="tpl-video" src="minimal/references/example-video.mp4" poster="minimal/references/thumbnail.png" controls playsinline preload="metadata" width="1920" height="1080" data-i18n-aria="minVideoAria" aria-label="미니멀 템플릿 예제 영상"></video>
+          <ul class="tpl-points">
+            <li data-i18n="minP1">제목은 화면 가운데 단어 하나로 보여 줍니다.</li>
+            <li data-i18n="minP2">녹화한 화면을 그대로 쓰고 커서로 시선을 이끕니다.</li>
+            <li data-i18n="minP3">녹화와 내레이션 길이에 맞춰 장면 길이가 바뀝니다.</li>
+          </ul>
+          <div class="tpl-actions">
+            <a class="btn btn-primary" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip" download="parkjuim-minimal-video.zip" data-i18n="tplZip">편집본 ZIP ↓</a>
+            <a id="minimalMp4" class="btn btn-secondary" href="minimal/references/example-video.mp4" download="parkjuim-minimal-ko.mp4" data-i18n="tplMp4">예제 영상 ↓</a>
+            <a class="btn btn-secondary" href="https://github.com/kijung4290/parkjuimdesign/blob/main/video/minimal/README.md" data-i18n="tplGuide">사용법 ↗</a>
           </div>
-        </details>
-      </section>
-      <!-- 섹션 1: 예제 영상 재생·다운로드 및 6장면 스토리보드 -->
-      <section id="exampleSection" class="clay-surface panel" aria-labelledby="exampleHeading"></section>
-
-      <!-- 섹션 1-2: 미니멀 템플릿 (흰 배경 · 얇은 글씨 · 스크린캐스트) -->
-      <section id="minimalSection" class="clay-surface panel" aria-labelledby="minimalHeading">
-        <div class="panel-head"><div>
-          <h2 id="minimalHeading" data-i18n="minHeading">미니멀 템플릿 · 흰 배경과 스크린캐스트</h2>
-          <p class="panel-lead" data-i18n="minLead">클레이와 별도인 두 번째 영상 템플릿입니다. 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄운 정지 화면과 효과 없는 화면 녹화로, 내레이션에 집중하는 강의·자기소개 영상을 만듭니다.</p>
-        </div><span class="badge badge-blue num">1920 × 1080 · 30fps · Voice</span></div>
-        <div class="clay-sunken minimal-stage">
-          <video id="minimalVideo" class="minimal-player" src="minimal/references/example-video.mp4" poster="minimal/references/thumbnail.png" controls playsinline preload="metadata" width="1920" height="1080" data-i18n-aria="minVideoAria" aria-label="미니멀 템플릿 예제 영상"></video>
-        </div>
-        <div class="style-grid">
-          <article class="clay-sunken style-card">
-            <span class="style-index num">01</span>
-            <h3 data-i18n="minR1T">순백색 배경</h3>
-            <p data-i18n="minR1D">질감·패턴·그림자 없는 #FFFFFF 단색. 흰색·회색·검은색만 씁니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">02</span>
-            <h3 data-i18n="minR2T">가운데 단어 하나</h3>
-            <p data-i18n="minR2D">Pretendard Thin·ExtraLight 검은 글씨로 핵심 단어 1~2개만 정중앙에 둡니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">03</span>
-            <h3 data-i18n="minR3T">정지된 설명 구간</h3>
-            <p data-i18n="minR3D">전환·애니메이션 없이 화면을 고정하고 내레이션만 흐릅니다. 장면은 바로 넘깁니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">04</span>
-            <h3 data-i18n="minR4T">커서만 움직이는 시연</h3>
-            <p data-i18n="minR4D">화면 녹화 원본 그대로. 줌인·자막 바·화살표 없이 마우스 이동과 클릭으로 시선을 이끕니다.</p>
-          </article>
-        </div>
-        <div class="cmd-block" style="margin-top: 16px;">
-          <pre tabindex="0"><code id="minimalInstallCmd">node scripts/install-assets.js video my-intro minimal</code></pre>
-          <button type="button" class="cmd-copy" data-copy-target="minimalInstallCmd" data-i18n="copyBtn">복사</button>
-        </div>
-        <div class="cmd-block" style="margin-top: 10px;">
-          <pre tabindex="0"><code id="minimalPromptCmd">$parkjuim-design 미니멀 영상: 순백색 배경 가운데 Pretendard ExtraLight 단어(INTRO · WORK · THANK YOU)만 띄운 정지 화면과, 줌·자막·화살표 없이 커서만 움직이는 포트폴리오 화면 녹화로 1분 45초 자기소개 영상을 만들어 줘. 내레이션은 한국어.</code></pre>
-          <button type="button" class="cmd-copy" data-copy-target="minimalPromptCmd" data-i18n="copyBtn">복사</button>
-        </div>
-        <div class="minimal-actions">
-          <a class="btn btn-primary" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/minimal.zip" download="parkjuim-minimal-video.zip" data-i18n="minZip">편집본 ZIP ↓</a>
-          <a class="btn btn-secondary" href="minimal/STYLE.md" data-i18n="minStyleLink">스타일 기준 · AI 프롬프트</a>
-          <a class="btn btn-secondary" href="minimal/README.md" data-i18n="minGuideLink">사용법</a>
-        </div>
-      </section>
-
-
-      <!-- 섹션 2: 직접 촬영 영상 · 클레이 PiP(화면 속 화면) 디자인 -->
-      <section id="pipSection" class="clay-surface panel" aria-labelledby="pipHeading">
-        <div class="panel-head">
           <div>
-            <h2 id="pipHeading" data-i18n="pipHeading">직접 촬영 영상 · 클레이 PiP (화면 속 화면)</h2>
-            <p class="panel-lead" data-i18n="pipLead">웹캠·스마트폰·카메라로 직접 촬영한 영상을 화면 시연이나 발표 위에 올릴 때, 웹앱과 같은 무광 점토 베젤·발화 블루 링·충돌 방지 자막을 그대로 적용할 수 있습니다.</p>
-          </div>
-          <div class="meta-badges">
-            <span class="badge badge-blue" data-i18n="pipBadge1">16:9 카드형 · 1:1 원형 버블</span>
-            <span class="badge badge-green" data-i18n="pipBadge2">유튜브 상황별 자막 8종</span>
-          </div>
-        </div>
-
-        <div class="clay-sunken storyboard-strip" style="margin-top: 0;">
-          <div class="storyboard-strip-head">
-            <span data-i18n="pipStageLabel">클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 좌측 정렬 안전 자막)</span>
-            <span class="num">pipFrame()</span>
-          </div>
-          <img id="pipPreview" src="ko/references/pip-example.png" alt="직접 촬영 영상 클레이 PiP 예시" loading="lazy" width="1920" height="1080">
-        </div>
-
-        <div class="style-grid" style="margin-top: 18px;">
-          <article class="clay-sunken style-card">
-            <span class="style-index num">A</span>
-            <h3 data-i18n="pipMode1Title">코너 라운드 카드 PiP</h3>
-            <p data-i18n="pipMode1Desc">웹앱·시트·발표 메인 화면 위 우하단(또는 좌하단)에 16:9 점토 베젤·REC 배지·이름표와 함께 촬영자 영상을 띄웁니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">B</span>
-            <h3 data-i18n="pipMode2Title">원형 웹캠 버블 PiP</h3>
-            <p data-i18n="pipMode2Desc">화면 가림을 최소화하는 1:1 동그란 점토 버블과 발화 블루 링으로 튜토리얼·강의에 깔끔하게 어울립니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">C</span>
-            <h3 data-i18n="pipMode3Title">좌·우 분할 &amp; 풀스크린</h3>
-            <p data-i18n="pipMode3Desc">직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·장면별 하단 자막·보조 클레이 카드만 얹을 수 있습니다.</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">D</span>
-            <h3 data-i18n="pipMode4Title">장면에 맞는 자막 8종</h3>
-            <p data-i18n="pipMode4Desc">대사, 인터뷰, 쇼츠, 강의 등 상황별 자막을 선택하면 발표자 위치를 피해 배치됩니다.</p>
-          </article>
-        </div>
-
-        <div class="clay-sunken storyboard-strip" style="margin-top: 16px;">
-          <div class="storyboard-strip-head">
-            <span data-i18n="footagePathLabel">직접 촬영 영상 저장 위치 표준 (assets/footage/)</span>
-            <span class="num">assets/footage/</span>
-          </div>
-          <div class="npm-grid" style="margin-top: 6px;">
-            <div class="npm-card">
-              <code>assets/footage/presenter.mp4</code>
-              <span data-i18n="footagePresenter">발표자 직접 촬영(웹캠·카메라) — 우하단 16:9 카드·원형 버블·좌측 분할용</span>
-            </div>
-            <div class="npm-card">
-              <code>assets/footage/screen.mp4</code>
-              <span data-i18n="footageScreen">웹앱·구글 시트·PPT 화면 녹화 — 메인 점토 브라우저 창 내부 배치</span>
-            </div>
-            <div class="npm-card">
-              <code>assets/footage/broll-01.mp4</code>
-              <span data-i18n="footageBroll">현장 스케치·보조 촬영본 — 풀스크린 배경 + 클레이 자막·챕터 오버레이</span>
-            </div>
-            <div class="npm-card">
-              <code>assets/footage/narration.mp3</code>
-              <span data-i18n="footageAudio">별도 녹음 음성(선택) — 표지 2초 이후 루트 타임라인에 연결</span>
+            <h3 class="tpl-label" data-i18n="askLabel">AI에게 이렇게 요청하세요</h3>
+            <div class="cmd-block is-prompt">
+              <pre tabindex="0"><code id="minimalPromptCmd"></code></pre>
+              <button type="button" class="cmd-copy" data-copy-target="minimalPromptCmd" data-i18n="copyBtn">복사</button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="cmd-block" style="margin-top: 16px;">
-          <pre tabindex="0"><code id="pipSnippetCmd">talkingPip({ id: 'pip-host', character: 'neighbor-8', label: '발표 · 주민', shape: 'card', corner: 'bottom-right' })</code></pre>
-          <button type="button" class="cmd-copy" data-copy-target="pipSnippetCmd" data-i18n="copyBtn">복사</button>
-        </div>
-      </section>
+        <section id="exampleSection" class="clay-surface tpl" aria-labelledby="exampleHeading">
+          <div class="tpl-top">
+            <span class="badge badge-green" data-i18n="clayUse">배포 설명 영상</span>
+            <span class="tpl-meta" data-i18n="clayMeta">32초 · 배경음악</span>
+            <div class="vtheme-switch" role="group" data-i18n-aria="vthemeGroupAria" aria-label="영상 밝기 선택">
+              <button type="button" class="vtheme-btn is-active" data-vtheme="light" aria-pressed="true" data-i18n="vthemeLightBtn">밝게</button>
+              <button type="button" class="vtheme-btn" data-vtheme="dark" aria-pressed="false" data-i18n="vthemeDarkBtn">어둡게</button>
+            </div>
+          </div>
+          <div>
+            <h2 id="exampleHeading" data-i18n="exampleHeading">클레이 모션그래픽</h2>
+            <p class="panel-lead" data-i18n="exampleLead">점토 질감의 화면과 캐릭터가 움직입니다. 새로 만든 앱이나 사업을 소개하고 배포할 때 씁니다.</p>
+          </div>
+          <video id="exampleVideo" class="tpl-video" controls playsinline preload="metadata" width="1920" height="1080" data-i18n-aria="videoAria" aria-label="클레이 모션그래픽 예제 영상"></video>
+          <ul class="tpl-points">
+            <li data-i18n="clayP1">표지와 여섯 장면의 문구를 바꿔 씁니다.</li>
+            <li data-i18n="clayP2">주민 캐릭터가 대본에 맞춰 말하고 자막이 함께 나옵니다.</li>
+            <li data-i18n="clayP3">표지는 세 가지, 화면은 밝은 버전과 어두운 버전이 있습니다.</li>
+          </ul>
+          <div class="tpl-actions">
+            <a id="exampleZip" class="btn btn-primary" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/ko.zip" download="ko.zip" data-i18n="tplZip">편집본 ZIP ↓</a>
+            <a id="exampleMp4" class="btn btn-secondary" download data-i18n="tplMp4">예제 영상 ↓</a>
+            <a id="exampleGuide" class="btn btn-secondary" href="https://github.com/kijung4290/parkjuimdesign/blob/main/video/ko/README.md" data-i18n="tplGuide">사용법 ↗</a>
+          </div>
+          <div>
+            <h3 class="tpl-label" data-i18n="askLabel">AI에게 이렇게 요청하세요</h3>
+            <div class="cmd-block is-prompt">
+              <pre tabindex="0"><code id="clayPromptCmd"></code></pre>
+              <button type="button" class="cmd-copy" data-copy-target="clayPromptCmd" data-i18n="copyBtn">복사</button>
+            </div>
+          </div>
+        </section>
+      </div>
 
-      <!-- 섹션 2-1B: 말하는 캐릭터 14종 립싱크 PiP & 상황별 자막 이펙트 실시간 스튜디오 -->
+      <!-- 클레이 템플릿의 장면과 표지: 필요할 때만 펼친다 -->
+      <details id="clayScenes" class="clay-surface panel fold">
+        <summary><strong data-i18n="scenesLabel">클레이 템플릿의 여섯 장면과 표지 3종</strong><span data-i18n="scenesLead">장면 구성을 미리 보고 표지 PNG를 받을 수 있습니다.</span></summary>
+        <div class="clay-sunken storyboard-strip">
+          <img id="storyboard" loading="lazy" width="1920" height="720" alt="">
+        </div>
+        <div class="thumb-grid">
+          <figure class="clay-sunken storyboard-strip">
+            <img id="thumbPreviewWhite" src="ko/references/thumbnail-white.png" alt="" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownloadWhite" class="btn btn-secondary btn-sm" href="ko/references/thumbnail-white.png" data-i18n="thumbWhiteDownload">흰 배경 PNG ↓</a>
+          </figure>
+          <figure class="clay-sunken storyboard-strip">
+            <img id="thumbPreview" src="ko/references/thumbnail.png" alt="" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownload" class="btn btn-secondary btn-sm" href="ko/references/thumbnail.png" data-i18n="thumbDayDownload">미색 배경 PNG ↓</a>
+          </figure>
+          <figure class="clay-sunken storyboard-strip">
+            <img id="thumbPreviewDark" src="ko/references/thumbnail-dark.png" alt="" loading="lazy" width="1920" height="1080">
+            <a id="thumbSectionDownloadDark" class="btn btn-secondary btn-sm" href="ko/references/thumbnail-dark.png" data-i18n="thumbNightDownload">저녁 배경 PNG ↓</a>
+          </figure>
+        </div>
+      </details>
+
+      <!-- 2. 말하는 캐릭터와 자막 스튜디오 (직접 촬영한 영상 넣기 포함) -->
       <section id="talkCaptionStudio" class="clay-surface panel" aria-labelledby="studioHeading">
         <div class="panel-head">
           <div>
@@ -1761,7 +1519,7 @@
           </div>
         </div>
 
-        <div class="cmd-block" style="margin-top: 16px;">
+        <div class="cmd-block is-prompt" style="margin-top: 16px;">
           <pre tabindex="0"><code id="talkPromptCmd">$parkjuim-design 영상 제작: 우하단에 말하는 캐릭터 PiP(neighbor-8 발표 → neighbor-12 엄지 척 자동 전환, 대본 립싱크)를 넣고, 자막은 쇼츠 핵심어(yt-shorts + word-karaoke)으로 적용해줘</code></pre>
           <button type="button" class="cmd-copy" data-copy-target="talkPromptCmd" data-i18n="copyBtn">복사</button>
         </div>
@@ -1770,151 +1528,129 @@
           <pre tabindex="0"><code id="talkStudioCmd">talkingPip({ id: 'pip-host', character: 'neighbor-8', shape: 'card', corner: 'bottom-right' })</code></pre>
           <button type="button" class="cmd-copy" data-copy-target="talkStudioCmd" data-i18n="copyBtn">복사</button>
         </div>
+        <details id="pipSection" class="fold fold-inner">
+          <summary><strong data-i18n="pipHeading">직접 촬영한 영상 넣기</strong><span data-i18n="pipLead">캐릭터 대신 웹캠이나 카메라 영상을 같은 자리에 넣습니다.</span></summary>
+          <p class="fold-text" data-i18n="footagePathLabel">프로젝트의 assets/footage 폴더에 아래 이름으로 저장하세요. 카드, 원형, 전체 화면으로 배치할 수 있고 자막은 겹치지 않게 비켜 놓입니다.</p>
+          <div class="npm-grid">
+            <div class="npm-card"><code>presenter.mp4</code><span data-i18n="footagePresenter">말하는 사람을 찍은 영상</span></div>
+            <div class="npm-card"><code>screen.mp4</code><span data-i18n="footageScreen">앱이나 문서를 녹화한 화면</span></div>
+            <div class="npm-card"><code>broll-01.mp4</code><span data-i18n="footageBroll">현장 모습 같은 보조 영상</span></div>
+            <div class="npm-card"><code>narration.mp3</code><span data-i18n="footageAudio">따로 녹음한 내레이션(선택)</span></div>
+          </div>
+          <div class="cmd-block" style="margin-top: 12px;">
+            <pre tabindex="0"><code id="pipSnippetCmd">pipFrame({ src: 'assets/footage/presenter.mp4', shape: 'card', corner: 'bottom-right' })</code></pre>
+            <button type="button" class="cmd-copy" data-copy-target="pipSnippetCmd" data-i18n="copyBtn">복사</button>
+          </div>
+          <a id="pipGuide" class="fold-link" href="https://github.com/kijung4290/parkjuimdesign/blob/main/video/ko/PIP_GUIDE.md" data-i18n="pipGuideLink">자막과 배치 자세히 보기 ↗</a>
+        </details>
       </section>
 
-
-
-      <!-- 섹션 2-3: 24가지 모션그래픽 핵심 기법 & AI 프롬프트 팩 -->
-      <section id="motion24Section" class="clay-surface panel" aria-labelledby="motion24Heading">
+      <!-- 3. 썸네일: 대표 여섯 장만 보여 주고 나머지는 갤러리로 연결한다 -->
+      <section id="thumbSection" class="clay-surface panel" aria-labelledby="thumbHeading">
         <div class="panel-head">
           <div>
-            <h2 id="motion24Heading" data-i18n="m24Heading">모션그래픽 핵심 기법 24선 · AI 프롬프트 팩</h2>
-            <p class="panel-lead" data-i18n="m24Lead">리니어 이징 금지부터 디즈니 12원칙, 스태거+블러, 패럴랙스, 돌리 줌, 매치 컷, 스톱모션 프레임 드랍, 피치 변주 미키마우징 효과음과 BGM 더킹까지 5개 챕터·24가지 기법을 clay-motion.mjs와 예제 영상에 모두 구현했습니다.</p>
+            <h2 id="thumbHeading" data-i18n="thumbHeading">유튜브 썸네일</h2>
+            <p class="panel-lead" data-i18n="galleryLead">이미지를 누르면 만드는 요청문이 열립니다. 제목만 바꿔 복사하세요.</p>
           </div>
-          <div class="meta-badges">
-            <span class="badge badge-blue num">5 Chapters · 24 FX</span>
-            <span class="badge badge-green" data-i18n="m24BadgeAudio">BGM 더킹 · 미키마우징 SFX 포함</span>
-          </div>
+          <a class="btn btn-primary" href="thumbnails/" data-i18n="galleryLink">14종 모두 보기 ↗</a>
         </div>
-
-        <div class="style-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-          <article class="clay-sunken style-card">
-            <span class="style-index num">01–04</span>
-            <h3 data-i18n="m24C1Title">모션 기초 &amp; 사운드</h3>
-            <p data-i18n="m24C1Desc">키프레임 · 이징 · 피치 변주 미키마우징 SFX · BGM 오디오 더킹(data-automation)</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">05–11</span>
-            <h3 data-i18n="m24C2Title">속도 곡선 (Easing)</h3>
-            <p data-i18n="m24C2Desc">리니어 금지 · 이즈 아웃 · 이즈 인 · 이즈 인 아웃(S자 기본) · 스프링 · 바운스 · 스피드 램프</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">12–15</span>
-            <h3 data-i18n="m24C3Title">애니메이션 기법</h3>
-            <p data-i18n="m24C3Desc">디즈니 12원칙(스쿼시&amp;스트레치) · 스태거+가우시안 블러 · 켄 번스 · 3단 패럴랙스</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">16–20</span>
-            <h3 data-i18n="m24C4Title">카메라 무빙 &amp; 컷</h3>
-            <p data-i18n="m24C4Desc">슬로 드리프트 · 0.1초 하드 컷 펀치 인 · 돌리 줌(버티고) · 원형 매치 컷 · 타입라이터</p>
-          </article>
-          <article class="clay-sunken style-card">
-            <span class="style-index num">21–24</span>
-            <h3 data-i18n="m24C5Title">시네마틱 질감 FX</h3>
-            <p data-i18n="m24C5Desc">속도 연동 모션 블러(SVG) · 은은한 비네팅 · 수공예 점토 스톱모션 · 의도적 프레임 드랍</p>
-          </article>
-        </div>
-
-        <div class="cmd-block" style="margin-top: 16px;">
-          <pre tabindex="0"><code id="m24PromptCmd">$parkjuim-design 클레이 모션그래픽: 리니어 금지, 이즈 인 아웃, 스태거+블러, 디즈니 12원칙, 3단 패럴랙스, 하드 컷 펀치 인, 밤 모드 돌리 줌, 스톱모션 프레임 드랍, 미키마우징 SFX + BGM 더킹 적용</code></pre>
-          <button type="button" class="cmd-copy" data-copy-target="m24PromptCmd" data-i18n="copyBtn">복사</button>
-        </div>
+        <div class="thumb-row" id="thumbRow"></div>
+        <script src="../skills/parkjuim-design/references/thumbnails.js"></script>
+        <script>
+          for (const id of ['voice', 'zip', 'deadline', 'office', 'link', 'tree']) {
+            const { title, format } = thumbnailKit.examples.find((item) => item.id === id);
+            const link = document.createElement('a');
+            link.href = 'thumbnails/?example=' + id;
+            if (format === 'wide') link.className = 'is-wide';
+            const image = format === 'short' ? new Image(1080,1920) : new Image(1280,720);
+            image.alt = title;
+            image.loading = 'lazy';
+            image.src = '../skills/parkjuim-design/references/thumbnails/' + id + '.jpg';
+            link.append(image);
+            document.getElementById('thumbRow').append(link);
+          }
+        </script>
       </section>
 
-      <!-- 섹션 3: 클레이 모션그래픽 핵심 설계 원칙 -->
-      <section aria-labelledby="rulesHeading">
-        <div class="panel-head" style="margin-bottom: 16px;">
-          <div>
-            <h2 id="rulesHeading" data-i18n="rulesHeading">클레이 모션그래픽 구성 원칙</h2>
-            <p class="panel-lead" data-i18n="rulesLead">박주임 Clay Kit 웹앱의 따뜻한 점토 톤과 최신 SaaS·키노트 스타일의 키네틱 모션을 결합해 웹앱·문서·PPT·영상까지 한 브랜드로 통일했습니다.</p>
+      <!-- 4. 모션그래픽 기법 24가지: 접어 둔다 -->
+      <section id="motion24Section" class="clay-surface panel" aria-labelledby="motion24Heading">
+        <details class="fold">
+          <summary><h2 id="motion24Heading" data-i18n="m24Heading">모션그래픽 기법 24선</h2><span data-i18n="m24Lead">클레이 템플릿에 들어 있는 움직임과 소리입니다. 펼쳐서 요청문을 복사할 수 있습니다.</span></summary>
+          <div class="m24-grid">
+            <article class="clay-sunken style-card">
+              <span class="style-index num">01–04</span>
+              <h3 data-i18n="m24C1Title"></h3>
+              <p data-i18n="m24C1Desc"></p>
+            </article>
+            <article class="clay-sunken style-card">
+              <span class="style-index num">05–11</span>
+              <h3 data-i18n="m24C2Title"></h3>
+              <p data-i18n="m24C2Desc"></p>
+            </article>
+            <article class="clay-sunken style-card">
+              <span class="style-index num">12–15</span>
+              <h3 data-i18n="m24C3Title"></h3>
+              <p data-i18n="m24C3Desc"></p>
+            </article>
+            <article class="clay-sunken style-card">
+              <span class="style-index num">16–20</span>
+              <h3 data-i18n="m24C4Title"></h3>
+              <p data-i18n="m24C4Desc"></p>
+            </article>
+            <article class="clay-sunken style-card">
+              <span class="style-index num">21–24</span>
+              <h3 data-i18n="m24C5Title"></h3>
+              <p data-i18n="m24C5Desc"></p>
+            </article>
           </div>
-        </div>
-        <div class="style-grid">
-          <article class="clay-surface style-card">
-            <span class="style-index num">01</span>
-            <h3 data-i18n="rule1Title">웹앱과 같은 무광 점토 톤</h3>
-            <p data-i18n="rule1Desc">#ECEEF2 웜 그레이 스튜디오 배경, 방향성 자연광, 3중 점토 입체 카드와 점토 SVG 38종(주민 14·아이콘 24)을 그대로 씁니다.</p>
-          </article>
-          <article class="clay-surface style-card">
-            <span class="style-index num">02</span>
-            <h3 data-i18n="rule2Title">최신 키네틱 · 인터랙션 모션</h3>
-            <p data-i18n="rule2Desc">마스크 슬라이드 헤드라인, 스프링 팝 벤토 카드, 구동 커서 클릭 리플, SVG 차트·네트워크 연결선을 탐색 안전 GSAP로 구현합니다.</p>
-          </article>
-          <article class="clay-surface style-card">
-            <span class="style-index num">03</span>
-            <h3 data-i18n="rule3Title">낮·밤 대비 &amp; 브로드캐스트 크롬</h3>
-            <p data-i18n="rule3Desc">일반 대사는 고정하고 인터뷰에는 화자명을 붙입니다. 쇼츠에서는 읽고 있는 단어를 노란색으로 강조합니다.</p>
-          </article>
-          <article class="clay-surface style-card">
-            <span class="style-index num">04</span>
-            <h3 data-i18n="rule4Title">한/영 이중 언어 · 즉시 편집</h3>
-            <p data-i18n="rule4Desc">Pretendard Variable과 clay-motion.mjs 공통 엔진으로 한국어·영어 1080p 30fps 영상을 코드에서 바로 수정·렌더링합니다.</p>
-          </article>
-        </div>
+          <div class="cmd-block is-prompt" style="margin-top: 16px;">
+            <pre tabindex="0"><code id="m24PromptCmd"></code></pre>
+            <button type="button" class="cmd-copy" data-copy-target="m24PromptCmd" data-i18n="copyBtn">복사</button>
+          </div>
+        </details>
       </section>
 
-      <!-- 섹션 4: 스킬 설치 및 템플릿 사용법 -->
+      <!-- 5. 설치와 사용법: 두 템플릿의 명령을 한곳에 모은다 -->
       <section id="usageSection" class="clay-surface panel" aria-labelledby="usageHeading">
         <div class="panel-head">
           <div>
-            <h2 id="usageHeading" data-i18n="usageHeading">템플릿 사용법 및 스킬 설치</h2>
-            <p class="panel-lead" data-i18n="usageLead">박주임 디자인 스킬로 새 영상 프로젝트를 만들거나, 프로젝트 폴더에서 개발·점검·렌더링 명령을 실행하세요.</p>
+            <h2 id="usageHeading" data-i18n="usageHeading">설치와 사용법</h2>
+            <p class="panel-lead" data-i18n="usageLead">편집본 ZIP을 풀면 1번은 건너뛰어도 됩니다. Node.js와 FFmpeg가 필요합니다.</p>
           </div>
-          <a class="btn btn-weak btn-sm" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip" data-i18n="skillZipBtn">박주임 스킬 ZIP 받기 ↓</a>
+          <a class="btn btn-weak" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip" data-i18n="skillZipBtn">박주임 스킬 ZIP ↓</a>
         </div>
-
         <div class="usage-grid">
-          <!-- 좌측: 스킬 설치 명령 -->
           <div class="clay-sunken usage-box">
-            <h3 data-i18n="installTitle">1. 스킬 스크립트로 영상 템플릿 설치</h3>
-            <p data-i18n="installDesc">스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 영상 템플릿이 새 폴더에 생성됩니다.</p>
-
+            <h3 data-i18n="installTitle">1. 스킬 폴더에서 새 프로젝트 만들기</h3>
+            <p class="usage-label" data-i18n="installMinimal">설명 영상 · 미니멀</p>
             <div class="cmd-block">
-              <pre tabindex="0"><code id="primaryInstallCmd">node scripts/install-assets.js video my-film ko</code></pre>
+              <pre tabindex="0"><code id="minimalInstallCmd"></code></pre>
+              <button type="button" class="cmd-copy" data-copy-target="minimalInstallCmd" data-i18n="copyBtn">복사</button>
+            </div>
+            <p class="usage-label" data-i18n="installClay">배포 설명 영상 · 클레이</p>
+            <div class="cmd-block">
+              <pre tabindex="0"><code id="primaryInstallCmd"></code></pre>
               <button type="button" class="cmd-copy" data-copy-target="primaryInstallCmd" data-i18n="copyBtn">복사</button>
             </div>
-
-            <p style="font-size:13.5px;" data-i18n="altInstallLabel">다른 언어 버전으로 생성할 때:</p>
-            <div class="cmd-block">
-              <pre tabindex="0"><code id="secondaryInstallCmd">node scripts/install-assets.js video my-film en</code></pre>
-              <button type="button" class="cmd-copy" data-copy-target="secondaryInstallCmd" data-i18n="copyBtn">복사</button>
-            </div>
+            <p data-i18n="installNote">영어로 만들려면 minimal 뒤에 en을 붙이고, 클레이는 ko를 en으로 바꿉니다.</p>
           </div>
-
-          <!-- 우측: package.json 루트 구조 및 npm 스크립트 4종 -->
           <div class="clay-sunken usage-box">
-            <h3 data-i18n="scriptsTitle">2. 프로젝트 실행 및 렌더링</h3>
-            <p id="scriptsDesc" data-i18n="scriptsDescPublic">생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 의존성을 설치한 뒤 아래 4가지 npm 명령으로 작업합니다.</p>
+            <h3 data-i18n="scriptsTitle">2. 프로젝트 폴더에서 실행하기</h3>
             <div class="npm-grid">
-              <div class="npm-card">
-                <code>npm run dev</code>
-                <span data-i18n="cmdDev">로컬 미리보기 서버를 열어 장면을 실시간 확인합니다.</span>
-              </div>
-              <div class="npm-card">
-                <code>npm run build</code>
-                <span data-i18n="cmdBuild">배포·렌더링에 필요한 정적 결과물을 빌드합니다.</span>
-              </div>
-              <div class="npm-card">
-                <code>npm run check</code>
-                <span data-i18n="cmdCheck">타임라인 구성과 영상 렌더링 조건을 점검합니다.</span>
-              </div>
-              <div class="npm-card">
-                <code>npm run render</code>
-                <span data-i18n="cmdRender">1080p 30fps MP4 영상 파일을 최종 렌더링합니다.</span>
-              </div>
+              <div class="npm-card"><code>npm run build</code><span data-i18n="cmdBuild"></span></div>
+              <div class="npm-card"><code>npm run dev</code><span data-i18n="cmdDev"></span></div>
+              <div class="npm-card"><code>npm run check</code><span data-i18n="cmdCheck"></span></div>
+              <div class="npm-card"><code>npm run render</code><span data-i18n="cmdRender"></span></div>
             </div>
+            <p data-i18n="themeNote">클레이는 npm run build:light, build:white, build:dark로 표지와 화면 밝기를 바꿉니다.</p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- 하단 푸터: 메인 돌아가기 및 스킬 ZIP 링크 -->
     <footer class="clay-surface page-footer">
-      <p class="footer-copy" data-i18n="footerCopy">박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식 39종, 클레이 모션그래픽을 한 모양으로 연결합니다.</p>
-      <div class="footer-actions">
-        <a class="btn btn-secondary" href="../index.html" data-i18n="footerHome">← 디자인 메인으로 돌아가기</a>
-        <a class="btn btn-primary" href="https://github.com/kijung4290/parkjuimdesign/releases/latest/download/parkjuim-design.zip" data-i18n="footerSkill">박주임 스킬 ZIP 받기 ↓</a>
-      </div>
+      <p class="footer-copy" data-i18n="footerCopy"></p>
+      <a class="btn btn-secondary" href="../index.html" data-i18n="footerHome">← 디자인 메인으로 돌아가기</a>
     </footer>
   </main>
 
@@ -1923,18 +1659,41 @@
     // 한국어 / 영어 전체 번역 사전
     const i18n = {
       ko: {
+        jumpAria: '이 페이지에서 이동',
+        jumpStudio: '자막·캐릭터',
+        jumpThumb: '썸네일',
+        jumpMotion: '모션 24선',
+        jumpUsage: '설치와 사용법',
+        tplZip: '편집본 ZIP ↓',
+        tplMp4: '예제 영상 ↓',
+        tplGuide: '사용법 ↗',
+        askLabel: 'AI에게 이렇게 요청하세요',
+        minUse: '설명 영상',
+        minMeta: '56초 · 내레이션',
+        minP1: '제목은 화면 가운데 단어 하나로 보여 줍니다.',
+        minP2: '녹화한 화면을 그대로 쓰고 커서로 시선을 이끕니다.',
+        minP3: '녹화와 내레이션 길이에 맞춰 장면 길이가 바뀝니다.',
+        clayUse: '배포 설명 영상',
+        clayMeta: '32초 · 배경음악',
+        clayP1: '표지와 여섯 장면의 문구를 바꿔 씁니다.',
+        clayP2: '주민 캐릭터가 대본에 맞춰 말하고 자막이 함께 나옵니다.',
+        clayP3: '표지는 세 가지, 화면은 밝은 버전과 어두운 버전이 있습니다.',
+        clayPrompt: '$parkjuim-design 클레이 모션그래픽: 새로 만든 [앱 이름]을 소개하는 32초 배포 설명 영상을 만들어 줘. 불편했던 상황으로 시작해 주요 기능 세 가지를 보여 주고, 내려받는 방법으로 끝내 줘. 자막과 한국어 내레이션도 넣어 줘.',
+        scenesLabel: '클레이 템플릿의 여섯 장면과 표지 3종',
+        scenesLead: '장면 구성을 미리 보고 표지 PNG를 받을 수 있습니다.',
+        pipGuideLink: '자막과 배치 자세히 보기 ↗',
+        installMinimal: '설명 영상 · 미니멀',
+        installClay: '배포 설명 영상 · 클레이',
+        installNote: '영어로 만들려면 minimal 뒤에 en을 붙이고, 클레이는 ko를 en으로 바꿉니다.',
+        themeNote: '클레이는 npm run build:light, build:white, build:dark로 표지와 화면 밝기를 바꿉니다.',
         pageTitle: '박주임 영상 · 클레이 모션그래픽',
         skipLink: '본문으로 바로가기',
         brandAria: '박주임 디자인 메인으로 이동',
         langGroupAria: '언어 선택',
         backHomeShort: '← 메인으로',
         themeAria: '야간 모드 전환',
-        eyebrow: 'PARK JUIM  /  CLAY MOTION GRAPHICS',
         heroTitle: '박주임 영상',
-        heroDesc: '웹앱 키트와 같은 무광 점토 질감, 3D 점토 주민 캐릭터 14종·아이콘 24종, 키네틱 벤토·커서 인터랙션·밤 모드 피날레를 담은 1080p 30fps 클레이 모션그래픽 템플릿입니다.',
-        badgeStyle: '무광 점토 · 3D 캐릭터 14 · 아이콘 24',
-        badgeTopic: '키네틱 벤토 · 밤 모드 피날레',
-        badgeLang: '한국어 · English',
+        heroDesc: '용도에 맞는 템플릿을 골라 편집본을 받으세요. 요청문을 복사해 AI에게 맡겨도 됩니다.',
         navAria: '박주임 디자인 메뉴',
         grpWork: '업무·UI',
         grpAsset: '자산·3D',
@@ -1950,49 +1709,26 @@
         navPoster: '홍보포스터',
         navVideo: '영상 키트',
         navSkill: '스킬 ZIP ↓',
-        heroSvgAria: '무광 점토 스튜디오 바탕에 3D 대시보드와 점토 주민 캐릭터가 어우러진 클레이 모션그래픽 대표 장면',
-        stageCaptionLeft: '클레이 모션그래픽 · 3D 대시보드 & 벤토 프리뷰',
 
         // 예제 섹션
-        exampleHeading: '복지관 지역조직화 클레이 예제 영상',
-        exampleLead: '실시간 3D 클레이 오브젝트(토러스·큐브·구체·3D 점선 궤적) + CSS 3D 원근 카메라 오빗과 24가지 모션 기법(디즈니 12원칙·스태거+블러·패럴랙스·스피드 램프·3D 하드 컷·3D 돌리 줌·매치 컷·타입라이터·모션 블러·비네팅·스톱모션), BGM 더킹·미키마우징 효과음을 32초에 담았습니다.',
-        badgeDuration: '32초 · BGM·SFX 포함',
-        badgeCurrentLang: '한국어 버전',
-        vthemeLightBtn: '☀️ 밝은 버전',
-        vthemeDarkBtn: '🌙 어두운 버전',
-        vthemeGroupAria: '영상 테마 선택',
-        downloadMp4Light: '밝은 버전 MP4 다운로드 ↓',
-        downloadMp4Dark: '어두운 버전 MP4 다운로드 ↓',
+        exampleHeading: '클레이 모션그래픽',
+        exampleLead: '점토 질감의 화면과 캐릭터가 움직입니다. 새로 만든 앱이나 사업을 소개하고 배포할 때 씁니다.',
+        vthemeLightBtn: '밝게',
+        vthemeDarkBtn: '어둡게',
+        vthemeGroupAria: '영상 밝기 선택',
         videoAria: '복지관 지역조직화 클레이 모션그래픽 예제 영상 (한국어, 32초, BGM 더킹 및 미키마우징 효과음 포함)',
         downloadMp4: '한국어 MP4 다운로드 ↓',
         downloadThumb: '한국어 썸네일 PNG ↓',
-        downloadZip: '편집용 템플릿 (ko.zip) ↓',
-        storyboardLabel: '전체 6장면 스토리보드 (밝은 버전 · 낮 5장면 + 밤 피날레)',
-        storyboardLabelDark: '전체 6장면 스토리보드 (어두운 버전 · 전 장면 나이트 클레이)',
         storyboardAlt: '시작·경청·모임·연결·실천·함께 6개 장면 클레이 모션그래픽 스토리보드',
-        zipNote: '편집용 <code>ko.zip</code> 압축을 풀면 <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 3D 점토 SVG 38종(<code>assets/art/</code>), 오디오 9종(<code>assets/audio/</code>), Pretendard Variable 글꼴과 <code>package.json</code>이 들어 있습니다. <code>npm run build:light</code>(밝은 버전) 또는 <code>npm run build:dark</code>(어두운 버전)로 즉시 전환해 렌더링할 수 있습니다.',
 
         // 직접 촬영 & 말하는 캐릭터 PiP 섹션
-        pipHeading: '말하는 캐릭터 & 직접 촬영 클레이 PiP',
-        pipLead: '주민 캐릭터 14종이 대본·음성에 맞춰 입 모양과 동작을 움직이는 토킹 PiP와, 직접 촬영한 웹캠·카메라 영상을 무광 점토 베젤·충돌 방지 자막으로 결합하는 모드를 모두 지원합니다.',
-        pipBadge1: '캐릭터 14종 립싱크 · 직접 촬영 겸용',
-        pipBadge2: '유튜브 상황별 자막 8종',
-        pipStageLabel: '말하는 캐릭터 & 클레이 PiP 프리뷰 (우하단 16:9 카드형 + 우상단 1:1 원형 버블형 + 쇼츠 핵심어 자막)',
-        pipAlt: '웹앱 화면 시연 위에 음성 반응형 말하는 캐릭터 PiP와 쇼츠 핵심어 자막을 배치한 클레이 모션그래픽 예시',
-        pipMode1Title: '캐릭터 립싱크 PiP',
-        pipMode1Desc: '촬영 없이 대본이나 내레이션만 넣어도 캐릭터 14종이 4단계 입 모양·눈 깜빡임·포즈 전환으로 발표합니다.',
-        pipMode2Title: '직접 촬영 카드 · 원형 버블',
-        pipMode2Desc: 'assets/footage/presenter.mp4에 촬영본을 넣으면 16:9 점토 카드나 1:1 원형 버블로 즉시 전환됩니다.',
-        pipMode3Title: '좌·우 분할 & 풀스크린',
-        pipMode3Desc: '직접 촬영한 현장·발표 영상을 메인으로 두고 상단 챕터 알약·장면별 하단 자막·보조 클레이 카드만 얹을 수 있습니다.',
-        pipMode4Title: '장면에 맞는 자막 8종',
-        pipMode4Desc: '대사, 인터뷰, 쇼츠, 강의 등 상황별 자막을 선택하면 발표자 위치를 피해 배치됩니다.',
-        footagePathLabel: '직접 촬영 영상 & 내레이션 저장 위치 표준 (assets/footage/)',
-        footagePresenter: '발표자 직접 촬영(웹캠·카메라) — 없으면 talkingPip() 캐릭터 모드로 대체 가능',
-        footageScreen: '웹앱·구글 시트·PPT 화면 녹화 — 메인 점토 브라우저 창 내부 배치',
-        footageBroll: '현장 스케치·보조 촬영본 — 풀스크린 배경 + 클레이 자막·챕터 오버레이',
-        footageAudio: '내레이션 음성(선택) — 캐릭터 립싱크 엔벨로프 및 BGM 자동 더킹 연동',
-        pipCode: "talkingPip({ id: 'pip-host', character: 'neighbor-8', label: '발표 · 주민', shape: 'card', corner: 'bottom-right' })",
+        pipHeading: '직접 촬영한 영상 넣기',
+        pipLead: '캐릭터 대신 웹캠이나 카메라 영상을 같은 자리에 넣습니다.',
+        footagePathLabel: '프로젝트의 assets/footage 폴더에 아래 이름으로 저장하세요. 카드, 원형, 전체 화면으로 배치할 수 있고 자막은 겹치지 않게 비켜 놓입니다.',
+        footagePresenter: '말하는 사람을 찍은 영상',
+        footageScreen: '앱이나 문서를 녹화한 화면',
+        footageBroll: '현장 모습 같은 보조 영상',
+        footageAudio: '따로 녹음한 내레이션(선택)',
         studioHeading: '유튜브 자막 · 말하는 캐릭터 스튜디오',
         studioLead: '대사부터 예능 반전까지, 장면에 맞는 자막을 골라 보세요. 대본을 바꾸거나 음성을 넣으면 캐릭터의 입 모양과 함께 확인할 수 있습니다.',
         studioBadge1: '캐릭터 14종 립싱크 · 포즈 전환',
@@ -2014,7 +1750,6 @@
         studioAutoSwap: '자동 포즈 전환 ON',
         studioAutoSwapOff: '자동 포즈 전환 OFF',
         studioCapStyleLabel: '2. 자막 스타일',
-        ytJump: '상황별 자막 8종 보기 ↓',
         ytCount: '14종',
         ytSteps: '4단계',
         ytTitle: '어떤 장면에 쓸까요?',
@@ -2036,44 +1771,26 @@
         capFx6: '도장 스탬프',
 
         // 미니멀 템플릿 섹션
-        minHeading: '미니멀 템플릿 · 흰 배경과 스크린캐스트',
-        minLead: '클레이와 별도인 두 번째 영상 템플릿입니다. 순백색 배경 가운데 Pretendard 얇은 글씨 단어만 띄운 정지 화면과 효과 없는 화면 녹화로, 내레이션에 집중하는 강의·자기소개 영상을 만듭니다.',
+        minHeading: '미니멀 템플릿',
+        minLead: '흰 배경에 단어 하나, 그리고 화면 녹화. 사용법 안내, 강의, 자기소개처럼 설명에 집중하는 영상에 씁니다.',
         minVideoAria: '미니멀 템플릿 예제 영상',
-        minR1T: '순백색 배경',
-        minR1D: '질감·패턴·그림자 없는 #FFFFFF 단색. 흰색·회색·검은색만 씁니다.',
-        minR2T: '가운데 단어 하나',
-        minR2D: 'Pretendard Thin·ExtraLight 검은 글씨로 핵심 단어 1~2개만 정중앙에 둡니다.',
-        minR3T: '정지된 설명 구간',
-        minR3D: '전환·애니메이션 없이 화면을 고정하고 내레이션만 흐릅니다. 장면은 바로 넘깁니다.',
-        minR4T: '커서만 움직이는 시연',
-        minR4D: '화면 녹화 원본 그대로. 줌인·자막 바·화살표 없이 마우스 이동과 클릭으로 시선을 이끕니다.',
         minInstall: 'node scripts/install-assets.js video my-intro minimal',
-        minPrompt: '$parkjuim-design 미니멀 영상: 순백색 배경 가운데 Pretendard ExtraLight 단어(INTRO · WORK · THANK YOU)만 띄운 정지 화면과, 줌·자막·화살표 없이 커서만 움직이는 포트폴리오 화면 녹화로 1분 45초 자기소개 영상을 만들어 줘. 내레이션은 한국어.',
-        minZip: '편집본 ZIP ↓',
-        minStyleLink: '스타일 기준 · AI 프롬프트',
-        minGuideLink: '사용법',
+        minPrompt: '$parkjuim-design 미니멀 영상: [앱 이름] 사용법을 설명하는 1분 영상을 만들어 줘. 흰 배경 가운데에 단어 하나씩 띄우고, 화면 녹화는 확대나 화살표 없이 커서만 움직여 줘. 내레이션은 한국어.',
 
         // 유튜브 썸네일 섹션
         thumbHeading: '유튜브 썸네일',
-        galleryLead: '이미지를 누르면 해당 장면의 프롬프트를 보고 제목을 바꿔 복사할 수 있어요.',
-        wideLabel: '일반 영상 · 16:9',
-        introLabel: '클레이 영상 표지 3종 · 1920 × 1080 PNG',
-        galleryLink: '썸네일 14종 · 프롬프트 보기 ↗',
-        thumbLead: '밝은 표지는 흰 배경과 미색 배경 중에서 고르세요. 어두운 표지는 회청색 저녁 마을에 작은 전구로 하트를 그렸습니다.',
-        thumbWhite: '흰 배경',
+        galleryLead: '이미지를 누르면 만드는 요청문이 열립니다. 제목만 바꿔 복사하세요.',
+        galleryLink: '14종 모두 보기 ↗',
         thumbWhiteAlt: '흰 배경에 하트와 세 채의 집, 이웃이 모이면 뭐가 바뀔까?',
         thumbWhiteDownload: '흰 배경 PNG ↓',
-        thumbLight: '미색 배경',
-        thumbDark: '저녁 배경',
         thumbAlt: '하트 핀 아래 세 채의 집과 ‘우리 동네를 바꾸는 힘’ 제목',
         thumbDarkAlt: '저녁 마을 위 하트 모양 전구와 ‘이웃은 어떻게 연결될까?’ 제목',
         thumbDayDownload: '미색 배경 PNG ↓',
         thumbNightDownload: '저녁 배경 PNG ↓',
 
         // 24가지 모션그래픽 기법 섹션
-        m24Heading: '모션그래픽 핵심 기법 24선 · AI 프롬프트 팩',
-        m24Lead: '실시간 3D 클레이 오브젝트(clay-3d.js)·CSS 3D 원근 카메라 오빗과 함께 리니어 이징 금지, 디즈니 12원칙, 스태거+블러, 패럴랙스, 3D 돌리 줌, 매치 컷, 스톱모션 프레임 드랍, 피치 변주 미키마우징 효과음, BGM 더킹까지 5개 챕터·24가지 기법을 모두 구현했습니다.',
-        m24BadgeAudio: 'BGM 더킹 · 미키마우징 SFX 포함',
+        m24Heading: '모션그래픽 기법 24선',
+        m24Lead: '클레이 템플릿에 들어 있는 움직임과 소리입니다. 펼쳐서 요청문을 복사할 수 있습니다.',
         m24C1Title: '모션 기초 & 사운드',
         m24C1Desc: '키프레임 · 이징 · 피치 변주 미키마우징 SFX · BGM 오디오 더킹(data-automation)',
         m24C2Title: '속도 곡선 (Easing)',
@@ -2086,32 +1803,17 @@
         m24C5Desc: '속도 연동 모션 블러(SVG) · 은은한 비네팅 · 수공예 점토 스톱모션 · 의도적 프레임 드랍',
         m24Prompt: '$parkjuim-design 클레이 모션그래픽: 실시간 3D 클레이 오브젝트(clay-3d.js) + CSS 3D 원근 카메라·카드 플립, 리니어 금지, 이즈 인 아웃, 스태거+블러, 디즈니 12원칙, 3단 패럴랙스, 3D 하드 컷 펀치 인, 밤 모드 3D 돌리 줌, 스톱모션 프레임 드랍, 미키마우징 SFX + BGM 더킹 적용',
 
-        // 구성 원칙
-        rulesHeading: '클레이 모션그래픽 구성 원칙',
-        rulesLead: '박주임 Clay Kit 웹앱의 따뜻한 점토 톤과 최신 SaaS·키노트 스타일의 키네틱 모션을 결합해 웹앱·문서·PPT·영상까지 한 브랜드로 통일했습니다.',
-        rule1Title: '웹앱과 같은 무광 점토 톤',
-        rule1Desc: '#ECEEF2 웜 그레이 스튜디오 배경, 방향성 자연광, 3중 점토 입체 카드와 점토 SVG 38종(주민 14·아이콘 24)을 그대로 씁니다.',
-        rule2Title: '최신 키네틱 · 인터랙션 모션',
-        rule2Desc: '마스크 슬라이드 헤드라인, 스프링 팝 벤토 카드, 구동 커서 클릭 리플, SVG 차트·네트워크 연결선을 탐색 안전 GSAP로 구현합니다.',
-        rule3Title: '낮·밤 대비 & 브로드캐스트 크롬',
-        rule3Desc: '일반 대사는 고정하고 인터뷰에는 화자명을 붙입니다. 쇼츠에서는 읽고 있는 단어를 노란색으로 강조합니다.',
-        rule4Title: '한/영 이중 언어 · 즉시 편집',
-        rule4Desc: 'Pretendard Variable과 clay-motion.mjs 공통 엔진으로 한국어·영어 1080p 30fps 영상을 코드에서 바로 수정·렌더링합니다.',
 
         // 사용법
-        usageHeading: '템플릿 사용법 및 스킬 설치',
-        usageLead: '박주임 디자인 스킬로 새 영상 프로젝트를 만들거나, 프로젝트 폴더에서 개발·점검·렌더링 명령을 실행하세요.',
-        skillZipBtn: '박주임 스킬 ZIP 받기 ↓',
-        installTitle: '1. 스킬 스크립트로 영상 템플릿 설치',
-        installDesc: '스킬 폴더 기준으로 아래 명령을 실행하면 선택한 언어(ko 또는 en)의 클레이 영상 템플릿이 새 폴더에 생성됩니다.',
-        altInstallLabel: '영어 버전(en)으로 생성할 때:',
-        scriptsTitle: '2. 프로젝트 실행 및 렌더링',
-        scriptsDescPublic: '생성된 템플릿 폴더 루트에 package.json이 위치합니다. 해당 폴더에서 아래 4가지 npm 명령으로 작업합니다.',
-        scriptsDescWithZip: '편집용 ko.zip 또는 en.zip 압축을 풀거나 스킬로 설치하면 루트에 package.json이 배치됩니다. 해당 폴더에서 아래 4가지 npm 명령으로 작업합니다.',
-        cmdDev: '로컬 미리보기 서버를 열어 장면을 실시간 확인합니다.',
-        cmdBuild: 'clay-motion.mjs와 대본으로 7개 장면을 다시 생성합니다.',
-        cmdCheck: '타임라인·레이아웃·가독성·렌더링 조건을 점검합니다.',
-        cmdRender: '1080p 30fps MP4 영상과 썸네일 PNG를 렌더링합니다.',
+        usageHeading: '설치와 사용법',
+        usageLead: '편집본 ZIP을 풀면 1번은 건너뛰어도 됩니다. Node.js와 FFmpeg가 필요합니다.',
+        skillZipBtn: '박주임 스킬 ZIP ↓',
+        installTitle: '1. 스킬 폴더에서 새 프로젝트 만들기',
+        scriptsTitle: '2. 프로젝트 폴더에서 실행하기',
+        cmdDev: '브라우저에서 장면을 미리 봅니다.',
+        cmdBuild: '고친 문구와 대본으로 장면을 다시 만듭니다.',
+        cmdCheck: '화면 배치와 렌더링 조건을 점검합니다.',
+        cmdRender: 'MP4 영상과 썸네일 PNG를 만듭니다.',
         copyBtn: '복사',
         copiedBtn: '복사 완료',
         copyFailed: '직접 복사',
@@ -2119,23 +1821,45 @@
         // 푸터 및 알림
         footerCopy: '박주임 디자인 Clay Kit · 웹앱 UI, A4 문서, 발표 서식 39종, 클레이 모션그래픽을 한 모양으로 연결합니다.',
         footerHome: '← 디자인 메인으로 돌아가기',
-        footerSkill: '박주임 스킬 ZIP 받기 ↓',
         langChangedStatus: '한국어로 전환했습니다.',
         copiedStatus: '명령어를 클립보드에 복사했습니다.'
       },
       en: {
+        jumpAria: 'Jump within this page',
+        jumpStudio: 'Captions & characters',
+        jumpThumb: 'Thumbnails',
+        jumpMotion: '24 motion techniques',
+        jumpUsage: 'Setup',
+        tplZip: 'Project ZIP ↓',
+        tplMp4: 'Example video ↓',
+        tplGuide: 'Guide ↗',
+        askLabel: 'Ask your AI tool',
+        minUse: 'Explainer',
+        minMeta: '50 s · voiceover',
+        minP1: 'Each title is a single word in the center of the screen.',
+        minP2: 'The recording plays as is; the cursor guides the eye.',
+        minP3: 'Scene lengths follow your recording and voiceover.',
+        clayUse: 'Launch video',
+        clayMeta: '32 s · music',
+        clayP1: 'Replace the text on the cover and six scenes.',
+        clayP2: 'Neighbor characters speak your script with matching captions.',
+        clayP3: 'Three covers, plus light and dark editions.',
+        clayPrompt: '$parkjuim-design clay motion graphics: make a 32-second launch video for [app name]. Open with the problem it solves, show three main features, and end with how to download it. Add captions and an English voiceover.',
+        scenesLabel: 'Six scenes and three covers of the clay template',
+        scenesLead: 'Preview the scenes and download the cover PNGs.',
+        pipGuideLink: 'Caption and layout guide ↗',
+        installMinimal: 'Explainer · Minimal',
+        installClay: 'Launch video · Clay',
+        installNote: 'For Korean, drop en after minimal, and change en to ko for clay.',
+        themeNote: 'For clay, npm run build:light, build:white and build:dark change the cover and brightness.',
         pageTitle: 'Parkjuim Video · Clay Motion Graphics',
         skipLink: 'Skip to main content',
         brandAria: 'Go to Parkjuim Design Home',
         langGroupAria: 'Language switcher',
         backHomeShort: '← Main',
         themeAria: 'Toggle night mode',
-        eyebrow: 'PARK JUIM  /  CLAY MOTION GRAPHICS',
         heroTitle: 'Parkjuim Video',
-        heroDesc: 'A 1080p 30fps Clay Motion Graphics template uniting the tactile matte clay aesthetic of Clay Kit with 38 bundled 3D clay SVGs, kinetic bento layouts, cursor interactions, 3D dashboards, and a Night Clay finale.',
-        badgeStyle: 'Matte Clay · 14 Characters · 24 Icons',
-        badgeTopic: 'Kinetic Bento · Night Finale',
-        badgeLang: '한국어 · English',
+        heroDesc: 'Pick the template that fits your video and download the project. You can also copy a request and hand it to your AI tool.',
         navAria: 'Parkjuim Design navigation',
         grpWork: 'Work & UI',
         grpAsset: 'Assets & 3D',
@@ -2151,49 +1875,26 @@
         navPoster: 'Posters',
         navVideo: 'Video Kit',
         navSkill: 'Skill ZIP ↓',
-        heroSvgAria: 'Preview of Park Juim Clay Motion Graphics featuring a 3D tilted clay dashboard and neighbor characters',
-        stageCaptionLeft: 'Clay Motion Graphics · 3D Dashboard & Bento Preview',
 
         // Example section
-        exampleHeading: 'Community Organizing Clay Example Video',
-        exampleLead: 'Real-time 3D clay primitives (torus, chamfered cube, spheres, 3D dotted bounce arcs) + CSS 3D perspective camera orbit combined with all 24 motion-graphics techniques, BGM ducking, and pitch-varied Mickey Mousing SFX in 32 seconds.',
-        badgeDuration: '32s · BGM & SFX',
-        badgeCurrentLang: 'English Edition',
-        vthemeLightBtn: '☀️ Light Mode',
-        vthemeDarkBtn: '🌙 Dark Mode',
-        vthemeGroupAria: 'Choose video theme',
-        downloadMp4Light: 'Download Light MP4 ↓',
-        downloadMp4Dark: 'Download Dark MP4 ↓',
+        exampleHeading: 'Clay motion graphics',
+        exampleLead: 'Clay-textured screens and characters in motion. For introducing and sharing a new app or program.',
+        vthemeLightBtn: 'Light',
+        vthemeDarkBtn: 'Dark',
+        vthemeGroupAria: 'Choose video brightness',
         videoAria: 'Community Organizing Clay Motion Graphics example video (English, 32 seconds, with BGM ducking and Mickey Mousing SFX)',
         downloadMp4: 'Download English MP4 ↓',
         downloadThumb: 'English Thumbnail PNG ↓',
-        downloadZip: 'Editable Template (en.zip) ↓',
-        storyboardLabel: 'All 6 Scenes Storyboard (Light Edition · 5 Day Clay + Night Finale)',
-        storyboardLabelDark: 'All 6 Scenes Storyboard (Dark Edition · Full Night Clay Studio)',
         storyboardAlt: 'Six-scene Clay Motion Graphics storyboard covering Start, Listen, Gather, Connect, Act, and Together',
-        zipNote: 'Unzipping <code>en.zip</code> includes <code>clay-motion.mjs</code>, <code>assets/clay-3d.js</code>, 38 clay SVGs in <code>assets/art/</code>, 9 studio audio files in <code>assets/audio/</code>, Pretendard Variable, and <code>package.json</code>. Switch themes anytime with <code>npm run build:light</code> or <code>npm run build:dark</code>.',
 
         // Talking Avatar & Self-filmed PiP section
-        pipHeading: 'Talking Avatar & Filmed Clay PiP',
-        pipLead: 'Use all 14 web-app neighbor characters as voice-synced talking PiP presenters (4 mouth visemes, eye blinks, pose switches), or drop in self-filmed webcam clips with collision-safe captions.',
-        pipBadge1: '14 Lip-Sync Avatars · Webcam Ready',
-        pipBadge2: '8 YouTube caption styles',
-        pipStageLabel: 'Talking Avatar & Clay PiP Preview (16:9 Card + 1:1 Circle Bubble + Shorts word highlight)',
-        pipAlt: 'Clay Motion Graphics PiP example showing voice-synced Talking Avatar PiP frames and Shorts captions',
-        pipMode1Title: 'Talking Avatar PiP',
-        pipMode1Desc: 'All 14 neighbor poses lip-sync 4 clay mouth shapes, blink, nod, and switch gestures from script or audio.',
-        pipMode2Title: 'Filmed Card & Circle Bubble',
-        pipMode2Desc: 'Drop assets/footage/presenter.mp4 to frame real webcam or studio recordings in 16:9 card or 1:1 bubble.',
-        pipMode3Title: 'Split-Screen & Full-Frame',
-        pipMode3Desc: 'Put self-filmed studio or field footage center stage and layer Clay chapter pills, captions, and bento callouts on top.',
-        pipMode4Title: '8 styles for different scenes',
-        pipMode4Desc: 'Pick dialogue, interview, Shorts or tutorial captions. The line stays clear of the presenter.',
-        footagePathLabel: 'Standard Directory for Filmed Clips & Voiceover (assets/footage/)',
-        footagePresenter: 'Self-filmed host clip — or omit and use talkingPip() with 14 rigged characters',
-        footageScreen: 'App / Sheets / slide screen capture — framed inside the main Clay browser window',
-        footageBroll: 'Field / b-roll footage — full-screen canvas with Clay chapter & caption overlays',
-        footageAudio: 'Optional voiceover MP3/WAV — drives the avatar lip-sync envelope & BGM ducking',
-        pipCode: "talkingPip({ id: 'pip-host', character: 'neighbor-8', label: 'Presenter · Resident', shape: 'card', corner: 'bottom-right' })",
+        pipHeading: 'Use your own footage',
+        pipLead: 'Place webcam or camera footage where the character appears.',
+        footagePathLabel: 'Save files in the project’s assets/footage folder with these names. Show them as a card, a circle or full screen; captions move out of the way.',
+        footagePresenter: 'Footage of the person speaking',
+        footageScreen: 'Screen recording of an app or document',
+        footageBroll: 'Supporting footage, such as the venue',
+        footageAudio: 'Separately recorded voiceover (optional)',
         studioHeading: 'YouTube captions & talking presenter',
         studioLead: 'Choose captions for your scene, then try a line of dialogue or load a voice track to preview the presenter.',
         studioBadge1: '14 Rigged Characters · Pose Swap',
@@ -2215,7 +1916,6 @@
         studioAutoSwap: 'Auto Pose Swap ON',
         studioAutoSwapOff: 'Auto Pose Swap OFF',
         studioCapStyleLabel: '2. Caption style',
-        ytJump: 'Try 8 caption styles ↓',
         ytCount: '14',
         ytSteps: '4',
         ytTitle: 'Choose a scene',
@@ -2237,44 +1937,26 @@
         capFx6: 'Bounce Stamp',
 
         // Minimal template section
-        minHeading: 'Minimal template · white page & screencast',
-        minLead: 'A second video template, separate from Clay. Static white frames with one thin Pretendard word in the center, plus a plain screen recording, for lectures and self-introductions that let the voiceover lead.',
+        minHeading: 'Minimal template',
+        minLead: 'One word on a white page, then a screen recording. For how-tos, lectures and introductions that let the voiceover lead.',
         minVideoAria: 'Minimal template example video',
-        minR1T: 'Pure white background',
-        minR1D: 'Solid #FFFFFF with no texture, pattern or shadow. White, gray and black only.',
-        minR2T: 'One word, centered',
-        minR2D: 'One or two key words in black Pretendard Thin or ExtraLight, dead center.',
-        minR3T: 'Static talking frames',
-        minR3D: 'No transitions or animation; only the voiceover changes. Scenes hard-cut.',
-        minR4T: 'Cursor-only demo',
-        minR4D: 'The raw screen recording. No zoom, caption bars or arrows; cursor moves and clicks guide the eye.',
         minInstall: 'node scripts/install-assets.js video my-intro minimal en',
-        minPrompt: '$parkjuim-design minimal video: a 1:45 self-introduction with static white frames showing one centered Pretendard ExtraLight word (INTRO · WORK · THANK YOU) and a portfolio screen recording where only the cursor moves, with no zoom, captions or arrows. English voiceover.',
-        minZip: 'Project ZIP ↓',
-        minStyleLink: 'Style rules · AI prompts',
-        minGuideLink: 'Guide',
+        minPrompt: '$parkjuim-design minimal video: make a one-minute video that explains how to use [app name]. Show one word at a time on white, and keep the screen recording free of zooms and arrows so only the cursor moves. English voiceover.',
 
         // YouTube thumbnail section
         thumbHeading: 'YouTube thumbnails',
-        galleryLead: 'Select an image to edit the title and copy its prompt in Korean.',
-        wideLabel: 'Videos · 16:9',
-        introLabel: 'Clay video covers · 3 PNGs · 1920 × 1080',
-        galleryLink: '14 thumbnails & prompts (Korean) ↗',
-        thumbLead: 'Choose a white or cream backdrop for a bright cover. The evening cover draws a heart with small bulbs over a slate-blue village.',
-        thumbWhite: 'White cover',
+        galleryLead: 'Select an image to open its request (in Korean), then change the title and copy it.',
+        galleryLink: 'See all 14 ↗',
         thumbWhiteAlt: 'Neighbors in action. A heart floats above three houses on white.',
         thumbWhiteDownload: 'Download white PNG ↓',
-        thumbLight: 'Cream cover',
-        thumbDark: 'Evening cover',
         thumbAlt: 'Three houses under a heart-shaped pin with the title “Small steps. Big change.”',
         thumbDarkAlt: 'A heart of small bulbs glows above three houses beside “What brings us together?”',
         thumbDayDownload: 'Download cream PNG ↓',
-        thumbNightDownload: 'Download dark PNG ↓',
+        thumbNightDownload: 'Download evening PNG ↓',
 
         // 24 motion techniques section
-        m24Heading: '24 Motion Graphics Techniques · AI Prompt Pack',
-        m24Lead: 'Built on top of real-time 3D clay objects (clay-3d.js) and a CSS 3D perspective camera stage — all 24 techniques from non-linear easing and Disney 12 principles to 3D dolly zoom, match cut, stop-motion frame drop, Mickey Mousing SFX, and BGM ducking are live in clay-motion.mjs.',
-        m24BadgeAudio: 'BGM Ducking · Mickey Mousing SFX',
+        m24Heading: '24 motion techniques',
+        m24Lead: 'The movement and sound built into the clay template. Expand to copy a request.',
         m24C1Title: 'Foundations & Sound',
         m24C1Desc: 'Keyframes · Easing · Pitch-varied Mickey Mousing SFX · Automated BGM Ducking',
         m24C2Title: 'Timing & Easing',
@@ -2287,32 +1969,17 @@
         m24C5Desc: 'Velocity Motion Blur (SVG) · Studio Vignette · Tactile Clay Stop Motion · Frame Drop',
         m24Prompt: '$parkjuim-design Clay Motion Graphics: real-time 3D clay objects (clay-3d.js) + CSS 3D camera orbit & card flip, no linear easing, ease in-out, stagger+blur, Disney 12 principles, 3-layer parallax, 3D hard-cut punch-in, night 3D dolly zoom, stop-motion frame drop, Mickey Mousing SFX + BGM ducking',
 
-        // Style principles
-        rulesHeading: 'Clay Motion-Graphics Principles',
-        rulesLead: 'Unifying the soft matte clay palette of Parkjuim Web Clay Kit with contemporary SaaS & keynote kinetic motion across web, docs, slides, and video.',
-        rule1Title: 'True Clay Kit Palette & Depth',
-        rule1Desc: 'Uses the #ECEEF2 warm-gray studio canvas, directional natural lighting, 3-layer tactile clay cards, and 38 bundled 3D clay SVGs.',
-        rule2Title: 'Trending Kinetic & UI Motion',
-        rule2Desc: 'Masked headline reveals, spring-pop bento cards, driven cursor click ripples, animated SVG connectors, rising bars, and donut progress rings.',
-        rule3Title: 'Day/Night Contrast & Chrome',
-        rule3Desc: 'Hold dialogue still, label interview speakers and highlight one word at a time in yellow for Shorts.',
-        rule4Title: 'Bilingual KO / EN & Editable',
-        rule4Desc: 'Built on Pretendard Variable and clay-motion.mjs so both Korean and English 1080p 30fps videos are quick to customize and render.',
 
         // Usage & skill install
-        usageHeading: 'Template Workflow & Skill Installation',
-        usageLead: 'Scaffold a new Clay video project with the Parkjuim Design skill, then preview, verify, and render from the project root.',
-        skillZipBtn: 'Download Parkjuim Skill ZIP ↓',
-        installTitle: '1. Scaffold Video Template via Skill Script',
-        installDesc: 'Run the command below from the skill folder to create a new Clay video template directory in your chosen language (ko or en).',
-        altInstallLabel: 'For the Korean edition (ko):',
-        scriptsTitle: '2. Run, Check, and Render',
-        scriptsDescPublic: 'The generated template folder has package.json at its root. Run the four npm scripts below inside that folder.',
-        scriptsDescWithZip: 'Unzipping ko.zip or en.zip (or scaffolding via the skill) puts package.json at the root. Run the four npm scripts below inside that folder.',
-        cmdDev: 'Launch the local preview server to inspect scenes live.',
-        cmdBuild: 'Regenerate all 7 compositions from clay-motion.mjs.',
-        cmdCheck: 'Validate timeline, layout, readability, and render contract.',
-        cmdRender: 'Render the final 1080p 30fps MP4 and matching thumbnail PNG.',
+        usageHeading: 'Setup and usage',
+        usageLead: 'If you unzipped a project ZIP, skip step 1. You need Node.js and FFmpeg.',
+        skillZipBtn: 'Parkjuim Skill ZIP ↓',
+        installTitle: '1. Create a project from the skill folder',
+        scriptsTitle: '2. Run it in the project folder',
+        cmdDev: 'Preview the scenes in a browser.',
+        cmdBuild: 'Rebuild the scenes from your edited text and script.',
+        cmdCheck: 'Check the layout and render requirements.',
+        cmdRender: 'Create the MP4 and thumbnail PNG.',
         copyBtn: 'Copy',
         copiedBtn: 'Copied',
         copyFailed: 'Copy manually',
@@ -2320,7 +1987,6 @@
         // Footer & live announcements
         footerCopy: 'Parkjuim Design Clay Kit · Connecting web UI, A4 documents, 39 slide layouts, and Clay Motion Graphics.',
         footerHome: '← Back to Design Home',
-        footerSkill: 'Download Parkjuim Skill ZIP ↓',
         langChangedStatus: 'Switched language to English.',
         copiedStatus: 'Command copied to clipboard.'
       }
@@ -2329,7 +1995,6 @@
     const themeButton = document.getElementById('theme');
     const langSwitch = document.getElementById('langSwitch');
     const langButtons = [...langSwitch.querySelectorAll('.lang-btn')];
-    const exampleSection = document.getElementById('exampleSection');
     const liveStatus = document.getElementById('liveStatus');
 
     let currentLang = 'ko';
@@ -2348,18 +2013,34 @@
     function applyThemeMedia(lang) {
       const t = i18n[lang];
       const isDark = currentVideoTheme === 'dark';
-      const still = document.getElementById('scene');
-      if (still) {
-        still.src = lang + '/references/' + (isDark ? 'scene-dark.png' : 'scene.png');
-        still.alt = t.heroSvgAria;
+      const dark = isDark ? '-dark' : '';
+      const base = lang + '/references/';
+      const video = document.getElementById('exampleVideo');
+      const src = base + 'example-video' + dark + '.mp4';
+      if (video.getAttribute('src') !== src) {
+        video.src = src;
+        video.poster = base + 'thumbnail' + dark + '.png';
       }
-      const primaryCmd = document.getElementById('primaryInstallCmd');
-      const secondaryCmd = document.getElementById('secondaryInstallCmd');
-      const themeArg = isDark ? ' dark' : '';
-      if (primaryCmd) primaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + lang + themeArg;
-      if (secondaryCmd) secondaryCmd.textContent = 'node scripts/install-assets.js video my-film ' + (lang === 'ko' ? 'en' : 'ko') + themeArg;
-      renderExampleSection(lang);
+      const mp4 = document.getElementById('exampleMp4');
+      mp4.href = src;
+      mp4.download = 'community-organizing-' + lang + dark + '.mp4';
+      const zip = document.getElementById('exampleZip');
+      zip.href = 'https://github.com/kijung4290/parkjuimdesign/releases/latest/download/' + lang + '.zip';
+      zip.download = lang + '.zip';
+      const board = document.getElementById('storyboard');
+      board.src = base + 'storyboard' + dark + '.png';
+      board.alt = t.storyboardAlt;
+      document.querySelectorAll('[data-vtheme]').forEach((btn) => {
+        const active = (btn.dataset.vtheme === 'dark') === isDark;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      document.getElementById('primaryInstallCmd').textContent = 'node scripts/install-assets.js video my-film ' + lang + (isDark ? ' dark' : '');
     }
+
+    document.querySelectorAll('[data-vtheme]').forEach((btn) => {
+      btn.addEventListener('click', () => setVideoTheme(btn.dataset.vtheme, { syncBody: true }));
+    });
 
     // 야간 모드 전환 (페이지 테마 + 어두운/밝은 예시 영상 자동 연동)
     themeButton.addEventListener('click', () => {
@@ -2381,62 +2062,6 @@
     function getLangFromHash() {
       const hash = location.hash.replace('#', '').trim().toLowerCase();
       return hash.startsWith('en') ? 'en' : 'ko';
-    }
-
-    // examples===true일 때만 예제 영상 플레이어와 다운로드 링크 렌더링
-    function renderExampleSection(lang) {
-      const t = i18n[lang];
-      const isDark = currentVideoTheme === 'dark';
-
-      const videoSrc = lang + '/references/' + (isDark ? 'example-video-dark.mp4' : 'example-video.mp4');
-      const posterSrc = lang + '/references/thumbnail' + (isDark ? '-dark' : '') + '.png';
-      const boardSrc = lang + '/references/' + (isDark ? 'storyboard-dark.png' : 'storyboard.png');
-      const boardLabel = isDark ? t.storyboardLabelDark : t.storyboardLabel;
-      const dlName = isDark ? 'community-organizing-' + lang + '-dark.mp4' : 'community-organizing-' + lang + '.mp4';
-      const dlLabel = isDark ? t.downloadMp4Dark : t.downloadMp4Light;
-      const zipHref = 'https://github.com/kijung4290/parkjuimdesign/releases/latest/download/' + lang + '.zip';
-
-      exampleSection.innerHTML = `
-          <div class="panel-head">
-            <div>
-              <h2 id="exampleHeading">${t.exampleHeading}</h2>
-              <p class="panel-lead">${t.exampleLead}</p>
-            </div>
-            <div class="meta-badges">
-              <div class="vtheme-switch" role="group" aria-label="${t.vthemeGroupAria}">
-                <button type="button" class="vtheme-btn ${isDark ? '' : 'is-active'}" data-vtheme="light" aria-pressed="${!isDark}">${t.vthemeLightBtn}</button>
-                <button type="button" class="vtheme-btn ${isDark ? 'is-active' : ''}" data-vtheme="dark" aria-pressed="${isDark}">${t.vthemeDarkBtn}</button>
-              </div>
-              <span class="badge badge-ink num">1080p · 30fps</span>
-              <span class="badge badge-blue num">${t.badgeDuration}</span>
-              <span class="badge badge-green">${t.badgeCurrentLang}</span>
-            </div>
-          </div>
-          <div class="clay-sunken video-stage">
-            <div class="video-shell">
-              <video id="exampleVideo" class="video-player" controls playsinline preload="metadata" poster="${posterSrc}" src="${videoSrc}" aria-label="${t.videoAria}"></video>
-            </div>
-          </div>
-          <div class="action-bar">
-            <a class="btn btn-primary" href="${videoSrc}" download="${dlName}">${dlLabel}</a>
-            <a class="btn btn-weak" href="${posterSrc}" download="community-organizing-${lang}-thumbnail${isDark ? '-dark' : ''}.png">${isDark ? t.thumbNightDownload : t.thumbDayDownload}</a>
-            <a class="btn btn-secondary" href="${zipHref}" download="${lang}.zip">${t.downloadZip}</a>
-          </div>
-          <div class="clay-sunken storyboard-strip">
-            <div class="storyboard-strip-head">
-              <span>${boardLabel}</span>
-              <span class="num">01 → 06</span>
-            </div>
-            <img src="${boardSrc}" alt="${t.storyboardAlt}" loading="lazy" width="1920" height="720">
-          </div>
-          <p class="clay-sunken helper-note">${t.zipNote}</p>
-        `;
-
-      exampleSection.querySelectorAll('[data-vtheme]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setVideoTheme(btn.dataset.vtheme, { syncBody: true });
-        });
-      });
     }
 
     function applyLanguage(lang, options = {}) {
@@ -2467,8 +2092,6 @@
         if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
       });
 
-      const pipImg = document.getElementById('pipPreview');
-      if (pipImg) { pipImg.src = nextLang + '/references/pip-example.png'; pipImg.alt = t.pipAlt; }
       for (const id of ['White', '', 'Dark']) {
         const filename = 'thumbnail' + (id ? '-' + id.toLowerCase() : '') + '.png';
         const img = document.getElementById('thumbPreview' + id);
@@ -2485,15 +2108,16 @@
         minimalVideo.src = minimalSrc;
         minimalVideo.poster = 'minimal/references/thumbnail' + minimalSuffix + '.png';
       }
+      const minimalMp4 = document.getElementById('minimalMp4');
+      minimalMp4.href = minimalSrc;
+      minimalMp4.download = 'parkjuim-minimal-' + nextLang + '.mp4';
       document.getElementById('minimalInstallCmd').textContent = t.minInstall;
       document.getElementById('minimalPromptCmd').textContent = t.minPrompt;
-      const pipSnippet = document.getElementById('pipSnippetCmd');
-      if (pipSnippet && t.pipCode) pipSnippet.textContent = t.pipCode;
-      const m24Prompt = document.getElementById('m24PromptCmd');
-      if (m24Prompt && t.m24Prompt) m24Prompt.textContent = t.m24Prompt;
-
-      const scriptsDesc = document.getElementById('scriptsDesc');
-      scriptsDesc.textContent = t.scriptsDescWithZip;
+      document.getElementById('clayPromptCmd').textContent = t.clayPrompt;
+      document.getElementById('m24PromptCmd').textContent = t.m24Prompt;
+      const guide = 'https://github.com/kijung4290/parkjuimdesign/blob/main/video/' + nextLang + '/';
+      document.getElementById('exampleGuide').href = guide + 'README.md';
+      document.getElementById('pipGuide').href = guide + 'PIP_GUIDE.md';
 
       // 선택한 언어·테마의 스틸·명령어·예제 영상·스토리보드 표시
       applyThemeMedia(nextLang);
@@ -2530,9 +2154,21 @@
       });
     });
 
+    // 접힌 구역으로 바로 연결되면 펼쳐서 보여 준다
+    function revealHash() {
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      const fold = target.closest('details') || target.querySelector(':scope > details');
+      if (fold && !fold.open) {
+        fold.open = true;
+        target.scrollIntoView();
+      }
+    }
+
     // 브라우저 해시 변경(#ko <-> #en) 감지
     window.addEventListener('hashchange', () => {
-      if (['#youtubeCaptions','#talkCaptionStudio','#minimalSection','#thumbSection'].includes(location.hash)) return;
+      revealHash();
+      if (!/^#(ko|en)(-|$)/i.test(location.hash)) return;
       const hashLang = getLangFromHash();
       if (hashLang !== currentLang) {
         applyLanguage(hashLang, { updateHash: false, announceChange: false });
@@ -2576,6 +2212,7 @@
       themeButton.setAttribute('aria-pressed', 'true');
     }
     applyLanguage(getLangFromHash(), { updateHash: false, announceChange: false });
+    revealHash();
 
     // ── 실시간 말하는 캐릭터 PiP & 상황별 자막 FX 라이브 스튜디오 엔진 ──
     (function initTalkCaptionStudio() {
@@ -2653,7 +2290,7 @@
         const corner = st.pos === 'left' ? 'bottom-left' : 'bottom-right';
         const pipSafeVal = st.pos === 'left' ? "'left'" : 'true';
         const emphasis = st.capStyle === 'yt-variety' && rawText.includes(' ') ? ', highlightIdx: 0' : '';
-        const speaker = st.capStyle === 'yt-interview' && currentLang === 'en' ? ", speaker: 'Worker'" : '';
+        const speaker = st.capStyle === 'yt-interview' ? `, speaker: '${currentLang === 'en' ? 'Resident' : '주민'}'` : '';
         const otherPose = swapOf(st.charId);
         const posesOpt = st.autoSwap ? `, poses: [{ at: 0, pose: '${st.charId}' }, { at: 2.3, pose: '${otherPose}' }]` : '';
         stateTag.textContent = `${st.charId} · ${st.capStyle} · ${st.capFx}`;
@@ -2686,7 +2323,7 @@
             const focus = (p.style === 'yt-shorts' && i === 1) || (p.style === 'yt-variety' && i === 0);
             return `<span class="st-w${focus ? ' is-hi' : ''}">${yt.escape(w)}</span>`;
           }).join(' ');
-          const label = yt.label(p.style, lang === 'en' ? 'Worker' : '사회복지사');
+          const label = yt.label(p.style, lang === 'en' ? 'Resident' : '주민');
           return `<button type="button" class="cap-kit-card" data-kit-style="${p.style}" data-kit-fx="${p.fx}">
             <span class="cap-kit-demo"><span class="yt-cap ${p.style}">${label}<span class="yt-line">${line}</span></span></span>
             <strong>${p[lang]}</strong><small>${p.why[lang]}</small>
@@ -2719,11 +2356,11 @@
             const focus = scene.style === 'yt-variety' && i === 0 && words.length > 1;
             return `<span class="st-w${focus ? ' is-hi' : ''}">${yt.escape(w)}</span>`;
           }).join(' ');
-          capBox.innerHTML = yt.label(st.capStyle,currentLang === 'en' ? 'Worker' : '사회복지사') +
+          capBox.innerHTML = yt.label(st.capStyle,currentLang === 'en' ? 'Resident' : '주민') +
             '<span class="st-sub-body yt-line">' + wordsHtml + '</span>';
           return {text,words};
         }
-        const spk = currentLang === 'en' ? 'Worker' : '사회복지사';
+        const spk = currentLang === 'en' ? 'Resident' : '주민';
         const wordSpans = words.map((w, i) => `<span class="st-w${i === 1 ? ' is-hi' : ''}" data-wi="${i}">${w.replace(/</g, '&lt;')}</span>`).join(' ');
 
         if (st.capStyle === 'clay-glass') {
